@@ -1,0 +1,44 @@
+# Ignore Python compiled files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Ignore virtual environments
+venv/
+.env/
+*.venv
+
+# Ignore PyCharm project files
+.idea/
+*.iml
+
+# Ignore logs and database files
+*.log
+*.sqlite3
+
+# Ignore Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+# Ignore test and coverage reports
+.tox/
+.nox/
+.coverage
+.coverage.*
+*.cover
+*.py,cover
+.hypothesis/
+htmlcov/
+
+# Ignore mypy, pylint, and other static analysis tool files
+.mypy_cache/
+.pylint.d/
+.pytype/
+
+# Ignore distribution and build directories
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Ignore macOS system files
+.DS_Store
