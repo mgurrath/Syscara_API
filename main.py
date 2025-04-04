@@ -1,19 +1,19 @@
-from syscara_connector import SysCaraConnector
-from get_customer_data_from_orders import GetCustomerDataFromOrders
-from extract_attributes import ExtractAttributes
-from build_customer_data import BuildCustomerData
+from service.syscara_service import SysCaraService
+from data_processing.get_customer_data_from_orders import GetCustomerDataFromOrders
+from data_processing.extract_attributes import ExtractAttributes
+from data_processing.build_core_data import BuildCustomerData
 from convert_2_file import Convert2File
-from extend_data import ExtendData
+from data_processing.extend_data import ExtendData
 
 if __name__ == "__main__":
     # Initialisierung des SysCaraConnector für die Verbindung zum System
-    syscara_connector = SysCaraConnector()
+    syscara_service = SysCaraService()
 
     # Beispielaufruf nach Datum
     update_date = "2025-03-01"  # Passen Sie das Datum entsprechend an
 
     # Initialisierung des GetCustomerDataFromOrders-Objekts zum Abrufen von Kundendaten aus Bestellungen
-    customer_data_getter = GetCustomerDataFromOrders(syscara_connector)
+    customer_data_getter = GetCustomerDataFromOrders(syscara_service)
 
     # ----------------------------------------------------------------------------------------------------------------
     # Abruf der Kundendaten
@@ -28,7 +28,7 @@ if __name__ == "__main__":
     # Erstellen eines ExtractAttributes-Objekts zum Extrahieren von Attributen
     extractor = ExtractAttributes(attributes_class)
 
-    customer_data = extractor.extract_attributes(customer_data_list)
+    customer_data = extractor.extract_attributes_customer(customer_data_list)
 
     #print(customer_data)
 

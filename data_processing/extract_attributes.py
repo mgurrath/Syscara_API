@@ -12,7 +12,7 @@ class ExtractAttributes:
             attributes = json.load(file)  # Laden der JSON-Daten
         return attributes
 
-    def extract_attributes(self, processing_data_list):
+    def extract_attributes_customer(self, processing_data_list):
         # Extrahiert Attribute aus den verarbeiteten Daten
         attributes_info = self.load_attributes_from_json(self.attributes_file_path)
         extracted_data = []  # Liste zur Speicherung der extrahierten Daten

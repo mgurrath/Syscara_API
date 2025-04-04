@@ -1,4 +1,4 @@
-from syscara_connector import SysCaraConnector
+from service.syscara_service import SysCaraConnector
 
 # Beispielaufrufe der erweiterten Funktionen
 if __name__ == "__main__":
