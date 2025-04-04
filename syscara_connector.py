@@ -1,0 +1,72 @@
+# syscara_connector
+
+import requests
+import json
+from requests.auth import HTTPBasicAuth
+
+class SysCaraConnector:
+    def __init__(self):
+
+        # Laden der Konfiguration aus der JSON-Datei
+        with open('config/config.json', 'r') as config_file:
+            config = json.load(config_file)
+
+        self.username = config.get("username")
+        self.password = config.get("password")
+        self.auth = HTTPBasicAuth(self.username, self.password)
+
+    def get_customer_data_by_id(self, customer_id):
+        url = f"https://api.syscara.com/crm/customers/?customer_id={customer_id}"
+        try:
+            response = requests.get(url, auth=self.auth)
+            if response.status_code == 200:
+                return response.json()
+            else:
+                print(f"Request failed with status code: {response.status_code}")
+        except Exception as e:
+            print(f"An error occurred: {str(e)}")
+
+    def get_customer_data_by_date(self, date):
+        url = f"https://api.syscara.com/crm/customers/?update={date}"
+        try:
+            response = requests.get(url, auth=self.auth)
+            if response.status_code == 200:
+                return response.json()
+            else:
+                print(f"Request failed with status code: {response.status_code}")
+        except Exception as e:
+            print(f"An error occurred: {str(e)}")
+
+    def get_sale_orders_by_date(self, date):
+        url = f"https://api.syscara.com/sale/orders/?update={date}"
+        try:
+            response = requests.get(url, auth=self.auth)
+            if response.status_code == 200:
+                return response.json()  # Wandeln Sie die Serverantwort in ein Python-Dictionary um
+            else:
+                print(f"Request failed with status code: {response.status_code}")
+        except Exception as e:
+            print(f"An error occurred: {str(e)}")
+
+    def get_work_orders_by_date(self, date):
+        url = f"https://api.syscara.com/work/orders/?update={date}"
+        try:
+            response = requests.get(url, auth=self.auth)
+            if response.status_code == 200:
+                return response.json()  # Wandeln Sie die Serverantwort in ein Python-Dictionary um
+            else:
+                print(f"Request failed with status code: {response.status_code}")
+        except Exception as e:
+            print(f"An error occurred: {str(e)}")
+
+    def get_rent_orders_by_date(self, date):
+        url = f"https://api.syscara.com/rent/orders/?update={date}"
+        try:
+            response = requests.get(url, auth=self.auth)
+            if response.status_code == 200:
+                return response.json()  # Wandeln Sie die Serverantwort in ein Python-Dictionary um
+            else:
+                print(f"Request failed with status code: {response.status_code}")
+        except Exception as e:
+            print(f"An error occurred: {str(e)}")
+

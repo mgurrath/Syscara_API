@@ -1,0 +1,87 @@
+{
+    "id": {
+        "name": "id",
+        "label": "id",
+        "key": true
+    },
+    "number": {
+        "name": "number",
+        "label": "«Adr.AdrNr»",
+        "key": true
+    },
+    "salutation": {
+        "name": "salutation",
+        "label": "«Adr.Re.Na1»",
+        "key": false
+    },
+    "last_name": {
+        "name": "last_name",
+        "label": "«Adr.Re.Asp.NNa»",
+        "key": false
+    },
+    "first_name": {
+        "name": "first_name",
+        "label": "«Adr.Re.Asp.VNa»",
+        "key": false
+    },
+    "street": {
+        "name": "street",
+        "label": "Straße",
+        "key": false
+    },
+    "house_number": {
+        "name": "house_number",
+        "label": "Hausnummer",
+        "key": false
+    },
+    "zipcode": {
+        "name": "zipcode",
+        "label": "«Adr.Re.PLZ»",
+        "key": false
+    },
+    "city": {
+        "name": "city",
+        "label": "«Adr.Re.Ort»",
+        "key": false
+    },
+    "country": {
+        "name": "country",
+        "label": "«Adr.Re.LandKennz»",
+        "key": false
+    },
+    "email": {
+        "name": "email",
+        "label": "«Adr.Re.EMail1»",
+        "key": false
+    },
+    "telephone": {
+        "name": "telephone",
+        "label": "«Adr.Re.Tel»",
+        "key": false
+    },
+    "mobile": {
+        "name": "mobile",
+        "label": "«Adr.Re.Asp.MTel»",
+        "key": false
+    },
+    "fax": {
+        "name": "fax",
+        "label": "«Adr.Re.Fax»",
+        "key": false
+    },
+    "company_name": {
+        "name": "company_name",
+        "label": "Firmenname",
+        "key": false
+    },
+    "birth_date_1": {
+        "name": "birth_date",
+        "label": "«Adr.Re.Asp.GebDat[;;;;11]»",
+        "key": false
+    },
+    "id_number": {
+        "name": "id_number",
+        "label": "AusweisNr",
+        "key": false
+    }
+}
