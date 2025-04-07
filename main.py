@@ -1,7 +1,7 @@
 from service.syscara_service import SysCaraService
-from data_processing.get_customer_data_from_orders import GetCustomerDataFromOrders
+from manager.syscara_manager import SysCaraManager
 from data_processing.extract_attributes import ExtractAttributes
-from data_processing.build_core_data import BuildCustomerData
+from data_processing.build_customer_data import BuildCustomerData
 from convert_2_file import Convert2File
 from data_processing.extend_data import ExtendData
 
@@ -12,15 +12,15 @@ if __name__ == "__main__":
     # Beispielaufruf nach Datum
     update_date = "2025-03-01"  # Passen Sie das Datum entsprechend an
 
-    # Initialisierung des GetCustomerDataFromOrders-Objekts zum Abrufen von Kundendaten aus Bestellungen
-    customer_data_getter = GetCustomerDataFromOrders(syscara_service)
+    # Initialisierung des SysCaraManager-Objekts zum Abrufen von Kundendaten aus Bestellungen
+    syscara_manager = SysCaraManager(syscara_service)
 
     # ----------------------------------------------------------------------------------------------------------------
     # Abruf der Kundendaten
     # ----------------------------------------------------------------------------------------------------------------
 
     # Erhalten der Kundendaten basierend auf dem angegebenen Datum
-    customer_data_list = customer_data_getter.get_customer_data_from_orders(update_date)
+    customer_data_list = syscara_manager.get_customer_data_from_orders(update_date)
 
     # Name der Attributsklasse (Teil des Dateinamens)
     attributes_class = 'attributes_customer'
@@ -28,7 +28,7 @@ if __name__ == "__main__":
     # Erstellen eines ExtractAttributes-Objekts zum Extrahieren von Attributen
     extractor = ExtractAttributes(attributes_class)
 
-    customer_data = extractor.extract_attributes_customer(customer_data_list)
+    customer_data = extractor.extract_attributes(customer_data_list)
 
     #print(customer_data)
 
@@ -68,3 +68,17 @@ if __name__ == "__main__":
 
     # Konvertieren Sie die Daten in XLSX
     converter.Convert2XLSX('customer_data_import')
+
+    # ----------------------------------------------------------------------------------------------------------------
+    # Abruf der Fahrzeugdaten
+    # ----------------------------------------------------------------------------------------------------------------
+
+    syscara_manager.get_vehicle_data_from_date(update_date)
+
+    # Name der Attributsklasse (Teil des Dateinamens)
+    attributes_class = 'attributes_vehicle'
+
+    # Erstellen eines ExtractAttributes-Objekts zum Extrahieren von Attributen
+    extractor = ExtractAttributes(attributes_class)
+
+    customer_data = extractor.extract_attributes(customer_data_list)

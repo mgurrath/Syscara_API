@@ -80,7 +80,7 @@ class SysCaraService:
             print(f"An error occurred: {str(e)}")
 
     def get_vehicles_by_date(self, date):
-        url = f"https://api.syscara.com/rent/orders/?update={date}"
+        url = f"https://api.syscara.com/sale/vehicles/?update={date}"
         try:
             response = requests.get(url, auth=self.auth)
             if response.status_code == 200:
@@ -89,4 +89,5 @@ class SysCaraService:
                 print(f"Request failed with status code: {response.status_code}")
         except Exception as e:
             print(f"An error occurred: {str(e)}")
+
 

@@ -1,0 +1,252 @@
+{
+  "artNr":{
+    "name": "artNr",
+    "label": "ArtNr",
+    "key": true
+  },
+  "url":{
+    "name": "url",
+    "label": "URL",
+    "key": false
+  },
+  "ref":{
+    "name": "ref",
+    "label": "Ref",
+    "key": true
+  },
+  "producer":{
+    "name": "producer",
+    "label": "Hersteller",
+    "key": false
+  },
+  "type_model":{
+    "name": "type_model",
+    "label": "Typ_Modell",
+    "key": false
+  },
+  "vehicle_category":{
+    "name": "vehicle_category",
+    "label": "Fahrzeugart",
+    "key": false
+  },
+  "vehicle_condition":{
+    "name": "vehicle_condition",
+    "label": "Fahrzeugzustand",
+    "key": false
+  },
+  "short_desc1":{
+    "name": "short_desc1",
+    "label": "KuBez1",
+    "key": false
+  },
+  "desc1":{
+    "name": "desc1",
+    "label": "Bez1",
+    "key": false
+  },
+  "short_desc2":{
+    "name": "short_desc2",
+    "label": "KuBez2",
+    "key": false
+  },
+  "desc2":{
+    "name": "desc2",
+    "label": "Bez2",
+    "key": false
+  },
+  "short_desc3":{
+    "name": "short_desc3",
+    "label": "KuBez3",
+    "key": false
+  },
+  "desc3":{
+    "name": "desc3",
+    "label": "Bez3",
+    "key": false
+  },
+  "comment": {
+    "name": "comment",
+    "label": "Bemerkungen",
+    "key": false
+  },
+  "equipment": {
+    "name": "equipment",
+    "label": "Ausstattung",
+    "key": false
+  },
+  "list_price": {
+    "name": "list_price",
+    "label": "Listenpreis",
+    "key": false
+  },
+  "offer_price": {
+    "name": "offer_price",
+    "label": "Angebotspreis",
+    "key": false
+  },
+  "base_price": {
+    "name": "base_price",
+    "label": "Basispreis",
+    "key": false
+  },
+  "seller_price": {
+    "name": "seller_price",
+    "label": "Haendlerpreis",
+    "key": false
+  },
+  "mwst": {
+    "name": "mwst",
+    "label": "MwSt",
+    "key": false
+  },
+  "search_term": {
+    "name": "search_term",
+    "label": "Suchbegriff",
+    "key": false
+  },
+  "location": {
+    "name": "location",
+    "label": "Standort",
+    "key": false
+  },
+  "lock_number": {
+    "name": "lock_number",
+    "label": "Schlossnummer",
+    "key": false
+  },
+  "vin": {
+    "name": "vin",
+    "label": "VIN",
+    "key": false
+  },
+  "series_number": {
+    "name": "series_number",
+    "label": "Seriennummer",
+    "key": false
+  },
+  "model_year": {
+    "name": "model_year",
+    "label": "Modelljahr",
+    "key": false
+  },
+  "weight_total": {
+    "name": "weight_total",
+    "label": "Gesamtgewicht",
+    "key": false
+  },
+  "weight_drivable": {
+    "name": "weight_drivable",
+    "label": "Eigengewicht",
+    "key": false
+  },
+  "weight": {
+    "name": "weight",
+    "label": "Gewicht",
+    "key": false
+  },
+  "load": {
+    "name": "load",
+    "label": "Zuladung",
+    "key": false
+  },
+  "length": {
+    "name": "length",
+    "label": "Laenge",
+    "key": false
+  },
+  "width": {
+    "name": "width",
+    "label": "Breite",
+    "key": false
+  },
+  "height": {
+    "name": "height",
+    "label": "Hoehe",
+    "key": false
+  },
+  "perimeter": {
+    "name": "perimeter",
+    "label": "Umlaufmass",
+    "key": false
+  },
+  "km_status": {
+    "name": "km_status",
+    "label": "KM-Stand",
+    "key": false
+  },
+  "kw": {
+    "name": "kw",
+    "label": "kw",
+    "key": false
+  },
+  "ps": {
+    "name": "ps",
+    "label": "PS",
+    "key": false
+  },
+  "base_vehicle": {
+    "name": "base_vehicle",
+    "label": "Basisfahrzeug",
+    "key": false
+  },
+  "fuel": {
+    "name": "fuel",
+    "label": "Antrieb",
+    "key": false
+  },
+  "gear": {
+    "name": "gear",
+    "label": "Getriebe",
+    "key": false
+  },
+  "emission_class": {
+    "name": "emission_class",
+    "label": "Schadstoffklasse",
+    "key": false
+  },
+  "upholstery": {
+    "name": "upholstery",
+    "label": "Polster",
+    "key": false
+  },
+  "decor_name": {
+    "name": "decor_name",
+    "label": "Holzdekor",
+    "key": false
+  },
+  "color_name": {
+    "name": "color_name",
+    "label": "Aussenfarbe",
+    "key": false
+  },
+  "registration": {
+    "name": "registration",
+    "label": "Erstzulassung",
+    "key": false
+  },
+  "body_number": {
+    "name": "build_",
+    "label": "Aufbaunummer",
+    "key": false
+  },
+  "delivery_date": {
+    "name": "delivery_date",
+    "label": "Zulaufdatum",
+    "key": false
+  },
+  "flags": {
+    "name": "flags",
+    "label": "Flags",
+    "key": false
+  },
+  "body_category": {
+    "name": "body_category",
+    "label": "Aufbauart",
+    "key": false
+  },
+  "order_id": {
+    "name": "order_id",
+    "label": "Bestellnummer",
+    "key": false
+  }
+}
