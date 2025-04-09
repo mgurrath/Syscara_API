@@ -1,236 +1,275 @@
 {
   "artNr":{
-    "name": "artNr",
+    "name": "id",
     "label": "ArtNr",
     "key": true
   },
   "url":{
-    "name": "url",
+    "name": "id",
     "label": "URL",
-    "key": false
+    "key": false,
+    "merge": ""
   },
   "ref":{
-    "name": "ref",
+    "name": "identifier",
+    "attribute": "internal",
     "label": "Ref",
     "key": true
   },
   "producer":{
-    "name": "producer",
+    "name": "model",
+    "attribute": "producer",
     "label": "Hersteller",
     "key": false
   },
   "type_model":{
-    "name": "type_model",
+    "name": [{"model":  "series"},{"model": "model"}],
     "label": "Typ_Modell",
-    "key": false
+    "key": false,
+    "concat": "f'{model.series} {model.model}'"
   },
   "vehicle_category":{
-    "name": "vehicle_category",
+    "name": ["type", "typeof"],
     "label": "Fahrzeugart",
     "key": false
   },
   "vehicle_condition":{
-    "name": "vehicle_condition",
+    "name": "condition",
     "label": "Fahrzeugzustand",
     "key": false
   },
   "short_desc1":{
-    "name": "short_desc1",
+    "name": [{"model": "producer"},{"model": "series"},{"model": "model"}],
     "label": "KuBez1",
     "key": false
   },
   "desc1":{
-    "name": "desc1",
+    "name": [{"model": "producer"},{"model": "series"},{"model": "model"}],
     "label": "Bez1",
     "key": false
   },
   "short_desc2":{
-    "name": "short_desc2",
+    "name": ["type","typeof",{"model": "modelyear"}],
     "label": "KuBez2",
     "key": false
   },
   "desc2":{
-    "name": "desc2",
+    "name": ["type","typeof", "condition", {"model": "modelyear"},{"identifier": "vin"}],
     "label": "Bez2",
     "key": false
   },
   "short_desc3":{
-    "name": "short_desc3",
+    "name": [{"dimensions": "width"}, {"weights": "total"}, {"dimensions": "circuit"}],
     "label": "KuBez3",
     "key": false
   },
   "desc3":{
-    "name": "desc3",
+    "name": [{"dimensions":  "width"}, {"weights":  "total"}, {"dimensions":  "circuit"}],
     "label": "Bez3",
     "key": false
   },
   "comment": {
-    "name": "comment",
+    "name": "texts",
+    "attribute": "description",
     "label": "Bemerkungen",
     "key": false
   },
   "equipment": {
-    "name": "equipment",
+    "name": "texts",
+    "attribute": "description",
     "label": "Ausstattung",
     "key": false
   },
   "list_price": {
-    "name": "list_price",
+    "name": "prices",
+    "attribute": "list",
     "label": "Listenpreis",
     "key": false
   },
   "offer_price": {
-    "name": "offer_price",
+    "name": "prices",
+    "attribute": "offer",
     "label": "Angebotspreis",
     "key": false
   },
   "base_price": {
-    "name": "base_price",
+    "name": "prices",
+    "attribute": "basic",
     "label": "Basispreis",
     "key": false
   },
   "seller_price": {
-    "name": "seller_price",
+    "name": "prices",
+    "attribute": "b2b",
     "label": "Haendlerpreis",
     "key": false
   },
   "mwst": {
-    "name": "mwst",
+    "name": "prices",
+    "attribute": "vat",
     "label": "MwSt",
     "key": false
   },
   "search_term": {
-    "name": "search_term",
+    "name": [{"model": "producer"}, {"model": "series"}, {"model": "model"}],
     "label": "Suchbegriff",
     "key": false
   },
   "location": {
-    "name": "location",
+    "name": "store",
+    "attribute": "city",
     "label": "Standort",
     "key": false
   },
   "lock_number": {
-    "name": "lock_number",
+    "name": "identifier",
+    "attribute": "lock",
     "label": "Schlossnummer",
     "key": false
   },
   "vin": {
-    "name": "vin",
+    "name": "identifier",
+    "attribute": "vin",
     "label": "VIN",
     "key": false
   },
   "series_number": {
-    "name": "series_number",
+    "name": "identifier",
+    "attribute": "serial",
     "label": "Seriennummer",
     "key": false
   },
   "model_year": {
-    "name": "model_year",
+    "name": "model",
+    "attribute": "modelyear",
     "label": "Modelljahr",
     "key": false
   },
   "weight_total": {
-    "name": "weight_total",
+    "name": "weights",
+    "attribute": "total",
     "label": "Gesamtgewicht",
     "key": false
   },
   "weight_drivable": {
-    "name": "weight_drivable",
+    "name": "weights",
+    "attribute": "drivable",
     "label": "Eigengewicht",
     "key": false
   },
   "weight": {
-    "name": "weight",
+    "name": "weights",
+    "attribute": "drivable",
     "label": "Gewicht",
     "key": false
   },
   "load": {
-    "name": "load",
+    "name": "weights",
+    "attribute": "load",
     "label": "Zuladung",
     "key": false
   },
   "length": {
-    "name": "length",
+    "name": "dimensions",
+    "attribute": "length",
     "label": "Laenge",
     "key": false
   },
   "width": {
-    "name": "width",
+    "name": "dimensions",
+    "attribute": "width",
     "label": "Breite",
     "key": false
   },
   "height": {
-    "name": "height",
+    "name": "dimensions",
+    "attribute": "height",
     "label": "Hoehe",
     "key": false
   },
   "perimeter": {
-    "name": "perimeter",
+    "name": "dimensions",
+    "attribute": "circuit",
     "label": "Umlaufmass",
     "key": false
   },
   "km_status": {
-    "name": "km_status",
+    "name": "milage",
     "label": "KM-Stand",
     "key": false
   },
   "kw": {
-    "name": "kw",
+    "name": "engine",
+    "attribute": "kw",
     "label": "kw",
     "key": false
   },
   "ps": {
-    "name": "ps",
+    "name": "engine",
+    "attribute": "ps",
     "label": "PS",
     "key": false
   },
   "base_vehicle": {
-    "name": "base_vehicle",
+    "name": "engine",
+    "attribute": "chassis",
     "label": "Basisfahrzeug",
     "key": false
   },
   "fuel": {
-    "name": "fuel",
+    "name": "engine",
+    "attribute": "fuel",
     "label": "Antrieb",
     "key": false
   },
   "gear": {
-    "name": "gear",
+    "name": "engine",
+    "attribute": "gear",
     "label": "Getriebe",
     "key": false
   },
   "emission_class": {
-    "name": "emission_class",
+    "name": "engine",
+    "attribute": "emission_class",
     "label": "Schadstoffklasse",
     "key": false
   },
   "upholstery": {
-    "name": "upholstery",
+    "name": "variants",
+    "attribute": "upholstery",
+    "subattribute": "name",
     "label": "Polster",
     "key": false
   },
   "decor_name": {
-    "name": "decor_name",
+    "name": "variants",
+    "attribute": "decor",
+    "subattribute": "name",
     "label": "Holzdekor",
     "key": false
   },
   "color_name": {
-    "name": "color_name",
+    "name": "variants",
+    "attribute": "color",
+    "subattribute": "name",
     "label": "Aussenfarbe",
     "key": false
   },
   "registration": {
-    "name": "registration",
+    "name": "date",
+    "attribute": "registration",
     "label": "Erstzulassung",
     "key": false
   },
   "body_number": {
-    "name": "build_",
+    "name": "identifier",
+    "attribute": "vehicle",
     "label": "Aufbaunummer",
     "key": false
   },
   "delivery_date": {
-    "name": "delivery_date",
+    "name": "date",
+    "attribute": "delivery",
     "label": "Zulaufdatum",
     "key": false
   },
@@ -240,12 +279,13 @@
     "key": false
   },
   "body_category": {
-    "name": "body_category",
+    "name": "typeof",
     "label": "Aufbauart",
     "key": false
   },
   "order_id": {
-    "name": "order_id",
+    "name": "identifier",
+    "attribute": "order",
     "label": "Bestellnummer",
     "key": false
   }

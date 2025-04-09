@@ -53,6 +53,11 @@ class SysCaraManager:
         return customer_data_list  # Die Liste mit den Kundeninformationen zurückgeben
 
     def get_vehicle_data_from_date(self, date):
+        vehicle_data_list = []
+
         vehicle_data_dict = self.syscara_service.get_vehicles_by_date(date)
 
-        return vehicle_data_dict
+        for key,value in vehicle_data_dict.items():
+            vehicle_data_list.append(value)
+
+        return vehicle_data_list

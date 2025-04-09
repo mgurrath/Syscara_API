@@ -30,8 +30,6 @@ if __name__ == "__main__":
 
     customer_data = extractor.extract_attributes(customer_data_list)
 
-    #print(customer_data)
-
     # ----------------------------------------------------------------------------------------------------------------
     # Aufbereiten der Kundendaten
     # ----------------------------------------------------------------------------------------------------------------
@@ -73,7 +71,7 @@ if __name__ == "__main__":
     # Abruf der Fahrzeugdaten
     # ----------------------------------------------------------------------------------------------------------------
 
-    syscara_manager.get_vehicle_data_from_date(update_date)
+    vehicle_data_list = syscara_manager.get_vehicle_data_from_date(update_date)
 
     # Name der Attributsklasse (Teil des Dateinamens)
     attributes_class = 'attributes_vehicle'
@@ -81,4 +79,5 @@ if __name__ == "__main__":
     # Erstellen eines ExtractAttributes-Objekts zum Extrahieren von Attributen
     extractor = ExtractAttributes(attributes_class)
 
-    customer_data = extractor.extract_attributes(customer_data_list)
+    vehicle_data = extractor.extract_attributes(vehicle_data_list)
+
