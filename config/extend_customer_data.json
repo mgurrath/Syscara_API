@@ -1,16 +1,30 @@
 {
-    "«Adr.Status»": {"value": "SysCara"},
-    "«Adr.TextKz1»": {"value": "FALSCH"},
-    "«Adr.TextKz2»": {"value": "FALSCH"},
-    "«Adr.TextKz3»": {"value": "FALSCH"},
-    "«Adr.TextKz4»": {"value": "FALSCH"},
-    "«Adr.TextKz5»": {"value": "FALSCH"},
-    "«Adr.ZahlBed»": {"value": "sofort ohne Abzug"},
-    "«Adr.NettoTg»": {"value": "7"},
-    "«Adr.RabKz»": {"value": "WAHR"},
-    "«Adr.IklStKz»": {"value": "WAHR"},
-    "«Adr.Sel22[;;;Geburtsdatum;11]»": {"copy_from": "«Adr.Re.Asp.GebDat[;;;;11]»"},
-    "«Adr.Re.Asp.GebDat[;;;;11]»": {"replace_from": "-","replace_to": ""},
-    "«Adr.Sel22[;;;Geburtsdatum;11]»": {"replace_from": "-","replace_to": ""},
-    "AusweisNr": {"rename_to": "«Adr.Sel25[;;;Ausweisnummer]»"}
+  "1": {"label": "«Adr.Status»", "value": "SysCara"},
+  "2": {"label": "«Adr.TextKz1»", "value": "FALSCH"},
+  "3": {"label": "«Adr.TextKz2»", "value": "FALSCH"},
+  "4": {"label": "«Adr.TextKz3»", "value": "FALSCH"},
+  "5": {"label": "«Adr.TextKz4»", "value": "FALSCH"},
+  "6": {"label": "«Adr.TextKz5»", "value": "FALSCH"},
+  "7": {"label": "«Adr.ZahlBed»", "value": "sofort ohne Abzug"},
+  "8": {"label": "«Adr.NettoTg»", "value": "7"},
+  "9": {"label": "«Adr.RabKz»", "value": "WAHR"},
+  "10": {"label": "«Adr.IklStKz»", "value": "WAHR"},
+  "11": {
+    "label": "«Adr.Sel22[;;;Geburtsdatum;11]»",
+    "copy_from": "«Adr.Re.Asp.GebDat[;;;;11]»"
+  },
+  "12": {
+    "label": "«Adr.Re.Asp.GebDat[;;;;11]»",
+    "replace_from": "-",
+    "replace_to": ""
+  },
+  "13": {
+    "label": "«Adr.Sel22[;;;Geburtsdatum;11]»",
+    "replace_from": "-",
+    "replace_to": ""
+  },
+  "14": {
+    "label": "AusweisNr",
+    "rename_to": "«Adr.Sel25[;;;Ausweisnummer]»"
+  }
 }

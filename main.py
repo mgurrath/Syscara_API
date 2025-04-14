@@ -1,3 +1,4 @@
+from data_processing.build_vehicle_data import BuildCoreData
 from service.syscara_service import SysCaraService
 from manager.syscara_manager import SysCaraManager
 from data_processing.extract_attributes import ExtractAttributes
@@ -81,4 +82,16 @@ if __name__ == "__main__":
 
     vehicle_data = extractor.extract_attributes(vehicle_data_list)
 
-    print(vehicle_data)
+    # ----------------------------------------------------------------------------------------------------------------
+    # Aufbereiten der Fahrzeugdaten
+    # ----------------------------------------------------------------------------------------------------------------
+
+    # Instanziieren der Klasse und Verarbeitung der Daten
+    processed_vehicle_data = BuildCoreData(vehicle_data,attributes_class)
+
+    # Name der Attributsklasse, die in der Konfigurationsdatei definiert ist
+    attributes_class = "extend_vehicle_data"
+
+    # Annahme: extend_data ist eine Instanz von ExtendData
+    extended_data_instance = ExtendData(processed_vehicle_data, attributes_class)
+

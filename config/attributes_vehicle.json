@@ -27,12 +27,13 @@
     ],
     "label": "Typ_Modell",
     "key": false,
-    "concat": "f'{model.series} {model.model}'"
+    "concat": "key0 key1"
   },
   "vehicle_category": {
     "name": ["type", "typeof"],
     "label": "Fahrzeugart",
-    "key": false
+    "key": false,
+    "concat": "key0 key1"
   },
   "vehicle_condition": {
     "name": "condition",
@@ -46,7 +47,8 @@
       { "model": "model" }
     ],
     "label": "KuBez1",
-    "key": false
+    "key": false,
+    "concat": "key0 key1 key2"
   },
   "desc1": {
     "name": [
@@ -55,7 +57,8 @@
       { "model": "model" }
     ],
     "label": "Bez1",
-    "key": false
+    "key": false,
+    "concat": "key0 key1 key2"
   },
   "short_desc2": {
     "name": [
@@ -64,7 +67,8 @@
       { "model": "modelyear" }
     ],
     "label": "KuBez2",
-    "key": false
+    "key": false,
+    "concat": "key0 key1\\key2"
   },
   "desc2": {
     "name": [
@@ -75,7 +79,9 @@
       { "identifier": "vin" }
     ],
     "label": "Bez2",
-    "key": false
+    "key": false,
+    "concat": "key0 key1 key2^#ZModelljahr: key3^#ZFahrgestellnummer: key4"
+
   },
   "short_desc3": {
     "name": [
@@ -84,7 +90,8 @@
       { "dimensions": "circuit" }
     ],
     "label": "KuBez3",
-    "key": false
+    "key": false,
+    "concat": "Aufbaubreite: key0 - Gesamtgewicht: key1 - Umlaufmass: key2"
   },
   "desc3": {
     "name": [
@@ -93,12 +100,14 @@
       { "dimensions": "circuit" }
     ],
     "label": "Bez3",
-    "key": false
+    "key": false,
+    "concat": "Aufbaubreite: key0 - Gesamtgewicht: key1 - Umlaufmass: key2"
   },
   "comment": {
     "name": { "texts": "description" },
     "label": "Bemerkungen",
-    "key": false
+    "key": false,
+    "concat": "#Z\\key0"
   },
   "equipment": {
     "name": { "texts": "description" },
@@ -137,7 +146,8 @@
       { "model": "model" }
     ],
     "label": "Suchbegriff",
-    "key": false
+    "key": false,
+    "concat": "key0\\key1\\key2"
   },
   "location": {
     "name": { "store": "city" },

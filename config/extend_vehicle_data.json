@@ -1,0 +1,13 @@
+{
+  "1": {"label": "ArtNr","replace_from": "?", "replace_to": " "},
+  "2": {"label": "all","replace_from": "&#132", "replace_to": ""},
+  "3": {"label": "all","replace_from": "&#147", "replace_to": ""},
+  "4": {"label": "all","replace_from": ";", "replace_to": ","},
+  "5": {"label": "all","replace_from": "\t", "replace_to": ";"},
+  "6": {"label": "Listenpreis","replace_from": ".", "replace_to": ","},
+  "7": {"label": "Angebotspreis","replace_from": ".", "replace_to": ","},
+  "8": {"label": "Basispreis","replace_from": ".", "replace_to": ","},
+  "9": {"label": "Lagernummer","column": 47, "value": "%BP_Lagernummer%"},
+  "10": {"label": "WARRANTY","column": 50, "value": "Ja"},
+  "11": {"label": "WARRANTY","compare_from": "Flags", "expect": "WARRANTY", "notFound": "", "found": "None", "accurate": true}
+}

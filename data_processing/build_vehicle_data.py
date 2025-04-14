@@ -1,4 +1,6 @@
 import json
+import sys
+
 
 class BuildCoreData:
     def __init__(self, data, attributes_class):
@@ -15,14 +17,43 @@ class BuildCoreData:
 
     def concat_data(self):
         processed_data = []
+
         # Attribute iterien
-        for index, attribut in enumerate(self.data):
-            for key, value in attribut.items():
+        for entry in self.data:
+            for key, value in entry.items():
                 # Attribute auf Listen abfragen -> concats durchführen
-                if isinstance(value, dict):
+                if isinstance(value, list):
                     # config-attribut finden
                     for config_key, config_value in self.attributes.items():
                         if config_value.get("label") == key:
-                            # concat durchführen
+                            # concat durchführen sofern nötig
+                            if config_value.get("concat", None) is not None:
+                                concat_str = config_value.get("concat")
+                                # Listenwerte einlesen und generisch einsetzen
+                                for item_index in range(len(value)):
+                                    # Concat-String mit Werten ersetzen
+                                    item_key = f"key{item_index}"
+                                    concat_str = concat_str.replace(item_key, str(value[item_index]))
+
+                                entry[key] = concat_str
+                else:
+                    # Auf sonstige concats überprüfen
+                    # Attribute durchiterieren
+                    for config_key, config_value in self.attributes.items():
+                        # Attribut finden
+                        if config_value.get("label") == key:
+                            # wenn concat-attr gefunden wird
+                            if config_value.get("concat", None) is not None:
+                                concat_str = config_value.get("concat")
+                                concat_str = concat_str.replace("key0", str(value))
+                                entry[key] = concat_str
+
+            processed_data.append(entry)
+        return processed_data
 
 
+    def __iter__(self):
+        return iter(self.processed_data)
+
+    def __str__(self):
+        return str(self.processed_data)
