@@ -81,3 +81,4 @@ if __name__ == "__main__":
 
     vehicle_data = extractor.extract_attributes(vehicle_data_list)
 
+    print(vehicle_data)

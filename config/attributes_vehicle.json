@@ -1,195 +1,206 @@
 {
-  "artNr":{
+  "artNr": {
     "name": "id",
     "label": "ArtNr",
     "key": true
   },
-  "url":{
+  "url": {
     "name": "id",
     "label": "URL",
     "key": false,
     "merge": ""
   },
-  "ref":{
-    "name": "identifier",
-    "attribute": "internal",
+  "ref": {
+    "name": { "identifier": "internal" },
     "label": "Ref",
     "key": true
   },
-  "producer":{
-    "name": "model",
-    "attribute": "producer",
+  "producer": {
+    "name": { "model": "producer" },
     "label": "Hersteller",
     "key": false
   },
-  "type_model":{
-    "name": [{"model":  "series"},{"model": "model"}],
+  "type_model": {
+    "name": [
+      { "model": "series" },
+      { "model": "model" }
+    ],
     "label": "Typ_Modell",
     "key": false,
     "concat": "f'{model.series} {model.model}'"
   },
-  "vehicle_category":{
+  "vehicle_category": {
     "name": ["type", "typeof"],
     "label": "Fahrzeugart",
     "key": false
   },
-  "vehicle_condition":{
+  "vehicle_condition": {
     "name": "condition",
     "label": "Fahrzeugzustand",
     "key": false
   },
-  "short_desc1":{
-    "name": [{"model": "producer"},{"model": "series"},{"model": "model"}],
+  "short_desc1": {
+    "name": [
+      { "model": "producer" },
+      { "model": "series" },
+      { "model": "model" }
+    ],
     "label": "KuBez1",
     "key": false
   },
-  "desc1":{
-    "name": [{"model": "producer"},{"model": "series"},{"model": "model"}],
+  "desc1": {
+    "name": [
+      { "model": "producer" },
+      { "model": "series" },
+      { "model": "model" }
+    ],
     "label": "Bez1",
     "key": false
   },
-  "short_desc2":{
-    "name": ["type","typeof",{"model": "modelyear"}],
+  "short_desc2": {
+    "name": [
+      "type",
+      "typeof",
+      { "model": "modelyear" }
+    ],
     "label": "KuBez2",
     "key": false
   },
-  "desc2":{
-    "name": ["type","typeof", "condition", {"model": "modelyear"},{"identifier": "vin"}],
+  "desc2": {
+    "name": [
+      "type",
+      "typeof",
+      "condition",
+      { "model": "modelyear" },
+      { "identifier": "vin" }
+    ],
     "label": "Bez2",
     "key": false
   },
-  "short_desc3":{
-    "name": [{"dimensions": "width"}, {"weights": "total"}, {"dimensions": "circuit"}],
+  "short_desc3": {
+    "name": [
+      { "dimensions": "width" },
+      { "weights": "total" },
+      { "dimensions": "circuit" }
+    ],
     "label": "KuBez3",
     "key": false
   },
-  "desc3":{
-    "name": [{"dimensions":  "width"}, {"weights":  "total"}, {"dimensions":  "circuit"}],
+  "desc3": {
+    "name": [
+      { "dimensions": "width" },
+      { "weights": "total" },
+      { "dimensions": "circuit" }
+    ],
     "label": "Bez3",
     "key": false
   },
   "comment": {
-    "name": "texts",
-    "attribute": "description",
+    "name": { "texts": "description" },
     "label": "Bemerkungen",
     "key": false
   },
   "equipment": {
-    "name": "texts",
-    "attribute": "description",
+    "name": { "texts": "description" },
     "label": "Ausstattung",
     "key": false
   },
   "list_price": {
-    "name": "prices",
-    "attribute": "list",
+    "name": { "prices": "list" },
     "label": "Listenpreis",
     "key": false
   },
   "offer_price": {
-    "name": "prices",
-    "attribute": "offer",
+    "name": { "prices": "offer" },
     "label": "Angebotspreis",
     "key": false
   },
   "base_price": {
-    "name": "prices",
-    "attribute": "basic",
+    "name": { "prices": "basic" },
     "label": "Basispreis",
     "key": false
   },
   "seller_price": {
-    "name": "prices",
-    "attribute": "b2b",
+    "name": { "prices": "b2b" },
     "label": "Haendlerpreis",
     "key": false
   },
   "mwst": {
-    "name": "prices",
-    "attribute": "vat",
+    "name": { "prices": "vat" },
     "label": "MwSt",
     "key": false
   },
   "search_term": {
-    "name": [{"model": "producer"}, {"model": "series"}, {"model": "model"}],
+    "name": [
+      { "model": "producer" },
+      { "model": "series" },
+      { "model": "model" }
+    ],
     "label": "Suchbegriff",
     "key": false
   },
   "location": {
-    "name": "store",
-    "attribute": "city",
+    "name": { "store": "city" },
     "label": "Standort",
     "key": false
   },
   "lock_number": {
-    "name": "identifier",
-    "attribute": "lock",
+    "name": { "identifier": "lock" },
     "label": "Schlossnummer",
     "key": false
   },
   "vin": {
-    "name": "identifier",
-    "attribute": "vin",
+    "name": { "identifier": "vin" },
     "label": "VIN",
     "key": false
   },
   "series_number": {
-    "name": "identifier",
-    "attribute": "serial",
+    "name": { "identifier": "serial" },
     "label": "Seriennummer",
     "key": false
   },
   "model_year": {
-    "name": "model",
-    "attribute": "modelyear",
+    "name": { "model": "modelyear" },
     "label": "Modelljahr",
     "key": false
   },
   "weight_total": {
-    "name": "weights",
-    "attribute": "total",
+    "name": { "weights": "total" },
     "label": "Gesamtgewicht",
     "key": false
   },
   "weight_drivable": {
-    "name": "weights",
-    "attribute": "drivable",
+    "name": { "weights": "drivable" },
     "label": "Eigengewicht",
     "key": false
   },
   "weight": {
-    "name": "weights",
-    "attribute": "drivable",
+    "name": { "weights": "drivable" },
     "label": "Gewicht",
     "key": false
   },
   "load": {
-    "name": "weights",
-    "attribute": "load",
+    "name": { "weights": "load" },
     "label": "Zuladung",
     "key": false
   },
   "length": {
-    "name": "dimensions",
-    "attribute": "length",
+    "name": { "dimensions": "length" },
     "label": "Laenge",
     "key": false
   },
   "width": {
-    "name": "dimensions",
-    "attribute": "width",
+    "name": { "dimensions": "width" },
     "label": "Breite",
     "key": false
   },
   "height": {
-    "name": "dimensions",
-    "attribute": "height",
+    "name": { "dimensions": "height" },
     "label": "Hoehe",
     "key": false
   },
   "perimeter": {
-    "name": "dimensions",
-    "attribute": "circuit",
+    "name": { "dimensions": "circuit" },
     "label": "Umlaufmass",
     "key": false
   },
@@ -199,77 +210,62 @@
     "key": false
   },
   "kw": {
-    "name": "engine",
-    "attribute": "kw",
+    "name": { "engine": "kw" },
     "label": "kw",
     "key": false
   },
   "ps": {
-    "name": "engine",
-    "attribute": "ps",
+    "name": { "engine": "ps" },
     "label": "PS",
     "key": false
   },
   "base_vehicle": {
-    "name": "engine",
-    "attribute": "chassis",
+    "name": { "engine": "chassis" },
     "label": "Basisfahrzeug",
     "key": false
   },
   "fuel": {
-    "name": "engine",
-    "attribute": "fuel",
+    "name": { "engine": "fuel" },
     "label": "Antrieb",
     "key": false
   },
   "gear": {
-    "name": "engine",
-    "attribute": "gear",
+    "name": { "engine": "gear" },
     "label": "Getriebe",
     "key": false
   },
   "emission_class": {
-    "name": "engine",
-    "attribute": "emission_class",
+    "name": { "engine": "emission_class" },
     "label": "Schadstoffklasse",
     "key": false
   },
   "upholstery": {
-    "name": "variants",
-    "attribute": "upholstery",
-    "subattribute": "name",
+    "name": { "variants": { "upholstery": "name" } },
     "label": "Polster",
     "key": false
   },
   "decor_name": {
-    "name": "variants",
-    "attribute": "decor",
-    "subattribute": "name",
+    "name": { "variants": { "decor": "name" } },
     "label": "Holzdekor",
     "key": false
   },
   "color_name": {
-    "name": "variants",
-    "attribute": "color",
-    "subattribute": "name",
+    "name": { "variants": { "color": "name" } },
     "label": "Aussenfarbe",
     "key": false
   },
   "registration": {
-    "name": "date",
-    "attribute": "registration",
+    "name": { "date": "registration" },
     "label": "Erstzulassung",
     "key": false
   },
   "body_number": {
-    "name": "identifier",
-    "attribute": "vehicle",
+    "name": { "identifier": "vehicle" },
     "label": "Aufbaunummer",
     "key": false
   },
   "delivery_date": {
-    "name": "date",
-    "attribute": "delivery",
+    "name": { "date": "delivery" },
     "label": "Zulaufdatum",
     "key": false
   },
@@ -284,8 +280,7 @@
     "key": false
   },
   "order_id": {
-    "name": "identifier",
-    "attribute": "order",
+    "name": { "identifier": "order" },
     "label": "Bestellnummer",
     "key": false
   }
