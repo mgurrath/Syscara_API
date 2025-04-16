@@ -1,6 +1,8 @@
 import json
 import sys
 
+from utils.constant_manager import ConstantManager
+
 
 class ExtractAttributes:
     def __init__(self, attributes_class):
@@ -12,11 +14,19 @@ class ExtractAttributes:
         # Statische Methode zum Laden der Attributskonfiguration aus einer JSON-Datei
         with open(file_path, 'r') as file:
             attributes = json.load(file)  # Laden der JSON-Daten
+
+        # Attribute manipulieren sofern notwendig
+        if "vehicle" in str(file_path):
+            Constant_manager = ConstantManager()
+
+            attributes = Constant_manager.insert_vehicle_attributes_constants()
+
         return attributes
 
     def extract_attributes(self, processing_data_list):
         # Extrahiert Attribute aus den verarbeiteten Daten
         attributes_info = self.load_attributes_from_json(self.attributes_file_path)
+
         extracted_data = []  # Liste zur Speicherung der extrahierten Daten
         key_values = set()  # Menge zur Verfolgung bereits gesehener Primärschlüsselwerte
 

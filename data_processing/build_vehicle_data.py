@@ -1,6 +1,8 @@
 import json
 import sys
 
+from utils.constant_manager import ConstantManager
+
 
 class BuildCoreData:
     def __init__(self, data, attributes_class):
@@ -13,6 +15,13 @@ class BuildCoreData:
     def load_attributes_from_json(file_path):
         with open(file_path, 'r') as file:
             attributes = json.load(file)
+
+            # Manipulierte Config anwenden
+            if 'vehicle' in str(file_path):
+                Constant_manager = ConstantManager()
+
+                attributes = Constant_manager.insert_vehicle_attributes_constants()
+
         return attributes
 
     def concat_data(self):

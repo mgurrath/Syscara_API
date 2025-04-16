@@ -2,13 +2,14 @@
   "artNr": {
     "name": "id",
     "label": "ArtNr",
-    "key": true
+    "key": true,
+    "concat": "input0key0"
   },
   "url": {
     "name": "id",
     "label": "URL",
     "key": false,
-    "merge": ""
+    "concat": "input0key0"
   },
   "ref": {
     "name": { "identifier": "internal" },
@@ -68,7 +69,7 @@
     ],
     "label": "KuBez2",
     "key": false,
-    "concat": "key0 key1\\key2"
+    "concat": "key0 key1 \\\\ key2"
   },
   "desc2": {
     "name": [
@@ -80,7 +81,7 @@
     ],
     "label": "Bez2",
     "key": false,
-    "concat": "key0 key1 key2^#ZModelljahr: key3^#ZFahrgestellnummer: key4"
+    "concat": "key0 key1 key2#ZModelljahr: key3#ZFahrgestellnummer: key4"
 
   },
   "short_desc3": {
@@ -107,7 +108,7 @@
     "name": { "texts": "description" },
     "label": "Bemerkungen",
     "key": false,
-    "concat": "#Z\\key0"
+    "concat": "#Z key0"
   },
   "equipment": {
     "name": { "texts": "description" },
@@ -147,7 +148,7 @@
     ],
     "label": "Suchbegriff",
     "key": false,
-    "concat": "key0\\key1\\key2"
+    "concat": "key0 key1 key2"
   },
   "location": {
     "name": { "store": "city" },

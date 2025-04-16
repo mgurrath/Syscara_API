@@ -1,5 +1,8 @@
 import json
 
+from utils.constant_manager import ConstantManager
+
+
 class ExtendData:
     def __init__(self, data, attributes_class):
         self.data = data
@@ -11,6 +14,12 @@ class ExtendData:
     def load_attributes_from_json(file_path):
         with open(file_path, 'r') as file:
             attributes = json.load(file)
+
+        if "vehicle" in str(file_path):
+            Constant_manager = ConstantManager()
+
+            attributes =  Constant_manager.insert_extended_vehicle_constants()
+
         return attributes
 
     def extend_data_c(self):
@@ -82,53 +91,74 @@ class ExtendData:
                         new_key = value['rename_to']
                         if value['label'] in processed_entry:
                             processed_entry[new_key] = processed_entry.pop(value['label'])
+                    elif 'delete' in value:
+                        del processed_entry[value['label']]
                     elif 'compare_from' in value:
                         # Spaltenabgleich
                         compared_column = processed_entry.get(value['compare_from'], None)
-                        print(f"Davor: {processed_entry.get(value['label'])}")
-                        # Wenn Liste:
-                        if isinstance(compared_column, list):
-                            isFound = False
-                            for item in compared_column:
-                                # Wert muss vorkommen oder exact?
-                                if value['accurate']:
-                                    if item == value['expect']:
+
+                        if not 'numberGreaterThan' in value and not 'numberSmallerThan' in value:
+                            # Strings oder Equal-Ableichungen
+                            # Werte abgleichen (nur vorkommen oder exakt?)
+                            if value['accurate']:
+                                # Teilwert hinzufügen oder ganze Zelle ersetzen:
+                                if 'addValue' in value:
+                                    if str(compared_column) == str(value['expect']):
+                                        # Wert ändern sofern nicht alter wert beibehalten wird
+                                        if value['found'] != 'None':
+                                            processed_entry[value['label']] = processed_entry[value['label']] + " "+ value['found']
+                                    else:
+                                        if value['notFound'] != 'None':
+                                            processed_entry[value['label']] = processed_entry[value['label']] + " "+ value['notFound']
+                                else:
+                                    if str(compared_column) == str(value['expect']):
                                         # Wert ändern sofern nicht alter wert beibehalten wird
                                         if value['found'] != 'None':
                                             processed_entry[value['label']] = value['found']
-
-                                        isFound = True
-                                        break
-                                else:
-                                    if str(value['expect']) in item:
-                                        if value['found'] != 'None':
-                                            processed_entry[value['label']] = value['found']
-
-                                        isFound = True
-                                        break
-
-                            if not isFound:
-                                processed_entry[value['label']] = value['notFound']
-
-                        else:
-                            # Wert abgleichen (nur vorkommen oder exakt?)
-                            if value['accurate']:
-                                if compared_column == value['expect']:
-                                    # Wert ändern sofern nicht alter wert beibehalten wird
-                                    if value['found'] != 'None':
-                                        processed_entry[value['label']] = value['found']
-                                else:
-                                    processed_entry[value['label']] = value['notFound']
+                                    else:
+                                        if value['notFound'] != 'None':
+                                            processed_entry[value['label']] = value['notFound']
 
                             else:
-                                if str(value['expect']) in compared_column:
+                                # Teilwert hinzufügen oder ganze Zelle ersetzen:
+                                if 'addValue' in value:
+                                    if str(value['expect']) in compared_column:
+                                        if value['found'] != 'None':
+                                            processed_entry[value['label']] = processed_entry[value['label']] + " " + value['found']
+                                    else:
+                                        if value['notFound'] != 'None':
+                                            processed_entry[value['label']] = processed_entry[value['label']] + " " + value['notFound']
+                                else:
+                                    if str(value['expect']) in compared_column:
+                                        if value['found'] != 'None':
+                                            processed_entry[value['label']] = value['found']
+                                    else:
+                                        if value['notFound'] != 'None':
+                                            processed_entry[value['label']] = value['notFound']
+                        else:
+                            # Zahlen abfragen
+                            if 'numberGreaterThan' in value and 'numberSmallerThan' in value:
+                                if value['numberSmallerThan'] < int(compared_column) < value[
+                                    'numberGreaterThan']:
                                     if value['found'] != 'None':
                                         processed_entry[value['label']] = value['found']
                                 else:
-                                    processed_entry[value['label']] = value['notFound']
-
-                        print(f"Danach: {processed_entry.get(value['label'])}")
-
+                                    if value['notFound'] != 'None':
+                                        processed_entry[value['label']] = value['notFound']
+                            elif 'numberGreaterThan' in value:
+                                if value['numberGreaterThan'] < int(compared_column):
+                                    if value['found'] != 'None':
+                                        processed_entry[value['label']] = value['found']
+                                else:
+                                    if value['notFound'] != 'None':
+                                        processed_entry[value['label']] = value['notFound']
+                            elif 'numberSmallerThan' in value:
+                                if value['numberSmallerThan'] > int(compared_column):
+                                    if value['found'] != 'None':
+                                        processed_entry[value['label']] = value['found']
+                                else:
+                                    if value['notFound'] != 'None':
+                                        processed_entry[value['label']] = value['notFound']
 
             processed_data.append(processed_entry)
         return processed_data
