@@ -70,20 +70,20 @@ class ExtractAttributes:
                         while isinstance(target_property, dict):
                             if isFirst == True:
                                 for key, value in target_property.items():
-                                    temp_data = data.get(key, None)
+                                    temp_data = data.get(key, "")
                                     target_property = value
                                 isFirst = False
                             else:
                                 for key, value in target_property.items():
-                                    temp_data = temp_data.get(key, None)
+                                    temp_data = temp_data.get(key, "")
                                     target_property = value
 
-                        if not temp_data is None:
+                        if not temp_data is None and temp_data != "":
                             # Wert aus den Daten einlesen
-                            attr_value.append(str(temp_data.get(target_property, "null")).strip())
+                            attr_value.append(str(temp_data.get(target_property, "")).strip())
                     else:
                         # sofern wert simple ist, einfach einlesen
-                        attr_value.append(str(data.get(target_property, None)).strip())
+                        attr_value.append(str(data.get(target_property, "")).strip())
 
 
             else:
@@ -98,21 +98,21 @@ class ExtractAttributes:
                     while isinstance(target_property, dict):
                         if isFirst:
                             for key, value in target_property.items():
-                                temp_data = data.get(key, None)
+                                temp_data = data.get(key, "")
                                 target_property = value
                             isFirst = False
                         else:
                             for key, value in target_property.items():
-                                temp_data = temp_data.get(key, None)
+                                temp_data = temp_data.get(key, "")
                                 target_property = value
 
-                    if not temp_data is None:
+                    if not temp_data is None and temp_data != "":
                         # Wert aus den Daten einlesen
-                        attr_value = str(temp_data.get(target_property, None)).strip()
+                        attr_value = str(temp_data.get(target_property, "")).strip()
 
                 else:
                     # sofern wert simple ist, einfach einlesen
-                    attr_value = str(data.get(target_property, None)).strip()
+                    attr_value = str(data.get(target_property, "")).strip()
 
 
             # Füge das Attribut zum extrahierten Daten-Wörterbuch hinzu
