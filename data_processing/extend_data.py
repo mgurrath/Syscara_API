@@ -4,21 +4,18 @@ from utils.constant_manager import ConstantManager
 
 
 class ExtendData:
-    def __init__(self, data, attributes_class):
+    def __init__(self, data, file_path):
         self.data = data
-        self.config_file = f"config/{attributes_class}.json"
-        self.attributes = self.load_attributes_from_json(self.config_file)
+        self.file_path = file_path
+        self.attributes = self.load_attributes_from_json(self.file_path)
         self.processed_data = self.extend_data()
 
     @staticmethod
     def load_attributes_from_json(file_path):
-        with open(file_path, 'r') as file:
-            attributes = json.load(file)
 
-        if "vehicle" in str(file_path):
-            Constant_manager = ConstantManager()
+        Constant_manager = ConstantManager()
 
-            attributes =  Constant_manager.insert_extended_vehicle_constants()
+        attributes =  Constant_manager.insert_extended_data_constants(file_path)
 
         return attributes
 

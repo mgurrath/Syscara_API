@@ -10,14 +10,18 @@ from convert_2_file import Convert2File
 from data_processing.extend_data import ExtendData
 
 if getattr(sys, 'frozen', False) and hasattr(sys, '_MEIPASS'):
-    base_dir = os.path.join(sys._MEIPASS)
+    base_dir = sys.executable
+    # Timestamp (Editor)
+    customer_timestamp_path = os.path.join(sys._MEIPASS, 'logs', 'timestamps', 'customer_timestamp.txt')
+    vehicle_timestamp_path = os.path.join(sys._MEIPASS, 'logs', 'timestamps', 'vehicle_timestamp.txt')
+
 else:
     base_dir = os.path.dirname(os.path.abspath(__file__))
+    #Timestamp (Editor)
+    customer_timestamp_path = os.path.join(base_dir, 'logs', 'timestamps','customer_timestamp.txt')
+    vehicle_timestamp_path = os.path.join(base_dir, 'logs', 'timestamps','vehicle_timestamp.txt')
 
-#Paths
-customer_timestamp_path = os.path.join(base_dir, 'logs', 'timestamps','customer_timestamp.txt')
-vehicle_timestamp_path = os.path.join(base_dir, 'logs', 'timestamps','vehicle_timestamp.txt')
-
+#Config-Paths
 attributes_customer_file_path = os.path.join(base_dir, 'config', 'attributes_customer.json')
 attributes_vehicle_file_path = os.path.join(base_dir, 'config', 'attributes_vehicle.json')
 
@@ -26,7 +30,6 @@ extend_vehicle_data_file_path = os.path.join(base_dir, 'config', 'extend_vehicle
 
 
 if __name__ == "__main__":
-
     # Initialisierung des SysCaraConnector für die Verbindung zum System
     syscara_service = SysCaraService()
 
@@ -70,11 +73,8 @@ if __name__ == "__main__":
     # Erweitern der Kundendaten um Konstanten
     # ----------------------------------------------------------------------------------------------------------------
 
-    # Name der Attributsklasse, die in der Konfigurationsdatei definiert ist
-    attributes_class = "extend_customer_data"
-
     # Annahme: extend_data ist eine Instanz von ExtendData
-    extended_data_instance = ExtendData(processed_customer_data, attributes_class)
+    extended_data_instance = ExtendData(processed_customer_data, extend_customer_data_file_path)
 
     #print(extended_data_instance.processed_data)
 
@@ -128,11 +128,8 @@ if __name__ == "__main__":
     # Instanziieren der Klasse und Verarbeitung der Daten
     processed_vehicle_data = BuildCoreData(vehicle_data,attributes_vehicle_file_path)
 
-    # Name der Attributsklasse, die in der Konfigurationsdatei definiert ist
-    attributes_class = "extend_vehicle_data"
-
     # Annahme: extend_data ist eine Instanz von ExtendData
-    extended_data_instance = ExtendData(processed_vehicle_data, attributes_class)
+    extended_data_instance = ExtendData(processed_vehicle_data, extend_vehicle_data_file_path)
 
     data_for_csv = extended_data_instance.processed_data
 

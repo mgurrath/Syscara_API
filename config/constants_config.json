@@ -1,9 +1,9 @@
 {
-  "vehicles": {
+  "attributes_vehicle": {
     "artNr": "MW",
     "url": "https://admin.syscara.com/fahrzeuge/list/?q="
   },
-  "extended_vehicles": {
+  "extend_vehicle_data": {
     "9": {"value": "1"}
   }
 }

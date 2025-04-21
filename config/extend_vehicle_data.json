@@ -61,5 +61,6 @@
   "60": {"label": "Fahrzeugart","replace_from": "Caravan null", "replace_to": "Caravan"},
   "61": {"label": "KuBez2","replace_from": "Caravan null", "replace_to": "Caravan"},
   "62": {"label": "Bez2","replace_from": "Caravan null", "replace_to": "Caravan"},
-  "63": {"label": "Bez2","replace_from": "|", "replace_to": " "}
+  "63": {"label": "Bez2","replace_from": "|", "replace_to": " "},
+  "64": {"label": "all","replace_from": "null", "replace_to": ""}
 }
