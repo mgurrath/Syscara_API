@@ -66,16 +66,16 @@ class ConstantManager:
             # extended-vehicle-config einlesen
             if key == 'extended_vehicles':
                 # constant-attribute iterieren
-                for const_sub_key, const_sub_value in value.items():
+                for const_attr_key, const_attr_value in value.items():
                     # Dicts in config-attributen einlesen um Tiefensuche in extended_vehicles machen zu können
-                    for const_dict_sub_key, const_dict_sub_value in const_sub_value.items():
+                    for const_attr_dict_key, const_attr_dict_value in const_attr_value.items():
                         # mit extended_vehicle_config abgleichen und config manipulieren
                         for data_key, data_value in vehicle_extended_data.items():
                             # Top-Level Key in extended_config finden
-                            if data_key == const_sub_key:
+                            if data_key == const_attr_key:
                                 # Key-Objekt iterieren und manipulieren
                                 for data_attr_key, data_attr_value in data_value.items():
-                                    if data_attr_key == const_dict_sub_key:
-                                        data_value[data_attr_key] = const_dict_sub_value
+                                    if data_attr_key == const_attr_dict_key:
+                                        data_value[data_attr_key] = const_attr_dict_value
 
         return vehicle_extended_data

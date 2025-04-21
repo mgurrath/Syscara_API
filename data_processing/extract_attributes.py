@@ -86,10 +86,10 @@ class ExtractAttributes:
 
                         if not temp_data is None:
                             # Wert aus den Daten einlesen
-                            attr_value.append(temp_data.get(target_property, "null"))
+                            attr_value.append(str(temp_data.get(target_property, "null")).strip())
                     else:
                         # sofern wert simple ist, einfach einlesen
-                        attr_value.append(data.get(target_property, None))
+                        attr_value.append(str(data.get(target_property, None)).strip())
 
 
             else:
@@ -114,11 +114,11 @@ class ExtractAttributes:
 
                     if not temp_data is None:
                         # Wert aus den Daten einlesen
-                        attr_value = temp_data.get(target_property, None)
+                        attr_value = str(temp_data.get(target_property, None)).strip()
 
                 else:
                     # sofern wert simple ist, einfach einlesen
-                    attr_value = data.get(target_property, None)
+                    attr_value = str(data.get(target_property, None)).strip()
 
 
             # Füge das Attribut zum extrahierten Daten-Wörterbuch hinzu

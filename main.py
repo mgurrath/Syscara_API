@@ -2,11 +2,10 @@ import os.path
 import sys
 from datetime import datetime
 
-from data_processing.build_vehicle_data import BuildCoreData
+from data_processing.build_core_data import BuildCoreData
 from service.syscara_service import SysCaraService
 from manager.syscara_manager import SysCaraManager
 from data_processing.extract_attributes import ExtractAttributes
-from data_processing.build_customer_data import BuildCustomerData
 from convert_2_file import Convert2File
 from data_processing.extend_data import ExtendData
 
@@ -60,9 +59,7 @@ if __name__ == "__main__":
     # ----------------------------------------------------------------------------------------------------------------
 
     # Instanziieren der Klasse und Verarbeitung der Daten
-    processed_customer_data = BuildCustomerData(customer_data)
-
-    #print(processed_customer_data)
+    processed_customer_data = BuildCoreData(customer_data,attributes_class)
 
     # ----------------------------------------------------------------------------------------------------------------
     # Erweitern der Kundendaten um Konstanten

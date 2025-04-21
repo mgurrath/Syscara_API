@@ -3,6 +3,7 @@ class SysCaraManager:
         self.syscara_service = syscara_service
 
     def get_customer_data_from_orders(self, update_date):
+        print(f"Datum: {update_date}")
         customer_data_list = []  # Eine Liste, um die Kundeninformationen zu speichern
 
         # Sale Orders nach Datum abrufen
