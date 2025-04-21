@@ -28,7 +28,7 @@
         "name": ["first_name", "last_name"],
         "label": "«Adr.Re.Na2»",
         "key": false,
-        "concat": "key0 key1"
+        "concat": "part0 part1"
     },
     "add_Na3": {
         "name": "«Adr.Re.Na3»",
@@ -91,12 +91,12 @@
         "name": ["street", "house_number"],
         "label": "«Adr.Re.Str»",
         "key": false,
-        "concat": "key0 key1"
+        "concat": "part0 part1"
     },
     "search_term": {
         "name": ["last_name", "first_name"],
         "label": "«Adr.SuchBeg»",
         "key": false,
-        "concat": "key0, key1"
+        "concat": "part0, part1"
     }
 }

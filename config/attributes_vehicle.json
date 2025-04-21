@@ -3,13 +3,13 @@
     "name": "id",
     "label": "ArtNr",
     "key": true,
-    "concat": "input0key0"
+    "concat": "const0part0"
   },
   "url": {
     "name": "id",
     "label": "URL",
     "key": false,
-    "concat": "input0key0"
+    "concat": "const0part0"
   },
   "ref": {
     "name": { "identifier": "internal" },
@@ -28,13 +28,13 @@
     ],
     "label": "Typ_Modell",
     "key": false,
-    "concat": "key0 key1"
+    "concat": "part0 part1"
   },
   "vehicle_category": {
     "name": ["type", "typeof"],
     "label": "Fahrzeugart",
     "key": false,
-    "concat": "key0 key1"
+    "concat": "part0 part1"
   },
   "vehicle_condition": {
     "name": "condition",
@@ -49,7 +49,7 @@
     ],
     "label": "KuBez1",
     "key": false,
-    "concat": "key0 key1 key2"
+    "concat": "part0 part1 part2"
   },
   "desc1": {
     "name": [
@@ -59,7 +59,7 @@
     ],
     "label": "Bez1",
     "key": false,
-    "concat": "key0 key1 key2"
+    "concat": "part0 part1 part2"
   },
   "short_desc2": {
     "name": [
@@ -69,7 +69,7 @@
     ],
     "label": "KuBez2",
     "key": false,
-    "concat": "key0 key1 \\\\ key2"
+    "concat": "part0 part1 \\\\ part2"
   },
   "desc2": {
     "name": [
@@ -81,7 +81,7 @@
     ],
     "label": "Bez2",
     "key": false,
-    "concat": "key0 key1 key2#ZModelljahr: key3#ZFahrgestellnummer: key4"
+    "concat": "part0 part1 part2#ZModelljahr: part3#ZFahrgestellnummer: part4"
 
   },
   "short_desc3": {
@@ -92,7 +92,7 @@
     ],
     "label": "KuBez3",
     "key": false,
-    "concat": "Aufbaubreite: key0 - Gesamtgewicht: key1 - Umlaufmass: key2"
+    "concat": "Aufbaubreite: part0 - Gesamtgewicht: part1 - Umlaufmass: part2"
   },
   "desc3": {
     "name": [
@@ -102,13 +102,13 @@
     ],
     "label": "Bez3",
     "key": false,
-    "concat": "Aufbaubreite: key0 - Gesamtgewicht: key1 - Umlaufmass: key2"
+    "concat": "Aufbaubreite: part0 - Gesamtgewicht: part1 - Umlaufmass: part2"
   },
   "comment": {
     "name": { "texts": "description" },
     "label": "Bemerkungen",
     "key": false,
-    "concat": "#Z key0"
+    "concat": "#Z part0"
   },
   "equipment": {
     "name": { "texts": "description" },
@@ -148,7 +148,7 @@
     ],
     "label": "Suchbegriff",
     "key": false,
-    "concat": "key0 key1 key2"
+    "concat": "part0 part1 part2"
   },
   "location": {
     "name": { "store": "city" },

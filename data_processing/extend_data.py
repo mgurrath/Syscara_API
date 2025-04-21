@@ -22,31 +22,6 @@ class ExtendData:
 
         return attributes
 
-    def extend_data_c(self):
-        processed_data = []
-        for entry in self.data:
-            processed_entry = entry.copy()  # Kopiere das vorhandene Element
-
-            for key, value in self.attributes.items():
-                if 'value' in value:
-                    processed_entry[value['label']] = value['value']
-                elif 'replace_from' in value and 'replace_to' in value:
-                    if value['label'] in processed_entry:
-                        processed_entry[value['label']] = processed_entry[value['label']].replace(value['replace_from'], value['replace_to'])
-                elif 'copy_from' in value:
-                    source_key = value['copy_from']
-                    if source_key in processed_entry:
-                        processed_entry[value['label']] = processed_entry[source_key]  # Hier den Wert des zweiten copy_from verwenden
-                        if 'replace_from' in value and 'replace_to' in value:
-                            processed_entry[value['label']] = processed_entry[value['label']].replace(value['replace_from'], value['replace_to'])
-                elif 'rename_to' in value:
-                    new_key = value['rename_to']
-                    if value['label'] in processed_entry:
-                        processed_entry[new_key] = processed_entry.pop(value['label'])
-
-            processed_data.append(processed_entry)
-        return processed_data
-
 
     def extend_data(self):
         processed_data = []

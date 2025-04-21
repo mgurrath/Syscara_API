@@ -14,8 +14,16 @@ if getattr(sys, 'frozen', False) and hasattr(sys, '_MEIPASS'):
 else:
     base_dir = os.path.dirname(os.path.abspath(__file__))
 
+#Paths
 customer_timestamp_path = os.path.join(base_dir, 'logs', 'timestamps','customer_timestamp.txt')
 vehicle_timestamp_path = os.path.join(base_dir, 'logs', 'timestamps','vehicle_timestamp.txt')
+
+attributes_customer_file_path = os.path.join(base_dir, 'config', 'attributes_customer.json')
+attributes_vehicle_file_path = os.path.join(base_dir, 'config', 'attributes_vehicle.json')
+
+extend_customer_data_file_path = os.path.join(base_dir, 'config', 'extend_customer_data.json')
+extend_vehicle_data_file_path = os.path.join(base_dir, 'config', 'extend_vehicle_data.json')
+
 
 if __name__ == "__main__":
 
@@ -46,11 +54,8 @@ if __name__ == "__main__":
     # Erhalten der Kundendaten basierend auf dem angegebenen Datum
     customer_data_list = syscara_manager.get_customer_data_from_orders(prev_customer_timestamp)
 
-    # Name der Attributsklasse (Teil des Dateinamens)
-    attributes_class = 'attributes_customer'
-
     # Erstellen eines ExtractAttributes-Objekts zum Extrahieren von Attributen
-    extractor = ExtractAttributes(attributes_class)
+    extractor = ExtractAttributes(attributes_customer_file_path)
 
     customer_data = extractor.extract_attributes(customer_data_list)
 
@@ -59,7 +64,7 @@ if __name__ == "__main__":
     # ----------------------------------------------------------------------------------------------------------------
 
     # Instanziieren der Klasse und Verarbeitung der Daten
-    processed_customer_data = BuildCoreData(customer_data,attributes_class)
+    processed_customer_data = BuildCoreData(customer_data,attributes_customer_file_path)
 
     # ----------------------------------------------------------------------------------------------------------------
     # Erweitern der Kundendaten um Konstanten
@@ -111,11 +116,8 @@ if __name__ == "__main__":
 
     vehicle_data_list = syscara_manager.get_vehicle_data_from_date(prev_vehicle_timestamp)
 
-    # Name der Attributsklasse (Teil des Dateinamens)
-    attributes_class = 'attributes_vehicle'
-
     # Erstellen eines ExtractAttributes-Objekts zum Extrahieren von Attributen
-    extractor = ExtractAttributes(attributes_class)
+    extractor = ExtractAttributes(attributes_vehicle_file_path)
 
     vehicle_data = extractor.extract_attributes(vehicle_data_list)
 
@@ -124,7 +126,7 @@ if __name__ == "__main__":
     # ----------------------------------------------------------------------------------------------------------------
 
     # Instanziieren der Klasse und Verarbeitung der Daten
-    processed_vehicle_data = BuildCoreData(vehicle_data,attributes_class)
+    processed_vehicle_data = BuildCoreData(vehicle_data,attributes_vehicle_file_path)
 
     # Name der Attributsklasse, die in der Konfigurationsdatei definiert ist
     attributes_class = "extend_vehicle_data"
@@ -134,7 +136,7 @@ if __name__ == "__main__":
 
     data_for_csv = extended_data_instance.processed_data
 
- # ----------------------------------------------------------------------------------------------------------------
+    # ----------------------------------------------------------------------------------------------------------------
     # Speichern der Fahrzeugdaten als CSV
     # ----------------------------------------------------------------------------------------------------------------
 

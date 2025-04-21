@@ -5,22 +5,17 @@ from utils.constant_manager import ConstantManager
 
 
 class BuildCoreData:
-    def __init__(self, data, attributes_class):
+    def __init__(self, data, file_path):
         self.data = data
-        self.config_file = f"config/{attributes_class}.json"
-        self.attributes = self.load_attributes_from_json(self.config_file)
+        self.attributes = self.load_attributes_from_json(file_path)
         self.processed_data = self.concat_data()
 
     @staticmethod
     def load_attributes_from_json(file_path):
-        with open(file_path, 'r') as file:
-            attributes = json.load(file)
+        # Setze Konstanten in Config ein
+        Constant_manager = ConstantManager()
 
-            # Manipulierte Config anwenden
-            if 'vehicle' in str(file_path):
-                Constant_manager = ConstantManager()
-
-                attributes = Constant_manager.insert_vehicle_attributes_constants()
+        attributes = Constant_manager.insert_attributes_constants(file_path)
 
         return attributes
 
@@ -42,7 +37,7 @@ class BuildCoreData:
                                 # Listenwerte einlesen und generisch einsetzen
                                 for item_index in range(len(value)):
                                     # Concat-String mit Werten ersetzen
-                                    item_key = f"key{item_index}"
+                                    item_key = f"part{item_index}"
                                     concat_str = concat_str.replace(item_key, str(value[item_index]).strip())
 
                                 entry[key] = concat_str
@@ -59,7 +54,7 @@ class BuildCoreData:
                             # wenn concat-attr gefunden wird
                             if "concat" in config_value:
                                 concat_str = config_value.get("concat")
-                                concat_str = concat_str.replace("key0", str(value).strip())
+                                concat_str = concat_str.replace("part0", str(value).strip())
                                 entry[key] = concat_str
 
             processed_data.append(entry)

@@ -7,41 +7,38 @@ class ConstantManager:
     def __init__(self):
         pass
 
-    def insert_vehicle_attributes_constants(self):
+    def insert_attributes_constants(self, file_path):
         if getattr(sys, 'frozen', False) and hasattr(sys, '_MEIPASS'):
             base_dir = os.path.join(sys._MEIPASS)
         else:
             base_dir = os.path.dirname(os.path.abspath(__file__))
 
-        # vehicle-attributes einlesen
-        vehicle_attributes_file_path = os.path.join(base_dir, '..', 'config', 'attributes_vehicle.json')
-
-        with open(vehicle_attributes_file_path, 'r') as file:
-            vehicle_attributes = json.load(file)
+        with open(file_path, 'r') as file:
+            attributes = json.load(file)
 
         # Konstanten einlesen
         constants_config_file_path = os.path.join(base_dir, '..', 'config', 'constants_config.json')
 
         with open(constants_config_file_path, 'r') as file:
-            constants_config = json.load(file)
+            constants = json.load(file)
 
         #Konstanten einlesen und anwenden
-        for key, value in constants_config.items():
-            # Vehicle-config einlesen
-            if key == 'vehicles':
-                for sub_key, sub_value in value.items():
-                    # mit vehicle_attributes_config abgleichen und attribute manipulieren
-                    for attr_key, attr_value in vehicle_attributes.items():
-                        if sub_key == attr_key:
+        for const_key, const_value in constants.items():
+            # Attributes-config einlesen
+            if const_key == 'vehicles':
+                for const_attr_key, const_attr_value in const_value.items():
+                    # mit Attributes_config abgleichen und attribute manipulieren
+                    for config_attr_key, config_attr_value in attributes.items():
+                        if const_attr_key == config_attr_key:
                             # Sofern Liste von Constants:
-                            if isinstance(sub_value, list):
-                                for item_index in range(len(sub_value)):
-                                    item_key = f"input{item_index}"
-                                    attr_value['concat'] = attr_value['concat'].replace(item_key, str(sub_value[item_index]))
+                            if isinstance(const_attr_value, list):
+                                for item_index in range(len(const_attr_value)):
+                                    item_key = f"const{item_index}"
+                                    config_attr_value['concat'] = config_attr_value['concat'].replace(item_key, str(const_attr_value[item_index]))
                             else:
-                                attr_value['concat'] = attr_value['concat'].replace('input0', sub_value)
+                                config_attr_value['concat'] = config_attr_value['concat'].replace('const0', const_attr_value)
 
-        return vehicle_attributes
+        return attributes
 
     def insert_extended_vehicle_constants(self):
         if getattr(sys, 'frozen', False) and hasattr(sys, '_MEIPASS'):
