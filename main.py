@@ -3,12 +3,15 @@ import sys
 from datetime import datetime
 
 from data_processing.build_core_data import BuildCoreData
+from utils.config_checker import ConfigChecker
+from utils.helper import is_timestamp_file_present
 from service.syscara_service import SysCaraService
 from manager.syscara_manager import SysCaraManager
 from data_processing.extract_attributes import ExtractAttributes
 from convert_2_file import Convert2File
 from data_processing.extend_data import ExtendData
 
+# Runtime in Editor oder EXE
 if getattr(sys, 'frozen', False) and hasattr(sys, '_MEIPASS'):
     base_dir = sys.executable
     # Timestamp (Editor)
@@ -28,6 +31,9 @@ attributes_vehicle_file_path = os.path.join(base_dir, 'config', 'attributes_vehi
 extend_customer_data_file_path = os.path.join(base_dir, 'config', 'extend_customer_data.json')
 extend_vehicle_data_file_path = os.path.join(base_dir, 'config', 'extend_vehicle_data.json')
 
+# Liste der config-paths zum überprüfen
+path_list = [attributes_customer_file_path, attributes_vehicle_file_path, extend_customer_data_file_path,
+             extend_vehicle_data_file_path]
 
 if __name__ == "__main__":
     # Initialisierung des SysCaraConnector für die Verbindung zum System
@@ -36,12 +42,20 @@ if __name__ == "__main__":
     # Initialisierung des SysCaraManager-Objekts zum Abrufen von Kundendaten aus Bestellungen
     syscara_manager = SysCaraManager(syscara_service)
 
+    #Auf Existenz der Config-Files überprüfen
+    configChecker = ConfigChecker()
+
+    configChecker.config_is_present(path_list)
+
     # ----------------------------------------------------------------------------------------------------------------
     # Abruf der Kundendaten
     # ----------------------------------------------------------------------------------------------------------------
 
     # Customer-Timestamp einlesen und überschreiben
     try:
+        # Timestamp file vorhanden?
+        is_timestamp_file_present(customer_timestamp_path)
+
         now = datetime.now()
         with open(customer_timestamp_path, 'r') as timestamp_file:
             prev_customer_timestamp = timestamp_file.read().strip()
@@ -49,8 +63,8 @@ if __name__ == "__main__":
         with open(customer_timestamp_path, "w") as timestamp_file:
             timestamp_file.write(now.strftime('%Y-%m-%d-%H-%M-%S'))
 
-    except FileNotFoundError:
-        print('Customer timestamp not found')
+    except Exception as e:
+        print(f'Error at handling timestamp files: {e}')
         sys.exit()
 
 
@@ -102,6 +116,9 @@ if __name__ == "__main__":
 
     # Customer-Timestamp einlesen und überschreiben
     try:
+        # Timestamp file vorhanden?
+        is_timestamp_file_present(vehicle_timestamp_path)
+
         now = datetime.now()
         with open(vehicle_timestamp_path, 'r') as timestamp_file:
             prev_vehicle_timestamp = timestamp_file.read().strip()
@@ -109,8 +126,8 @@ if __name__ == "__main__":
         with open(vehicle_timestamp_path, "w") as timestamp_file:
             timestamp_file.write(now.strftime('%Y-%m-%d-%H-%M-%S'))
 
-    except FileNotFoundError:
-        print('Vehicle timestamp not found')
+    except Exception as e:
+        print(f'Error at handling timestamp files: {e}')
         sys.exit()
 
 
