@@ -19,7 +19,7 @@ class SysCaraManager:
                         customer_data = self.syscara_service.get_customer_data_by_id(customer_id)
 
                         if customer_data:
-                            customer_data_list.append(customer_data)  # Kundeninformationen zur Liste hinzufÃ¼gen
+                            customer_data_list.append(customer_data)  # Kundeninformationen zur Liste hinzufügen
 
         # Work Orders nach Datum abrufen
         work_orders_data_by_date = self.syscara_service.get_work_orders_by_date(update_date)
@@ -34,7 +34,7 @@ class SysCaraManager:
                         customer_data = self.syscara_service.get_customer_data_by_id(customer_id)
 
                         if customer_data:
-                            customer_data_list.append(customer_data)  # Kundeninformationen zur Liste hinzufÃ¼gen
+                            customer_data_list.append(customer_data)  # Kundeninformationen zur Liste hinzufügen
 
         # Rent Orders nach Datum abrufen
         rent_orders_data_by_date = self.syscara_service.get_rent_orders_by_date(update_date)
@@ -49,9 +49,9 @@ class SysCaraManager:
                         customer_data = self.syscara_service.get_customer_data_by_id(customer_id)
 
                         if customer_data:
-                            customer_data_list.append(customer_data)  # Kundeninformationen zur Liste hinzufÃ¼gen
+                            customer_data_list.append(customer_data)  # Kundeninformationen zur Liste hinzufügen
 
-        return customer_data_list  # Die Liste mit den Kundeninformationen zurÃ¼ckgeben
+        return customer_data_list  # Die Liste mit den Kundeninformationen zurückgeben
 
     def get_vehicle_data_from_date(self, date):
         vehicle_data_list = []
@@ -60,5 +60,30 @@ class SysCaraManager:
 
         for key,value in vehicle_data_dict.items():
             vehicle_data_list.append(value)
-
         return vehicle_data_list
+
+    def get_vehicle_doc_data_from_date(self, date):
+        vehicle_doc_data_list = []
+
+        vehicle_data_from_date = self.get_vehicle_data_from_date(date)
+        if vehicle_data_from_date:
+            for vehicle_data in vehicle_data_from_date:
+                 if 'id' in vehicle_data:
+                    vehicle_id = vehicle_data['id']
+
+                    # Dokumentendaten nach ID abrufen
+                    vehicle_doc_data = self.syscara_service.get_documents_by_id(vehicle_id, 'sale/ads', '')
+
+                    if vehicle_doc_data:
+                        vehicle_doc_data_list.append(vehicle_doc_data[0]) # Fahrzeug-Dokument zur Liste hinzufügen
+
+        return vehicle_doc_data_list
+
+    def get_vehicle_doc_b64_data_by_id(self, id):
+            b64_data = self.syscara_service.get_documents_by_id('', '', id)
+            return b64_data
+
+
+
+
+

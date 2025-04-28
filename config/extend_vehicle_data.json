@@ -57,7 +57,7 @@
   "56": {"label": "Suchbegriff","replace_from": "!", "replace_to": "I"},
   "57": {"label": "Suchbegriff","replace_from": "@", "replace_to": "a"},
   "58": {"label": "VIN","compare_from": "VIN", "expect": "", "notFound": "None", "found": "noch nicht vergeben", "accurate": true},
-  "59": {"label": "Bez2","compare_from": "VIN", "expect": "noch nicht vergeben", "notFound": "None", "found": "noch nicht vergeben", "accurate": true, "addValue": "noch nicht vergeben"},
+  "59": {"label": "Bez2","compare_from": "VIN", "expect": "noch nicht vergeben", "notFound": "None", "found": "noch nicht vergeben", "accurate": true, "addValue": true},
   "60": {"label": "Fahrzeugart","replace_from": "Caravan null", "replace_to": "Caravan"},
   "61": {"label": "KuBez2","replace_from": "Caravan null", "replace_to": "Caravan"},
   "62": {"label": "Bez2","replace_from": "Caravan null", "replace_to": "Caravan"},

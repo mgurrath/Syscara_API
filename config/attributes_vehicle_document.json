@@ -1,0 +1,29 @@
+{
+  "id": {
+    "name": "id",
+    "label": "ID",
+    "key": true
+  },
+  "name":{
+    "name": "name",
+    "label": "name",
+    "key": false
+  },
+  "type": {
+    "name": "type",
+    "label": "type",
+    "key": false
+  },
+  "date": {
+    "name": {
+      "date": "change"
+    },
+    "label": "date",
+    "key": false
+  },
+  "vehicle_id": {
+    "name": "ad_id",
+    "label": "vehicle_id",
+    "key": true
+  }
+}

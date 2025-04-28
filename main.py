@@ -4,11 +4,12 @@ from datetime import datetime
 
 from data_processing.build_core_data import BuildCoreData
 from utils.config_checker import ConfigChecker
+from utils.convert_2_file import conv_data_to_csv_0_header, conv_csv_to_xlsx, conv_data_to_csv, \
+    conv_list_to_xlsx_0_header, conv_b64_to_image_file
 from utils.helper import is_timestamp_file_present
 from service.syscara_service import SysCaraService
 from manager.syscara_manager import SysCaraManager
 from data_processing.extract_attributes import ExtractAttributes
-from convert_2_file import Convert2File
 from data_processing.extend_data import ExtendData
 
 # Runtime in Editor oder EXE
@@ -17,22 +18,25 @@ if getattr(sys, 'frozen', False) and hasattr(sys, '_MEIPASS'):
     # Timestamp (Editor)
     customer_timestamp_path = os.path.join(sys._MEIPASS, 'logs', 'timestamps', 'customer_timestamp.txt')
     vehicle_timestamp_path = os.path.join(sys._MEIPASS, 'logs', 'timestamps', 'vehicle_timestamp.txt')
+    vehicle_doc_timestamp_path = os.path.join(sys._MEIPASS, 'logs', 'timestamps', 'vehicle_document_timestamp.txt')
 
 else:
     base_dir = os.path.dirname(os.path.abspath(__file__))
     #Timestamp (Editor)
     customer_timestamp_path = os.path.join(base_dir, 'logs', 'timestamps','customer_timestamp.txt')
     vehicle_timestamp_path = os.path.join(base_dir, 'logs', 'timestamps','vehicle_timestamp.txt')
+    vehicle_doc_timestamp_path = os.path.join(base_dir, 'logs', 'timestamps', 'vehicle_document_timestamp.txt')
 
 #Config-Paths
 attributes_customer_file_path = os.path.join(base_dir, 'config', 'attributes_customer.json')
 attributes_vehicle_file_path = os.path.join(base_dir, 'config', 'attributes_vehicle.json')
+attributes_vehicle_doc_file_path = os.path.join(base_dir, 'config', 'attributes_vehicle_document.json')
 
 extend_customer_data_file_path = os.path.join(base_dir, 'config', 'extend_customer_data.json')
 extend_vehicle_data_file_path = os.path.join(base_dir, 'config', 'extend_vehicle_data.json')
 
 # Liste der config-paths zum überprüfen
-path_list = [attributes_customer_file_path, attributes_vehicle_file_path, extend_customer_data_file_path,
+path_list = [attributes_customer_file_path, attributes_vehicle_file_path, attributes_vehicle_doc_file_path, extend_customer_data_file_path,
              extend_vehicle_data_file_path]
 
 if __name__ == "__main__":
@@ -46,6 +50,7 @@ if __name__ == "__main__":
     configChecker = ConfigChecker()
 
     configChecker.config_is_present(path_list)
+    """
 
     # ----------------------------------------------------------------------------------------------------------------
     # Abruf der Kundendaten
@@ -66,7 +71,6 @@ if __name__ == "__main__":
     except Exception as e:
         print(f'Error at handling timestamp files: {e}')
         sys.exit()
-
 
     # Erhalten der Kundendaten basierend auf dem angegebenen Datum
     customer_data_list = syscara_manager.get_customer_data_from_orders(prev_customer_timestamp)
@@ -90,8 +94,6 @@ if __name__ == "__main__":
     # Annahme: extend_data ist eine Instanz von ExtendData
     extended_data_instance = ExtendData(processed_customer_data, extend_customer_data_file_path)
 
-    #print(extended_data_instance.processed_data)
-
     # Daten aus der ExtendData-Instanz extrahieren
     data_for_csv = extended_data_instance.processed_data
 
@@ -101,20 +103,17 @@ if __name__ == "__main__":
     # Speichern der Kundendaten als CSV
     # ----------------------------------------------------------------------------------------------------------------
 
-    # Instanziieren Sie die Convert2File-Klasse mit den Daten
-    converter = Convert2File(data_for_csv)
+    # Abspeichern der Daten in CSV
+    conv_data_to_csv(data_for_csv,'customer_data_import')
 
-    # Konvertieren Sie die Daten in CSV
-    converter.Convert2CSV('customer_data_import')
-
-    # Konvertieren Sie die Daten in XLSX
-    converter.Convert2XLSX('customer_data_import')
+    # Abspeichern der Daten in XLSX
+    conv_csv_to_xlsx('customer_data_import','customer_data_import')
 
     # ----------------------------------------------------------------------------------------------------------------
     # Abruf der Fahrzeugdaten
     # ----------------------------------------------------------------------------------------------------------------
 
-    # Customer-Timestamp einlesen und überschreiben
+    # Fahrzeug-Timestamp einlesen und überschreiben
     try:
         # Timestamp file vorhanden?
         is_timestamp_file_present(vehicle_timestamp_path)
@@ -154,11 +153,49 @@ if __name__ == "__main__":
     # Speichern der Fahrzeugdaten als CSV
     # ----------------------------------------------------------------------------------------------------------------
 
-    # Instanziieren Sie die Convert2File-Klasse mit den Daten
-    converter = Convert2File(data_for_csv)
+    # Abpeichern der Daten in CSV
+    conv_data_to_csv(data_for_csv,'vehicle_data_import')
 
-    # Konvertieren Sie die Daten in CSV
-    converter.Convert2CSV('vehicle_data_import')
+    # Abspeichern der Daten in XLSX
+    conv_csv_to_xlsx(data_for_csv,'vehicle_data_import')
 
-    # Konvertieren Sie die Daten in XLSX
-    converter.Convert2XLSX('vehicle_data_import')
+    """
+    # ----------------------------------------------------------------------------------------------------------------
+    # Abruf der Fahrzeug-Dokumente
+    # ----------------------------------------------------------------------------------------------------------------
+
+    # Fahrzeug-Dokument-Timestamp einlesen und überschreiben
+    try:
+        # Timestamp file vorhanden?
+        is_timestamp_file_present(vehicle_doc_timestamp_path)
+
+        now = datetime.now()
+        with open(vehicle_doc_timestamp_path, 'r') as timestamp_file:
+            prev_vehicle_timestamp = timestamp_file.read().strip()
+
+        with open(vehicle_doc_timestamp_path, "w") as timestamp_file:
+            timestamp_file.write(now.strftime('%Y-%m-%d-%H-%M-%S'))
+
+    except Exception as e:
+        print(f'Error at handling timestamp files: {e}')
+        sys.exit()
+
+    # Erhalten der Fahrzeug-Dokumente entspr. des Datums
+    vehicle_doc_data_list = syscara_manager.get_vehicle_doc_data_from_date(prev_vehicle_timestamp)
+
+    # Initialisieren einer Extraktor-Klasse entsprechend der Config-File
+    extractor = ExtractAttributes(attributes_vehicle_doc_file_path)
+
+    # Erhalten der Fahrzeug-Dokumente per Fahrzeug-ID
+    vehicle_doc_data = extractor.extract_attributes(vehicle_doc_data_list)
+
+    # Erzeugen von Fahrzeug-Dokument-Bildern sofern vorhanden
+    for vehicle_data in vehicle_doc_data:
+        # Abrufen der files-Daten
+        b64_data = syscara_manager.get_vehicle_doc_b64_data_by_id(vehicle_data['ID'])
+
+        if b64_data:
+            conv_b64_to_image_file(b64_data, vehicle_data['name'], vehicle_data['type'])
+
+
+

@@ -48,7 +48,7 @@ class ConstantManager:
 
 
         if not isFound:
-            print(f"No constants were found for this config file, maybe {file_path} is wrong or no constants exist for this config file")
+            print(f"No constants were found for this config file, maybe {file_path} is missing or no constants exist for this config file")
 
         return attributes
 

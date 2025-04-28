@@ -10,10 +10,10 @@ class SysCaraService:
     def __init__(self):
         if getattr(sys, 'frozen', False):  # If running as EXE
             baseDir = sys.executable
-            config_path = os.path.join(baseDir, 'config', 'config.json')
         else:
-            baseDir = os.path.dirname(os.path.abspath(__file__))
-            config_path = os.path.join(baseDir, '..', 'config', 'config.json')
+            baseDir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+        config_path = os.path.join(baseDir, 'config', 'config.json')
 
         # Laden der Konfiguration aus der JSON-Datei
         with open(config_path, 'r') as config_file:
@@ -89,4 +89,17 @@ class SysCaraService:
         except Exception as e:
             print(f"An error occurred: {str(e)}")
 
-
+    def get_documents_by_id(self, ad_id, mod, doc_id):
+        url = f"https://api.syscara.com/data/docs/?ad_id={ad_id}&mod={mod}&doc_id={doc_id}"
+        try:
+            response = requests.get(url, auth=self.auth)
+            if response.status_code == 200:
+                # Serverantwort umwandeln und zurückgeben abh. der Req.
+                if mod != '': # sofern Anfrage auf Vehicle_Docs abh eines Moduls
+                    return response.json()
+                else: # Anfrage auf b64-Inhalt eines Dokuments (Bild)
+                    return response.text
+            else:
+                print(f"Request failed with status code: {response.status_code}")
+        except Exception as e:
+            print(f"An error occurred: {str(e)}")
