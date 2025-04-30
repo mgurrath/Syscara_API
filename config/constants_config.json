@@ -5,5 +5,9 @@
   },
   "extend_vehicle_data": {
     "9": {"value": "1"}
+  },
+  "attributes_vehicle_document": {
+    "vehicle_id": "MW",
+    "mandant": 1
   }
 }

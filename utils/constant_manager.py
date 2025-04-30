@@ -44,7 +44,7 @@ class ConstantManager:
                                     item_key = f"const{item_index}"
                                     config_attr_value['concat'] = config_attr_value['concat'].replace(item_key, str(const_attr_value[item_index]))
                             else:
-                                config_attr_value['concat'] = config_attr_value['concat'].replace('const0', const_attr_value)
+                                config_attr_value['concat'] = config_attr_value['concat'].replace('const0', str(const_attr_value))
 
 
         if not isFound:

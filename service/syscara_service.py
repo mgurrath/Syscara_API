@@ -94,7 +94,7 @@ class SysCaraService:
         try:
             response = requests.get(url, auth=self.auth)
             if response.status_code == 200:
-                # Serverantwort umwandeln und zurückgeben abh. der Req.
+                # Serverantwort umwandeln und zur?ckgeben abh. der Req.
                 if mod != '': # sofern Anfrage auf Vehicle_Docs abh eines Moduls
                     return response.json()
                 else: # Anfrage auf b64-Inhalt eines Dokuments (Bild)

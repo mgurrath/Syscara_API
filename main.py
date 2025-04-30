@@ -1,4 +1,5 @@
 import os.path
+import subprocess
 import sys
 from datetime import datetime
 
@@ -35,18 +36,18 @@ attributes_vehicle_doc_file_path = os.path.join(base_dir, 'config', 'attributes_
 extend_customer_data_file_path = os.path.join(base_dir, 'config', 'extend_customer_data.json')
 extend_vehicle_data_file_path = os.path.join(base_dir, 'config', 'extend_vehicle_data.json')
 
-# Liste der config-paths zum überprüfen
+# Liste der config-paths zum ueberpruefen
 path_list = [attributes_customer_file_path, attributes_vehicle_file_path, attributes_vehicle_doc_file_path, extend_customer_data_file_path,
              extend_vehicle_data_file_path]
 
 if __name__ == "__main__":
-    # Initialisierung des SysCaraConnector für die Verbindung zum System
+    # Initialisierung des SysCaraConnector fuer die Verbindung zum System
     syscara_service = SysCaraService()
 
     # Initialisierung des SysCaraManager-Objekts zum Abrufen von Kundendaten aus Bestellungen
     syscara_manager = SysCaraManager(syscara_service)
 
-    #Auf Existenz der Config-Files überprüfen
+    #Auf Existenz der Config-Files ueberpruefen
     configChecker = ConfigChecker()
 
     configChecker.config_is_present(path_list)
@@ -56,7 +57,7 @@ if __name__ == "__main__":
     # Abruf der Kundendaten
     # ----------------------------------------------------------------------------------------------------------------
 
-    # Customer-Timestamp einlesen und überschreiben
+    # Customer-Timestamp einlesen und ueberschreiben
     try:
         # Timestamp file vorhanden?
         is_timestamp_file_present(customer_timestamp_path)
@@ -113,7 +114,7 @@ if __name__ == "__main__":
     # Abruf der Fahrzeugdaten
     # ----------------------------------------------------------------------------------------------------------------
 
-    # Fahrzeug-Timestamp einlesen und überschreiben
+    # Fahrzeug-Timestamp einlesen und ueberschreiben
     try:
         # Timestamp file vorhanden?
         is_timestamp_file_present(vehicle_timestamp_path)
@@ -164,7 +165,7 @@ if __name__ == "__main__":
     # Abruf der Fahrzeug-Dokumente
     # ----------------------------------------------------------------------------------------------------------------
 
-    # Fahrzeug-Dokument-Timestamp einlesen und überschreiben
+    # Fahrzeug-Dokument-Timestamp einlesen und ueberschreiben
     try:
         # Timestamp file vorhanden?
         is_timestamp_file_present(vehicle_doc_timestamp_path)
@@ -189,13 +190,22 @@ if __name__ == "__main__":
     # Erhalten der Fahrzeug-Dokumente per Fahrzeug-ID
     vehicle_doc_data = extractor.extract_attributes(vehicle_doc_data_list)
 
-    # Erzeugen von Fahrzeug-Dokument-Bildern sofern vorhanden
-    for vehicle_data in vehicle_doc_data:
-        # Abrufen der files-Daten
-        b64_data = syscara_manager.get_vehicle_doc_b64_data_by_id(vehicle_data['ID'])
+    processed_vehicle_doc_data = BuildCoreData(vehicle_doc_data,attributes_vehicle_doc_file_path)
+
+    print(f"Output: {vehicle_doc_data}")
+
+    # Erhalten der Fahrzeug-Dokument-Dateien sofern vorhanden und Import der Dateien
+    for vehicle_data in processed_vehicle_doc_data:
+        # Abrufen der Datei-Daten
+        b64_data = syscara_manager.get_vehicle_doc_file_by_id(vehicle_data['ID'])
 
         if b64_data:
             conv_b64_to_image_file(b64_data, vehicle_data['name'], vehicle_data['type'])
 
+            # Import der Fahrzeug-Dokument-Dateien
+            filename = vehicle_data['name'] + vehicle_data['type']
 
+            process = subprocess.Popen([os.path.join(base_dir, 'erpadmin','vehicle_doc.bat'),vehicle_data['vehicle_id'],
+                                        filename, vehicle_data['mandant']], shell=True,stdout=subprocess.PIPE, stderr=subprocess.PIPE,text=True, encoding="latin1")
 
+            stdout, stderr = process.communicate()

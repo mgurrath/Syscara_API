@@ -79,7 +79,7 @@ class SysCaraManager:
 
         return vehicle_doc_data_list
 
-    def get_vehicle_doc_b64_data_by_id(self, id):
+    def get_vehicle_doc_file_by_id(self, id):
             b64_data = self.syscara_service.get_documents_by_id('', '', id)
             return b64_data
 
