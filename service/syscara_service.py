@@ -9,11 +9,11 @@ from requests.auth import HTTPBasicAuth
 class SysCaraService:
     def __init__(self):
         if getattr(sys, 'frozen', False):  # If running as EXE
-            baseDir = sys.executable
+            base_dir = os.path.dirname(sys.executable)
         else:
-            baseDir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+            base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
-        config_path = os.path.join(baseDir, 'config', 'config.json')
+        config_path = os.path.join(base_dir, 'config', 'config.json')
 
         # Laden der Konfiguration aus der JSON-Datei
         with open(config_path, 'r') as config_file:
