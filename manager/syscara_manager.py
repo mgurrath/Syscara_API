@@ -1,3 +1,6 @@
+import sys
+
+
 class SysCaraManager:
     def __init__(self, syscara_service):
         self.syscara_service = syscara_service
@@ -57,10 +60,13 @@ class SysCaraManager:
         vehicle_data_list = []
 
         vehicle_data_dict = self.syscara_service.get_vehicles_by_date(date)
-
-        for key,value in vehicle_data_dict.items():
-            vehicle_data_list.append(value)
-        return vehicle_data_list
+        if vehicle_data_dict:
+            for key,value in vehicle_data_dict.items():
+                vehicle_data_list.append(value)
+            return vehicle_data_list
+        else:
+            print(f"Error at getting Vehicle Data by Date")
+            sys.exit()
 
     def get_vehicle_doc_data_from_date(self, date):
         vehicle_doc_data_list = []

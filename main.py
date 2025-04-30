@@ -16,26 +16,24 @@ from data_processing.extend_data import ExtendData
 
 # Runtime in Editor oder EXE
 if getattr(sys, 'frozen', False) and hasattr(sys, '_MEIPASS'):
-    base_dir = os.path.dirname(sys.executable)
-    # Timestamp (Editor)
-    customer_timestamp_path = os.path.join(sys._MEIPASS, 'logs', 'timestamps', 'customer_timestamp.txt')
-    vehicle_timestamp_path = os.path.join(sys._MEIPASS, 'logs', 'timestamps', 'vehicle_timestamp.txt')
-    vehicle_doc_timestamp_path = os.path.join(sys._MEIPASS, 'logs', 'timestamps', 'vehicle_document_timestamp.txt')
-
+    base_dir = os.path.dirname(sys._MEIPASS)
+    exec_dir = os.path.dirname(sys.executable)
 else:
     base_dir = os.path.dirname(os.path.abspath(__file__))
-    #Timestamp (Editor)
-    customer_timestamp_path = os.path.join(base_dir, 'logs', 'timestamps','customer_timestamp.txt')
-    vehicle_timestamp_path = os.path.join(base_dir, 'logs', 'timestamps','vehicle_timestamp.txt')
-    vehicle_doc_timestamp_path = os.path.join(base_dir, 'logs', 'timestamps', 'vehicle_document_timestamp.txt')
+    exec_dir = os.path.dirname(os.path.abspath(__file__))
+
+#Timestamp (Editor)
+customer_timestamp_path = os.path.join(base_dir, 'logs', 'timestamps','customer_timestamp.txt')
+vehicle_timestamp_path = os.path.join(base_dir, 'logs', 'timestamps','vehicle_timestamp.txt')
+vehicle_doc_timestamp_path = os.path.join(base_dir, 'logs', 'timestamps', 'vehicle_document_timestamp.txt')
 
 #Config-Paths
-attributes_customer_file_path = os.path.join(base_dir, 'config', 'attributes_customer.json')
-attributes_vehicle_file_path = os.path.join(base_dir, 'config', 'attributes_vehicle.json')
-attributes_vehicle_doc_file_path = os.path.join(base_dir, 'config', 'attributes_vehicle_document.json')
+attributes_customer_file_path = os.path.join(exec_dir, 'config', 'attributes_customer.json')
+attributes_vehicle_file_path = os.path.join(exec_dir, 'config', 'attributes_vehicle.json')
+attributes_vehicle_doc_file_path = os.path.join(exec_dir, 'config', 'attributes_vehicle_document.json')
 
-extend_customer_data_file_path = os.path.join(base_dir, 'config', 'extend_customer_data.json')
-extend_vehicle_data_file_path = os.path.join(base_dir, 'config', 'extend_vehicle_data.json')
+extend_customer_data_file_path = os.path.join(exec_dir, 'config', 'extend_customer_data.json')
+extend_vehicle_data_file_path = os.path.join(exec_dir, 'config', 'extend_vehicle_data.json')
 
 # Liste der config-paths zum ueberpruefen
 path_list = [attributes_customer_file_path, attributes_vehicle_file_path, attributes_vehicle_doc_file_path, extend_customer_data_file_path,
@@ -172,6 +170,7 @@ if __name__ == "__main__":
         is_timestamp_file_present(vehicle_doc_timestamp_path)
 
         now = datetime.now()
+        print(now)
         with open(vehicle_doc_timestamp_path, 'r') as timestamp_file:
             prev_vehicle_timestamp = timestamp_file.read().strip()
 
@@ -206,13 +205,13 @@ if __name__ == "__main__":
             # Import der Fahrzeug-Dokument-Dateien
             filename = vehicle_data['name'] + vehicle_data['type']
 
-            process = subprocess.Popen([os.path.join(sys._MEIPASS, 'erpadmin','vehicle_doc.bat'),vehicle_data['vehicle_id'],
-                                        filename, vehicle_data['mandant'],sys._MEIPASS], shell=True,stdout=subprocess.PIPE, stderr=subprocess.PIPE,text=True, encoding="latin1")
+            process = subprocess.Popen([os.path.join(base_dir, 'erpadmin','vehicle_doc.bat'),vehicle_data['vehicle_id'],
+                                        filename, vehicle_data['mandant'],base_dir], shell=True,stdout=subprocess.PIPE, stderr=subprocess.PIPE,text=True, encoding="latin1")
 
             stdout, stderr = process.communicate()
 
 
-    # Aufräumen der Files
-    files = glob.glob(os.path.join(sys._MEIPASS, 'files','*'))
+    # Aufraeumen der Files
+    files = glob.glob(os.path.join(base_dir, 'files','*'))
     for f in files:
         os.remove(f)
