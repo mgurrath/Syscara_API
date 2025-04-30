@@ -26,11 +26,5 @@
     "label": "vehicle_id",
     "key": true,
     "concat": "const0part0"
-  },
-  "mandant": {
-    "name": "",
-    "label": "mandant",
-    "key": false,
-    "concat": "const0"
   }
 }

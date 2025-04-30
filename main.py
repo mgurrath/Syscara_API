@@ -1,3 +1,4 @@
+import json
 import os.path
 import subprocess
 import sys
@@ -35,9 +36,15 @@ attributes_vehicle_doc_file_path = os.path.join(exec_dir, 'config', 'attributes_
 extend_customer_data_file_path = os.path.join(exec_dir, 'config', 'extend_customer_data.json')
 extend_vehicle_data_file_path = os.path.join(exec_dir, 'config', 'extend_vehicle_data.json')
 
+constants_config_file_path = os.path.join(exec_dir,'config','constants_config.json')
+
 # Liste der config-paths zum ueberpruefen
 path_list = [attributes_customer_file_path, attributes_vehicle_file_path, attributes_vehicle_doc_file_path, extend_customer_data_file_path,
-             extend_vehicle_data_file_path]
+             extend_vehicle_data_file_path,constants_config_file_path]
+
+with open(constants_config_file_path, 'r') as constant_file:
+    config_data = json.load(constant_file)
+    global_config = config_data.get("global")
 
 if __name__ == "__main__":
     # Initialisierung des SysCaraConnector fuer die Verbindung zum System
@@ -50,7 +57,7 @@ if __name__ == "__main__":
     configChecker = ConfigChecker()
 
     configChecker.config_is_present(path_list)
-    """
+
 
     # ----------------------------------------------------------------------------------------------------------------
     # Abruf der Kundendaten
@@ -104,11 +111,17 @@ if __name__ == "__main__":
     # ----------------------------------------------------------------------------------------------------------------
 
     # Abspeichern der Daten in CSV
-    conv_data_to_csv(data_for_csv,'customer_data_import')
+    conv_data_to_csv_0_header(data_for_csv,'customer_data_import')
 
     # Abspeichern der Daten in XLSX
     conv_csv_to_xlsx('customer_data_import','customer_data_import')
 
+    if os.path.isfile(os.path.join(base_dir,'import','customer_data_import.csv')):
+        process = subprocess.Popen([os.path.join(base_dir, 'erpadmin', 'customer.bat'), base_dir,global_config['mandant']], shell=True, stdout=subprocess.PIPE,
+                                   stderr=subprocess.PIPE, text=True, encoding="latin1")
+
+        stdout, stderr = process.communicate()
+        process.wait()
     # ----------------------------------------------------------------------------------------------------------------
     # Abruf der Fahrzeugdaten
     # ----------------------------------------------------------------------------------------------------------------
@@ -159,7 +172,13 @@ if __name__ == "__main__":
     # Abspeichern der Daten in XLSX
     conv_csv_to_xlsx(data_for_csv,'vehicle_data_import')
 
-    """
+    if os.path.isfile(os.path.join(base_dir,'import','vehicle_data_import.csv')):
+        process = subprocess.Popen([os.path.join(base_dir, 'erpadmin', 'vehicle.bat'), base_dir,global_config['mandant']], shell=True, stdout=subprocess.PIPE,
+                                   stderr=subprocess.PIPE, text=True, encoding="latin1")
+
+        stdout, stderr = process.communicate()
+        process.wait()
+
     # ----------------------------------------------------------------------------------------------------------------
     # Abruf der Fahrzeug-Dokumente
     # ----------------------------------------------------------------------------------------------------------------
@@ -206,7 +225,7 @@ if __name__ == "__main__":
             filename = vehicle_data['name'] + vehicle_data['type']
 
             process = subprocess.Popen([os.path.join(base_dir, 'erpadmin','vehicle_doc.bat'),vehicle_data['vehicle_id'],
-                                        filename, vehicle_data['mandant'],base_dir], shell=True,stdout=subprocess.PIPE, stderr=subprocess.PIPE,text=True, encoding="latin1")
+                                        filename, global_config['mandant'],base_dir], shell=True,stdout=subprocess.PIPE, stderr=subprocess.PIPE,text=True, encoding="latin1")
 
             stdout, stderr = process.communicate()
 
