@@ -56,23 +56,30 @@ class SysCaraManager:
 
         return customer_data_list  # Die Liste mit den Kundeninformationen zurückgeben
 
-    def get_vehicle_data_from_date(self, date):
-        vehicle_data_list = []
 
-        vehicle_data_dict = self.syscara_service.get_vehicles_by_date(date)
-        if vehicle_data_dict:
+    def get_vehicle_data_by_date(self, date):
+        try:
+            vehicle_data_list = []
+
+            vehicle_data_dict = self.syscara_service.get_vehicles_by_date(date)
+            if not vehicle_data_dict:
+                raise ValueError("No Data available")
             for key,value in vehicle_data_dict.items():
                 vehicle_data_list.append(value)
             return vehicle_data_list
-        else:
-            print(f"Error at getting Vehicle Data by Date")
-            sys.exit()
 
-    def get_vehicle_doc_data_from_date(self, date):
-        vehicle_doc_data_list = []
+        except ValueError as e:
+            print(f"Error at handling vehicle data by date: {e}")
+            sys.exit(1)
 
-        vehicle_data_from_date = self.get_vehicle_data_from_date(date)
-        if vehicle_data_from_date:
+    def get_vehicle_doc_data_by_date(self, date):
+        try:
+            vehicle_doc_data_list = []
+
+            vehicle_data_from_date = self.get_vehicle_data_by_date(date)
+            if not vehicle_data_from_date:
+                raise ValueError("No Data available.")
+
             for vehicle_data in vehicle_data_from_date:
                  if 'id' in vehicle_data:
                     vehicle_id = vehicle_data['id']
@@ -83,13 +90,22 @@ class SysCaraManager:
                     if vehicle_doc_data:
                         vehicle_doc_data_list.append(vehicle_doc_data[0]) # Fahrzeug-Dokument zur Liste hinzufügen
 
-        return vehicle_doc_data_list
+            return vehicle_doc_data_list
+        except ValueError as e:
+            print(f"Error at handling vehicle document data by date: {e}")
+            sys.exit(1)
 
     def get_vehicle_doc_file_by_id(self, id):
-            b64_data = self.syscara_service.get_documents_by_id('', '', id)
-            return b64_data
+        b64_data = self.syscara_service.get_documents_by_id('', '', id)
+        return b64_data
 
 
-
-
-
+    def get_sale_order_data_by_date(self,date):
+        try:
+            sale_order_data = self.syscara_service.get_sale_orders_by_date(date)
+            if not sale_order_data:
+                raise ValueError("No data available.")
+            return sale_order_data
+        except ValueError as e:
+            print(f"Error getting sale order data by date: {e}")
+            sys.exit(1)

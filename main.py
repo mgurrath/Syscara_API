@@ -143,7 +143,7 @@ if __name__ == "__main__":
         sys.exit()
 
 
-    vehicle_data_list = syscara_manager.get_vehicle_data_from_date(prev_vehicle_timestamp)
+    vehicle_data_list = syscara_manager.get_vehicle_data_by_date(prev_vehicle_timestamp)
 
     # Erstellen eines ExtractAttributes-Objekts zum Extrahieren von Attributen
     extractor = ExtractAttributes(attributes_vehicle_file_path)
@@ -201,7 +201,7 @@ if __name__ == "__main__":
         sys.exit()
 
     # Erhalten der Fahrzeug-Dokumente entspr. des Datums
-    vehicle_doc_data_list = syscara_manager.get_vehicle_doc_data_from_date(prev_vehicle_timestamp)
+    vehicle_doc_data_list = syscara_manager.get_vehicle_doc_data_by_date(prev_vehicle_timestamp)
 
     # Initialisieren einer Extraktor-Klasse entsprechend der Config-File
     extractor = ExtractAttributes(attributes_vehicle_doc_file_path)
