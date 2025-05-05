@@ -48,6 +48,7 @@ with open(constants_config_file_path, 'r') as constant_file:
     config_data = json.load(constant_file)
     global_config = config_data.get("global")
 
+
 if __name__ == "__main__":
     # Initialisierung des SysCaraConnector fuer die Verbindung zum System
     syscara_service = SysCaraService()

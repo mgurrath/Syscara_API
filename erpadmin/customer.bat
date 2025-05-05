@@ -1,4 +1,3 @@
-
 set work=%1
 set mandant=%2
 

@@ -1,8 +1,11 @@
+import csv
 import json
 import os.path
 import sys
+import subprocess
 from os.path import isfile
 
+from main import global_config
 from manager.constant_manager import ConstantManager
 from utils.convert_2_file import conv_data_to_csv
 
@@ -97,11 +100,20 @@ class ExtendData:
                                     if not char_index == -1:
                                         processed_entry[value['column']] = processed_entry[value['label']][:char_index]
                         elif 'dbLookup' in value:
-                            if not self.buero_plus_data_list[value['buero_table_colum']]:
-                               try:
+                            if not self.buero_plus_data_list[value['label']]:
+                                try:
                                    self.load_buero_plus_table_data(value)
-                               except ValueError as e:
+                                except ValueError as e:
                                    print(f"Error at loading buero_plus_data: {e} ")
+
+                                # Index für modifizierten Datensatz erstellen um direkten Access zu bekommen
+                                modified_index = {entry[value['identifier']]: entry for entry in
+                                         self.buero_plus_data_list[value['label']]}
+
+                            # Auf modifizierten Datensatz zugreifen und uebertragen
+                            data_key = processed_entry[value['identifier']]
+                            if data_key in modified_index:
+                                processed_entry[value['label']] = modified_index[data_key][value['label']]
 
                         elif 'compare_from' in value:
                             # Spaltenabgleich
@@ -217,19 +229,50 @@ class ExtendData:
             else:
                 break
 
-        copy_data = self.data
-        conv_data_to_csv(copy_data, 'files', 'get_orders_data')
+        # CSV erstellen um ERP-Admin DBLookup in bat durchzuführen
+        conv_data_to_csv(self.data, 'files', value['filename'])
 
+        # Paths legen
         if getattr(sys, 'frozen', False) and hasattr(sys, '_MEIPASS'):
             base_dir = sys._MEIPASS
         else:
             base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
-        if not os.path.isfile(os.path.join(base_dir, 'files', 'get_orders_data.csv')):
-            raise FileNotFoundError(f"Error: {os.path.join(base_dir, 'files', 'get_orders_data.csv')} couldnt be found or doesnt exist")
+        # Auf Existenz überprüfen
+        if not os.path.isfile(os.path.join(base_dir, 'files', value['filename'],'.csv')):
+            raise FileNotFoundError(f"Error: {os.path.join(base_dir, 'files', value['filename'], '.csv')} couldnt be found or doesnt exist")
+
+        # Column Indexes für DB-Lookup bekommen
+        # Config einlesen
+        with open(os.path.join(base_dir, 'config', value['config'], '.json'))
 
 
+        result_column_index = list()
 
+        # Bat - DBLookup durchführen
+        process = subprocess.Popen(
+            [os.path.join(base_dir, 'erpadmin', 'get_orders.bat'), base_dir, global_config['mandant'],
+             value['label'], value['table_name'], value['search_index'], value['search_index'], value['data_column'],
+             value['buero_table_column'], value['filename']],
+            shell=True, stdout=subprocess.PIPE,stderr=subprocess.PIPE, text=True, encoding="latin1")
+
+        stdout, stderr = process.communicate()
+        process.wait()
+
+        # Modified Daten extrahieren und in den temp. Speicher einlesen
+        with open(os.path.join(base_dir,'files', value['filename','.csv']), 'r', encoding="latin1") as file:
+            csv_data = csv.reader(file)
+
+        data_list = []
+
+        # Über modified Data iterieren um custom dicts zu erstellen und in temp. Speicher laden
+        for entry in csv_data:
+            tmp_dict = {}
+            for column_name in value['saved_columns']:
+                tmp_dict.fromkeys(column_name, entry[column_name])
+            data_list.append(tmp_dict)
+
+        self.buero_plus_data_list[value['label']] = data_list
 
     def __str__(self):
         return str(self.processed_data)
