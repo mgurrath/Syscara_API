@@ -49,7 +49,7 @@ class ConstantManager:
 
                                 # Spaltenname durch Konstante ersetzen - sofern vermerkt:
                                 if "column_name:" in const_value.get(const_attr_key):
-                                    constant_val = str(attributes.get(config_attr_key)).replace("column_name:","")
+                                    constant_val = str(const_value.get(const_attr_key)).replace("column_name:","")
                                     config_attr_value['label'] = constant_val
                                 else:
                                     # Trivial: Konstante in Zellenfeld einsetzen

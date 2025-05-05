@@ -10,16 +10,16 @@ else:
     base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
-def conv_data_to_csv(data, filename):
+def conv_data_to_csv(data, foldername,filename):
     df = pd.DataFrame(data)
-    output_file = os.path.join(base_dir, 'import', filename + '.csv')
+    output_file = os.path.join(base_dir, foldername, filename + '.csv')
     df.to_csv(output_file, index=False, sep=';', header=True, encoding='latin1')  # encoding='latin1' für ANSI
     print(f'Data saved as {output_file}')
 
 
-def conv_data_to_csv_0_header(data, filename):
+def conv_data_to_csv_0_header(data, foldername, filename):
     df = pd.DataFrame(data)
-    output_file = os.path.join(base_dir, 'import', filename + '.csv')
+    output_file = os.path.join(base_dir, foldername, filename + '.csv')
     print(f"Path: {output_file}")
     df.to_csv(output_file, index=False, sep=';', header=False, encoding='latin1')  # encoding='latin1' für ANSI
     print(f'Data saved as {output_file}')
@@ -42,7 +42,7 @@ def conv_list_to_xlsx_0_header(list_of_data, attr_name_spec, pre_filename,
     # Datensätze iterieren und konvertieren
     for item in list_of_data:
         filename = pre_filename + str(item[attr_name_spec]) + post_filename
-        conv_data_to_csv_0_header([item], filename)
+        conv_data_to_csv_0_header([item], 'import',filename)
 
 
 def conv_b64_to_image_file(b64_data, filename, file_end):

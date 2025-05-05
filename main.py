@@ -7,8 +7,7 @@ from datetime import datetime
 
 from data_processing.build_core_data import BuildCoreData
 from utils.config_checker import ConfigChecker
-from utils.convert_2_file import conv_data_to_csv_0_header, conv_csv_to_xlsx, conv_data_to_csv, \
-    conv_list_to_xlsx_0_header, conv_b64_to_image_file
+from utils.convert_2_file import conv_csv_to_xlsx, conv_data_to_csv
 from utils.helper import is_timestamp_file_present
 from service.syscara_service import SysCaraService
 from manager.syscara_manager import SysCaraManager
@@ -61,7 +60,7 @@ if __name__ == "__main__":
 
     configChecker.config_is_present(path_list)
 
-
+    '''
     # ----------------------------------------------------------------------------------------------------------------
     # Abruf der Kundendaten
     # ----------------------------------------------------------------------------------------------------------------
@@ -114,7 +113,7 @@ if __name__ == "__main__":
     # ----------------------------------------------------------------------------------------------------------------
 
     # Abspeichern der Daten in CSV
-    conv_data_to_csv_0_header(data_for_csv,'customer_data_import')
+    conv_data_to_csv(data_for_csv,'import','customer_data_import')
 
     # Abspeichern der Daten in XLSX
     conv_csv_to_xlsx('customer_data_import','customer_data_import')
@@ -128,7 +127,7 @@ if __name__ == "__main__":
     # ----------------------------------------------------------------------------------------------------------------
     # Abruf der Fahrzeugdaten
     # ----------------------------------------------------------------------------------------------------------------
-
+    
     # Fahrzeug-Timestamp einlesen und ueberschreiben
     try:
         # Timestamp file vorhanden?
@@ -145,9 +144,8 @@ if __name__ == "__main__":
         print(f'Error at handling timestamp files: {e}')
         sys.exit()
 
-
     vehicle_data_list = syscara_manager.get_vehicle_data_by_date(prev_vehicle_timestamp)
-
+    
     # Erstellen eines ExtractAttributes-Objekts zum Extrahieren von Attributen
     extractor = ExtractAttributes(attributes_vehicle_file_path)
 
@@ -170,7 +168,7 @@ if __name__ == "__main__":
     # ----------------------------------------------------------------------------------------------------------------
 
     # Abpeichern der Daten in CSV
-    conv_data_to_csv(data_for_csv,'vehicle_data_import')
+    conv_data_to_csv(data_for_csv,'import','vehicle_data_import')
 
     # Abspeichern der Daten in XLSX
     conv_csv_to_xlsx("vehicle_data_import",'vehicle_data_import')
@@ -182,7 +180,7 @@ if __name__ == "__main__":
         #stdout, stderr = process.communicate()
         #process.wait()
 
-    '''
+    
     # ----------------------------------------------------------------------------------------------------------------
     # Abruf der Fahrzeug-Dokument-Dateien
     # ----------------------------------------------------------------------------------------------------------------
@@ -241,3 +239,31 @@ if __name__ == "__main__":
     for f in files:
         os.remove(f)
     '''
+
+    try:
+        # Timestamp file vorhanden?
+        is_timestamp_file_present(order_timestamp_path)
+
+        now = datetime.now()
+        print(now)
+        with open(order_timestamp_path, 'r') as timestamp_file:
+            prev_order_timestamp = timestamp_file.read().strip()
+
+        with open(order_timestamp_path, "w") as timestamp_file:
+            timestamp_file.write(now.strftime('%Y-%m-%d-%H-%M-%S'))
+
+    except Exception as e:
+        print(f'Error at handling timestamp files: {e}')
+        sys.exit()
+
+        # Erhalten der Fahrzeug-Dokumente entspr. des Datums
+    order_data_list = syscara_manager.get_sale_order_data_by_date(prev_order_timestamp)
+
+    # Initialisieren einer Extraktor-Klasse entsprechend der Config-File
+    extractor = ExtractAttributes(attributes_order_file_path)
+
+    # Erhalten der Order Daten per Datum
+    order_data = extractor.extract_attributes(order_data_list)
+
+    processed_order_data = BuildCoreData(order_data, attributes_order_file_path)
+

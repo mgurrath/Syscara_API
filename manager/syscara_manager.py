@@ -104,10 +104,14 @@ class SysCaraManager:
     def get_sale_order_data_by_date(self,update_date):
         print(f"Datum: {update_date}")
         try:
+            sale_order_data_list = []
             sale_order_data = self.syscara_service.get_sale_orders_by_date(update_date)
             if not sale_order_data:
                 raise ValueError("No data available.")
-            return sale_order_data
+            for key, value in sale_order_data.items():
+                sale_order_data_list.append(value)
+
+            return sale_order_data_list
         except ValueError as e:
             print(f"Error getting sale order data by date: {e}")
             sys.exit(1)

@@ -1,12 +1,17 @@
 import json
+import os.path
+import sys
+from os.path import isfile
 
 from manager.constant_manager import ConstantManager
+from utils.convert_2_file import conv_data_to_csv
 
 
 class ExtendData:
     def __init__(self, data, file_path):
         self.data = data
         self.file_path = file_path
+        self.buero_plus_data_list = []
         self.attributes = self.load_attributes_from_json(self.file_path)
         self.processed_data = self.extend_data()
 
@@ -77,6 +82,26 @@ class ExtendData:
                                         processed_entry[value['label']] = value['setValue']
                                 else:
                                     processed_entry[value['label']] = value['setValue']
+                        elif 'cutRight' in value:
+                                # Werte nach rechts abschneiden , nach Position oder Char.
+                                if "position" in value:
+                                    processed_entry[value['label']] = processed_entry[value['label']][:value['position']]
+                                if 'character' in value:
+                                    char_index = processed_entry[value['label']].find(value['character'])
+                                    if not char_index == -1:
+                                        processed_entry[value['label']] = processed_entry[value['label']][:char_index]
+                                if 'position' in value and 'column' in value:
+                                    processed_entry[value['column']] = processed_entry[value['label']][:value['position']]
+                                if 'character' in value and 'column' in value:
+                                    char_index = processed_entry[value['label']].find(value['character'])
+                                    if not char_index == -1:
+                                        processed_entry[value['column']] = processed_entry[value['label']][:char_index]
+                        elif 'dbLookup' in value:
+                            if not self.buero_plus_data_list[value['buero_table_colum']]:
+                               try:
+                                   self.load_buero_plus_table_data(value)
+                               except ValueError as e:
+                                   print(f"Error at loading buero_plus_data: {e} ")
 
                         elif 'compare_from' in value:
                             # Spaltenabgleich
@@ -182,6 +207,28 @@ class ExtendData:
         except Exception as e:
             print(f"An error has occured at manipulating the data, please check the config: {self.file_path}")
             print(f"Error: {e}")
+
+
+    def load_buero_plus_table_data(self, value):
+        # Überprüfen ob Suchwert-Spalte vorhanden, wenn nicht Fehler melden
+        for entry in self.data:
+            if entry.get(value['label'], None) is None:
+                raise ValueError(f"SearchValue-Column {value['label']} doesnt exist")
+            else:
+                break
+
+        copy_data = self.data
+        conv_data_to_csv(copy_data, 'files', 'get_orders_data')
+
+        if getattr(sys, 'frozen', False) and hasattr(sys, '_MEIPASS'):
+            base_dir = sys._MEIPASS
+        else:
+            base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+        if not os.path.isfile(os.path.join(base_dir, 'files', 'get_orders_data.csv')):
+            raise FileNotFoundError(f"Error: {os.path.join(base_dir, 'files', 'get_orders_data.csv')} couldnt be found or doesnt exist")
+
+
 
 
     def __str__(self):

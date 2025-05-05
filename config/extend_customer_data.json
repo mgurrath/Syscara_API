@@ -1,14 +1,14 @@
 {
-  "1": {"label": "«Adr.Status»", "value": "SysCara"},
-  "2": {"label": "«Adr.TextKz1»", "value": "FALSCH"},
-  "3": {"label": "«Adr.TextKz2»", "value": "FALSCH"},
-  "4": {"label": "«Adr.TextKz3»", "value": "FALSCH"},
-  "5": {"label": "«Adr.TextKz4»", "value": "FALSCH"},
-  "6": {"label": "«Adr.TextKz5»", "value": "FALSCH"},
-  "7": {"label": "«Adr.ZahlBed»", "value": "sofort ohne Abzug"},
-  "8": {"label": "«Adr.NettoTg»", "value": "7"},
-  "9": {"label": "«Adr.RabKz»", "value": "WAHR"},
-  "10": {"label": "«Adr.IklStKz»", "value": "WAHR"},
+  "1": {"label": "«Adr.Status»", "value": "SysCara", "add_column": true},
+  "2": {"label": "«Adr.TextKz1»", "value": "FALSCH","add_column": true},
+  "3": {"label": "«Adr.TextKz2»", "value": "FALSCH","add_column": true},
+  "4": {"label": "«Adr.TextKz3»", "value": "FALSCH","add_column": true},
+  "5": {"label": "«Adr.TextKz4»", "value": "FALSCH","add_column": true},
+  "6": {"label": "«Adr.TextKz5»", "value": "FALSCH","add_column": true},
+  "7": {"label": "«Adr.ZahlBed»", "value": "sofort ohne Abzug","add_column": true},
+  "8": {"label": "«Adr.NettoTg»", "value": "7","add_column": true},
+  "9": {"label": "«Adr.RabKz»", "value": "WAHR","add_column": true},
+  "10": {"label": "«Adr.IklStKz»", "value": "WAHR","add_column": true},
   "11": {
     "label": "«Adr.Sel22[;;;Geburtsdatum;11]»",
     "copy_from": "«Adr.Re.Asp.GebDat[;;;;11]»"
@@ -26,5 +26,24 @@
   "14": {
     "label": "AusweisNr",
     "rename_to": "«Adr.Sel25[;;;Ausweisnummer]»"
-  }
+  },
+  "15": {"label": "«Adr.Re.LandKennz»", "replace_from": "DE", "replace_to": "D"},
+  "16": {"label": "«Adr.Re.LandKennz»", "replace_from": "SE", "replace_to": "S"},
+  "17": {"label": "«Adr.Re.LandKennz»", "replace_from": "FR", "replace_to": "F"},
+  "18": {"label": "«Adr.Re.LandKennz»", "replace_from": "BE", "replace_to": "B"},
+  "19": {"label": "«Adr.Re.LandKennz»", "replace_from": "EE", "replace_to": "EST"},
+  "20": {"label": "«Adr.Re.LandKennz»", "replace_from": "FO", "replace_to": "FR"},
+  "21": {"label": "«Adr.Re.LandKennz»", "replace_from": "FI", "replace_to": "FIN"},
+  "22": {"label": "«Adr.Re.LandKennz»", "replace_from": "GE", "replace_to": "GEO"},
+  "23": {"label": "«Adr.Re.LandKennz»", "replace_from": "IE", "replace_to": "IRL"},
+  "24": {"label": "«Adr.Re.LandKennz»", "replace_from": "IT", "replace_to": "I"},
+  "25": {"label": "«Adr.Re.LandKennz»", "replace_from": "LI", "replace_to": "FL"},
+  "26": {"label": "«Adr.Re.LandKennz»", "replace_from": "LU", "replace_to": "L"},
+  "27": {"label": "«Adr.Re.LandKennz»", "replace_from": "AN", "replace_to": "NA"},
+  "28": {"label": "«Adr.Re.LandKennz»", "replace_from": "NO", "replace_to": "N"},
+  "29": {"label": "«Adr.Re.LandKennz»", "replace_from": "AT", "replace_to": "A"},
+  "30": {"label": "«Adr.Re.LandKennz»", "replace_from": "SM", "replace_to": "RSM"},
+  "31": {"label": "«Adr.Re.LandKennz»", "replace_from": "ES", "replace_to": "E"},
+  "32": {"label": "«Adr.Re.LandKennz»", "replace_from": "HU", "replace_to": "H"},
+  "33": {"label": "«Adr.Re.LandKennz»", "replace_from": "VA", "replace_to": "V"}
 }
