@@ -17,7 +17,7 @@ from data_processing.extend_data import ExtendData
 
 # Runtime in Editor oder EXE
 if getattr(sys, 'frozen', False) and hasattr(sys, '_MEIPASS'):
-    base_dir = os.path.dirname(sys._MEIPASS)
+    base_dir = sys._MEIPASS
     exec_dir = os.path.dirname(sys.executable)
 else:
     base_dir = os.path.dirname(os.path.abspath(__file__))
