@@ -58,7 +58,7 @@ if __name__ == "__main__":
 
     configChecker.config_is_present(path_list)
 
-
+    '''
     # ----------------------------------------------------------------------------------------------------------------
     # Abruf der Kundendaten
     # ----------------------------------------------------------------------------------------------------------------
@@ -178,9 +178,10 @@ if __name__ == "__main__":
 
         stdout, stderr = process.communicate()
         process.wait()
-
+    
+    '''
     # ----------------------------------------------------------------------------------------------------------------
-    # Abruf der Fahrzeug-Dokumente
+    # Abruf der Fahrzeug-Dokument-Dateien
     # ----------------------------------------------------------------------------------------------------------------
 
     # Fahrzeug-Dokument-Timestamp einlesen und ueberschreiben
@@ -224,8 +225,10 @@ if __name__ == "__main__":
             # Import der Fahrzeug-Dokument-Dateien
             filename = vehicle_data['name'] + vehicle_data['type']
 
-            process = subprocess.Popen([os.path.join(base_dir, 'erpadmin','vehicle_doc.bat'),vehicle_data['vehicle_id'],
-                                        filename, global_config['mandant'],base_dir], shell=True,stdout=subprocess.PIPE, stderr=subprocess.PIPE,text=True, encoding="latin1")
+            process = subprocess.Popen(
+                [os.path.join(base_dir, 'erpadmin', 'vehicle_doc.bat'), vehicle_data['vehicle_id'],
+                 filename, global_config['mandant'], base_dir], shell=True, stdout=subprocess.PIPE,
+                stderr=subprocess.PIPE, text=True, encoding="latin1")
 
             stdout, stderr = process.communicate()
 

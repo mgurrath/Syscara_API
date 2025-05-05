@@ -6,6 +6,6 @@ ECHO.
 ECHO Import von Kunden-Daten
 ECHO.
 
-ERPAdmin -Import "%work%\Layouts\_syscara_Adressen.BPL" "%work%\import\customer_data_import.csv" /NoFileNotExistError /NoLockError /Mand%mandant%
+"%work%\erpadmin\ERPAdmin.exe" -Import "%work%\layouts\_syscara_Adressen.BPL" "%work%\import\customer_data_import.csv" /NoFileNotExistError /NoLockError /Mand%mandant%
 
 ECHO Sync abgeschlossen

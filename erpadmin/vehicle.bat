@@ -6,9 +6,9 @@ ECHO.
 ECHO Import von Fahrzeug-Daten
 ECHO.
 
-ERPAdmin -Import "%work%\layouts\_syscara_Fahrzeugliste_api.BPL" "%work%\import\vehicle_data_import.csv" /NoOKEMail /Mand%mandant% /NoLockError
+"%work%\erpadmin\ERPAdmin.exe" -Import "%work%\layouts\_syscara_Fahrzeugliste_api.BPL" "%work%\import\vehicle_data_import.csv" /NoOKEMail /Mand%mandant% /NoLockError
 
-ERPAdmin -SendAtOnce "Import Syscara Fahrzeuge"
+"%work%\erpadmin\ERPAdmin.exe" -SendAtOnce "Import Syscara Fahrzeuge"
 
 :END
 ECHO.
