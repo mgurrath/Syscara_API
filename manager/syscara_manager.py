@@ -57,11 +57,12 @@ class SysCaraManager:
         return customer_data_list  # Die Liste mit den Kundeninformationen zurückgeben
 
 
-    def get_vehicle_data_by_date(self, date):
+    def get_vehicle_data_by_date(self, update_date):
+        print(f"Datum: {update_date}")
         try:
             vehicle_data_list = []
 
-            vehicle_data_dict = self.syscara_service.get_vehicles_by_date(date)
+            vehicle_data_dict = self.syscara_service.get_vehicles_by_date(update_date)
             if not vehicle_data_dict:
                 raise ValueError("No Data available")
             for key,value in vehicle_data_dict.items():
@@ -72,11 +73,11 @@ class SysCaraManager:
             print(f"Error at handling vehicle data by date: {e}")
             sys.exit(1)
 
-    def get_vehicle_doc_data_by_date(self, date):
+    def get_vehicle_doc_data_by_date(self, update_date):
         try:
             vehicle_doc_data_list = []
 
-            vehicle_data_from_date = self.get_vehicle_data_by_date(date)
+            vehicle_data_from_date = self.get_vehicle_data_by_date(update_date)
             if not vehicle_data_from_date:
                 raise ValueError("No Data available.")
 
@@ -100,9 +101,10 @@ class SysCaraManager:
         return b64_data
 
 
-    def get_sale_order_data_by_date(self,date):
+    def get_sale_order_data_by_date(self,update_date):
+        print(f"Datum: {update_date}")
         try:
-            sale_order_data = self.syscara_service.get_sale_orders_by_date(date)
+            sale_order_data = self.syscara_service.get_sale_orders_by_date(update_date)
             if not sale_order_data:
                 raise ValueError("No data available.")
             return sale_order_data

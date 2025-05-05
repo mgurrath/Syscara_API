@@ -98,5 +98,10 @@
         "label": "«Adr.SuchBeg»",
         "key": false,
         "concat": "part0, part1"
+    },
+    "vat_number": {
+        "name": "vat_number",
+        "label": "vat_number",
+        "key": false
     }
 }

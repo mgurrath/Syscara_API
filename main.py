@@ -27,6 +27,7 @@ else:
 customer_timestamp_path = os.path.join(base_dir, 'logs', 'timestamps','customer_timestamp.txt')
 vehicle_timestamp_path = os.path.join(base_dir, 'logs', 'timestamps','vehicle_timestamp.txt')
 vehicle_doc_timestamp_path = os.path.join(base_dir, 'logs', 'timestamps', 'vehicle_document_timestamp.txt')
+order_timestamp_path = os.path.join(base_dir, 'logs', 'timestamps', 'order_timestamp.txt')
 
 #Config-Paths
 attributes_customer_file_path = os.path.join(exec_dir, 'config', 'attributes_customer.json')
@@ -58,7 +59,7 @@ if __name__ == "__main__":
 
     configChecker.config_is_present(path_list)
 
-    '''
+
     # ----------------------------------------------------------------------------------------------------------------
     # Abruf der Kundendaten
     # ----------------------------------------------------------------------------------------------------------------
@@ -116,12 +117,12 @@ if __name__ == "__main__":
     # Abspeichern der Daten in XLSX
     conv_csv_to_xlsx('customer_data_import','customer_data_import')
 
-    if os.path.isfile(os.path.join(base_dir,'import','customer_data_import.csv')):
-        process = subprocess.Popen([os.path.join(base_dir, 'erpadmin', 'customer.bat'), base_dir,global_config['mandant']], shell=True, stdout=subprocess.PIPE,
-                                   stderr=subprocess.PIPE, text=True, encoding="latin1")
+    #if os.path.isfile(os.path.join(base_dir,'import','customer_data_import.csv')):
+        #process = subprocess.Popen([os.path.join(base_dir, 'erpadmin', 'customer.bat'), base_dir,global_config['mandant']], shell=True, stdout=subprocess.PIPE,
+        #                           stderr=subprocess.PIPE, text=True, encoding="latin1")
 
-        stdout, stderr = process.communicate()
-        process.wait()
+        #stdout, stderr = process.communicate()
+        #process.wait()
     # ----------------------------------------------------------------------------------------------------------------
     # Abruf der Fahrzeugdaten
     # ----------------------------------------------------------------------------------------------------------------
@@ -170,15 +171,15 @@ if __name__ == "__main__":
     conv_data_to_csv(data_for_csv,'vehicle_data_import')
 
     # Abspeichern der Daten in XLSX
-    conv_csv_to_xlsx(data_for_csv,'vehicle_data_import')
+    conv_csv_to_xlsx("vehicle_data_import",'vehicle_data_import')
 
-    if os.path.isfile(os.path.join(base_dir,'import','vehicle_data_import.csv')):
-        process = subprocess.Popen([os.path.join(base_dir, 'erpadmin', 'vehicle.bat'), base_dir,global_config['mandant']], shell=True, stdout=subprocess.PIPE,
-                                   stderr=subprocess.PIPE, text=True, encoding="latin1")
+    #if os.path.isfile(os.path.join(base_dir,'import','vehicle_data_import.csv')):
+        #process = subprocess.Popen([os.path.join(base_dir, 'erpadmin', 'vehicle.bat'), base_dir,global_config['mandant']], shell=True, stdout=subprocess.PIPE,
+        #                           stderr=subprocess.PIPE, text=True, encoding="latin1")
 
-        stdout, stderr = process.communicate()
-        process.wait()
-    
+        #stdout, stderr = process.communicate()
+        #process.wait()
+
     '''
     # ----------------------------------------------------------------------------------------------------------------
     # Abruf der Fahrzeug-Dokument-Dateien
@@ -225,15 +226,16 @@ if __name__ == "__main__":
             # Import der Fahrzeug-Dokument-Dateien
             filename = vehicle_data['name'] + vehicle_data['type']
 
-            process = subprocess.Popen(
-                [os.path.join(base_dir, 'erpadmin', 'vehicle_doc.bat'), vehicle_data['vehicle_id'],
-                 filename, global_config['mandant'], base_dir], shell=True, stdout=subprocess.PIPE,
-                stderr=subprocess.PIPE, text=True, encoding="latin1")
+            #process = subprocess.Popen(
+            #    [os.path.join(base_dir, 'erpadmin', 'vehicle_doc.bat'), vehicle_data['vehicle_id'],
+            #     filename, global_config['mandant'], base_dir], shell=True, stdout=subprocess.PIPE,
+            #    stderr=subprocess.PIPE, text=True, encoding="latin1")
 
-            stdout, stderr = process.communicate()
-
+            #stdout, stderr = process.communicate()
+            process.wait()
 
     # Aufraeumen der Files
     files = glob.glob(os.path.join(base_dir, 'files','*'))
     for f in files:
         os.remove(f)
+    '''

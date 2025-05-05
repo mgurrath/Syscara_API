@@ -18,33 +18,39 @@ class ExtractAttributes:
         return attributes
 
     def extract_attributes(self, processing_data_list):
-        # Extrahiert Attribute aus den verarbeiteten Daten
-        attributes_info = self.load_attributes_from_json(self.file_path)
+        try:
+            # Extrahiert Attribute aus den verarbeiteten Daten
+            attributes_info = self.load_attributes_from_json(self.file_path)
 
-        extracted_data = []  # Liste zur Speicherung der extrahierten Daten
-        key_values = set()  # Menge zur Verfolgung bereits gesehener Primärschlüsselwerte
+            extracted_data = []  # Liste zur Speicherung der extrahierten Daten
+            key_values = set()  # Menge zur Verfolgung bereits gesehener Primärschlüsselwerte
 
-        #primary_key_attr = None
-        # Bestimme den Primärschlüsselattributnamen
-        #for attr_name, attr_info in attributes_info.items():
-        #    if attr_info.get("key", False):
-        #        primary_key_attr = attr_info["name"]
+            #primary_key_attr = None
+            # Bestimme den Primärschlüsselattributnamen
+            #for attr_name, attr_info in attributes_info.items():
+            #    if attr_info.get("key", False):
+            #        primary_key_attr = attr_info["name"]
 
-        # Iteriere über die verarbeiteten Daten
-        for processing_data in processing_data_list:
+            # Iteriere über die verarbeiteten Daten
+            for processing_data in processing_data_list:
 
-            # Einbettungen entfernen
-            first_child = next(iter(processing_data.values()))
+                # Einbettungen entfernen
+                first_child = next(iter(processing_data.values()))
 
-            # Auf eine weitere Einbettung überprüfen
-            if isinstance(first_child, dict):
-                for data_key, data in processing_data.items():
-                    self.extract_attributes_operator(data,extracted_data,key_values, attributes_info)
-            else:
-                # Sofern keine weitere Einbettung vorhanden ist
-                self.extract_attributes_operator(processing_data,extracted_data, key_values, attributes_info)
+                # Auf eine weitere Einbettung überprüfen
+                if isinstance(first_child, dict):
+                    for data_key, data in processing_data.items():
+                        self.extract_attributes_operator(data,extracted_data,key_values, attributes_info)
+                else:
+                    # Sofern keine weitere Einbettung vorhanden ist
+                    self.extract_attributes_operator(processing_data,extracted_data, key_values, attributes_info)
 
-        return extracted_data
+            return extracted_data
+
+        except Exception as e:
+            print(f"Error: an error has appeared at extracting attributes, please check the config: {self.file_path}")
+            print(f"Error: {e}")
+
 
     @staticmethod
     def extract_attributes_operator(data, extracted_data, key_values, attributes_info):
@@ -90,29 +96,33 @@ class ExtractAttributes:
 
                 # config-werte einlesen
                 target_property = attr_info["name"]
-                temp_data = None
-                isFirst = True
-
-                # sofern dict also eingebetter wert, rekursiv iterieren bis negiert ist
-                if isinstance(target_property, dict):
-                    while isinstance(target_property, dict):
-                        if isFirst:
-                            for key, value in target_property.items():
-                                temp_data = data.get(key, "null")
-                                target_property = value
-                            isFirst = False
-                        else:
-                            for key, value in target_property.items():
-                                temp_data = temp_data.get(key, "null")
-                                target_property = value
-
-                    if not temp_data is None and temp_data != "null":
-                        # Wert aus den Daten einlesen
-                        attr_value = str(temp_data.get(target_property, "null")).strip()
-
+                # Plain-werte erkennen und durchgeben
+                if target_property == 'none':
+                    attr_value = attr_info['plain_input']
                 else:
-                    # sofern wert simple ist, einfach einlesen
-                    attr_value = str(data.get(target_property, "null")).strip()
+                    temp_data = None
+                    isFirst = True
+
+                    # sofern dict also eingebetter wert, rekursiv iterieren bis negiert ist
+                    if isinstance(target_property, dict):
+                        while isinstance(target_property, dict):
+                            if isFirst:
+                                for key, value in target_property.items():
+                                    temp_data = data.get(key, "null")
+                                    target_property = value
+                                isFirst = False
+                            else:
+                                for key, value in target_property.items():
+                                    temp_data = temp_data.get(key, "null")
+                                    target_property = value
+
+                        if not temp_data is None and temp_data != "null":
+                            # Wert aus den Daten einlesen
+                            attr_value = str(temp_data.get(target_property, "null")).strip()
+
+                    else:
+                        # sofern wert simple ist, einfach einlesen
+                        attr_value = str(data.get(target_property, "null")).strip()
 
 
             # Füge das Attribut zum extrahierten Daten-Wörterbuch hinzu

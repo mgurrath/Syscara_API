@@ -1,0 +1,166 @@
+{
+  "beleg_nr": {
+    "name": {
+      "identifier": "uid"
+    },
+    "label": "Vog.BelegNr",
+    "key": false,
+    "concat": "const0part0const1"
+  },
+  "status": {
+    "name": "status",
+    "label": "Status",
+    "key": false
+  },
+  "vog_date": {
+    "name": {
+      "date": "create"
+    },
+    "label": "Vog.Date",
+    "key": false
+  },
+  "vog_adr_nr": {
+    "name": {
+      "customer": "number"
+    },
+    "label": "Vog.AdrNr",
+    "key": false
+  },
+  "vog_re_na2": {
+    "name": [{
+      "customer": "first_name"
+    },{
+      "customer": "last_name"
+    }],
+    "label": "Vog.Re.Na2",
+    "key": false,
+    "concat": "part0 part1"
+  },
+  "vog_re_str": {
+    "name": [{
+      "customer": "street"
+    },{
+      "customer": "house_number"
+    }],
+    "label": "Vog.Re.Str",
+    "key": false,
+    "concat": "part0 part1"
+  },
+  "vog_re_plz": {
+    "name": {
+      "customer": "zipcode"
+    },
+    "label": "Vog.Re.PLZ",
+    "key": false
+  },
+  "vog_re_ort": {
+    "name": {
+      "customer": "city"
+    },
+    "label": "Vog.Re.Ort",
+    "key": false
+  },
+  "vog_re_landKennz": {
+    "name": {
+      "customer": "country"
+    },
+    "label": "Vog.Re.LandKennz",
+    "key": false
+  },
+  "ref": {
+    "name": {
+      "identifier": "internal"
+    },
+    "label": "Ref",
+    "key": false
+  },
+  "vog_auftr_nr": {
+    "name": {
+      "identifier": "uid"
+    },
+    "label": "Vog.AuftrNr",
+    "key": false
+  },
+  "vog_bez": {
+    "name": [{
+      "model": "producer"
+    },{
+      "model": "series"
+    },{
+      "model": "model"
+    }],
+    "label": "Vog.Bez",
+    "key": false,
+    "concat": "part0 part1 part2"
+  },
+  "vin":{
+    "name": {
+      "identifier": "vin"
+    },
+    "label": "VIN",
+    "key": false,
+    "concat": "part0 (Syscara)"
+  },
+  "sale_order_nrPlate": {
+    "name": "none",
+    "label": "%SALE_ORDERS_NumberPlate%",
+    "key": false,
+    "plain_input": "\\"
+  },
+  "sale_order_producer": {
+    "name": {
+      "model": "producer"
+    },
+    "label": "%SALE_ORDERS_Producer%",
+    "key": false
+  },
+  "sale_order_model": {
+    "name": [{
+      "model": "producer"
+    }, {
+      "model": "model"
+    }],
+    "label": "%SALE_ORDERS_Model%",
+    "key": false,
+    "concat": "part0 part1"
+  },
+  "sale_order_type": {
+    "name": ["type", "typeof"],
+    "label": "%SALE_ORDERS_Type%",
+    "key": false,
+    "concat": "part0 part1"
+  },
+  "sale_order_vin": {
+    "name": {
+      "identifier": "vin"
+    },
+    "label": "%SALE_ORDERS_VIN%",
+    "key": false
+  },
+  "sale_order_modelyear": {
+    "name": {
+      "model": "modelyear"
+    },
+    "label": "%SALE_ORDERS_ModelYear%",
+    "key": false
+  },
+  "sale_order_ez": {
+    "name": {
+      "date": "registration"
+    },
+    "label": "%SALE_ORDERS_EZ%",
+    "key": false
+  },
+  "sale_order_km": {
+    "name": "mileage",
+    "label": "%SALE_ORDERS_KM%",
+    "key": false
+  },
+  "user_id": {
+    "name": {
+      "user": "order"
+    },
+    "label": "User_Id",
+    "key": false
+  }
+}

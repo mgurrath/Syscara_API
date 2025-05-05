@@ -11,5 +11,8 @@
   },
   "attributes_vehicle_document": {
     "vehicle_id": "MW"
+  },
+  "attributes_order": {
+    ""
   }
 }

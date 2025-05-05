@@ -33,6 +33,7 @@ class ConstantManager:
         for const_key, const_value in constants.items():
             # Dyn. Konstanten für Config auswählen
             if const_key == target_attribute:
+                # Über diese Konstanten-Config iterieren
                 for const_attr_key, const_attr_value in const_value.items():
                     # mit Attributes_config abgleichen und attribute manipulieren
                     for config_attr_key, config_attr_value in attributes.items():
@@ -44,7 +45,14 @@ class ConstantManager:
                                     item_key = f"const{item_index}"
                                     config_attr_value['concat'] = config_attr_value['concat'].replace(item_key, str(const_attr_value[item_index]))
                             else:
-                                config_attr_value['concat'] = config_attr_value['concat'].replace('const0', const_attr_value)
+                                # Single-Konstanten ersetzen
+                                # Spaltenname durch Konstante ersetzen:
+                                if "column_name:" in attributes.get(config_attr_key):
+                                    constant_val = str(attributes.get(config_attr_key)).replace("column_name:","")
+                                    config_attr_value['label'] = constant_val
+                                else:
+                                    # Trivial: Konstante in Zellenfeld einsetzen
+                                    config_attr_value['concat'] = config_attr_value['concat'].replace('const0', const_attr_value)
 
 
         if not isFound:
