@@ -1,0 +1,10 @@
+{
+  "1": { "label": "all", "replace_from": "\t", "replace_to": ";"},
+  "2": {"label":  "Status", "compare_from": "Status", "expect": "ORDER", "notFound": "None","found": "DELETE"},
+  "3": {"label":  "Status", "compare_from": "Status", "expect": "", "notFound": "None","found": "DELETE",
+    "accurate": true
+  },
+  "4": { "label": "Vog.BelegNr","setValue": "DUMMY", "rows": [1]},
+  "5": { "label": "Status", "setValue": "DUMMY", "rows": [1]},
+  "6": { "label": ""}
+}

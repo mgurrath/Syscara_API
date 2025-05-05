@@ -13,6 +13,14 @@
     "vehicle_id": "MW"
   },
   "attributes_order": {
-    ""
+    "beleg_nr": ["ABF", "SC"],
+    "sale_order_nrPlate": "column_name:Vog.Sel2",
+    "sale_order_producer": "column_name:Vog.Sel12",
+    "sale_order_model": "column_name:Vog.Sel13",
+    "sale_order_type": "column_name:Vog.Sel14",
+    "sale_order_vin": "column_name:Vog.Sel16",
+    "sale_order_modelyear": "column_name:Vog.Sel18",
+    "sale_order_ez": "column_name:Vog.Sel19",
+    "sale_order_km": "column_name:Vog.Sel29"
   }
 }

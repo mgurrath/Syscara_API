@@ -33,15 +33,17 @@ order_timestamp_path = os.path.join(base_dir, 'logs', 'timestamps', 'order_times
 attributes_customer_file_path = os.path.join(exec_dir, 'config', 'attributes_customer.json')
 attributes_vehicle_file_path = os.path.join(exec_dir, 'config', 'attributes_vehicle.json')
 attributes_vehicle_doc_file_path = os.path.join(exec_dir, 'config', 'attributes_vehicle_document.json')
+attributes_order_file_path = os.path.join(exec_dir, 'config', 'attributes_order.json')
 
 extend_customer_data_file_path = os.path.join(exec_dir, 'config', 'extend_customer_data.json')
 extend_vehicle_data_file_path = os.path.join(exec_dir, 'config', 'extend_vehicle_data.json')
+extend_order_data_file_path = os.path.join(exec_dir, 'config', 'extend_order_data.json')
 
 constants_config_file_path = os.path.join(exec_dir,'config','constants_config.json')
 
 # Liste der config-paths zum ueberpruefen
-path_list = [attributes_customer_file_path, attributes_vehicle_file_path, attributes_vehicle_doc_file_path, extend_customer_data_file_path,
-             extend_vehicle_data_file_path,constants_config_file_path]
+path_list = [attributes_customer_file_path, attributes_vehicle_file_path, attributes_vehicle_doc_file_path,attributes_order_file_path, extend_customer_data_file_path,
+             extend_vehicle_data_file_path,extend_order_data_file_path,constants_config_file_path]
 
 with open(constants_config_file_path, 'r') as constant_file:
     config_data = json.load(constant_file)

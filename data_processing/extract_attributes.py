@@ -1,7 +1,7 @@
 import json
 import sys
 
-from utils.constant_manager import ConstantManager
+from manager.constant_manager import ConstantManager
 
 
 class ExtractAttributes:

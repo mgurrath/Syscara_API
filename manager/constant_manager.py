@@ -10,7 +10,7 @@ class ConstantManager:
     @staticmethod
     def insert_attributes_constants(file_path):
         if getattr(sys, 'frozen', False) and hasattr(sys, '_MEIPASS'):
-            base_dir = os.path.join(sys._MEIPASS)
+            base_dir = sys._MEIPASS
         else:
             base_dir = os.path.dirname(os.path.abspath(__file__))
 
@@ -46,8 +46,9 @@ class ConstantManager:
                                     config_attr_value['concat'] = config_attr_value['concat'].replace(item_key, str(const_attr_value[item_index]))
                             else:
                                 # Single-Konstanten ersetzen
-                                # Spaltenname durch Konstante ersetzen:
-                                if "column_name:" in attributes.get(config_attr_key):
+
+                                # Spaltenname durch Konstante ersetzen - sofern vermerkt:
+                                if "column_name:" in const_value.get(const_attr_key):
                                     constant_val = str(attributes.get(config_attr_key)).replace("column_name:","")
                                     config_attr_value['label'] = constant_val
                                 else:
