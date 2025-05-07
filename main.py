@@ -269,4 +269,9 @@ if __name__ == "__main__":
     processed_order_data = BuildCoreData(order_data, attributes_order_file_path)
 
     extended_data_instance = ExtendData(processed_order_data,extend_order_data_file_path)
+
+    data_for_csv = extended_data_instance.processed_data
+
+    conv_data_to_csv(data_for_csv, 'import', 'orders_data')
+
     print(f"Output: {extended_data_instance.processed_data}")

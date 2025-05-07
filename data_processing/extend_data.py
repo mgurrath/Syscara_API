@@ -48,14 +48,12 @@ class ExtendData:
     def extend_data(self):
         try:
             processed_data = []
-            counter = 0
-            isFirst = True
+
             for entry_index, entry in enumerate(self.data):
                 processed_entry = entry.copy()  # Kopiere das vorhandene Element
                 delete_row = False              # Bool zum Löschen von Reihen
 
                 for key, value in self.attributes.items():
-                    print(key)
                     # Replacements für alle Spalten
                     if value['label'] == "all":
                         for entry_key, entry_value in processed_entry.items():
@@ -122,8 +120,7 @@ class ExtendData:
                             # Naschauen ob DB-Lookup für diese Spalte bereits getan wurde, wenn nein ausführen
                             if not self.buero_plus_data.get(value['label']):
                                 try:
-                                    # Daten abgleichen und Ergebnisse als tupel mit id in buero_plus_data abspeichern
-                                    print(f"Hi ich bin: {value['label']}")
+                                    # Daten abgleichen und Ergebnisse als tupel mit id in buero_plus_data-Liste abspeichern
                                     self.load_buero_plus_table_data(value)
                                 except ValueError as e:
                                     print(f"Error at loading buero_plus_data: {e} ")

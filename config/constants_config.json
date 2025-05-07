@@ -22,5 +22,17 @@
     "sale_order_modelyear": "column_name:Vog.Sel18",
     "sale_order_ez": "column_name:Vog.Sel19",
     "sale_order_km": "column_name:Vog.Sel29"
+  },
+  "extend_order_data": {
+    "18": {"value": "WAHR"},
+    "19": {"value": "WAHR"},
+    "20": {"value": "WAHR"},
+    "21": {"value": "WAHR"},
+    "22": {"value": "112"},
+    "23": {"label": "Sel11"},
+    "24": {"label": "Sel43"},
+    "25": {"label": "Vog.Sel14"},
+    "26": {"label": "Vog.Sel19"},
+    "27": {"label": "Vog.Sel19"}
   }
 }
