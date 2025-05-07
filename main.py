@@ -76,7 +76,7 @@ if __name__ == "__main__":
             prev_customer_timestamp = timestamp_file.read().strip()
 
         with open(customer_timestamp_path, "w") as timestamp_file:
-            timestamp_file.write(now.strftime('%Y-%m-%d-%H-%M-%S'))
+            timestamp_file.write(now.strftime('%Y-%m-%d'))
 
     except Exception as e:
         print(f'Error at handling timestamp files: {e}')
@@ -139,7 +139,7 @@ if __name__ == "__main__":
             prev_vehicle_timestamp = timestamp_file.read().strip()
 
         with open(vehicle_timestamp_path, "w") as timestamp_file:
-            timestamp_file.write(now.strftime('%Y-%m-%d-%H-%M-%S'))
+            timestamp_file.write(now.strftime('%Y-%m-%d'))
 
     except Exception as e:
         print(f'Error at handling timestamp files: {e}')
@@ -197,7 +197,7 @@ if __name__ == "__main__":
             prev_vehicle_timestamp = timestamp_file.read().strip()
 
         with open(vehicle_doc_timestamp_path, "w") as timestamp_file:
-            timestamp_file.write(now.strftime('%Y-%m-%d-%H-%M-%S'))
+            timestamp_file.write(now.strftime('%Y-%m-%d'))
 
     except Exception as e:
         print(f'Error at handling timestamp files: {e}')
@@ -251,7 +251,7 @@ if __name__ == "__main__":
             prev_order_timestamp = timestamp_file.read().strip()
 
         with open(order_timestamp_path, "w") as timestamp_file:
-            timestamp_file.write(now.strftime('%Y-%m-%d-%H-%M-%S'))
+            timestamp_file.write(now.strftime('%Y-%m-%d'))
 
     except Exception as e:
         print(f'Error at handling timestamp files: {e}')
@@ -268,3 +268,5 @@ if __name__ == "__main__":
 
     processed_order_data = BuildCoreData(order_data, attributes_order_file_path)
 
+    extended_data_instance = ExtendData(processed_order_data,extend_order_data_file_path)
+    print(f"Output: {extended_data_instance.processed_data}")

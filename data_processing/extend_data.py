@@ -3,18 +3,36 @@ import json
 import os.path
 import sys
 import subprocess
+import time
+import traceback
 from os.path import isfile
+from datetime import datetime
 
-from main import global_config
+import pandas as pd
+
 from manager.constant_manager import ConstantManager
 from utils.convert_2_file import conv_data_to_csv
+
+# Runtime in Editor oder EXE
+if getattr(sys, 'frozen', False) and hasattr(sys, '_MEIPASS'):
+    base_dir = sys._MEIPASS
+    exec_dir = os.path.dirname(sys.executable)
+else:
+    base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    exec_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+constants_config_file_path = os.path.join(exec_dir,'config','constants_config.json')
+
+with open(constants_config_file_path, 'r') as constant_file:
+    config_data = json.load(constant_file)
+    global_config = config_data.get("global")
 
 
 class ExtendData:
     def __init__(self, data, file_path):
         self.data = data
         self.file_path = file_path
-        self.buero_plus_data_list = []
+        self.buero_plus_data = {}
         self.attributes = self.load_attributes_from_json(self.file_path)
         self.processed_data = self.extend_data()
 
@@ -100,15 +118,17 @@ class ExtendData:
                                     if not char_index == -1:
                                         processed_entry[value['column']] = processed_entry[value['label']][:char_index]
                         elif 'dbLookup' in value:
-                            if not self.buero_plus_data_list[value['label']]:
+                            if not self.buero_plus_data.get(value['label']):
                                 try:
-                                   self.load_buero_plus_table_data(value)
+                                    self.load_buero_plus_table_data(value)
                                 except ValueError as e:
-                                   print(f"Error at loading buero_plus_data: {e} ")
+                                    print(f"Error at loading buero_plus_data: {e} ")
+                                    traceback.print_exc()
+                                    sys.exit()
 
                                 # Index für modifizierten Datensatz erstellen um direkten Access zu bekommen
                                 modified_index = {entry[value['identifier']]: entry for entry in
-                                         self.buero_plus_data_list[value['label']]}
+                                         self.buero_plus_data.get(value['label'])}
 
                             # Auf modifizierten Datensatz zugreifen und uebertragen
                             data_key = processed_entry[value['identifier']]
@@ -122,7 +142,7 @@ class ExtendData:
                             if not 'numberGreaterThan' in value and not 'numberSmallerThan' in value:
                                 # Strings oder Equal-Ableichungen
                                 # Werte abgleichen (nur vorkommen oder exakt?)
-                                if value['accurate']:
+                                if value.get('accurate'):
                                     # Teilwert hinzufügen oder ganze Zelle ersetzen:
                                     if 'addValue' in value:
                                         if str(compared_column) == str(value['expect']):
@@ -210,58 +230,62 @@ class ExtendData:
                                             processed_entry[value['label']] = value['notFound']
                                         if value['notFound'] == 'DELETE':
                                             delete_row = True
-                
                 if not delete_row:
                     processed_data.append(processed_entry)
             
             return processed_data
-        
+
+        except KeyError as e:
+            print(f"An error has occured at manipulating the data, please check the config: {self.file_path}")
+            print(f"Error: the following necessary key is missing in one of the entries: {e}")
         except Exception as e:
             print(f"An error has occured at manipulating the data, please check the config: {self.file_path}")
             print(f"Error: {e}")
 
 
     def load_buero_plus_table_data(self, value):
-        # Überprüfen ob Suchwert-Spalte vorhanden, wenn nicht Fehler melden
+        # Ergebnis-Spalte generieren sofern nicht vorhanden - mittels Kopie
+        modified_data = []
+        isPresent = False
         for entry in self.data:
+            entry_copy = entry.copy()
             if entry.get(value['label'], None) is None:
-                raise ValueError(f"SearchValue-Column {value['label']} doesnt exist")
+                entry_copy[value['label']] = ""
+                modified_data.append(entry_copy)
             else:
+                isPresent = True
                 break
+
+        if not isPresent:
+            self.data = modified_data
 
         # CSV erstellen um ERP-Admin DBLookup in bat durchzuführen
         conv_data_to_csv(self.data, 'files', value['filename'])
 
-        # Paths legen
-        if getattr(sys, 'frozen', False) and hasattr(sys, '_MEIPASS'):
-            base_dir = sys._MEIPASS
-        else:
-            base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-
         # Auf Existenz überprüfen
-        if not os.path.isfile(os.path.join(base_dir, 'files', value['filename'],'.csv')):
-            raise FileNotFoundError(f"Error: {os.path.join(base_dir, 'files', value['filename'], '.csv')} couldnt be found or doesnt exist")
+        if not os.path.isfile(os.path.join(base_dir, 'files', value['filename'] + '.csv')):
+            raise FileNotFoundError(f"Error: {os.path.join(base_dir, 'files', value['filename'] + '.csv')}"
+                                    f" couldnt be found or doesnt exist")
 
-        # Column Indexes für DB-Lookup bekommen
-        # Config einlesen
-        with open(os.path.join(base_dir, 'config', value['config'], '.json'))
+        # Index für Spalten bekommen für dblookup operation
+        result_column_index = list(self.data[0]).index(value['label']) + 1
+        input_column_index = list(self.data[0]).index(value['input_column']) + 1
 
-
-        result_column_index = list()
-
+        print(f"Davor: {datetime.now()}")
         # Bat - DBLookup durchführen
         process = subprocess.Popen(
-            [os.path.join(base_dir, 'erpadmin', 'get_orders.bat'), base_dir, global_config['mandant'],
-             value['label'], value['table_name'], value['search_index'], value['search_index'], value['data_column'],
+            [os.path.join(base_dir, 'erpadmin', 'dbLookup.bat'), base_dir, global_config['mandant'],
+             str(result_column_index), value['table_name'], value['search_index'], str(input_column_index),
              value['buero_table_column'], value['filename']],
             shell=True, stdout=subprocess.PIPE,stderr=subprocess.PIPE, text=True, encoding="latin1")
 
         stdout, stderr = process.communicate()
         process.wait()
+        print(f"Danach {datetime.now()}")
 
         # Modified Daten extrahieren und in den temp. Speicher einlesen
-        with open(os.path.join(base_dir,'files', value['filename','.csv']), 'r', encoding="latin1") as file:
-            csv_data = csv.reader(file)
+        df = pd.read_csv(os.path.join(base_dir,'files', value['filename'] + '.csv'), sep=";", encoding="latin1")
+        csv_data = df.to_dict(orient="records")
 
         data_list = []
 
@@ -269,10 +293,11 @@ class ExtendData:
         for entry in csv_data:
             tmp_dict = {}
             for column_name in value['saved_columns']:
-                tmp_dict.fromkeys(column_name, entry[column_name])
+                print(f"Entry:{column_name}: {entry[column_name]}")
+                tmp_dict.update({column_name:entry[column_name]})
             data_list.append(tmp_dict)
 
-        self.buero_plus_data_list[value['label']] = data_list
+        self.buero_plus_data[value['label']] = data_list
 
     def __str__(self):
         return str(self.processed_data)

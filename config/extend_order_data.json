@@ -1,16 +1,16 @@
 {
   "1": { "label": "all", "replace_from": "\t", "replace_to": ";"},
   "2": {"label":  "Status", "compare_from": "Status", "expect": "ORDER", "notFound": "None","found": "DELETE"},
-  "3": {"label":  "Status", "compare_from": "Status", "expect": "", "notFound": "None","found": "DELETE",
+  "3": {"label":  "Status", "compare_from": "Vog.AdrNr", "expect": "", "notFound": "None","found": "DELETE",
     "accurate": true
   },
-  "4": { "label": "Vog.BelegNr","setValue": "DUMMY", "rows": [1]},
-  "5": { "label": "Status", "setValue": "DUMMY", "rows": [1]},
+  "4": { "label": "Vog.BelegNr","setValue": "DUMMY", "rows": [0]},
+  "5": { "label": "Status", "setValue": "DUMMY", "rows": [0]},
   "6": { "label": "Vog.Date", "cutRight": true, "position": 10},
   "7": {"label": "Vog.Date", "replace_from": "-", "replace_to": ""},
-  "8": { "label": "Ref", "setValue": "DUMMY", "rows": [1]},
+  "8": { "label": "Ref", "setValue": "DUMMY", "rows": [0]},
   "9": { "label":  "VPo.ArtNr", "add_column": true, "column_index": 11, "value": ""},
-  "10": { "label": "VPo.ArtNr", "dbLookup": true, "table_name": "Artikel", "search_index": "Ref", "data_column": "Ref",
-    "buero_table_colum": "ArtNr", "filename": "get_orders_data", "saved_columns": ["VPo.ArtNr", "Vog.BelegNr"],
-    "identifier": "Vog.BelegNr", "config": "attributes_order"}
+  "10": { "label": "VPo.ArtNr", "dbLookup": true, "table_name": "Artikel", "search_index": "Ref", "input_column": "Ref",
+    "buero_table_column": "ArtNr", "filename": "get_orders_data", "saved_columns": ["VPo.ArtNr", "Vog.BelegNr"],
+    "identifier": "Vog.BelegNr"}
 }
