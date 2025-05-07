@@ -1,6 +1,6 @@
--CSVKonverter C:\ERPAdmin\SysCara_API\files\get_orders_data.csv DBLookUp 23 Artikel Ref 10 ArtNr /Header /Mand1 
-Startzeit: 07.05.2025 16:14:41
-Endzeit:   07.05.2025 16:14:47
-Laufzeit:  6 Sek.
+-CSVKonverter C:\ERPAdmin\SysCara_API\files\get_orders_data.csv DBLookUp 24 Vorgang BelegNr 1 GebuchtKz /Header /Mand1 
+Startzeit: 07.05.2025 18:02:53
+Endzeit:   07.05.2025 18:02:57
+Laufzeit:  4 Sek.
 
 Status: OK

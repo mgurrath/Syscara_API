@@ -45,26 +45,26 @@ class ExtendData:
 
         return attributes
 
-
     def extend_data(self):
         try:
             processed_data = []
-
+            counter = 0
+            isFirst = True
             for entry_index, entry in enumerate(self.data):
                 processed_entry = entry.copy()  # Kopiere das vorhandene Element
                 delete_row = False              # Bool zum Löschen von Reihen
 
                 for key, value in self.attributes.items():
-                    # Replacement für alle Spalten
+                    print(key)
+                    # Replacements für alle Spalten
                     if value['label'] == "all":
                         for entry_key, entry_value in processed_entry.items():
                             if 'replace_from' in value and 'replace_to' in value:
                                 if value['replace_from'] in str(processed_entry[entry_key]):
                                     processed_entry[entry_key] = str(processed_entry[entry_key]).replace(value['replace_from'],
                                                                                                     value['replace_to'])
-
                     else:
-                        # Alle anderen Operationen (Single)
+                        # Alle anderen Operationen (Single-Spalte)
                         if 'add_column' in value:
                             # Bei genauer Postition (Spalte) hinzufügen?
                             if 'column_index' in value:
@@ -104,36 +104,36 @@ class ExtendData:
                                 else:
                                     processed_entry[value['label']] = value['setValue']
                         elif 'cutRight' in value:
-                                # Werte nach rechts abschneiden , nach Position oder Char.
-                                if "position" in value:
-                                    processed_entry[value['label']] = processed_entry[value['label']][:value['position']]
-                                if 'character' in value:
-                                    char_index = processed_entry[value['label']].find(value['character'])
-                                    if not char_index == -1:
-                                        processed_entry[value['label']] = processed_entry[value['label']][:char_index]
-                                if 'position' in value and 'column' in value:
-                                    processed_entry[value['column']] = processed_entry[value['label']][:value['position']]
-                                if 'character' in value and 'column' in value:
-                                    char_index = processed_entry[value['label']].find(value['character'])
-                                    if not char_index == -1:
-                                        processed_entry[value['column']] = processed_entry[value['label']][:char_index]
+                                if value['label'] in processed_entry:
+                                    # Werte nach rechts abschneiden , nach Position oder Char.
+                                    if "position" in value:
+                                        processed_entry[value['label']] = processed_entry[value['label']][:value['position']]
+                                    if 'character' in value:
+                                        char_index = processed_entry[value['label']].find(value['character'])
+                                        if not char_index == -1:
+                                            processed_entry[value['label']] = processed_entry[value['label']][:char_index]
+                                    if 'position' in value and 'column' in value:
+                                        processed_entry[value['column']] = processed_entry[value['label']][:value['position']]
+                                    if 'character' in value and 'column' in value:
+                                        char_index = processed_entry[value['label']].find(value['character'])
+                                        if not char_index == -1:
+                                            processed_entry[value['column']] = processed_entry[value['label']][:char_index]
                         elif 'dbLookup' in value:
+                            # Naschauen ob DB-Lookup für diese Spalte bereits getan wurde, wenn nein ausführen
                             if not self.buero_plus_data.get(value['label']):
                                 try:
+                                    # Daten abgleichen und Ergebnisse als tupel mit id in buero_plus_data abspeichern
+                                    print(f"Hi ich bin: {value['label']}")
                                     self.load_buero_plus_table_data(value)
                                 except ValueError as e:
                                     print(f"Error at loading buero_plus_data: {e} ")
                                     traceback.print_exc()
                                     sys.exit()
 
-                                # Index für modifizierten Datensatz erstellen um direkten Access zu bekommen
-                                modified_index = {entry[value['identifier']]: entry for entry in
-                                         self.buero_plus_data.get(value['label'])}
-
-                            # Auf modifizierten Datensatz zugreifen und uebertragen
-                            data_key = processed_entry[value['identifier']]
-                            if data_key in modified_index:
-                                processed_entry[value['label']] = modified_index[data_key][value['label']]
+                            for data_entry in self.buero_plus_data.get(value['label']):
+                                if data_entry[value['identifier']] == processed_entry[value['identifier']]:
+                                    processed_entry[value['label']] = data_entry[value['label']]
+                                    break
 
                         elif 'compare_from' in value:
                             # Spaltenabgleich
@@ -142,7 +142,7 @@ class ExtendData:
                             if not 'numberGreaterThan' in value and not 'numberSmallerThan' in value:
                                 # Strings oder Equal-Ableichungen
                                 # Werte abgleichen (nur vorkommen oder exakt?)
-                                if value.get('accurate'):
+                                if 'accurate' in value:
                                     # Teilwert hinzufügen oder ganze Zelle ersetzen:
                                     if 'addValue' in value:
                                         if str(compared_column) == str(value['expect']):
@@ -238,6 +238,7 @@ class ExtendData:
         except KeyError as e:
             print(f"An error has occured at manipulating the data, please check the config: {self.file_path}")
             print(f"Error: the following necessary key is missing in one of the entries: {e}")
+            traceback.print_exc()
         except Exception as e:
             print(f"An error has occured at manipulating the data, please check the config: {self.file_path}")
             print(f"Error: {e}")
@@ -271,7 +272,6 @@ class ExtendData:
         result_column_index = list(self.data[0]).index(value['label']) + 1
         input_column_index = list(self.data[0]).index(value['input_column']) + 1
 
-        print(f"Davor: {datetime.now()}")
         # Bat - DBLookup durchführen
         process = subprocess.Popen(
             [os.path.join(base_dir, 'erpadmin', 'dbLookup.bat'), base_dir, global_config['mandant'],
@@ -281,7 +281,6 @@ class ExtendData:
 
         stdout, stderr = process.communicate()
         process.wait()
-        print(f"Danach {datetime.now()}")
 
         # Modified Daten extrahieren und in den temp. Speicher einlesen
         df = pd.read_csv(os.path.join(base_dir,'files', value['filename'] + '.csv'), sep=";", encoding="latin1")
@@ -293,7 +292,6 @@ class ExtendData:
         for entry in csv_data:
             tmp_dict = {}
             for column_name in value['saved_columns']:
-                print(f"Entry:{column_name}: {entry[column_name]}")
                 tmp_dict.update({column_name:entry[column_name]})
             data_list.append(tmp_dict)
 

@@ -1,3 +1,3 @@
-Vog.BelegNr;Status;Vog.Date;Vog.AdrNr;Vog.Re.Na2;Vog.Re.Str;Vog.Re.PLZ;Vog.Re.Ort;Vog.Re.LandKennz;Ref;Vog.AuftrNr;Vog.Bez;VIN;Vog.Sel2;Vog.Sel12;Vog.Sel13;Vog.Sel14;Vog.Sel16;Vog.Sel18;Vog.Sel19;Vog.Sel29;User_Id;VPo.ArtNr
-ABF2500062SC;ORDER;2025-04-29T11:26:07+02:00;50016;Sebastian Holzwarth;Pferdemarkt 2;19300;Grabow;DE;RM-2500137;2500062;Hymer B-Klasse MC I BlackLine 690; (Syscara);\;Hymer;Hymer 690;Reisemobil Integriert;;2025;null;0;914;MW256811
-ABF2500065SC;ORDER;2025-05-06T10:43:58+02:00;770032;Lisa Fritz;Musterstraﬂe 28;19300;Musterhausen;DE;WO-25-00001;2500065;Fendt Bianco Activ 465 SGE; (Syscara);\;Fendt;Fendt 465 SGE;Caravan null;;2025;null;0;1469;MW270289
+Vog.BelegNr;Status;Vog.Date;Vog.AdrNr;Vog.Re.Na2;Vog.Re.Str;Vog.Re.PLZ;Vog.Re.Ort;Vog.Re.LandKennz;Ref;Vog.AuftrNr;Vog.Bez;VIN;Vog.Sel2;Vog.Sel12;Vog.Sel13;Vog.Sel14;Vog.Sel16;Vog.Sel18;Vog.Sel19;Vog.Sel29;User_Id;VPo.ArtNr;Vog.GebuchtKz
+ABF2500062SC;ORDER;2025-04-29T11:26:07+02:00;50016;Sebastian Holzwarth;Pferdemarkt 2;19300;Grabow;DE;RM-2500137;2500062;Hymer B-Klasse MC I BlackLine 690; (Syscara);\;Hymer;Hymer 690;Reisemobil Integriert;;2025;null;0;914;;Nein
+ABF2500065SC;ORDER;2025-05-06T10:43:58+02:00;770032;Lisa Fritz;Musterstraﬂe 28;19300;Musterhausen;DE;WO-25-00001;2500065;Fendt Bianco Activ 465 SGE; (Syscara);\;Fendt;Fendt 465 SGE;Caravan null;;2025;null;0;1469;;Nein

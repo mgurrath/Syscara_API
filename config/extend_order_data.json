@@ -9,8 +9,19 @@
   "6": { "label": "Vog.Date", "cutRight": true, "position": 10},
   "7": {"label": "Vog.Date", "replace_from": "-", "replace_to": ""},
   "8": { "label": "Ref", "setValue": "DUMMY", "rows": [0]},
-  "9": { "label":  "VPo.ArtNr", "add_column": true, "column_index": 11, "value": ""},
+  "9": { "label":  "VPo.ArtNr", "add_column": true, "column_index": 10, "value": ""},
   "10": { "label": "VPo.ArtNr", "dbLookup": true, "table_name": "Artikel", "search_index": "Ref", "input_column": "Ref",
     "buero_table_column": "ArtNr", "filename": "get_orders_data", "saved_columns": ["VPo.ArtNr", "Vog.BelegNr"],
-    "identifier": "Vog.BelegNr"}
+    "identifier": "Vog.BelegNr"},
+  "11": {"label":  "VPo.ArtNr", "compare_from": "VPo.ArtNr", "expect": "", "notFound": "None","found": "DELETE",
+    "accurate": true
+  },
+  "12": { "label":  "Vog.GebuchtKz", "add_column": true, "column_index": 1, "value": ""},
+  "13": { "label": "Vog.GebuchtKz", "dbLookup": true, "table_name": "Vorgang", "search_index": "BelegNr", "input_column": "Vog.BelegNr",
+    "buero_table_column": "GebuchtKz", "filename": "get_orders_data", "saved_columns": ["Vog.GebuchtKz", "Vog.BelegNr"],
+    "identifier": "Vog.BelegNr"},
+  "14": {"label":  "Vog.GebuchtKz", "compare_from": "Vog.GebuchtKz", "expect": "Ja", "notFound": "None","found": "DELETE",
+    "accurate": true
+  },
+  "15": {"label":  "Vog.GebuchtKz", "delete": true}
 }
