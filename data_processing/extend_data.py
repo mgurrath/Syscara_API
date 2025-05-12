@@ -33,6 +33,7 @@ class ExtendData:
         self.data = data
         self.file_path = file_path
         self.buero_plus_data = {}
+        self.partial_processed_data = {}
         self.attributes = self.load_attributes_from_json(self.file_path)
         self.processed_data = self.extend_data()
 
@@ -131,6 +132,13 @@ class ExtendData:
                                 if data_entry[value['identifier']] == processed_entry[value['identifier']]:
                                     processed_entry[value['label']] = data_entry[value['label']]
                                     break
+                        elif 'file' in value:
+                            if value['isFirst']:
+                                print(value['isFirst'])
+                                value['isFirst'] = False
+                            else:
+                                print(value['isFirst'])
+
 
                         elif 'compare_from' in value:
                             # Spaltenabgleich

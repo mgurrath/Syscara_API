@@ -34,5 +34,6 @@
   "24": {"label": "%SALE_ORDERS_SEL_Vat%", "column_index": 15, "value": "", "add_column": true},
   "25": {"label": "%SALE_ORDERS_Type%", "replace_from": " null", "replace_to": ""},
   "26": {"label": "%SALE_ORDERS_EZ%", "replace_from": "null", "replace_to": ""},
-  "27": {"label": "%SALE_ORDERS_EZ%", "replace_from": "-", "replace_to": ""}
+  "27": {"label": "%SALE_ORDERS_EZ%", "replace_from": "-", "replace_to": ""},
+  "28": {"label": "none", "file": true, "data_storage": "orders_data", "isFirst": true}
 }

@@ -272,6 +272,5 @@ if __name__ == "__main__":
 
     data_for_csv = extended_data_instance.processed_data
 
-    conv_data_to_csv(data_for_csv, 'import', 'orders_data')
+    conv_data_to_csv(data_for_csv, '_work', 'syscara_oders_head')
 
-    print(f"Output: {extended_data_instance.processed_data}")
