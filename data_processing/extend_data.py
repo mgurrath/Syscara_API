@@ -128,16 +128,22 @@ class ExtendData:
                                     traceback.print_exc()
                                     sys.exit()
 
+                            # Daten aus büro+ anhand von identifier in Entry überladen
                             for data_entry in self.buero_plus_data.get(value['label']):
                                 if data_entry[value['identifier']] == processed_entry[value['identifier']]:
                                     processed_entry[value['label']] = data_entry[value['label']]
                                     break
-                        elif 'file' in value:
-                            if value['isFirst']:
-                                self.partial_processed_data[value['data_storage']] = []
-                                value['isFirst'] = False
 
-                            self.partial_processed_data[value['data_storage']].append(processed_entry)
+                        elif 'file' in value:
+                            if value.get('isFirst', False) == True:
+                                # Neue Liste für Partielle Daten initialisieren sofern nicht vorhanden
+                                # Filename-Attr. wird als Key gesetzt
+                                self.partial_processed_data[value['filename']] = []
+                                value['isFirst'] = False
+                                print(f"Entry: {processed_entry}")
+                            # Partielle Daten einlesen sofern Delete-bool false
+                            if not delete_row:
+                                self.partial_processed_data[value['filename']].append(processed_entry.copy())
                         elif 'compare_from' in value:
                             # Spaltenabgleich
                             compared_column = processed_entry.get(value['compare_from'], None)
@@ -214,9 +220,15 @@ class ExtendData:
                                     else:
                                         processed_entry, delete_row = self.modify_value(processed_entry, value['label'],
                                                                                         value['notFound'], delete_row)
+
+                # Reihe hinzufügen sofern Delete-bool false
                 if not delete_row:
                     processed_data.append(processed_entry)
-            
+
+            # Partielle Datensätze iterieren und als File abspeichern Key -> Filename
+            for part_data_key, part_data_value in self.partial_processed_data.items():
+                conv_data_to_csv(part_data_value, '_work', part_data_key)
+
             return processed_data
 
         except KeyError as e:
@@ -245,11 +257,11 @@ class ExtendData:
             self.data = modified_data
 
         # CSV erstellen um ERP-Admin DBLookup in bat durchzuführen
-        conv_data_to_csv(self.data, 'files', value['filename'])
+        conv_data_to_csv(self.data, '_work', value['filename'])
 
         # Auf Existenz überprüfen
-        if not os.path.isfile(os.path.join(base_dir, 'files', value['filename'] + '.csv')):
-            raise FileNotFoundError(f"Error: {os.path.join(base_dir, 'files', value['filename'] + '.csv')}"
+        if not os.path.isfile(os.path.join(base_dir, '_work', value['filename'] + '.csv')):
+            raise FileNotFoundError(f"Error: {os.path.join(base_dir, '_work', value['filename'] + '.csv')}"
                                     f" couldnt be found or doesnt exist")
 
         # Index für Spalten bekommen für dblookup operation
@@ -260,14 +272,14 @@ class ExtendData:
         process = subprocess.Popen(
             [os.path.join(base_dir, 'erpadmin', 'dbLookup.bat'), base_dir, global_config['mandant'],
              str(result_column_index), value['table_name'], value['search_index'], str(input_column_index),
-             value['buero_table_column'], value['filename']],
+             value['buero_table_column'], value['filename'], value['directory']],
             shell=True, stdout=subprocess.PIPE,stderr=subprocess.PIPE, text=True, encoding="latin1")
 
         stdout, stderr = process.communicate()
         process.wait()
 
         # Modified Daten extrahieren und in den temp. Speicher einlesen
-        df = pd.read_csv(os.path.join(base_dir,'files', value['filename'] + '.csv'), sep=";", encoding="latin1")
+        df = pd.read_csv(os.path.join(base_dir,'_work', value['filename'] + '.csv'), sep=";", encoding="latin1")
         csv_data = df.to_dict(orient="records")
 
         data_list = []

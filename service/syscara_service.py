@@ -104,3 +104,14 @@ class SysCaraService:
                 print(f"Request failed with status code: {response.status_code}")
         except Exception as e:
             print(f"An error occurred: {str(e)}")
+
+    def get_seller_by_id(self, seller_id):
+        url = f"https://api.syscara.com/data/users/?user_id={seller_id}"
+        try:
+            response = requests.get(url, auth=self.auth)
+            if response.status_code == 200:
+                return response.json()  # Wandeln Sie die Serverantwort in ein Python-Dictionary um
+            else:
+                print(f"Request failed with status code: {response.status_code}")
+        except Exception as e:
+            print(f"An error occurred: {str(e)}")

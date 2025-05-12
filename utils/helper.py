@@ -10,7 +10,7 @@ def is_timestamp_file_present(file_path):
         try:
             now = datetime.now()
             with open(file_path, "w") as timestamp_file:
-                timestamp_file.write(now.strftime('%Y-%m-%d-%H-%M-%S'))
+                timestamp_file.write(now.strftime('%Y-%m-%d'))
         except Exception as e:
             print(f"Error at creating new timestamp-file: {e}")
 

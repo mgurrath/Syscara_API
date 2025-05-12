@@ -117,3 +117,16 @@ class SysCaraManager:
         except ValueError as e:
             print(f"Error getting sale order data by date: {e}")
             sys.exit(1)
+
+
+    def get_seller_data_by_id(self, seller_id):
+        try:
+            seller_data = self.syscara_service.get_seller_by_id(seller_id)
+
+            if seller_data:
+                return seller_data
+
+        except Exception as e:
+            print(f"Error something went wrong at fetching seller data")
+            print(f"Error: {e}")
+            sys.exit(1)
