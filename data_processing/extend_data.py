@@ -134,12 +134,10 @@ class ExtendData:
                                     break
                         elif 'file' in value:
                             if value['isFirst']:
-                                print(value['isFirst'])
+                                self.partial_processed_data[value['data_storage']] = []
                                 value['isFirst'] = False
-                            else:
-                                print(value['isFirst'])
 
-
+                            self.partial_processed_data[value['data_storage']].append(processed_entry)
                         elif 'compare_from' in value:
                             # Spaltenabgleich
                             compared_column = processed_entry.get(value['compare_from'], None)
@@ -151,90 +149,71 @@ class ExtendData:
                                     # Teilwert hinzufügen oder ganze Zelle ersetzen:
                                     if 'addValue' in value:
                                         if str(compared_column) == str(value['expect']):
-                                            # Wert ändern sofern nicht alter wert beibehalten wird
-                                            if value['found'] != 'None':
-                                                processed_entry[value['label']] = processed_entry[value['label']] + " "+ value['found']
-                                            # Reihe löschen sofern "DELETE" als Wert übergeben wurde
-                                            if value['found'] == 'DELETE':
-                                                delete_row = True
+                                            processed_entry, delete_row = self.modify_value_with_addValue(
+                                                processed_entry,
+                                                value['label'],
+                                                value['found'], delete_row)
                                         else:
-                                            if value['notFound'] != 'None':
-                                                processed_entry[value['label']] = processed_entry[value['label']] + " "+ value['notFound']
-                                            if value['notFound'] == 'DELETE':
-                                                delete_row = True
+                                            processed_entry, delete_row = self.modify_value_with_addValue(
+                                                processed_entry,
+                                                value['label'],
+                                                value['notFound'], delete_row)
                                     else:
                                         if str(compared_column) == str(value['expect']):
-                                            # Wert ändern sofern nicht alter wert beibehalten wird
-                                            if value['found'] != 'None':
-                                                processed_entry[value['label']] = value['found']
-                                            # Reihe löschen sofern "DELETE" als Wert übergeben wurde
-                                            if value['found'] == 'DELETE':
-                                                delete_row = True
+                                            processed_entry, delete_row = self.modify_value(processed_entry,
+                                                                                            value['label'],
+                                                                                            value['found'], delete_row)
                                         else:
-                                            if value['notFound'] != 'None':
-                                                processed_entry[value['label']] = value['notFound']
-                                            if value['notFound'] == 'DELETE':
-                                                delete_row = True
+                                            processed_entry, delete_row = self.modify_value(processed_entry,
+                                                                                            value['label'],
+                                                                                            value['notFound'],
+                                                                                            delete_row)
                                 else:
                                     # Teilwert hinzufügen oder ganze Zelle ersetzen:
                                     if 'addValue' in value:
                                         if str(value['expect']) in compared_column:
-                                            if value['found'] != 'None':
-                                                processed_entry[value['label']] = processed_entry[value['label']] + " " + value['found']
-                                            if value['found'] == 'DELETE':
-                                                delete_row = True
+                                            processed_entry, delete_row = self.modify_value_with_addValue(processed_entry,
+                                                                                            value['label'],
+                                                                                            value['found'], delete_row)
                                         else:
-                                            if value['notFound'] != 'None':
-                                                processed_entry[value['label']] = processed_entry[value['label']] + " " + value['notFound']
-                                            if value['notFound'] == 'DELETE':
-                                                delete_row = True
+                                            processed_entry, delete_row = self.modify_value_with_addValue(
+                                                processed_entry,
+                                                value['label'],
+                                                value['notFound'], delete_row)
                                     else:
                                         if str(value['expect']) in compared_column:
-                                            if value['found'] != 'None':
-                                                processed_entry[value['label']] = value['found']
-                                            if value['found'] == 'DELETE':
-                                                delete_row = True
+                                            processed_entry, delete_row = self.modify_value(processed_entry,
+                                                                                            value['label'],
+                                                                                            value['found'], delete_row)
                                         else:
-                                            if value['notFound'] != 'None':
-                                                processed_entry[value['label']] = value['notFound']
-                                            if value['notFound'] == 'DELETE':
-                                                delete_row = True
+                                            processed_entry, delete_row = self.modify_value(processed_entry,
+                                                                                            value['label'],
+                                                                                            value['notFound'],
+                                                                                            delete_row)
                             else:
                                 # Zahlen abfragen
                                 if 'numberGreaterThan' in value and 'numberSmallerThan' in value:
                                     if value['numberSmallerThan'] < int(compared_column) < value[
                                         'numberGreaterThan']:
-                                        if value['found'] != 'None':
-                                            processed_entry[value['label']] = value['found']
-                                        if value['found'] == 'DELETE':
-                                            delete_row = True
+                                        processed_entry, delete_row = self.modify_value(processed_entry, value['label'],
+                                                                                        value['found'], delete_row)
                                     else:
-                                        if value['notFound'] != 'None':
-                                            processed_entry[value['label']] = value['notFound']
-                                        if value['notFound'] == 'DELETE':
-                                            delete_row = True
+                                        processed_entry, delete_row = self.modify_value(processed_entry, value['label'],
+                                                                                        value['notFound'], delete_row)
                                 elif 'numberGreaterThan' in value:
                                     if value['numberGreaterThan'] < int(compared_column):
-                                        if value['found'] != 'None':
-                                            processed_entry[value['label']] = value['found']
-                                        if value['found'] == 'DELETE':
-                                            delete_row = True
+                                        processed_entry, delete_row = self.modify_value(processed_entry, value['label'],
+                                                                                        value['found'], delete_row)
                                     else:
-                                        if value['notFound'] != 'None':
-                                            processed_entry[value['label']] = value['notFound']
-                                        if value['notFound'] == 'DELETE':
-                                            delete_row = True
+                                        processed_entry, delete_row = self.modify_value(processed_entry, value['label'],
+                                                                                        value['notFound'], delete_row)
                                 elif 'numberSmallerThan' in value:
                                     if value['numberSmallerThan'] > int(compared_column):
-                                        if value['found'] != 'None':
-                                            processed_entry[value['label']] = value['found']
-                                        if value['found'] == 'DELETE':
-                                            delete_row = True
+                                        processed_entry, delete_row = self.modify_value(processed_entry, value['label'],
+                                                                                        value['found'], delete_row)
                                     else:
-                                        if value['notFound'] != 'None':
-                                            processed_entry[value['label']] = value['notFound']
-                                        if value['notFound'] == 'DELETE':
-                                            delete_row = True
+                                        processed_entry, delete_row = self.modify_value(processed_entry, value['label'],
+                                                                                        value['notFound'], delete_row)
                 if not delete_row:
                     processed_data.append(processed_entry)
             
@@ -301,6 +280,28 @@ class ExtendData:
             data_list.append(tmp_dict)
 
         self.buero_plus_data[value['label']] = data_list
+
+
+    def modify_value(self, processed_entry, label, value, delete_row):
+        # Wert ändern sofern nicht alter wert beibehalten wird
+        if value != 'None':
+            processed_entry[label] = value
+
+        # Reihe löschen sofern "DELETE" als Wert übergeben wurde
+        if value == 'DELETE':
+            delete_row = True
+        return processed_entry, delete_row
+
+
+    def modify_value_with_addValue(self, processed_entry, label, value, delete_row):
+        # Wert ändern sofern nicht alter wert beibehalten wird
+        if value != 'None':
+            processed_entry[label] = processed_entry[label] + " " + value
+
+        # Reihe löschen sofern "DELETE" als Wert übergeben wurde
+        if value == 'DELETE':
+            delete_row = True
+        return processed_entry, delete_row
 
     def __str__(self):
         return str(self.processed_data)

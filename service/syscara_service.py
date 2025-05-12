@@ -46,6 +46,7 @@ class SysCaraService:
             print(f"An error occurred: {str(e)}")
 
     def get_sale_orders_by_date(self, date):
+        date = "2025-02-01"
         url = f"https://api.syscara.com/sale/orders/?update={date}"
         try:
             response = requests.get(url, auth=self.auth)
