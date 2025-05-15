@@ -12,6 +12,10 @@ else:
 
 def conv_data_to_csv(data, dest_dir,filename):
     df = pd.DataFrame(data)
+    # Ordner auf Existenz ueberpruefen, wenn nicht erstellen
+    if not os.path.isdir(os.path.join(base_dir, dest_dir)):
+        os.mkdir(os.path.join(base_dir, dest_dir))
+
     output_file = os.path.join(base_dir, dest_dir, filename + '.csv')
     df.to_csv(output_file, index=False, sep=';', header=True, encoding='latin1')  # encoding='latin1' für ANSI
     print(f'Data saved as {output_file}')
@@ -19,6 +23,9 @@ def conv_data_to_csv(data, dest_dir,filename):
 
 def conv_data_to_csv_0_header(data, dest_dir, filename):
     df = pd.DataFrame(data)
+    # Ordner auf Existenz ueberpruefen, wenn nicht erstellen
+    if not os.path.isdir(os.path.join(base_dir, dest_dir)):
+        os.mkdir(os.path.join(base_dir, dest_dir))
     output_file = os.path.join(base_dir, dest_dir, filename + '.csv')
     print(f"Path: {output_file}")
     df.to_csv(output_file, index=False, sep=';', header=False, encoding='latin1')  # encoding='latin1' für ANSI
@@ -37,8 +44,11 @@ def conv_csv_to_xlsx(src_dir ,input_filename,output_filename):
     print(f'Data saved as {output_file}')
 
 
-def conv_b64_to_image_file(b64_data, filename, file_end):
-    output_file = os.path.join(base_dir, 'files', filename + file_end)
+def conv_b64_to_image_file(b64_data, filename, file_end, dest_dir):
+    # Ordner auf Existenz ueberpruefen, wenn nicht erstellen
+    if not os.path.isdir(os.path.join(base_dir, dest_dir)):
+        os.mkdir(os.path.join(base_dir, dest_dir))
+    output_file = os.path.join(base_dir, dest_dir, filename + file_end)
     b64_data = base64.b64decode(b64_data)
 
     with open(output_file, 'wb') as file:

@@ -1,0 +1,29 @@
+{
+  "beleg_nr": {
+    "name": {
+      "identifier": "uid"
+    },
+    "label": "BelegNr",
+    "key": false,
+    "concat": "const0part0const1"
+  },
+  "status": {
+    "name": "status",
+    "label": "Status",
+    "key": false
+  },
+  "vog_adr_nr": {
+    "name": {
+      "customer": "number"
+    },
+    "label": "Vog.AdrNr",
+    "key": false
+  },
+  "ref": {
+    "name": {
+      "identifier": "internal"
+    },
+    "label": "Ref",
+    "key": false
+  }
+}

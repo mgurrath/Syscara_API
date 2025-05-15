@@ -1,0 +1,43 @@
+{
+  "vog_beleg_nr": {
+    "name": {
+      "identifier": "uid"
+    },
+    "label": "Vog.BelegNr",
+    "key": false,
+    "concat": "const0part0const1"
+  },
+  "status": {
+    "name": "status",
+    "label": "Status",
+    "key": false
+  },
+  "prices_list": {
+    "name": {
+      "prices": "list"
+    },
+    "label": "prices.list",
+    "key": false
+  },
+  "prices_offer": {
+    "name": {
+      "prices": "offer"
+    },
+    "label": "prices.offer",
+    "key": false
+  },
+  "prices_export": {
+    "name": {
+      "prices": "export"
+    },
+    "label": "prices.export",
+    "key": false
+  },
+  "customer_country": {
+    "name": {
+      "customer": "country"
+    },
+    "label": "customer.country",
+    "key": false
+  }
+}

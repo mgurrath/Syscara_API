@@ -9,10 +9,10 @@
   "extend_vehicle_data": {
     "9": {"value": "1"}
   },
-  "attributes_vehicle_document": {
+  "attributes_vehicle_doc": {
     "vehicle_id": "MW"
   },
-  "attributes_order": {
+  "attributes_order_seller": {
     "beleg_nr": ["ABF", "SC"],
     "sale_order_nrPlate": "column_name:Vog.Sel2",
     "sale_order_producer": "column_name:Vog.Sel12",
@@ -23,7 +23,7 @@
     "sale_order_ez": "column_name:Vog.Sel19",
     "sale_order_km": "column_name:Vog.Sel29"
   },
-  "extend_order_data": {
+  "extend_order_seller_data": {
     "17": {"value": "WAHR"},
     "18": {"value": "WAHR"},
     "19": {"value": "WAHR"},
@@ -34,5 +34,24 @@
     "24": {"label": "Vog.Sel14"},
     "25": {"label": "Vog.Sel19"},
     "26": {"label": "Vog.Sel19"}
+  },
+  "attributes_order_selector": {
+    "beleg_nr": ["ABF", "SC"]
+  },
+  "extend_order_selector_data": {
+    "4": {"label": "Sel43"},
+    "5": { "label": "Sel43", "buero_table_column": "Sel39"},
+    "6": { "label": "Sel43"},
+    "7": { "label": "Sel11"},
+    "8": { "label": "Sel11"},
+    "9": { "label": "Sel11"},
+    "13": { "label": "Sel43"},
+    "14": { "label": "Sel43"}
+  },
+  "extend_order_disc_data": {
+    "9": { "value": "NACHLASS"},
+    "12": { "col2": "1,19"},
+    "14": { "value": "DE"}
+
   }
 }

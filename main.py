@@ -24,29 +24,39 @@ else:
     base_dir = os.path.dirname(os.path.abspath(__file__))
     exec_dir = os.path.dirname(os.path.abspath(__file__))
 
-#Timestamp (Editor)
+#Timestamp
 customer_timestamp_path = os.path.join(base_dir, 'logs', 'timestamps','customer_timestamp.txt')
 vehicle_timestamp_path = os.path.join(base_dir, 'logs', 'timestamps','vehicle_timestamp.txt')
-vehicle_doc_timestamp_path = os.path.join(base_dir, 'logs', 'timestamps', 'vehicle_document_timestamp.txt')
+vehicle_doc_timestamp_path = os.path.join(base_dir, 'logs', 'timestamps', 'vehicle_doc_timestamp.txt')
 order_timestamp_path = os.path.join(base_dir, 'logs', 'timestamps', 'order_timestamp.txt')
-order_sel_timestamp_path = os.path.join(base_dir, 'logs', 'timestamps', 'order_sel_timestamp.txt')
+order_seller_timestamp_path = os.path.join(base_dir, 'logs', 'timestamps', 'order_seller_timestamp.txt')
+order_selector_timestamp_path = os.path.join(base_dir, 'logs', 'timestamps', 'order_selector_timestamp.txt')
+order_disc_timestamp_path = os.path.join(base_dir, 'logs', 'timestamps', 'order_disc_timestamp.txt')
 
 #Config-Paths
 attributes_customer_file_path = os.path.join(exec_dir, 'config', 'attributes_customer.json')
 attributes_vehicle_file_path = os.path.join(exec_dir, 'config', 'attributes_vehicle.json')
-attributes_vehicle_doc_file_path = os.path.join(exec_dir, 'config', 'attributes_vehicle_document.json')
-attributes_order_file_path = os.path.join(exec_dir, 'config', 'attributes_order.json')
+attributes_vehicle_doc_file_path = os.path.join(exec_dir, 'config', 'attributes_vehicle_doc.json')
+attributes_order_seller_file_path = os.path.join(exec_dir, 'config', 'attributes_order_seller.json')
+attributes_order_selector_file_path = os.path.join(exec_dir, 'config', 'attributes_order_selector.json')
+attributes_order_disc_file_path = os.path.join(exec_dir, 'config', 'attributes_order_disc.json')
+
 
 extend_customer_data_file_path = os.path.join(exec_dir, 'config', 'extend_customer_data.json')
 extend_vehicle_data_file_path = os.path.join(exec_dir, 'config', 'extend_vehicle_data.json')
 extend_order_data_file_path = os.path.join(exec_dir, 'config', 'extend_order_data.json')
-extend_order_sel_data_file_path = os.path.join(exec_dir, 'config', 'extend_order_sel_data.json')
+extend_order_seller_data_file_path = os.path.join(exec_dir, 'config', 'extend_order_seller_data.json')
+extend_order_selector_data_file_path = os.path.join(exec_dir, 'config', 'extend_order_selector_data.json')
+extend_order_disc_data_file_path = os.path.join(exec_dir, 'config', 'extend_order_disc_data.json')
 
 constants_config_file_path = os.path.join(exec_dir,'config','constants_config.json')
 
 # Liste der config-paths zum ueberpruefen
-path_list = [attributes_customer_file_path, attributes_vehicle_file_path, attributes_vehicle_doc_file_path,attributes_order_file_path, extend_customer_data_file_path,
-             extend_vehicle_data_file_path,extend_order_data_file_path, extend_order_sel_data_file_path,constants_config_file_path]
+path_list = [attributes_customer_file_path, attributes_vehicle_file_path, attributes_vehicle_doc_file_path,
+             attributes_order_seller_file_path, attributes_order_disc_file_path, extend_customer_data_file_path,
+             attributes_order_selector_file_path,extend_vehicle_data_file_path,extend_order_data_file_path,
+             extend_order_seller_data_file_path,extend_order_selector_data_file_path, extend_order_disc_data_file_path,
+             constants_config_file_path]
 
 with open(constants_config_file_path, 'r') as constant_file:
     config_data = json.load(constant_file)
@@ -124,8 +134,10 @@ if __name__ == "__main__":
     conv_csv_to_xlsx('customer_data_import','customer_data_import')
     
     #if os.path.isfile(os.path.join(base_dir,'import','customer_data_import.csv')):
-        #process = subprocess.Popen([os.path.join(base_dir, 'erpadmin', 'customer.bat'), base_dir,global_config['mandant'],'customer_data_import'], shell=True, stdout=subprocess.PIPE,
-        #                           stderr=subprocess.PIPE, text=True, encoding="latin1")
+        process = subprocess.Popen([os.path.join(base_dir, 'erpadmin', 'import.bat'), base_dir,global_config['mandant'],
+                  'customer_data_import', '_syscara_Adressen.BPL', 'Import Syscara Adressen',
+                  '/NoFileNotExistError', '/NoLockError', ''], shell=True, stdout=subprocess.PIPE,
+                                   stderr=subprocess.PIPE, text=True, encoding="latin1")
 
         #stdout, stderr = process.communicate()
         #process.wait()
@@ -177,20 +189,22 @@ if __name__ == "__main__":
     conv_data_to_csv(data_for_csv,'import','vehicle_data_import')
 
     # Abspeichern der Daten in XLSX
-    conv_csv_to_xlsx("vehicle_data_import",'vehicle_data_import')
+    conv_csv_to_xlsx('import',"vehicle_data_import",'vehicle_data_import')
 
-    #if os.path.isfile(os.path.join(base_dir,'import','vehicle_data_import.csv')):
-        #process = subprocess.Popen([os.path.join(base_dir, 'erpadmin', 'vehicle.bat'), base_dir,global_config['mandant'],'vehicle_data_import'], shell=True, stdout=subprocess.PIPE,
-        #                           stderr=subprocess.PIPE, text=True, encoding="latin1")
+    if os.path.isfile(os.path.join(base_dir,'import','vehicle_data_import.csv')):
+        process = subprocess.Popen([os.path.join(base_dir, 'erpadmin', 'import.bat'), base_dir,global_config['mandant'],
+                  'vehicle_data_import', '_syscara_Fahrzeugliste_api.BPL', 'Import Syscara Fahrzeuge', '/NoOKEMail',
+                  '/NoLockError', ''], shell=True, stdout=subprocess.PIPE,
+                  stderr=subprocess.PIPE, text=True, encoding="latin1")
 
-        #stdout, stderr = process.communicate()
-        #process.wait()
+        stdout, stderr = process.communicate()
+        process.wait()
 
     
     # ----------------------------------------------------------------------------------------------------------------
     # Abruf der Fahrzeug-Dokument-Dateien
     # ----------------------------------------------------------------------------------------------------------------
-
+    
     # Fahrzeug-Dokument-Timestamp einlesen und ueberschreiben
     try:
         # Timestamp file vorhanden?
@@ -225,8 +239,9 @@ if __name__ == "__main__":
         # Abrufen der Datei-Daten
         b64_data = syscara_manager.get_vehicle_doc_file_by_id(vehicle_data['ID'])
 
+        # Sofern vorhanden, Dateien  einfuegen
         if b64_data:
-            conv_b64_to_image_file(b64_data, vehicle_data['name'], vehicle_data['type'])
+            conv_b64_to_image_file(b64_data, vehicle_data['name'], vehicle_data['type'], 'files')
 
             # Import der Fahrzeug-Dokument-Dateien
             filename = vehicle_data['name'] + vehicle_data['type']
@@ -239,11 +254,12 @@ if __name__ == "__main__":
             stdout, stderr = process.communicate()
             process.wait()
 
+    
+    
     # Aufraeumen der Files
     files = glob.glob(os.path.join(base_dir, 'files','*'))
     for f in files:
         os.remove(f)
-    
     
     # ----------------------------------------------------------------------------------------------------------------
     # Abruf der Sales-Order-Daten
@@ -254,7 +270,7 @@ if __name__ == "__main__":
         is_timestamp_file_present(order_timestamp_path)
 
         now = datetime.now()
-        print(now)
+
         with open(order_timestamp_path, 'r') as timestamp_file:
             prev_order_timestamp = timestamp_file.read().strip()
 
@@ -271,7 +287,7 @@ if __name__ == "__main__":
     # Initialisieren der Extraktor-Klasse mit entspr. Config
     extractor = ExtractAttributes(attributes_order_file_path)
 
-    # Erhalten der Order Daten per Datum
+    # Filtern der Order Daten
     order_data = extractor.extract_attributes(order_data_list)
 
     # Weiterverarbeitung der Daten (concats) und Initialisierung der Klasse
@@ -291,8 +307,9 @@ if __name__ == "__main__":
     # Import der neuen Vorgaenge
     
     if os.path.isfile(os.path.join(base_dir,'import','Vorgang_Import.csv')):
-        process = subprocess.Popen([os.path.join(base_dir, 'erpadmin', 'get_orders.bat'), base_dir,
-                                    global_config['mandant'],'Vorgang_Import'], shell=True, stdout=subprocess.PIPE,
+        process = subprocess.Popen([os.path.join(base_dir, 'erpadmin', 'import.bat'), base_dir,
+                                    global_config['mandant'],'Vorgang_Import','_syscara_API_Vorgang.BPL',
+                                    'Import von Sales-Order Daten', '/NoOKEMail','',''], shell=True, stdout=subprocess.PIPE,
                                     stderr=subprocess.PIPE, text=True, encoding="latin1")
 
         stdout, stderr = process.communicate()
@@ -325,21 +342,21 @@ if __name__ == "__main__":
 
     # Send at once noch abschicken?
 
-    '''
+    
     # ----------------------------------------------------------------------------------------------------------------
-    # Abruf der Order-Sellers Daten
+    # Abruf der Verkaeufer Daten
     # ----------------------------------------------------------------------------------------------------------------
 
     try:
         # Timestamp file vorhanden?
-        is_timestamp_file_present(order_sel_timestamp_path)
+        is_timestamp_file_present(order_seller_timestamp_path)
 
         now = datetime.now()
-        print(now)
-        with open(order_sel_timestamp_path, 'r') as timestamp_file:
+
+        with open(order_seller_timestamp_path, 'r') as timestamp_file:
             prev_order_sel_timestamp = timestamp_file.read().strip()
 
-        with open(order_sel_timestamp_path, "w") as timestamp_file:
+        with open(order_seller_timestamp_path, "w") as timestamp_file:
             timestamp_file.write(now.strftime('%Y-%m-%d'))
 
     except Exception as e:
@@ -369,22 +386,110 @@ if __name__ == "__main__":
 
             filtered_order_sel_data.append(tmp_dict)
 
-
     # Manipulierung der Order-Seller-Daten und Entfernen von unrelevanten Daten
     extended_data_instance = ExtendData(filtered_order_sel_data,extend_order_sel_data_file_path)
 
-    # Sofern Daten vorhanden, diese nach Import abspeichern und mit ErpAdmin WriteDataFromFile durchführen
+    # Sofern Daten vorhanden, diese nach Import abspeichern und mit ErpAdmin WriteDataFromFile durchfuehren
     data_for_csv = extended_data_instance.processed_data
     if data_for_csv:
         conv_data_to_csv(data_for_csv,'import', 'syscara_order_sellers')
-
+        
+        # Verkaeufer in Vorgang schreiben
         process = subprocess.Popen([os.path.join(base_dir, 'erpadmin', 'writeDataFromFile.bat'), base_dir,
-                                    global_config['mandant'], 'Vorgang', 'BelegNr', 'syscara_order_sellers', 'import'],
+                                    global_config['mandant'], 'Vorgang', 'BelegNr', 'syscara_order_sellers', 'import',
+                                    'Import Syscara Vorgaenge Selektionen'],
                                     shell=True, stdout=subprocess.PIPE,stderr=subprocess.PIPE, text=True,
                                     encoding="latin1")
 
         stdout, stderr = process.communicate()
         process.wait()
+    
+    # ----------------------------------------------------------------------------------------------------------------
+    # Abruf der Order-Selektoren Daten
+    # ----------------------------------------------------------------------------------------------------------------
 
-        # sendAtOnce schicken?
+    try:
+        # Timestamp file vorhanden?
+        is_timestamp_file_present(order_selector_timestamp_path)
 
+        now = datetime.now()
+
+        with open(order_selector_timestamp_path, 'r') as timestamp_file:
+            prev_order_selector_timestamp = timestamp_file.read().strip()
+
+        with open(order_selector_timestamp_path, "w") as timestamp_file:
+            timestamp_file.write(now.strftime('%Y-%m-%d'))
+
+    except Exception as e:
+        print(f'Error at handling timestamp files: {e}')
+        sys.exit()
+
+    order_data_list = syscara_manager.get_sale_order_data_by_date(prev_order_selector_timestamp)
+
+    # Initialisieren der Extraktor-Klasse mit entspr. Config
+    extractor = ExtractAttributes(attributes_order_selector_file_path)
+
+    # Filtern der Order Daten per Datum
+    order_data = extractor.extract_attributes(order_data_list)
+
+    # Erste Aufbereitung der Selektoren Daten (concats)
+    processed_order_data = BuildCoreData(order_data,attributes_order_selector_file_path)
+
+    # Weitere Aufbereitung und Manipulierung der Daten
+    extended_data_instance = ExtendData(processed_order_data, extend_order_selector_data_file_path)
+
+    # Einlesen der vorbereiteten Daten
+    data_for_csv = extended_data_instance.processed_data
+
+    if data_for_csv:
+        # Import
+        conv_data_to_csv(data_for_csv,'import','syscara_orders_sel')
+
+        # Selektionen in Vorgang schreiben
+        process = subprocess.Popen([os.path.join(base_dir, 'erpadmin', 'writeDataFromFile.bat'), base_dir,
+                                    global_config['mandant'], 'Vorgang', 'BelegNr', 'syscara_orders_sel', 'import',
+                                    'Import Syscara Vorgaenge Selektionen'],
+                                   shell=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True,
+                                   encoding="latin1")
+
+        stdout, stderr = process.communicate()
+        process.wait()
+    
+    '''
+
+    # ----------------------------------------------------------------------------------------------------------------
+    # Abruf der Order-Selektoren Daten
+    # ----------------------------------------------------------------------------------------------------------------
+
+    try:
+        # Timestamp file vorhanden?
+        is_timestamp_file_present(order_disc_timestamp_path)
+
+        now = datetime.now()
+
+        with open(order_disc_timestamp_path, 'r') as timestamp_file:
+            prev_order_disc_timestamp = timestamp_file.read().strip()
+
+        with open(order_disc_timestamp_path, "w") as timestamp_file:
+            timestamp_file.write(now.strftime('%Y-%m-%d'))
+
+    except Exception as e:
+        print(f'Error at handling timestamp files: {e}')
+        sys.exit()
+
+    order_data_list = syscara_manager.get_sale_order_data_by_date(prev_order_disc_timestamp)
+
+    # Initialisieren der Extraktor-Klasse mit entspr. Config
+    extractor = ExtractAttributes(attributes_order_disc_file_path)
+
+    # Filtern der Order Daten per Datum
+    order_data = extractor.extract_attributes(order_data_list)
+
+    # Erste Aufbereitung der Discount Daten (concats)
+    processed_order_data = BuildCoreData(order_data, attributes_order_disc_file_path)
+
+    # Weitere Aufbereitung und Manipulierung der Daten
+    extended_data_instance = ExtendData(processed_order_data, extend_order_disc_data_file_path)
+
+    # Einlesen der vorbereiteten Daten
+    data_for_csv = extended_data_instance.processed_data

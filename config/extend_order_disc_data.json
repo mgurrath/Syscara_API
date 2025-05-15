@@ -1,0 +1,21 @@
+{
+  "1": { "label": "all", "replace_from": "\t", "replace_to": ";"},
+  "2": { "label": "Status", "compare_from": "Status", "expect": "ORDER", "notFound": "None","found": "DELETE"
+  },
+  "3": { "label": "prices.list", "replace_from": ".", "replace_to": ","},
+  "4": { "label": "prices.offer", "replace_from": ".", "replace_to": ","},
+  "5": { "label": "VPo.EPrBt", "add_column": true, "value": "", "column_index": 5},
+  "6": { "label": "VPo.EPrBt", "operator": "-", "col1": "prices.offer", "col2": "prices.list"},
+  "7": { "label": "VPo.Mge", "add_column": true, "value": "1", "column_index": 3},
+  "8": { "label": "VPo.Einh", "add_column": true, "value": "Stk", "column_index": 3},
+  "9": { "label": "VPo.Bez", "add_column": true, "value": "%SALE_ORDERS_DISCOUNT_ArtNr%", "column_index": 6},
+  "10": { "label": "VPo.EPrBt", "compare_from": "VPo.EPrBt", "expect": "0", "notFound": "None","found": "DELETE",
+        "accurate": true},
+  "11": { "label": "VPo.EPrNt", "add_column": true, "value": "", "column_index": 7},
+  "12": { "label": "VPo.EPrNt", "operator": "/", "col1": "VPo.EPrBt", "col2": "%BP_MAND_Std_StSz%" , "constant": "right"},
+  "13": { "label": "VPo.EPrBt", "copy": true ,"input_col": "VPo.EPrNt", "comp_col": "prices.export", "comp_val": "1", "accurate": true},
+  "14": { "label": "BP_MAND_LANDKZ", "add_column": true, "value": "%BP_MAND_LANDKZ%", "column_index": 8},
+  "15": { "label": "Compare1", "add_column": true, "value": "0", "column_index": 9},
+  "17": { "label": "Compare1", "copy": true ,"input_col": "prices.export", "comp_col": "prices.export", "comp_val": "1", "accurate": true},
+  "18": { "label": "prices.export", "copy": true ,"input_col": "Compare1"},
+}

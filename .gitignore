@@ -44,3 +44,6 @@ dist/
 .DS_Store
 
 import/
+
+**/_History/
+**/_Logfiles/
