@@ -370,8 +370,6 @@ if __name__ == "__main__":
             filtered_order_sel_data.append(tmp_dict)
 
 
-    print(f"Output: {filtered_order_sel_data}")
-
     # Manipulierung der Order-Seller-Daten und Entfernen von unrelevanten Daten
     extended_data_instance = ExtendData(filtered_order_sel_data,extend_order_sel_data_file_path)
 
@@ -380,7 +378,7 @@ if __name__ == "__main__":
     if data_for_csv:
         conv_data_to_csv(data_for_csv,'import', 'syscara_order_sellers')
 
-        process = subprocess.Popen([os.path.join(base_dir, 'erpadmin', 'deleteDataFromFile.bat'), base_dir,
+        process = subprocess.Popen([os.path.join(base_dir, 'erpadmin', 'writeDataFromFile.bat'), base_dir,
                                     global_config['mandant'], 'Vorgang', 'BelegNr', 'syscara_order_sellers', 'import'],
                                     shell=True, stdout=subprocess.PIPE,stderr=subprocess.PIPE, text=True,
                                     encoding="latin1")
@@ -389,3 +387,4 @@ if __name__ == "__main__":
         process.wait()
 
         # sendAtOnce schicken?
+
