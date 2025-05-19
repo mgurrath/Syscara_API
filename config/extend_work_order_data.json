@@ -1,0 +1,8 @@
+{
+    "1": { "label": "all", "replace_from": "\t", "replace_to": ";"},
+    "2": { "label": "all", "replace_from": "\"", "replace_to": "'"},
+    "3": { "label": "BelegArtNr", "add_column": true, "value": "", "column_index": 5},
+
+
+
+}

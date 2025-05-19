@@ -73,7 +73,7 @@ class ExtendData:
                             # Bei genauer Postition (Spalte) hinzufügen?
                             if 'column_index' in value:
                                 processed_entry_list = list(processed_entry.items())
-                                processed_entry_list.insert((value['column_index'] + 1), (value['label'], value['value']))
+                                processed_entry_list.insert((value['column_index'] - 1), (value['label'], value['value']))
                                 processed_entry = dict(processed_entry_list)
                             else:
                                 processed_entry[value['label']] = value['value']
@@ -85,15 +85,6 @@ class ExtendData:
                                     processed_entry[value['label']] = str(processed_entry[value['label']]).replace(value['replace_from'],
                                                                                         value['replace_to'])
 
-                        elif 'copy_from' in value:
-                            isFound = True
-                            source_key = value['copy_from']
-                            if source_key in processed_entry:
-                                processed_entry[value['label']] = processed_entry[
-                                    source_key]  # Hier den Wert des zweiten copy_from verwenden
-                                if 'replace_from' in value and 'replace_to' in value:
-                                    processed_entry[value['label']] = processed_entry[value['label']].replace(value['replace_from'],
-                                                                                        value['replace_to'])
                         elif 'rename_to' in value:
                             isFound = True
                             new_key = value['rename_to']
@@ -166,21 +157,22 @@ class ExtendData:
                                 "*": op.mul,
                                 "/": op.truediv
                             }
+
                             # Operation durchfuehren, mit konstante oder Spalte
                             if 'constant' in value:
                                 if value['constant'] == 'left':
-                                    processed_entry[value['label']] = ops[value['operator']](value["col1"],
-                                                                                             processed_entry[value["col2"]])
+                                    processed_entry[value['label']] = str(ops[value['operator']](float(value["col1"].replace(",", ".")),
+                                                                                             float(processed_entry[value["col2"]].replace(",",".")))).replace(".", ",")
                                 elif value['constant'] == 'right':
-                                    processed_entry[value['label']] = ops[value['operator']](processed_entry[value["col1"]],
-                                                                                                 value["col2"])
+                                    processed_entry[value['label']] = str(ops[value['operator']](float(processed_entry[value["col1"]].replace(",",".")),
+                                                                                                 float(value["col2"].replace(",", ".")))).replace(".",",")
                                 elif value['constant'] == 'both':
-                                    processed_entry[value['label']] = ops[value['operator']](value["col1"],
-                                            value["col2"])
+                                    processed_entry[value['label']] = str(ops[value['operator']](float(value["col1"].replace(",",".")),
+                                            float(value["col2"].replace(",",".")))).replace(".",",")
                             else:
-                                processed_entry[value['label']] = ops[value['operator']](processed_entry[value["col1"]],
-                                                                                         processed_entry[
-                                                                                             value["col2"]])
+                                processed_entry[value['label']] = str(ops[value['operator']](float(processed_entry[value["col1"]].replace(",",".")),
+                                                                                         float(processed_entry[
+                                                                                             value["col2"]].replace(",",".")))).replace(".",",")
                         elif 'copy' in value:
                             # Werte aus einer Spalte in andere kopieren , evtl. mit vergleichswert verknuepft
                             isFound = True
@@ -188,18 +180,51 @@ class ExtendData:
                             if 'accurate' in value:
                                 # Vergleichsspalte und Vergleichswert angeknuepft?
                                 if 'comp_col' and 'comp_val' in value:
-                                    if processed_entry[value['comp_col']] == value['comp_val']:
+                                    # Auf Negierung abfragen
+                                    if 'negative' in value:
+                                        if processed_entry[value['comp_col']] != value['comp_val']:
+                                            processed_entry[value['label']] = processed_entry[value['input_col']]
+                                    # Ansonsten triv. Abfrage
+                                    elif processed_entry[value['comp_col']] == value['comp_val']:
                                         processed_entry[value['label']] = processed_entry[value['input_col']]
                                 else:
                                     # wenn kein Vergleichswert angegeben ist, immer kopieren
                                     processed_entry[value['label']] = processed_entry[value['input_col']]
                             else:
                                 if 'comp_col' and 'comp_val' in value:
-                                    if processed_entry[value['comp_col']] in value['comp_val']:
+                                    # Auf negierung abfragen
+                                    if 'negative' in value:
+                                        if processed_entry[value['comp_col']] not in value['comp_val']:
+                                            processed_entry[value['label']] = processed_entry[value['input_col']]
+                                    # ansonsten triv. abfrage
+                                    elif processed_entry[value['comp_col']] in value['comp_val']:
                                         processed_entry[value['label']] = processed_entry[value['input_col']]
                                 else:
                                     # wenn kein Vergleichswert angegeben ist, immer kopieren
                                     processed_entry[value['label']] = processed_entry[value['input_col']]
+
+                        elif 'concat' in value:
+                            isFound = True
+                            # Alten wert aus Ziel-Spalte löschen
+                            processed_entry[value['label']] = ''
+
+                            # Über mitgegeben Spalten iterieren und als concat in Ziel Spalte abspeichern
+                            for column in value['columns']:
+                                # sofern trennzeichen mitgegeben dieses mit einfügen
+                                if 'delimiter' in value:
+                                    if processed_entry[value['label']] == '':
+                                        processed_entry[value['label']] = processed_entry[column]
+                                    else:
+                                        processed_entry[value['label']] = (processed_entry[value['label']] +
+                                                                           value['delimiter'] + processed_entry[column])
+                                else:
+                                    # ansonsten direkt miteinander verketten
+                                    if processed_entry[value['label']] == '':
+                                        processed_entry[value['label']] = processed_entry[column]
+                                    else:
+                                        processed_entry[value['label']] = (processed_entry[value['label']]
+                                                                           + processed_entry[column])
+
                         elif 'compare_from' in value:
                             isFound = True
                             # Spaltenabgleich
@@ -283,7 +308,7 @@ class ExtendData:
                     processed_data.append(processed_entry)
 
                 if not isFound:
-                    raise KeyError("Main-Operation")
+                    raise KeyError("Main-Operator")
 
 
             # Partielle Datensätze iterieren und als File abspeichern Key -> Filename
@@ -299,7 +324,7 @@ class ExtendData:
         except Exception as e:
             print(f"An error has occured at manipulating the data, please check the config: {self.file_path}")
             print(f"Error: {e}")
-
+            traceback.print_exc()
 
     def load_buero_plus_table_data(self, value):
         # Ergebnis-Spalte generieren sofern nicht vorhanden - mittels Kopie
@@ -357,7 +382,7 @@ class ExtendData:
 
     def modify_value(self, processed_entry, label, value, delete_row):
         # Wert ändern sofern nicht alter wert beibehalten wird
-        if value != 'None':
+        if value != 'None' and value != 'DELETE':
             processed_entry[label] = value
 
         # Reihe löschen sofern "DELETE" als Wert übergeben wurde
@@ -368,7 +393,7 @@ class ExtendData:
 
     def modify_value_with_addValue(self, processed_entry, label, value, delete_row):
         # Wert ändern sofern nicht alter wert beibehalten wird
-        if value != 'None':
+        if value != 'None' and value != 'DELETE':
             processed_entry[label] = processed_entry[label] + " " + value
 
         # Reihe löschen sofern "DELETE" als Wert übergeben wurde

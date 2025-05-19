@@ -32,6 +32,7 @@ order_timestamp_path = os.path.join(base_dir, 'logs', 'timestamps', 'order_times
 order_seller_timestamp_path = os.path.join(base_dir, 'logs', 'timestamps', 'order_seller_timestamp.txt')
 order_selector_timestamp_path = os.path.join(base_dir, 'logs', 'timestamps', 'order_selector_timestamp.txt')
 order_disc_timestamp_path = os.path.join(base_dir, 'logs', 'timestamps', 'order_disc_timestamp.txt')
+work_order_timestamp_path = os.path.join(base_dir, 'logs', 'timestamps','work_order_timestamp.txt')
 
 #Config-Paths
 attributes_customer_file_path = os.path.join(exec_dir, 'config', 'attributes_customer.json')
@@ -40,7 +41,7 @@ attributes_vehicle_doc_file_path = os.path.join(exec_dir, 'config', 'attributes_
 attributes_order_seller_file_path = os.path.join(exec_dir, 'config', 'attributes_order_seller.json')
 attributes_order_selector_file_path = os.path.join(exec_dir, 'config', 'attributes_order_selector.json')
 attributes_order_disc_file_path = os.path.join(exec_dir, 'config', 'attributes_order_disc.json')
-
+attributes_work_order_file_path = os.path.join(exec_dir, 'config', 'attributes_work_order.json')
 
 extend_customer_data_file_path = os.path.join(exec_dir, 'config', 'extend_customer_data.json')
 extend_vehicle_data_file_path = os.path.join(exec_dir, 'config', 'extend_vehicle_data.json')
@@ -48,15 +49,16 @@ extend_order_data_file_path = os.path.join(exec_dir, 'config', 'extend_order_dat
 extend_order_seller_data_file_path = os.path.join(exec_dir, 'config', 'extend_order_seller_data.json')
 extend_order_selector_data_file_path = os.path.join(exec_dir, 'config', 'extend_order_selector_data.json')
 extend_order_disc_data_file_path = os.path.join(exec_dir, 'config', 'extend_order_disc_data.json')
+extend_work_order_data_file_path = os.path.join(exec_dir, 'config', 'extend_work_order_data.json')
 
 constants_config_file_path = os.path.join(exec_dir,'config','constants_config.json')
 
 # Liste der config-paths zum ueberpruefen
 path_list = [attributes_customer_file_path, attributes_vehicle_file_path, attributes_vehicle_doc_file_path,
-             attributes_order_seller_file_path, attributes_order_disc_file_path, extend_customer_data_file_path,
-             attributes_order_selector_file_path,extend_vehicle_data_file_path,extend_order_data_file_path,
-             extend_order_seller_data_file_path,extend_order_selector_data_file_path, extend_order_disc_data_file_path,
-             constants_config_file_path]
+             attributes_order_seller_file_path, attributes_order_disc_file_path, attributes_work_order_file_path,
+             extend_customer_data_file_path,attributes_order_selector_file_path,extend_vehicle_data_file_path,
+             extend_order_data_file_path,extend_order_seller_data_file_path,extend_order_selector_data_file_path,
+             extend_order_disc_data_file_path, extend_work_order_data_file_path,constants_config_file_path]
 
 with open(constants_config_file_path, 'r') as constant_file:
     config_data = json.load(constant_file)
@@ -334,7 +336,7 @@ if __name__ == "__main__":
 
     for data in data_for_csv:
         process = subprocess.Popen([os.path.join(base_dir, 'erpadmin', 'vorgangPositionAdd.bat'), base_dir,
-                                    global_config['mandant'], data['Vog.BelegNr'], data['VPO.Mge'], data['VPo.ArtNr']], shell=True, stdout=subprocess.PIPE,
+                                    global_config['mandant'], data['Vog.BelegNr'], data['VPO.Mge'], data['VPo.ArtNr'], 'Import Syscara Fahrzeug Auftragsbestaetigungen'], shell=True, stdout=subprocess.PIPE,
                                    stderr=subprocess.PIPE, text=True, encoding="latin1")
 
         stdout, stderr = process.communicate()
@@ -455,8 +457,8 @@ if __name__ == "__main__":
         stdout, stderr = process.communicate()
         process.wait()
     
-    '''
-
+    
+    
     # ----------------------------------------------------------------------------------------------------------------
     # Abruf der Order-Selektoren Daten
     # ----------------------------------------------------------------------------------------------------------------
@@ -493,3 +495,57 @@ if __name__ == "__main__":
 
     # Einlesen der vorbereiteten Daten
     data_for_csv = extended_data_instance.processed_data
+
+    conv_data_to_csv(data_for_csv,"import", "syscara_orders_discount")
+
+    # Import des Nachlasses
+    if os.path.isfile(os.path.join(base_dir, 'import', 'syscara_orders_discount.csv')):
+        process = subprocess.Popen([os.path.join(base_dir, 'erpadmin', 'vorgangPositionAddFromFile.bat'), base_dir,
+                                    global_config['mandant'], 'syscara_orders_discount', 'import', 'Import Syscara Fahrzeug Auftragsbestaetigungen'],
+                                   shell=True, stdout=subprocess.PIPE,
+                                   stderr=subprocess.PIPE, text=True, encoding="latin1")
+
+        stdout, stderr = process.communicate()
+        process.wait()
+
+    '''
+    # ----------------------------------------------------------------------------------------------------------------
+    # Abruf der Work-Order-Daten
+    # ----------------------------------------------------------------------------------------------------------------
+
+    try:
+        # Timestamp file vorhanden?
+        is_timestamp_file_present(work_order_timestamp_path)
+
+        now = datetime.now()
+
+        with open(work_order_timestamp_path, 'r') as timestamp_file:
+            prev_work_order_timestamp = timestamp_file.read().strip()
+
+        with open(work_order_timestamp_path, "w") as timestamp_file:
+            timestamp_file.write(now.strftime('%Y-%m-%d'))
+
+    except Exception as e:
+        print(f'Error at handling timestamp files: {e}')
+        sys.exit()
+
+    work_order_data_list = syscara_manager.get_work_order_data_by_date(prev_work_order_timestamp)
+
+    # Initialisieren der Extraktor-Klasse mit entspr. Config
+    extractor = ExtractAttributes(attributes_work_order_file_path)
+
+    # Filtern der Work-Order Daten per Datum
+    work_order_data = extractor.extract_attributes(work_order_data_list)
+
+    # Erste Aufbereitung der Work-Order Daten (concats)
+    processed_work_order_data = BuildCoreData(work_order_data, attributes_work_order_file_path)
+    print(processed_work_order_data)
+    sys.exit(0)
+
+    # Weitere Aufbereitung und Manipulierung der Daten
+    extended_data_instance = ExtendData(processed_order_data, extend_order_disc_data_file_path)
+
+    # Einlesen der vorbereiteten Daten
+    data_for_csv = extended_data_instance.processed_data
+
+    conv_data_to_csv(data_for_csv, "_work", "test")

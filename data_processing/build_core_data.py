@@ -1,5 +1,6 @@
 import json
 import sys
+import traceback
 
 from manager.constant_manager import ConstantManager
 
@@ -64,6 +65,7 @@ class BuildCoreData:
         except Exception as e:
             print(f"An error has appeared at concating the data at the core-data-Builder, please check the config: {self.file_path}")
             print(f"Error: {e}")
+            traceback.print_exc()
 
 
     def shift_data(self, entry, value):

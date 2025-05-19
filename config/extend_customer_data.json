@@ -11,7 +11,8 @@
   "10": {"label": "«Adr.IklStKz»", "value": "WAHR","add_column": true},
   "11": {
     "label": "«Adr.Sel22[;;;Geburtsdatum;11]»",
-    "copy_from": "«Adr.Re.Asp.GebDat[;;;;11]»"
+    "input_col": "«Adr.Re.Asp.GebDat[;;;;11]»",
+    "copy": true
   },
   "12": {
     "label": "«Adr.Re.Asp.GebDat[;;;;11]»",

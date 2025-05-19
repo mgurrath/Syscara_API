@@ -46,7 +46,6 @@ class ConstantManager:
                                     config_attr_value['concat'] = config_attr_value['concat'].replace(item_key, str(const_attr_value[item_index]))
                             else:
                                 # Single-Konstanten ersetzen
-
                                 # Spaltenname durch Konstante ersetzen - sofern vermerkt:
                                 if "column_name:" in const_value.get(const_attr_key):
                                     constant_val = str(const_value.get(const_attr_key)).replace("column_name:","")
@@ -69,7 +68,7 @@ class ConstantManager:
             base_dir = os.path.dirname(os.path.abspath(__file__))
 
         with open(file_path, 'r') as file:
-            extended_data = json.load(file)
+            ext_conf_data = json.load(file)
 
         # Konstanten einlesen
         constants_config_file_path = os.path.join(base_dir, '..', 'config', 'constants_config.json')
@@ -92,16 +91,25 @@ class ConstantManager:
                 for const_attr_key, const_attr_value in value.items():
                     # Dicts in config-attributen einlesen um Tiefensuche in extended_vehicles machen zu können
                     for const_attr_dict_key, const_attr_dict_value in const_attr_value.items():
-                        # mit extended_vehicle_config abgleichen und config manipulieren
-                        for data_key, data_value in extended_data.items():
+                        # mit extended_config abgleichen und config manipulieren
+                        for ext_conf_key, ext_conf_value in ext_conf_data.items():
                             # Top-Level Key in extended_config finden
-                            if data_key == const_attr_key:
+                            if ext_conf_key == const_attr_key:
                                 # Key-Objekt iterieren und manipulieren
-                                for data_attr_key, data_attr_value in data_value.items():
-                                    if data_attr_key == const_attr_dict_key:
-                                        data_value[data_attr_key] = const_attr_dict_value
+                                for conf_attr_key, conf_attr_value in ext_conf_value.items():
+                                    if conf_attr_key == const_attr_dict_key:
+                                        # sofern config-attr. eine liste ist: diese in der tiefe iterieren
+                                        if isinstance(conf_attr_value, list):
+                                            # Value in Konstant-Config entspricht index in der Liste:Neuer wert
+                                            const_attr_dict_value_list = const_attr_dict_value.split(":")
+                                            print(const_attr_dict_value_list)
+                                            ext_conf_value[conf_attr_key][int(const_attr_dict_value_list[0])] = const_attr_dict_value_list[1]
+                                            print(ext_conf_value)
+                                        else:
+                                            # ansonsten einfach übertragen
+                                            ext_conf_value[conf_attr_key] = const_attr_dict_value
 
         if not isFound:
             print(f"No constants were found for this config file, maybe {file_path} is wrong or no constants exist for this config file")
 
-        return extended_data
+        return ext_conf_data

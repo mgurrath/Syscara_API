@@ -48,10 +48,18 @@
     "13": { "label": "Sel43"},
     "14": { "label": "Sel43"}
   },
+  "attributes_order_disc": {
+    "vog_beleg_nr": ["ABF", "SC"]
+  },
   "extend_order_disc_data": {
-    "9": { "value": "NACHLASS"},
-    "12": { "col2": "1,19"},
-    "14": { "value": "DE"}
-
+    "10": { "value": "NACHLASS"},
+    "13": { "col2": "1.19"},
+    "15": { "value": "DE"},
+    "19": {"value": "1DEDE"},
+    "21": { "comp_val": "1DEDE"}
+  },
+  "attributes_work_order": {
+    "vog_ez_dat": "column_name:Vog.Sel19"
   }
+
 }

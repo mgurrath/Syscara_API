@@ -1,0 +1,217 @@
+{
+  "dummy_vog_belegNr": {
+    "name": {
+      "identifier": "uid"
+    },
+    "label": "DUMMY_Vog.BelegNr",
+    "key": false
+  },
+  "dummy_status": {
+    "name": "status",
+    "label": "DUMMY_Status",
+    "key": false
+  },
+  "vog_dat": {
+    "name": {
+      "date": "create"
+    },
+    "label": "Vog.Dat",
+    "key": false
+  },
+  "vog_adr_nr": {
+    "name": {
+      "customer": "number"
+    },
+    "label": "Vog.AdrNr",
+    "key": false
+  },
+  "vog_re_na2": {
+    "name": [{
+      "customer": "first_name"
+    }, {
+      "customer": "last_name"
+    }],
+    "label": "Vog.Re.Na2",
+    "key": false,
+    "concat": "part0 part1"
+  },
+  "vog_re_str": {
+    "name": [{
+      "customer": "street"
+    }, {
+      "customer": "house_number"
+    }],
+    "label": "Vog.Re.Str",
+    "key": false,
+    "concat": "part0 part1"
+  },
+  "vog_re_plz": {
+    "name": {
+      "customer": "zipcode"
+    },
+    "label": "Vog.Re.PLZ",
+    "key": false
+  },
+  "vog_re_ort": {
+    "name": {
+      "customer": "city"
+    },
+    "label": "Vog.Re.Ort",
+    "key": false
+  },
+  "vog_re_landkennz": {
+    "name": {
+      "customer": "country"
+    },
+    "label": "Vog.Re.LandKennz",
+    "key": false
+  },
+  "ref": {
+    "name": {
+      "identifier": "internal"
+    },
+    "label": "Ref",
+    "key": false
+  },
+  "vog_auftr_nr": {
+    "name": {
+      "identifier": "uid"
+    },
+    "label": "Vog.AuftrNr",
+    "key": false
+  },
+  "vog_bez": {
+    "name": [{
+      "vehicle": {
+        "model": "producer"
+      }
+    }, {
+      "vehicle": {
+        "model": "series"
+      }
+    }, {
+      "vehicle": {
+        "model": "model"
+      }
+    }],
+    "label": "Vog.Bez",
+    "key": false,
+    "concat": "part0 part1 part2"
+  },
+  "vin": {
+    "name": {
+      "identifier": "vin"
+    },
+    "label": "VIN",
+    "key": false,
+    "concat": "part0 (SYSCARA)"
+  },
+  "category": {
+    "name": "category",
+    "label": "Kategorie",
+    "key": false
+  },
+  "status": {
+    "name": "status",
+    "label": "Status",
+    "key": false
+  },
+  "ref2": {
+    "name": {
+      "identifier": "internal"
+    },
+    "label": "Ref",
+    "key": false
+  },
+  "dummy_category": {
+    "name": "category",
+    "label": "DUMMY_Category",
+    "key": false
+  },
+  "vog_sel2": {
+    "name": "none",
+    "label": "Vog.Sel2",
+    "key": false,
+    "plain_input": ""
+  },
+  "vog_sel12": {
+    "name": {
+      "vehicle": {
+        "model": "producer"
+      }
+    },
+    "label": "Vog.Sel12",
+    "key": false
+  },
+  "vog_sel13": {
+    "name": [{
+      "vehicle": {
+        "model": "producer"
+      }
+    }, {
+      "vehicle": {
+        "model": "model"
+      }
+    }],
+    "label": "Vog.Sel13",
+    "key": false,
+    "concat": "part0 part1"
+  },
+  "vog_sel14": {
+    "name": [{
+      "vehicle": "type"
+    }, {
+      "vehicle": "typeof"
+    }],
+    "label": "Vog.Sel14",
+    "key": false,
+    "concat": "part0 part1"
+  },
+  "vog_sel16": {
+    "name": {
+      "identifier": "vin"
+    },
+    "label": "Vog.Sel16",
+    "key": false
+  },
+  "vog_sel18": {
+    "name": {
+      "vehicle": {
+        "model": "modelyear"
+      }
+    },
+    "label": "Vog.Sel18",
+    "key": false
+  },
+  "vog_ez_dat": {
+    "name": {
+      "vehicle": {
+        "date": "registration"
+      }
+    },
+    "label": "Vog.%WORK_ORDERS_EZDat%",
+    "key": false
+  },
+  "vog_sel29": {
+    "name": "none",
+    "label": "Vog.Sel29",
+    "key": false,
+    "plain_input": ""
+  },
+  "dummy_check": {
+    "name": {
+      "progress": {
+        "check": "DONE"
+      }
+    },
+    "label": "DUMMY_check",
+    "key": false
+  },
+  "user_id": {
+    "name": {
+      "user": "order"
+    },
+    "label": "User_Id",
+    "key": false
+  }
+}

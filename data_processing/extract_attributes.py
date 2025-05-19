@@ -1,5 +1,6 @@
 import json
 import sys
+import traceback
 
 from manager.constant_manager import ConstantManager
 
@@ -50,7 +51,7 @@ class ExtractAttributes:
         except Exception as e:
             print(f"Error: an error has appeared at extracting attributes, please check the config: {self.file_path}")
             print(f"Error: {e}")
-
+            traceback.print_exc()
 
     @staticmethod
     def extract_attributes_operator(data, extracted_data, key_values, attributes_info):
@@ -74,15 +75,16 @@ class ExtractAttributes:
                     # sofern dict (also eingebetter wert), rekursiv iterieren bis negiert ist
                     if isinstance(target_property, dict):
                         while isinstance(target_property, dict):
-                            if isFirst == True:
+                            if isFirst:
                                 for key, value in target_property.items():
                                     temp_data = data.get(key, "null")
                                     target_property = value
                                 isFirst = False
                             else:
-                                for key, value in target_property.items():
-                                    temp_data = temp_data.get(key, "null")
-                                    target_property = value
+                                if not temp_data == "null":
+                                    for key, value in target_property.items():
+                                        temp_data = temp_data.get(key, "null")
+                                        target_property = value
 
                         if not temp_data is None and temp_data != "null":
                             # Wert aus den Daten einlesen
