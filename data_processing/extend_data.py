@@ -36,7 +36,7 @@ class ExtendData:
         self.buero_plus_data = {}
         self.partial_processed_data = {}
         self.attributes = self.load_attributes_from_json(self.file_path)
-        self.processed_data = self.extend_data()
+        self.extend_data()
 
     @staticmethod
     def load_attributes_from_json(file_path):
@@ -49,27 +49,26 @@ class ExtendData:
 
     def extend_data(self):
         try:
-            processed_data = []
+            # Iterieren über die Config
+            for key, value in self.attributes.items():
+                op_is_present = False # Bool zum Überprüfen ob valide Manipulierung angegeben wurde
 
-            for entry_index, entry in enumerate(self.data):
-                processed_entry = entry.copy()  # Kopiere das vorhandene Element
-                delete_row = False              # Bool zum Löschen von Reihen
+                # Iterieren über den aktuellen Datensatz reversed
+                for entry_index in reversed(range(len(self.data))):
+                    delete_row = False # Bool zum möglichen Löschen von Reihen
+                    processed_entry = self.data[entry_index] # Reference auf originale Datenreihe erstellen um diese zu bearbeiten
 
-                # Iterieren der Manipulationen pro Reihe
-                for key, value in self.attributes.items():
-                    isFound = False  # Bool zum Überprüfen dass Operation in Config nicht vergessen wurde
-                    # Replacements für alle Spalten
-                    if value['label'] == "all":
-                        isFound = True
-                        for entry_key, entry_value in processed_entry.items():
+                    if value['label'] == 'all':
+                        op_is_present = True
+                        processed_entry_copy = processed_entry.copy()
+                        for entry_attr_key, entry_attr_value in processed_entry_copy.items():
                             if 'replace_from' in value and 'replace_to' in value:
-                                if value['replace_from'] in str(processed_entry[entry_key]):
-                                    processed_entry[entry_key] = str(processed_entry[entry_key]).replace(value['replace_from'],
-                                                                                                    value['replace_to'])
+                                processed_entry[entry_attr_key] = str(processed_entry[entry_attr_key]).replace(value['replace_from'],
+                                                                                                        value['replace_to'])
                     else:
                         # Alle anderen Operationen (Single-Spalte)
                         if 'add_column' in value:
-                            isFound = True
+                            op_is_present = True
                             # Bei genauer Postition (Spalte) hinzufügen?
                             if 'column_index' in value:
                                 processed_entry_list = list(processed_entry.items())
@@ -79,25 +78,25 @@ class ExtendData:
                                 processed_entry[value['label']] = value['value']
 
                         elif 'replace_from' in value and 'replace_to' in value:
-                            isFound = True
+                            op_is_present = True
                             if value['label'] in processed_entry:
                                 if value['replace_from'] in str(processed_entry[value['label']]):
-                                    processed_entry[value['label']] = str(processed_entry[value['label']]).replace(value['replace_from'],
-                                                                                        value['replace_to'])
+                                    processed_entry[value['label']] = str(processed_entry[value['label']]).replace(
+                                        value['replace_from'],
+                                        value['replace_to'])
 
                         elif 'rename_to' in value:
                             # Spaltenname ändern
-                            isFound = True
+                            op_is_present = True
                             new_key = value['rename_to']
                             if value['label'] in processed_entry:
                                 processed_entry[new_key] = processed_entry.pop(value['label'])
-                            print(processed_entry)
                         elif 'delete' in value:
                             # Spalte löschen
-                            isFound = True
+                            op_is_present = True
                             del processed_entry[value['label']]
                         elif 'setValue' in value:
-                            isFound = True
+                            op_is_present = True
                             row_list = value["rows"]
                             # Werte in Reihe von Spalte eintragen sofern in Config berücksichtigt
                             if value["rows"] == 'all':
@@ -108,9 +107,8 @@ class ExtendData:
                                     if row == entry_index:
                                         processed_entry[value['label']] = value['setValue']
                                         break
-
                         elif 'cutRight' in value:
-                            isFound = True
+                            op_is_present = True
                             if value['label'] in processed_entry:
                                 # Werte nach rechts abschneiden , nach Position oder Char.
                                 if "position" in value:
@@ -126,8 +124,8 @@ class ExtendData:
                                     if not char_index == -1:
                                         processed_entry[value['column']] = processed_entry[value['label']][:char_index]
                         elif 'dbLookup' in value:
-                            isFound = True
-                            # Naschauen ob DB-Lookup für diese Spalte bereits getan wurde, wenn nein ausführen
+                            op_is_present = True
+                            # Nachschauen ob DB-Lookup für diese Spalte bereits getan wurde, wenn nein ausführen
                             if not self.buero_plus_data.get(value['label']):
                                 try:
                                     # Daten abgleichen und Ergebnisse als tupel mit id in buero_plus_data-Liste abspeichern
@@ -144,18 +142,13 @@ class ExtendData:
                                     break
 
                         elif 'file' in value:
-                            isFound = True
+                            op_is_present = True
                             if value['isFirst']:
-                                # Neue Liste für Partielle Daten initialisieren sofern nicht vorhanden
-                                # Filename-Attr. wird als Key gesetzt
-                                self.partial_processed_data[value['filename']] = []
+                                # Zwischendatensatz abspeichern
+                                conv_data_to_csv(self.data, '_work', value['filename'])
                                 value['isFirst'] = False
-                                print(f"Entry: {processed_entry}")
-                            # Partielle Daten einlesen sofern Delete-bool false
-                            if not delete_row:
-                                self.partial_processed_data[value['filename']].append(processed_entry.copy())
                         elif 'calc' in value:
-                            isFound = True
+                            op_is_present = True
                             # Mapping der Operator von String auf act. Function
                             ops = {
                                 "+": op.add,
@@ -167,21 +160,27 @@ class ExtendData:
                             # Operation durchfuehren, mit konstante oder Spalte
                             if 'constant' in value:
                                 if value['constant'] == 'left':
-                                    processed_entry[value['label']] = str(ops[value['operator']](float(value["col1"].replace(",", ".")),
-                                                                                             float(processed_entry[value["col2"]].replace(",",".")))).replace(".", ",")
+                                    processed_entry[value['label']] = str(
+                                        ops[value['operator']](float(value["col1"].replace(",", ".")),
+                                                               float(processed_entry[value["col2"]].replace(",",
+                                                                                                            ".")))).replace(
+                                        ".", ",")
                                 elif value['constant'] == 'right':
-                                    processed_entry[value['label']] = str(ops[value['operator']](float(processed_entry[value["col1"]].replace(",",".")),
-                                                                                                 float(value["col2"].replace(",", ".")))).replace(".",",")
+                                    processed_entry[value['label']] = str(
+                                        ops[value['operator']](float(processed_entry[value["col1"]].replace(",", ".")),
+                                                               float(value["col2"].replace(",", ".")))).replace(".", ",")
                                 elif value['constant'] == 'both':
-                                    processed_entry[value['label']] = str(ops[value['operator']](float(value["col1"].replace(",",".")),
-                                            float(value["col2"].replace(",",".")))).replace(".",",")
+                                    processed_entry[value['label']] = str(
+                                        ops[value['operator']](float(value["col1"].replace(",", ".")),
+                                                               float(value["col2"].replace(",", ".")))).replace(".", ",")
                             else:
-                                processed_entry[value['label']] = str(ops[value['operator']](float(processed_entry[value["col1"]].replace(",",".")),
-                                                                                         float(processed_entry[
-                                                                                             value["col2"]].replace(",",".")))).replace(".",",")
+                                processed_entry[value['label']] = str(
+                                    ops[value['operator']](float(processed_entry[value["col1"]].replace(",", ".")),
+                                                           float(processed_entry[
+                                                                     value["col2"]].replace(",", ".")))).replace(".", ",")
                         elif 'copy' in value:
                             # Werte aus einer Spalte in andere kopieren , evtl. mit vergleichswert verknuepft
-                            isFound = True
+                            op_is_present = True
                             # Genaue Abfrage?
                             if 'accurate' in value:
                                 # Vergleichsspalte und Vergleichswert angeknuepft?
@@ -210,7 +209,7 @@ class ExtendData:
                                     processed_entry[value['label']] = processed_entry[value['input_col']]
 
                         elif 'concat' in value:
-                            isFound = True
+                            op_is_present = True
                             # Alten wert aus Ziel-Spalte löschen
                             processed_entry[value['label']] = ''
 
@@ -232,7 +231,7 @@ class ExtendData:
                                                                            + processed_entry[column])
                         elif 'addString' in value:
                             # Substring in Spaltenwert an optionaler Position einfügen
-                            isFound = True
+                            op_is_present = True
                             # Auf Bedingung abfragen
                             if 'condition' in value:
                                 # Equal-Condition
@@ -240,9 +239,9 @@ class ExtendData:
                                     if value['comp_val'] == processed_entry[value['comp_col']]:
                                         if 'position' in value:
                                             processed_entry[value['label']] = (
-                                                        processed_entry[value['label']][:int(value['position']) - 1]
-                                                        + value['value'] +
-                                                        processed_entry[value['label']][int(value['position']) - 1:])
+                                                    processed_entry[value['label']][:int(value['position']) - 1]
+                                                    + value['value'] +
+                                                    processed_entry[value['label']][int(value['position']) - 1:])
                                         else:
                                             processed_entry[value['label']] = processed_entry[value['label']] + value[
                                                 'value']
@@ -251,23 +250,24 @@ class ExtendData:
                                     if value['comp_val'] != processed_entry[value['comp_col']]:
                                         if 'position' in value:
                                             processed_entry[value['label']] = (
-                                                        processed_entry[value['label']][:int(value['position'])]
-                                                        + value['value'] +
-                                                        processed_entry[value['label']][int(value['position']):])
+                                                    processed_entry[value['label']][:int(value['position'])]
+                                                    + value['value'] +
+                                                    processed_entry[value['label']][int(value['position']):])
                                         else:
                                             processed_entry[value['label']] = processed_entry[value['label']] + value[
                                                 'value']
                             else:
                                 # sofern keine Condition, wird immer durchgesetzt
                                 if 'position' in value:
-                                    processed_entry[value['label']] = (processed_entry[value['label']][:int(value['position'])]
-                                                                       + value['value'] +
-                                                                       processed_entry[value['label']][int(value['position']):])
+                                    processed_entry[value['label']] = (
+                                                processed_entry[value['label']][:int(value['position'])]
+                                                + value['value'] +
+                                                processed_entry[value['label']][int(value['position']):])
                                 else:
                                     processed_entry[value['label']] = processed_entry[value['label']] + value['value']
 
                         elif 'compare_from' in value:
-                            isFound = True
+                            op_is_present = True
                             # Spaltenabgleich
                             compared_column = processed_entry.get(value['compare_from'], None)
 
@@ -302,8 +302,9 @@ class ExtendData:
                                     if 'addValue' in value:
                                         if str(value['expect']) in compared_column:
                                             processed_entry, delete_row = self.modify_value_with_addValue(processed_entry,
-                                                                                            value['label'],
-                                                                                            value['found'], delete_row)
+                                                                                                          value['label'],
+                                                                                                          value['found'],
+                                                                                                          delete_row)
                                         else:
                                             processed_entry, delete_row = self.modify_value_with_addValue(
                                                 processed_entry,
@@ -344,19 +345,12 @@ class ExtendData:
                                         processed_entry, delete_row = self.modify_value(processed_entry, value['label'],
                                                                                         value['notFound'], delete_row)
 
-                # Reihe hinzufügen sofern Delete-bool false
-                if not delete_row:
-                    processed_data.append(processed_entry)
+                    # Datenreihe löschen sofern Bool gesetzt
+                    if delete_row:
+                        del self.data[entry_index]
 
-                if not isFound:
+                if not op_is_present:
                     raise KeyError("Main-Operator")
-
-
-            # Partielle Datensätze iterieren und als File abspeichern Key -> Filename
-            for part_data_key, part_data_value in self.partial_processed_data.items():
-                conv_data_to_csv(part_data_value, '_work', part_data_key)
-
-            return processed_data
 
         except KeyError as e:
             print(f"An error has occured at manipulating the data, please check the config: {self.file_path}")

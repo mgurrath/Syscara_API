@@ -1,6 +1,6 @@
--SendAtOnce "Import Syscara Fahrzeuge" 
-Startzeit: 22.05.2025 16:16:29
-Endzeit:   22.05.2025 16:16:29
-Laufzeit:  0 Sek.
+-CSVKonverter C:\Users\mg\Documents\PycharmProjects\Erp-Admin\SysCara_API\_work\syscara_work_order.csv DBLookUp 24 Adressen AdrNr 23 AdrNr /Header /Mand1 
+Startzeit: 22.05.2025 16:57:16
+Endzeit:   22.05.2025 16:57:24
+Laufzeit:  8 Sek.
 
 Status: OK

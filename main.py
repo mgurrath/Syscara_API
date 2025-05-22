@@ -8,14 +8,13 @@ from datetime import datetime
 import pandas as pd
 
 from data_processing.build_core_data import BuildCoreData
-from data_processing.extend_data_new import ExtendDataNew
+from data_processing.extend_data import ExtendData
 from utils.config_checker import ConfigChecker
 from utils.convert_2_file import conv_csv_to_xlsx, conv_data_to_csv, conv_b64_to_image_file, conv_data_to_csv_0_header
 from utils.helper import is_timestamp_file_present
 from service.syscara_service import SysCaraService
 from manager.syscara_manager import SysCaraManager
 from data_processing.extract_attributes import ExtractAttributes
-from data_processing.extend_data import ExtendData
 
 # Runtime in Editor oder EXE
 if getattr(sys, 'frozen', False) and hasattr(sys, '_MEIPASS'):
@@ -541,12 +540,14 @@ if __name__ == "__main__":
     work_order_data = extractor.extract_attributes(work_order_data_list)
 
     # Erste Aufbereitung der Work-Order Daten (concats)
-    processed_work_order_data = BuildCoreData(work_order_data, attributes_work_order_file_path).processed_data
+    BuildCoreData_instance = BuildCoreData(work_order_data, attributes_work_order_file_path)
+
+    processed_work_order_data = BuildCoreData_instance.processed_data
 
     # Weitere Aufbereitung und Manipulierung der Daten
-    extended_data_instance = ExtendDataNew(processed_work_order_data, extend_work_order_data_file_path)
+    extended_data_instance = ExtendData(processed_work_order_data, extend_work_order_data_file_path)
 
     # Einlesen der vorbereiteten Daten
-    data_for_csv = extended_data_instance.processed_data
+    data_for_csv = extended_data_instance.data
 
     conv_data_to_csv(data_for_csv, "_work", "test")
