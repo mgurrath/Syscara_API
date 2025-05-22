@@ -93,28 +93,16 @@
       "vehicle": {
         "model": "model"
       }
-    }],
-    "label": "Vog.Bez",
-    "key": false,
-    "concat": "part0 part1 part2"
-  },
-  "vin": {
-    "name": {
+    }, {
       "identifier": "vin"
     },
-    "label": "VIN",
+      "category"
+    ,
+      "status"
+    ],
+    "label": "Vog.Bez",
     "key": false,
-    "concat": "part0 (SYSCARA)"
-  },
-  "category": {
-    "name": "category",
-    "label": "Kategorie",
-    "key": false
-  },
-  "status": {
-    "name": "status",
-    "label": "Status",
-    "key": false
+    "concat": "part0 part1 part2, VIN: part3 (SYSCARA), Kategorie: part4, Status: part5"
   },
   "ref2": {
     "name": {

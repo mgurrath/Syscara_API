@@ -91,3 +91,4 @@ class BuildCoreData:
 
     def __str__(self):
         return str(self.processed_data)
+

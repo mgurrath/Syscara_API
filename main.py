@@ -8,6 +8,7 @@ from datetime import datetime
 import pandas as pd
 
 from data_processing.build_core_data import BuildCoreData
+from data_processing.extend_data_new import ExtendDataNew
 from utils.config_checker import ConfigChecker
 from utils.convert_2_file import conv_csv_to_xlsx, conv_data_to_csv, conv_b64_to_image_file, conv_data_to_csv_0_header
 from utils.helper import is_timestamp_file_present
@@ -165,7 +166,7 @@ if __name__ == "__main__":
         sys.exit()
 
     vehicle_data_list = syscara_manager.get_vehicle_data_by_date(prev_vehicle_timestamp)
-    
+
     # Erstellen eines ExtractAttributes-Objekts zum Extrahieren von Attributen
     extractor = ExtractAttributes(attributes_vehicle_file_path)
 
@@ -176,12 +177,14 @@ if __name__ == "__main__":
     # ----------------------------------------------------------------------------------------------------------------
 
     # Instanziieren der Klasse und Verarbeitung der Daten
-    processed_vehicle_data = BuildCoreData(vehicle_data,attributes_vehicle_file_path)
+    BuildCoreData_instance = BuildCoreData(vehicle_data,attributes_vehicle_file_path)
+
+    processed_vehicle_data = BuildCoreData_instance.processed_data
 
     # Annahme: extend_data ist eine Instanz von ExtendData
-    extended_data_instance = ExtendData(processed_vehicle_data, extend_vehicle_data_file_path)
+    extended_data_instance = ExtendDataNew(processed_vehicle_data, extend_vehicle_data_file_path)
 
-    data_for_csv = extended_data_instance.processed_data
+    data_for_csv = extended_data_instance.data
 
     # ----------------------------------------------------------------------------------------------------------------
     # Speichern der Fahrzeugdaten als CSV
@@ -538,12 +541,10 @@ if __name__ == "__main__":
     work_order_data = extractor.extract_attributes(work_order_data_list)
 
     # Erste Aufbereitung der Work-Order Daten (concats)
-    processed_work_order_data = BuildCoreData(work_order_data, attributes_work_order_file_path)
-    print(processed_work_order_data)
-    sys.exit(0)
+    processed_work_order_data = BuildCoreData(work_order_data, attributes_work_order_file_path).processed_data
 
     # Weitere Aufbereitung und Manipulierung der Daten
-    extended_data_instance = ExtendData(processed_order_data, extend_order_disc_data_file_path)
+    extended_data_instance = ExtendDataNew(processed_work_order_data, extend_work_order_data_file_path)
 
     # Einlesen der vorbereiteten Daten
     data_for_csv = extended_data_instance.processed_data

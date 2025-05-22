@@ -86,23 +86,29 @@ class ExtendData:
                                                                                         value['replace_to'])
 
                         elif 'rename_to' in value:
+                            # Spaltenname ändern
                             isFound = True
                             new_key = value['rename_to']
                             if value['label'] in processed_entry:
                                 processed_entry[new_key] = processed_entry.pop(value['label'])
+                            print(processed_entry)
                         elif 'delete' in value:
+                            # Spalte löschen
                             isFound = True
                             del processed_entry[value['label']]
                         elif 'setValue' in value:
                             isFound = True
                             row_list = value["rows"]
-                            # Werte in Spalte und Column einsetzen
-                            for row in row_list:
-                                if not row == 'all':
+                            # Werte in Reihe von Spalte eintragen sofern in Config berücksichtigt
+                            if value["rows"] == 'all':
+                                processed_entry[value['label']] = value['setValue']
+                            else:
+                                # nur bestimmete Rows
+                                for row in row_list:
                                     if row == entry_index:
                                         processed_entry[value['label']] = value['setValue']
-                                else:
-                                    processed_entry[value['label']] = value['setValue']
+                                        break
+
                         elif 'cutRight' in value:
                             isFound = True
                             if value['label'] in processed_entry:
@@ -139,7 +145,7 @@ class ExtendData:
 
                         elif 'file' in value:
                             isFound = True
-                            if value.get('isFirst', False) == True:
+                            if value['isFirst']:
                                 # Neue Liste für Partielle Daten initialisieren sofern nicht vorhanden
                                 # Filename-Attr. wird als Key gesetzt
                                 self.partial_processed_data[value['filename']] = []
@@ -224,6 +230,41 @@ class ExtendData:
                                     else:
                                         processed_entry[value['label']] = (processed_entry[value['label']]
                                                                            + processed_entry[column])
+                        elif 'addString' in value:
+                            # Substring in Spaltenwert an optionaler Position einfügen
+                            isFound = True
+                            # Auf Bedingung abfragen
+                            if 'condition' in value:
+                                # Equal-Condition
+                                if value['condition'] == 'equal':
+                                    if value['comp_val'] == processed_entry[value['comp_col']]:
+                                        if 'position' in value:
+                                            processed_entry[value['label']] = (
+                                                        processed_entry[value['label']][:int(value['position']) - 1]
+                                                        + value['value'] +
+                                                        processed_entry[value['label']][int(value['position']) - 1:])
+                                        else:
+                                            processed_entry[value['label']] = processed_entry[value['label']] + value[
+                                                'value']
+                                else:
+                                    # Ansonsten wird Condition als NotEqual angenommen
+                                    if value['comp_val'] != processed_entry[value['comp_col']]:
+                                        if 'position' in value:
+                                            processed_entry[value['label']] = (
+                                                        processed_entry[value['label']][:int(value['position'])]
+                                                        + value['value'] +
+                                                        processed_entry[value['label']][int(value['position']):])
+                                        else:
+                                            processed_entry[value['label']] = processed_entry[value['label']] + value[
+                                                'value']
+                            else:
+                                # sofern keine Condition, wird immer durchgesetzt
+                                if 'position' in value:
+                                    processed_entry[value['label']] = (processed_entry[value['label']][:int(value['position'])]
+                                                                       + value['value'] +
+                                                                       processed_entry[value['label']][int(value['position']):])
+                                else:
+                                    processed_entry[value['label']] = processed_entry[value['label']] + value['value']
 
                         elif 'compare_from' in value:
                             isFound = True
@@ -320,6 +361,10 @@ class ExtendData:
         except KeyError as e:
             print(f"An error has occured at manipulating the data, please check the config: {self.file_path}")
             print(f"Error: the following key: {e} is missing in config: {key}")
+            traceback.print_exc()
+        except ValueError as e:
+            print(f"An error has occured at manipulating the data, please check the config: {self.file_path}")
+            print(f"Error: the following Column: {e} is missing in the data, please check the config to ensure that the column is present")
             traceback.print_exc()
         except Exception as e:
             print(f"An error has occured at manipulating the data, please check the config: {self.file_path}")

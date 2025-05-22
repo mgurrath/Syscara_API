@@ -2,7 +2,14 @@
     "1": { "label": "all", "replace_from": "\t", "replace_to": ";"},
     "2": { "label": "all", "replace_from": "\"", "replace_to": "'"},
     "3": { "label": "BelegArtNr", "add_column": true, "value": "", "column_index": 5},
-
-
-
+    "4": { "label": "Vog.Bez", "addString": true, "position": 1 ,"condition": "equal", "value": "STORNIERT - ", "comp_val": "CANCELLATION", "comp_col": "DUMMY_Status"},
+    "5": { "label": "DUMMY_Status", "compare_from": "DUMMY_Status", "expect": "OFFER", "found": "DELETE", "notFound": "None"},
+    "6": { "label": "Vog.AdrNr", "addString": true, "position": 1 ,"condition": "equal", "value": "%WORK_ORDERS_BelegArtKuBezInternAdrNr%", "comp_val": "INTERN", "comp_col": "DUMMY_Category"},
+    "7": { "label": "DUMMY_Status", "compare_from": "DUMMY_Status", "expect": "", "found": "DELETE", "notFound": "None"},
+    "8": { "label": "Vog.AdrNr", "rename_to": "DUMMY_AdrNr"},
+    "9": { "label": "Vog.AdrNr", "add_column": true, "value": "", "column_index": 5},
+    "10": { "label": "Vog.AdrNr", "dbLookup": true, "table_name": "Adressen", "search_index": "AdrNr", "input_column": "DUMMY_AdrNr",
+    "buero_table_column": "AdrNr", "filename": "syscara_work_order", "directory": "_work",
+    "identifier": "DUMMY_Vog.BelegNr"},
+    "11": { "label": "Vog.AdrNr", "replace_from": "nan", "replace_to": ""}
 }

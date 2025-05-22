@@ -60,6 +60,8 @@
   },
   "attributes_work_order": {
     "vog_ez_dat": "column_name:Vog.Sel19"
+  },
+  "extend_work_order_data": {
+    "6": {"value": "70000"}
   }
-
 }
