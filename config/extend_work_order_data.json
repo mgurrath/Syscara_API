@@ -11,6 +11,5 @@
     "10": { "label": "Vog.AdrNr", "dbLookup": true, "table_name": "Adressen", "search_index": "AdrNr", "input_column": "DUMMY_AdrNr",
     "buero_table_column": "AdrNr", "filename": "syscara_work_order", "directory": "_work",
     "identifier": "DUMMY_Vog.BelegNr"},
-    "11": { "label": "Vog.AdrNr", "replace_from": "nan", "replace_to": ""},
-    "12": { "label": "Vog.Re.Str", ""}
+    "11": { "label": "Vog.AdrNr", "replace_from": "nan", "replace_to": ""}
 }

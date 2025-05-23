@@ -55,302 +55,79 @@ class ExtendData:
 
                 # Iterieren über den aktuellen Datensatz reversed
                 for entry_index in reversed(range(len(self.data))):
-                    delete_row = False # Bool zum möglichen Löschen von Reihen
-                    processed_entry = self.data[entry_index] # Reference auf originale Datenreihe erstellen um diese zu bearbeiten
+                    del_row = False # Bool zum möglichen Löschen von Reihen
+                    processed_entry = self.data[entry_index] # Reference auf originale Datenreihe zum bearbeiten
 
                     if value['label'] == 'all':
                         op_is_present = True
-                        processed_entry_copy = processed_entry.copy()
-                        for entry_attr_key, entry_attr_value in processed_entry_copy.items():
-                            if 'replace_from' in value and 'replace_to' in value:
-                                processed_entry[entry_attr_key] = str(processed_entry[entry_attr_key]).replace(value['replace_from'],
-                                                                                                        value['replace_to'])
+                        # In allen Spalten, Zeichen austauschen
+                        self.data[entry_index] = self.replace_all_proc(processed_entry, value)
                     else:
                         # Alle anderen Operationen (Single-Spalte)
                         if 'add_column' in value:
                             op_is_present = True
-                            # Bei genauer Postition (Spalte) hinzufügen?
-                            if 'column_index' in value:
-                                processed_entry_list = list(processed_entry.items())
-                                processed_entry_list.insert((value['column_index'] - 1), (value['label'], value['value']))
-                                processed_entry = dict(processed_entry_list)
-                            else:
-                                processed_entry[value['label']] = value['value']
+                            self.data[entry_index] = self.addColumn_proc(processed_entry, value)
 
                         elif 'replace_from' in value and 'replace_to' in value:
                             op_is_present = True
-                            if value['label'] in processed_entry:
-                                if value['replace_from'] in str(processed_entry[value['label']]):
-                                    processed_entry[value['label']] = str(processed_entry[value['label']]).replace(
-                                        value['replace_from'],
-                                        value['replace_to'])
+                            # Zeichen in Zellenfeld austauschen
+                            self.data[entry_index] = self.replace_proc(processed_entry, value)
 
                         elif 'rename_to' in value:
                             # Spaltenname ändern
                             op_is_present = True
-                            new_key = value['rename_to']
-                            if value['label'] in processed_entry:
-                                processed_entry[new_key] = processed_entry.pop(value['label'])
+                            self.data[entry_index] = self.rename_proc(processed_entry, value)
                         elif 'delete' in value:
                             # Spalte löschen
                             op_is_present = True
-                            del processed_entry[value['label']]
+                            self.data[entry_index] = self.del_proc(processed_entry, value)
                         elif 'setValue' in value:
                             op_is_present = True
-                            row_list = value["rows"]
-                            # Werte in Reihe von Spalte eintragen sofern in Config berücksichtigt
-                            if value["rows"] == 'all':
-                                processed_entry[value['label']] = value['setValue']
-                            else:
-                                # nur bestimmete Rows
-                                for row in row_list:
-                                    if row == entry_index:
-                                        processed_entry[value['label']] = value['setValue']
-                                        break
+                            self.data[entry_index] = self.setValue_proc(processed_entry, value, entry_index)
                         elif 'cutRight' in value:
                             op_is_present = True
-                            if value['label'] in processed_entry:
-                                # Werte nach rechts abschneiden , nach Position oder Char.
-                                if "position" in value:
-                                    processed_entry[value['label']] = processed_entry[value['label']][:value['position']]
-                                if 'character' in value:
-                                    char_index = processed_entry[value['label']].find(value['character'])
-                                    if not char_index == -1:
-                                        processed_entry[value['label']] = processed_entry[value['label']][:char_index]
-                                if 'position' in value and 'column' in value:
-                                    processed_entry[value['column']] = processed_entry[value['label']][:value['position']]
-                                if 'character' in value and 'column' in value:
-                                    char_index = processed_entry[value['label']].find(value['character'])
-                                    if not char_index == -1:
-                                        processed_entry[value['column']] = processed_entry[value['label']][:char_index]
+                            # Werte nach rechts abschneiden , nach Position oder Char.
+                            self.data[entry_index] = self.cutRight_proc(processed_entry, value)
+
                         elif 'dbLookup' in value:
                             op_is_present = True
-                            # Nachschauen ob DB-Lookup für diese Spalte bereits getan wurde, wenn nein ausführen
-                            if not self.buero_plus_data.get(value['label']):
-                                try:
-                                    # Daten abgleichen und Ergebnisse als tupel mit id in buero_plus_data-Liste abspeichern
-                                    self.load_buero_plus_table_data(value)
-                                except ValueError as e:
-                                    print(f"Error at loading buero_plus_data: {e} ")
-                                    traceback.print_exc()
-                                    sys.exit()
-
-                            # Daten aus büro+ anhand von identifier in Entry überladen
-                            for data_entry in self.buero_plus_data.get(value['label']):
-                                if data_entry[value['identifier']] == processed_entry[value['identifier']]:
-                                    processed_entry[value['label']] = data_entry[value['label']]
-                                    break
+                            # DB-Lookup Operation mittels ERP-Admin ausführen
+                            self.data[entry_index] = self.dbLookup_proc(processed_entry, value)
 
                         elif 'file' in value:
                             op_is_present = True
-                            if value['isFirst']:
-                                # Zwischendatensatz abspeichern
-                                conv_data_to_csv(self.data, '_work', value['filename'])
-                                value['isFirst'] = False
+                            # Zwischendatensatz abspeichern
+                            value = self.file_proc(self.data, value)
+
                         elif 'calc' in value:
                             op_is_present = True
-                            # Mapping der Operator von String auf act. Function
-                            ops = {
-                                "+": op.add,
-                                "-": op.sub,
-                                "*": op.mul,
-                                "/": op.truediv
-                            }
-
-                            # Operation durchfuehren, mit konstante oder Spalte
-                            if 'constant' in value:
-                                if value['constant'] == 'left':
-                                    processed_entry[value['label']] = str(
-                                        ops[value['operator']](float(value["col1"].replace(",", ".")),
-                                                               float(processed_entry[value["col2"]].replace(",",
-                                                                                                            ".")))).replace(
-                                        ".", ",")
-                                elif value['constant'] == 'right':
-                                    processed_entry[value['label']] = str(
-                                        ops[value['operator']](float(processed_entry[value["col1"]].replace(",", ".")),
-                                                               float(value["col2"].replace(",", ".")))).replace(".", ",")
-                                elif value['constant'] == 'both':
-                                    processed_entry[value['label']] = str(
-                                        ops[value['operator']](float(value["col1"].replace(",", ".")),
-                                                               float(value["col2"].replace(",", ".")))).replace(".", ",")
-                            else:
-                                processed_entry[value['label']] = str(
-                                    ops[value['operator']](float(processed_entry[value["col1"]].replace(",", ".")),
-                                                           float(processed_entry[
-                                                                     value["col2"]].replace(",", ".")))).replace(".", ",")
+                            # Mapping der Rechen-Operator von String auf act. Function
+                            self.data[entry_index] = self.calc_proc(processed_entry, value)
                         elif 'copy' in value:
                             # Werte aus einer Spalte in andere kopieren , evtl. mit vergleichswert verknuepft
                             op_is_present = True
-                            # Genaue Abfrage?
-                            if 'accurate' in value:
-                                # Vergleichsspalte und Vergleichswert angeknuepft?
-                                if 'comp_col' and 'comp_val' in value:
-                                    # Auf Negierung abfragen
-                                    if 'negative' in value:
-                                        if processed_entry[value['comp_col']] != value['comp_val']:
-                                            processed_entry[value['label']] = processed_entry[value['input_col']]
-                                    # Ansonsten triv. Abfrage
-                                    elif processed_entry[value['comp_col']] == value['comp_val']:
-                                        processed_entry[value['label']] = processed_entry[value['input_col']]
-                                else:
-                                    # wenn kein Vergleichswert angegeben ist, immer kopieren
-                                    processed_entry[value['label']] = processed_entry[value['input_col']]
-                            else:
-                                if 'comp_col' and 'comp_val' in value:
-                                    # Auf negierung abfragen
-                                    if 'negative' in value:
-                                        if processed_entry[value['comp_col']] not in value['comp_val']:
-                                            processed_entry[value['label']] = processed_entry[value['input_col']]
-                                    # ansonsten triv. abfrage
-                                    elif processed_entry[value['comp_col']] in value['comp_val']:
-                                        processed_entry[value['label']] = processed_entry[value['input_col']]
-                                else:
-                                    # wenn kein Vergleichswert angegeben ist, immer kopieren
-                                    processed_entry[value['label']] = processed_entry[value['input_col']]
+                            self.data[entry_index] = self.copy_proc(processed_entry, value)
 
                         elif 'concat' in value:
                             op_is_present = True
                             # Alten wert aus Ziel-Spalte löschen
-                            processed_entry[value['label']] = ''
-
-                            # Über mitgegeben Spalten iterieren und als concat in Ziel Spalte abspeichern
-                            for column in value['columns']:
-                                # sofern trennzeichen mitgegeben dieses mit einfügen
-                                if 'delimiter' in value:
-                                    if processed_entry[value['label']] == '':
-                                        processed_entry[value['label']] = processed_entry[column]
-                                    else:
-                                        processed_entry[value['label']] = (processed_entry[value['label']] +
-                                                                           value['delimiter'] + processed_entry[column])
-                                else:
-                                    # ansonsten direkt miteinander verketten
-                                    if processed_entry[value['label']] == '':
-                                        processed_entry[value['label']] = processed_entry[column]
-                                    else:
-                                        processed_entry[value['label']] = (processed_entry[value['label']]
-                                                                           + processed_entry[column])
+                            self.data[entry_index] = self.concat_proc(processed_entry, value)
                         elif 'addString' in value:
                             # Substring in Spaltenwert an optionaler Position einfügen
                             op_is_present = True
-                            # Auf Bedingung abfragen
-                            if 'condition' in value:
-                                # Equal-Condition
-                                if value['condition'] == 'equal':
-                                    if value['comp_val'] == processed_entry[value['comp_col']]:
-                                        if 'position' in value:
-                                            processed_entry[value['label']] = (
-                                                    processed_entry[value['label']][:int(value['position']) - 1]
-                                                    + value['value'] +
-                                                    processed_entry[value['label']][int(value['position']) - 1:])
-                                        else:
-                                            processed_entry[value['label']] = processed_entry[value['label']] + value[
-                                                'value']
-                                else:
-                                    # Ansonsten wird Condition als NotEqual angenommen
-                                    if value['comp_val'] != processed_entry[value['comp_col']]:
-                                        if 'position' in value:
-                                            processed_entry[value['label']] = (
-                                                    processed_entry[value['label']][:int(value['position'])]
-                                                    + value['value'] +
-                                                    processed_entry[value['label']][int(value['position']):])
-                                        else:
-                                            processed_entry[value['label']] = processed_entry[value['label']] + value[
-                                                'value']
-                            else:
-                                # sofern keine Condition, wird immer durchgesetzt
-                                if 'position' in value:
-                                    processed_entry[value['label']] = (
-                                                processed_entry[value['label']][:int(value['position'])]
-                                                + value['value'] +
-                                                processed_entry[value['label']][int(value['position']):])
-                                else:
-                                    processed_entry[value['label']] = processed_entry[value['label']] + value['value']
+                            self.data[entry_index] = self.addString_proc(processed_entry, value)
 
                         elif 'compare_from' in value:
                             op_is_present = True
                             # Spaltenabgleich
-                            compared_column = processed_entry.get(value['compare_from'], None)
-
-                            if not 'numberGreaterThan' in value and not 'numberSmallerThan' in value:
-                                # Strings oder Equal-Ableichungen
-                                # Werte abgleichen (nur vorkommen oder exakt?)
-                                if 'accurate' in value:
-                                    # Teilwert hinzufügen oder ganze Zelle ersetzen:
-                                    if 'addValue' in value:
-                                        if str(compared_column) == str(value['expect']):
-                                            processed_entry, delete_row = self.modify_value_with_addValue(
-                                                processed_entry,
-                                                value['label'],
-                                                value['found'], delete_row)
-                                        else:
-                                            processed_entry, delete_row = self.modify_value_with_addValue(
-                                                processed_entry,
-                                                value['label'],
-                                                value['notFound'], delete_row)
-                                    else:
-                                        if str(compared_column) == str(value['expect']):
-                                            processed_entry, delete_row = self.modify_value(processed_entry,
-                                                                                            value['label'],
-                                                                                            value['found'], delete_row)
-                                        else:
-                                            processed_entry, delete_row = self.modify_value(processed_entry,
-                                                                                            value['label'],
-                                                                                            value['notFound'],
-                                                                                            delete_row)
-                                else:
-                                    # Teilwert hinzufügen oder ganze Zelle ersetzen:
-                                    if 'addValue' in value:
-                                        if str(value['expect']) in compared_column:
-                                            processed_entry, delete_row = self.modify_value_with_addValue(processed_entry,
-                                                                                                          value['label'],
-                                                                                                          value['found'],
-                                                                                                          delete_row)
-                                        else:
-                                            processed_entry, delete_row = self.modify_value_with_addValue(
-                                                processed_entry,
-                                                value['label'],
-                                                value['notFound'], delete_row)
-                                    else:
-                                        if str(value['expect']) in compared_column:
-                                            processed_entry, delete_row = self.modify_value(processed_entry,
-                                                                                            value['label'],
-                                                                                            value['found'], delete_row)
-                                        else:
-                                            processed_entry, delete_row = self.modify_value(processed_entry,
-                                                                                            value['label'],
-                                                                                            value['notFound'],
-                                                                                            delete_row)
-                            else:
-                                # Zahlen abfragen
-                                if 'numberGreaterThan' in value and 'numberSmallerThan' in value:
-                                    if value['numberSmallerThan'] < int(compared_column) < value[
-                                        'numberGreaterThan']:
-                                        processed_entry, delete_row = self.modify_value(processed_entry, value['label'],
-                                                                                        value['found'], delete_row)
-                                    else:
-                                        processed_entry, delete_row = self.modify_value(processed_entry, value['label'],
-                                                                                        value['notFound'], delete_row)
-                                elif 'numberGreaterThan' in value:
-                                    if value['numberGreaterThan'] < int(compared_column):
-                                        processed_entry, delete_row = self.modify_value(processed_entry, value['label'],
-                                                                                        value['found'], delete_row)
-                                    else:
-                                        processed_entry, delete_row = self.modify_value(processed_entry, value['label'],
-                                                                                        value['notFound'], delete_row)
-                                elif 'numberSmallerThan' in value:
-                                    if value['numberSmallerThan'] > int(compared_column):
-                                        processed_entry, delete_row = self.modify_value(processed_entry, value['label'],
-                                                                                        value['found'], delete_row)
-                                    else:
-                                        processed_entry, delete_row = self.modify_value(processed_entry, value['label'],
-                                                                                        value['notFound'], delete_row)
-
+                            self.data[entry_index], del_row = self.compare_from_proc(processed_entry, value, del_row)
+                        
                     # Datenreihe löschen sofern Bool gesetzt
-                    if delete_row:
+                    if del_row:
                         del self.data[entry_index]
 
                 if not op_is_present:
-                    raise KeyError("Main-Operator")
+                    raise KeyError("Main-Processor")
 
         except KeyError as e:
             print(f"An error has occured at manipulating the data, please check the config: {self.file_path}")
@@ -358,12 +135,324 @@ class ExtendData:
             traceback.print_exc()
         except ValueError as e:
             print(f"An error has occured at manipulating the data, please check the config: {self.file_path}")
-            print(f"Error: the following Column: {e} is missing in the data, please check the config to ensure that the column is present")
+            print(f"Error: the following Column: {e} is missing in the data, please check the config to ensure "
+                  f"that the column is present")
             traceback.print_exc()
         except Exception as e:
             print(f"An error has occured at manipulating the data, please check the config: {self.file_path}")
             print(f"Error: {e}")
             traceback.print_exc()
+
+
+    def replace_all_proc(self, processed_entry, value):
+        processed_entry_copy = processed_entry.copy()
+        for entry_attr_key, entry_attr_value in processed_entry_copy.items():
+            if 'replace_from' in value and 'replace_to' in value:
+                processed_entry[entry_attr_key] = (str(processed_entry[entry_attr_key]).
+                                                   replace(value['replace_from'], value['replace_to']))
+
+        return processed_entry
+
+    def addColumn_proc(self, processed_entry, value):
+        # Bei genauer Postition (Spalte) hinzufügen?
+        if 'column_index' in value:
+            processed_entry_list = list(processed_entry.items())
+            processed_entry_list.insert((value['column_index'] - 1),
+                                        (value['label'], value['value']))
+            processed_entry = dict(processed_entry_list)
+        else:
+            processed_entry[value['label']] = value['value']
+
+        return processed_entry
+
+    def replace_proc(self,processed_entry, value):
+        if value['label'] in processed_entry:
+            if value['replace_from'] in str(processed_entry[value['label']]):
+                processed_entry[value['label']] = str(processed_entry[value['label']]).replace(value['replace_from'],
+                    value['replace_to'])
+
+        return processed_entry
+
+
+    def rename_proc(self, processed_entry, value):
+        new_key = value['rename_to']
+        if value['label'] in processed_entry:
+            processed_entry[new_key] = processed_entry.pop(value['label'])
+        return processed_entry
+
+
+    def del_proc(self, processed_entry, value):
+        del processed_entry[value['label']]
+        return processed_entry
+
+
+    def setValue_proc(self, processed_entry, value, entry_index):
+        row_list = value["rows"]
+        # Werte in Reihe von Spalte eintragen sofern in Config berücksichtigt
+        if value["rows"] == 'all':
+            processed_entry[value['label']] = value['setValue']
+        else:
+            # nur bestimmete Rows
+            for row in row_list:
+                if row == entry_index:
+                    processed_entry[value['label']] = value['setValue']
+                    break
+
+        return processed_entry
+
+
+    def cutRight_proc(self, processed_entry, value):
+        if value['label'] in processed_entry:
+            # Werte nach rechts abschneiden , nach Position oder Char.
+            if "position" in value:
+                processed_entry[value['label']] = processed_entry[value['label']][:value['position']]
+            if 'character' in value:
+                char_index = processed_entry[value['label']].find(value['character'])
+                if not char_index == -1:
+                    processed_entry[value['label']] = processed_entry[value['label']][:char_index]
+            if 'position' in value and 'column' in value:
+                processed_entry[value['column']] = processed_entry[value['label']][:value['position']]
+            if 'character' in value and 'column' in value:
+                char_index = processed_entry[value['label']].find(value['character'])
+                if not char_index == -1:
+                    processed_entry[value['column']] = processed_entry[value['label']][:char_index]
+
+        return processed_entry
+
+
+    def dbLookup_proc(self, processed_entry, value):
+        # Nachschauen ob DB-Lookup für diese Spalte bereits getan wurde, wenn nein ausführen
+        if not self.buero_plus_data.get(value['label']):
+            try:
+                # Daten abgleichen und Ergebnisse als tupel mit id in buero_plus_data-Liste abspeichern
+                self.load_buero_plus_table_data(value)
+            except ValueError as e:
+                raise ValueError(f"The following column couldnt be found in the data, "
+                                 f"while doing the Lookup-Operation: {e} , please check the config to ensure "
+                                 f"the existence of the column")
+
+        # Daten aus büro+ anhand von identifier in originales Entry übergeben
+        for data_entry in self.buero_plus_data.get(value['label']):
+            if data_entry[value['identifier']] == processed_entry[value['identifier']]:
+                processed_entry[value['label']] = data_entry[value['label']]
+                break
+
+        return processed_entry
+
+
+    def file_proc(self, data, value):
+        if value['isFirst']:
+            # Zwischendatensatz abspeichern
+            conv_data_to_csv(data, '_work', value['filename'])
+            value['isFirst'] = False
+
+        return value
+
+
+    def calc_proc(self, processed_entry, value):
+        ops = {
+            "+": op.add,
+            "-": op.sub,
+            "*": op.mul,
+            "/": op.truediv
+        }
+
+        # Operation durchfuehren, mit konstante oder Spalte
+        if 'constant' in value:
+            if value['constant'] == 'left':
+                processed_entry[value['label']] = str(
+                    ops[value['operator']](float(value["col1"].replace(",", ".")),
+                                           float(processed_entry[value["col2"]].replace(",",
+                                                                                        ".")))).replace(
+                    ".", ",")
+            elif value['constant'] == 'right':
+                processed_entry[value['label']] = str(
+                    ops[value['operator']](float(processed_entry[value["col1"]].replace(",", ".")),
+                                           float(value["col2"].replace(",", ".")))).replace(".", ",")
+            elif value['constant'] == 'both':
+                processed_entry[value['label']] = str(
+                    ops[value['operator']](float(value["col1"].replace(",", ".")),
+                                           float(value["col2"].replace(",", ".")))).replace(".", ",")
+        else:
+            processed_entry[value['label']] = str(
+                ops[value['operator']](float(processed_entry[value["col1"]].replace(",", ".")),
+                                       float(processed_entry[
+                                                 value["col2"]].replace(",", ".")))).replace(".", ",")
+
+        return processed_entry
+
+    def copy_proc(self, processed_entry, value):
+        # Genaue Abfrage?
+        if 'accurate' in value:
+            # Vergleichsspalte und Vergleichswert angeknuepft?
+            if 'comp_col' and 'comp_val' in value:
+                # Auf Negierung abfragen
+                if 'negative' in value:
+                    if processed_entry[value['comp_col']] != value['comp_val']:
+                        processed_entry[value['label']] = processed_entry[value['input_col']]
+                # Ansonsten triv. Abfrage
+                elif processed_entry[value['comp_col']] == value['comp_val']:
+                    processed_entry[value['label']] = processed_entry[value['input_col']]
+            else:
+                # wenn kein Vergleichswert angegeben ist, immer kopieren
+                processed_entry[value['label']] = processed_entry[value['input_col']]
+        else:
+            if 'comp_col' and 'comp_val' in value:
+                # Auf negierung abfragen
+                if 'negative' in value:
+                    if processed_entry[value['comp_col']] not in value['comp_val']:
+                        processed_entry[value['label']] = processed_entry[value['input_col']]
+                # ansonsten triv. abfrage
+                elif processed_entry[value['comp_col']] in value['comp_val']:
+                    processed_entry[value['label']] = processed_entry[value['input_col']]
+            else:
+                # wenn kein Vergleichswert angegeben ist, immer kopieren
+                processed_entry[value['label']] = processed_entry[value['input_col']]
+
+        return processed_entry
+
+    def concat_proc(self, processed_entry, value):
+        # Alten wert aus Ziel-Spalte löschen
+        processed_entry[value['label']] = ''
+
+        # Über mitgegeben Spalten iterieren und als concat in Ziel Spalte abspeichern
+        for column in value['columns']:
+            # sofern trennzeichen mitgegeben dieses mit einfügen
+            if 'delimiter' in value:
+                if processed_entry[value['label']] == '':
+                    processed_entry[value['label']] = processed_entry[column]
+                else:
+                    processed_entry[value['label']] = (processed_entry[value['label']] +
+                                                       value['delimiter'] + processed_entry[column])
+            else:
+                # ansonsten direkt miteinander verketten
+                if processed_entry[value['label']] == '':
+                    processed_entry[value['label']] = processed_entry[column]
+                else:
+                    processed_entry[value['label']] = (processed_entry[value['label']]
+                                                       + processed_entry[column])
+
+        return processed_entry
+
+
+    def addString_proc(self, processed_entry, value):
+        # Auf Bedingung abfragen
+        if 'condition' in value:
+            # Equal-Condition
+            if value['condition'] == 'equal':
+                if value['comp_val'] == processed_entry[value['comp_col']]:
+                    if 'position' in value:
+                        processed_entry[value['label']] = (
+                                processed_entry[value['label']][:int(value['position']) - 1]
+                                + value['value'] +
+                                processed_entry[value['label']][int(value['position']) - 1:])
+                    else:
+                        processed_entry[value['label']] = processed_entry[value['label']] + value[
+                            'value']
+            else:
+                # Ansonsten wird Condition als NotEqual angenommen
+                if value['comp_val'] != processed_entry[value['comp_col']]:
+                    if 'position' in value:
+                        processed_entry[value['label']] = (
+                                processed_entry[value['label']][:int(value['position'])]
+                                + value['value'] +
+                                processed_entry[value['label']][int(value['position']):])
+                    else:
+                        processed_entry[value['label']] = processed_entry[value['label']] + value[
+                            'value']
+        else:
+            # sofern keine Condition, wird immer durchgesetzt
+            if 'position' in value:
+                processed_entry[value['label']] = (
+                        processed_entry[value['label']][:int(value['position'])]
+                        + value['value'] +
+                        processed_entry[value['label']][int(value['position']):])
+            else:
+                processed_entry[value['label']] = processed_entry[value['label']] + value['value']
+
+        return processed_entry
+
+
+    def compare_from_proc(self, processed_entry, value, del_row):
+        # Spaltenabgleich
+        cmp_col = processed_entry.get(value['compare_from'], None)
+
+        if not 'numberGreaterThan' in value and not 'numberSmallerThan' in value:
+            # Strings oder Equal-Ableichungen
+            # Werte abgleichen (nur vorkommen oder exakt?)
+            if 'accurate' in value:
+                # Teilwert hinzufügen oder ganze Zelle ersetzen:
+                if 'addValue' in value:
+                    if str(cmp_col) == str(value['expect']):
+                        processed_entry, del_row = self.modify_value_with_addValue(
+                            processed_entry,
+                            value['label'],
+                            value['found'], del_row)
+                    else:
+                        processed_entry, del_row = self.modify_value_with_addValue(
+                            processed_entry,
+                            value['label'],
+                            value['notFound'], del_row)
+                else:
+                    if str(cmp_col) == str(value['expect']):
+                        processed_entry, del_row = self.modify_value(processed_entry,
+                                                                        value['label'],
+                                                                        value['found'], del_row)
+                    else:
+                        processed_entry, del_row = self.modify_value(processed_entry,
+                                                                        value['label'],
+                                                                        value['notFound'],
+                                                                        del_row)
+            else:
+                # Teilwert hinzufügen oder ganze Zelle ersetzen:
+                if 'addValue' in value:
+                    if str(value['expect']) in cmp_col:
+                        processed_entry, del_row = self.modify_value_with_addValue(processed_entry,
+                                                                                      value['label'],
+                                                                                      value['found'],
+                                                                                      del_row)
+                    else:
+                        processed_entry, del_row = self.modify_value_with_addValue(
+                            processed_entry,
+                            value['label'],
+                            value['notFound'], del_row)
+                else:
+                    if str(value['expect']) in cmp_col:
+                        processed_entry, del_row = self.modify_value(processed_entry,
+                                                                        value['label'],
+                                                                        value['found'], del_row)
+                    else:
+                        processed_entry, del_row = self.modify_value(processed_entry,
+                                                                        value['label'],
+                                                                        value['notFound'],
+                                                                        del_row)
+        else:
+            # Zahlen abfragen
+            if 'numberGreaterThan' in value and 'numberSmallerThan' in value:
+                if value['numberSmallerThan'] < int(cmp_col) < value[
+                    'numberGreaterThan']:
+                    processed_entry, del_row = self.modify_value(processed_entry, value['label'],
+                                                                    value['found'], del_row)
+                else:
+                    processed_entry, del_row = self.modify_value(processed_entry, value['label'],
+                                                                    value['notFound'], del_row)
+            elif 'numberGreaterThan' in value:
+                if value['numberGreaterThan'] < int(cmp_col):
+                    processed_entry, del_row = self.modify_value(processed_entry, value['label'],
+                                                                    value['found'], del_row)
+                else:
+                    processed_entry, del_row = self.modify_value(processed_entry, value['label'],
+                                                                    value['notFound'], del_row)
+            elif 'numberSmallerThan' in value:
+                if value['numberSmallerThan'] > int(cmp_col):
+                    processed_entry, del_row = self.modify_value(processed_entry, value['label'],
+                                                                    value['found'], del_row)
+                else:
+                    processed_entry, del_row = self.modify_value(processed_entry, value['label'],
+                                                                    value['notFound'], del_row)
+            
+        return processed_entry, del_row
+
 
     def load_buero_plus_table_data(self, value):
         # Ergebnis-Spalte generieren sofern nicht vorhanden - mittels Kopie
@@ -393,6 +482,8 @@ class ExtendData:
         result_column_index = list(self.data[0]).index(value['label']) + 1
         input_column_index = list(self.data[0]).index(value['input_column']) + 1
 
+        print(f"Starte DBLookup-Operation für Zielspalte: {value['label']}")
+
         # Bat - DBLookup durchführen
         process = subprocess.Popen(
             [os.path.join(base_dir, 'erpadmin', 'dbLookup.bat'), base_dir, global_config['mandant'],
@@ -419,26 +510,26 @@ class ExtendData:
         self.buero_plus_data[value['label']] = data_list
 
 
-    def modify_value(self, processed_entry, label, value, delete_row):
+    def modify_value(self, processed_entry, label, value, del_row):
         # Wert ändern sofern nicht alter wert beibehalten wird
         if value != 'None' and value != 'DELETE':
             processed_entry[label] = value
 
         # Reihe löschen sofern "DELETE" als Wert übergeben wurde
         if value == 'DELETE':
-            delete_row = True
-        return processed_entry, delete_row
+            del_row = True
+        return processed_entry, del_row
 
 
-    def modify_value_with_addValue(self, processed_entry, label, value, delete_row):
+    def modify_value_with_addValue(self, processed_entry, label, value, del_row):
         # Wert ändern sofern nicht alter wert beibehalten wird
         if value != 'None' and value != 'DELETE':
             processed_entry[label] = processed_entry[label] + " " + value
 
         # Reihe löschen sofern "DELETE" als Wert übergeben wurde
         if value == 'DELETE':
-            delete_row = True
-        return processed_entry, delete_row
+            del_row = True
+        return processed_entry, del_row
 
     def __str__(self):
-        return str(self.processed_data)
+        return str(self.data)
