@@ -1,81 +1,85 @@
 {
   "global":{
-    "mandant": "1"
+    "mandant": "BP_Mandant"
+  },
+  "extend_customer_data": {
+    "1": {"value": "BP_CUSTOMER_Status"}
   },
   "attributes_vehicle": {
-    "artNr": "MW",
+    "artNr": "VEHICLES_PreArtNr",
     "url": "https://admin.syscara.com/fahrzeuge/list/?q="
   },
   "extend_vehicle_data": {
-    "9": {"value": "1"}
+    "9": {"value": "BP_Lagernummer"}
   },
   "attributes_vehicle_doc": {
-    "vehicle_id": "MW"
+    "vehicle_id": "VEHICLES_PreArtNr"
   },
   "attributes_order": {
-    "beleg_nr": ["ABF", "SC"],
-    "sale_order_nrPlate": "column_name:Vog.Sel2",
-    "sale_order_producer": "column_name:Vog.Sel12",
-    "sale_order_model": "column_name:Vog.Sel13",
-    "sale_order_type": "column_name:Vog.Sel14",
-    "sale_order_vin": "column_name:Vog.Sel16",
-    "sale_order_modelyear": "column_name:Vog.Sel18",
-    "sale_order_ez": "column_name:Vog.Sel19",
-    "sale_order_km": "column_name:Vog.Sel29"
+    "beleg_nr": ["SALE_ORDERS_BelegArtKuBez", "BP_SyscaraIdent"],
+    "sale_order_nrPlate": "column_name:SALE_ORDERS_NumberPlate",
+    "sale_order_producer": "column_name:SALE_ORDERS_Producer",
+    "sale_order_model": "column_name:SALE_ORDERS_Model",
+    "sale_order_type": "column_name:SALE_ORDERS_Type",
+    "sale_order_vin": "column_name:SALE_ORDERS_VIN",
+    "sale_order_modelyear": "column_name:SALE_ORDERS_ModelYear",
+    "sale_order_ez": "column_name:SALE_ORDERS_EZ",
+    "sale_order_km": "column_name:SALE_ORDERS_KM"
   },
-  "extend_order_data": {
-    "17": {"value": "WAHR"},
-    "18": {"value": "WAHR"},
-    "19": {"value": "WAHR"},
-    "20": {"value": "WAHR"},
-    "21": {"value": "112"},
-    "22": {"label": "Sel11"},
-    "23": {"label": "Sel43"},
-    "24": {"label": "Vog.Sel14"},
-    "25": {"label": "Vog.Sel19"},
-    "26": {"label": "Vog.Sel19"}
+  "extend_sale_order_data": {
+    "17": {"value": "BP_ORDERS_TextKz4"},
+    "18": {"value": "BP_ORDERS_TextKz3"},
+    "19": {"value": "BP_ORDERS_TextKz2"},
+    "20": {"value": "BP_ORDERS_TextKz1"},
+    "21": {"value": "SALE_ORDERS_BelegArtNr"},
+    "22": {"label": "SALE_ORDERS_SEL_ArtNr"},
+    "23": {"label": "SALE_ORDERS_SEL_Vat"},
+    "24": {"label": "SALE_ORDERS_Type"},
+    "25": {"label": "SALE_ORDERS_EZ"},
+    "26": {"label": "SALE_ORDERS_EZ"}
   },
-  "attributes_order_selector": {
-    "beleg_nr": ["ABF", "SC"]
+  "attributes_sale_order_selector": {
+    "beleg_nr": ["SALE_ORDERS_BelegArtKuBez", "BP_SyscaraIdent"]
   },
-  "extend_order_selector_data": {
-    "4": {"label": "Sel43"},
-    "5": { "label": "Sel43", "buero_table_column": "Sel39"},
-    "6": { "label": "Sel43"},
-    "7": { "label": "Sel11"},
-    "8": { "label": "Sel11"},
-    "9": { "label": "Sel11"},
-    "13": { "label": "Sel43"},
-    "14": { "label": "Sel43"}
+  "extend_sale_order_selector_data": {
+    "4": {"label": "SALE_ORDERS_SEL_Vat"},
+    "5": { "label": "SALE_ORDERS_SEL_Vat", "buero_table_column": "VEHICLES_SEL_Vat"},
+    "6": { "label": "SALE_ORDERS_SEL_Vat"},
+    "7": { "label": "SALE_ORDERS_SEL_ArtNr"},
+    "8": { "label": "SALE_ORDERS_SEL_ArtNr"},
+    "9": { "label": "SALE_ORDERS_SEL_ArtNr"},
+    "13": { "label": "VEHICLES_SEL_Vat"},
+    "14": { "label": "VEHICLES_SEL_Vat"}
   },
-  "attributes_order_disc": {
-    "vog_beleg_nr": ["ABF", "SC"]
+  "attributes_sale_order_disc": {
+    "vog_beleg_nr": ["SALE_ORDERS_BelegArtKuBez", "BP_SyscaraIdent"]
   },
-  "extend_order_disc_data": {
-    "10": { "value": "NACHLASS"},
-    "13": { "col2": "1.19"},
-    "15": { "value": "DE"},
-    "19": {"value": "1DEDE"},
-    "21": { "comp_val": "1DEDE"}
+  "extend_sale_order_disc_data": {
+    "10": { "value": "SALE_ORDERS_DISCOUNT_ArtNr"},
+    "13": { "col2": "BP_MAND_Std_StSz"},
+    "15": { "value": "BP_MAND_LANDKZ"},
+    "19": {"value": "1BP_MAND_LANDKZBP_MAND_LANDKZ"},
+    "21": { "comp_val": "1BP_MAND_LANDKZBP_MAND_LANDKZ"}
   },
   "attributes_work_order": {
-    "vog_ez_dat": "column_name:Vog.Sel19"
+    "vog_ez_dat": "column_name:SALE_ORDERS_EZ"
   },
   "extend_work_order_data": {
-    "6": {"value": "70000"},
-    "20": {"value": "WA"},
-    "21": {"value": "AB"},
-    "22": {"value": "WA-I"},
-    "23": {"value": "WA-I"},
-    "24": {"value": "SC"},
-    "26": {"label": "Sel26"},
-    "27": {"label": "Sel26"},
-    "28": {"buero_table_column": "Sel26"},
-    "31": {"value": "101"},
-    "32": {"value": "30"},
-    "33": {"value": "117"},
-    "34": {"value": "117"},
-    "39": {"label": "Vog.Sel19"},
-    "74": {"rename_to": "Sel26"}
+    "6": {"value": "WORK_ORDERS_BelegArtKuBezInternAdrNr"},
+    "20": {"value": "WORK_ORDERS_BelegArtKuBezService"},
+    "21": {"value": "WORK_ORDERS_BelegArtKuBezParts"},
+    "22": {"value": "WORK_ORDERS_BelegArtKuBezIntern"},
+    "23": {"value": "WORK_ORDERS_BelegArtKuBezAuslieferung"},
+    "24": {"value": "BP_SyscaraIdent"},
+    "26": {"label": "WORK_ORDERS_abrechnen"},
+    "27": {"label": "WORK_ORDERS_abrechnen"},
+    "28": {"buero_table_column": "WORK_ORDERS_abrechnen"},
+    "31": {"value": "WORK_ORDERS_BelegArtNrService"},
+    "32": {"value": "WORK_ORDERS_BelegArtNrParts"},
+    "33": {"value": "WORK_ORDERS_BelegArtNrIntern"},
+    "34": {"value": "WORK_ORDERS_BelegArtNrAuslieferung"},
+    "39": {"label": "Vog.WORK_ORDERS_EZDat"},
+    "40": {"label": "Vog.WORK_ORDERS_EZDat"},
+    "74": {"rename_to": "WORK_ORDERS_abrechnen"}
   }
 }

@@ -1,13 +1,19 @@
 {
     "id": {
         "name": "id",
-        "label": "id",
+        "label": "DUMMY",
         "key": true
     },
     "number": {
         "name": "number",
         "label": "«Adr.AdrNr»",
         "key": true
+    },
+    "search_term": {
+        "name": ["last_name", "first_name"],
+        "label": "«Adr.SuchBeg»",
+        "key": false,
+        "concat": "part0, part1"
     },
     "salutation": {
         "name": "salutation",
@@ -92,12 +98,6 @@
         "label": "«Adr.Re.Str»",
         "key": false,
         "concat": "part0 part1"
-    },
-    "search_term": {
-        "name": ["last_name", "first_name"],
-        "label": "«Adr.SuchBeg»",
-        "key": false,
-        "concat": "part0, part1"
     },
     "vat_number": {
         "name": "vat_number",

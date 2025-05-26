@@ -10,12 +10,8 @@ else:
     exec_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 class ConstantManager:
-    _setup_done = False
-
     def __init__(self):
-        if not ConstantManager._setup_done:
-            self.setup_constant_vars()
-            ConstantManager._setup_done = True
+            self.constants = self.setup_constant_vars()
 
     def setup_constant_vars(self):
         # Auf Existenz ueberpruefen
@@ -65,19 +61,12 @@ class ConstantManager:
                             const_value[const_attr_key] = (str(const_value[const_attr_key])
                                                        .replace(mand_conf_key, mand_conf_value))
 
-        print(constants)
-        sys.exit()
-    @staticmethod
-    def insert_attributes_constants(file_path):
+        return constants
+
+    def insert_attributes_constants(self,file_path):
 
         with open(file_path, 'r') as file:
             attributes = json.load(file)
-
-        # Konstanten einlesen
-        constants_config_file_path = os.path.join(exec_dir, 'config', 'constants_config.json')
-
-        with open(constants_config_file_path, 'r') as file:
-            constants = json.load(file)
 
         #Dynamisch Path extrahieren um Konstanten auszuwählen
         _,_,target_attribute = file_path.rpartition('\\')
@@ -86,7 +75,7 @@ class ConstantManager:
         isFound = False
 
         #Konstanten einlesen und anwenden
-        for const_key, const_value in constants.items():
+        for const_key, const_value in self.constants.items():
             # Dyn. Konstanten für Config auswählen
             if const_key == target_attribute:
                 # Über diese Konstanten-Config iterieren
@@ -116,17 +105,10 @@ class ConstantManager:
 
         return attributes
 
-    @staticmethod
-    def insert_extended_data_constants(file_path):
+    def insert_extended_data_constants(self, file_path):
 
         with open(file_path, 'r') as file:
             ext_conf_data = json.load(file)
-
-        # Konstanten einlesen
-        constants_config_file_path = os.path.join(exec_dir, 'config', 'constants_config.json')
-
-        with open(constants_config_file_path, 'r') as file:
-            constants_config = json.load(file)
 
         # Dynamisch Path extrahieren um Konstanten auszuwählen
         _, _, target_attribute = file_path.rpartition('\\')
@@ -135,7 +117,7 @@ class ConstantManager:
         isFound = False
 
          # Konstanten einlesen und anwenden
-        for key, value in constants_config.items():
+        for key, value in self.constants.items():
             # extended-vehicle-config einlesen
             if key == target_attribute:
                 isFound = True

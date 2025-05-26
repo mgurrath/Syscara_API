@@ -36,28 +36,28 @@ order_disc_timestamp_path = os.path.join(base_dir, 'logs', 'timestamps', 'order_
 work_order_timestamp_path = os.path.join(base_dir, 'logs', 'timestamps','work_order_timestamp.txt')
 
 #Config-Paths
-attributes_customer_file_path = os.path.join(exec_dir, 'config', 'attributes_customer.json')
-attributes_vehicle_file_path = os.path.join(exec_dir, 'config', 'attributes_vehicle.json')
-attributes_vehicle_doc_file_path = os.path.join(exec_dir, 'config', 'attributes_vehicle_doc.json')
-attributes_order_file_path = os.path.join(exec_dir, 'config', 'attributes_order.json')
-attributes_order_selector_file_path = os.path.join(exec_dir, 'config', 'attributes_order_selector.json')
-attributes_order_disc_file_path = os.path.join(exec_dir, 'config', 'attributes_order_disc.json')
-attributes_work_order_file_path = os.path.join(exec_dir, 'config', 'attributes_work_order.json')
+attr_customer_file_path = os.path.join(exec_dir, 'config', 'attributes_customer.json')
+attr_vehicle_file_path = os.path.join(exec_dir, 'config', 'attributes_vehicle.json')
+attr_vehicle_doc_file_path = os.path.join(exec_dir, 'config', 'attributes_vehicle_doc.json')
+attr_sale_order_file_path = os.path.join(exec_dir, 'config', 'attributes_sale_order.json')
+attr_sale_order_selector_file_path = os.path.join(exec_dir, 'config', 'attributes_sale_order_selector.json')
+attr_sale_order_disc_file_path = os.path.join(exec_dir, 'config', 'attributes_sale_order_disc.json')
+attr_work_order_file_path = os.path.join(exec_dir, 'config', 'attributes_work_order.json')
 
 extend_customer_data_file_path = os.path.join(exec_dir, 'config', 'extend_customer_data.json')
 extend_vehicle_data_file_path = os.path.join(exec_dir, 'config', 'extend_vehicle_data.json')
-extend_order_data_file_path = os.path.join(exec_dir, 'config', 'extend_order_data.json')
-extend_order_seller_data_file_path = os.path.join(exec_dir, 'config', 'extend_order_data.json')
-extend_order_selector_data_file_path = os.path.join(exec_dir, 'config', 'extend_order_selector_data.json')
-extend_order_disc_data_file_path = os.path.join(exec_dir, 'config', 'extend_order_disc_data.json')
+extend_order_data_file_path = os.path.join(exec_dir, 'config', 'extend_sale_order_sel_data.json')
+extend_order_seller_data_file_path = os.path.join(exec_dir, 'config', 'extend_sale_order_data.json')
+extend_order_selector_data_file_path = os.path.join(exec_dir, 'config', 'extend_sale_order_selector_data.json')
+extend_order_disc_data_file_path = os.path.join(exec_dir, 'config', 'extend_sale_order_disc_data.json')
 extend_work_order_data_file_path = os.path.join(exec_dir, 'config', 'extend_work_order_data.json')
 
 constants_config_file_path = os.path.join(exec_dir,'config','constants_config.json')
 
 # Liste der config-paths zum ueberpruefen
-path_list = [attributes_customer_file_path, attributes_vehicle_file_path, attributes_vehicle_doc_file_path,
-             attributes_order_file_path, attributes_order_disc_file_path, attributes_work_order_file_path,
-             extend_customer_data_file_path, attributes_order_selector_file_path, extend_vehicle_data_file_path,
+path_list = [attr_customer_file_path, attr_vehicle_file_path, attr_vehicle_doc_file_path,
+             attr_sale_order_file_path, attr_sale_order_disc_file_path, attr_work_order_file_path,
+             extend_customer_data_file_path, attr_sale_order_selector_file_path, extend_vehicle_data_file_path,
              extend_order_data_file_path, extend_order_seller_data_file_path, extend_order_selector_data_file_path,
              extend_order_disc_data_file_path, extend_work_order_data_file_path, constants_config_file_path]
 
@@ -76,7 +76,7 @@ if __name__ == "__main__":
     #Auf Existenz der Config-Files ueberpruefen
     config_is_present(path_list)
 
-    '''
+
     # ----------------------------------------------------------------------------------------------------------------
     # Abruf der Kundendaten
     # ----------------------------------------------------------------------------------------------------------------
@@ -101,7 +101,7 @@ if __name__ == "__main__":
     customer_data_list = syscara_manager.get_customer_data_from_orders(prev_customer_timestamp)
 
     # Erstellen eines ExtractAttributes-Objekts zum Extrahieren von Attributen
-    extractor = ExtractAttributes(attributes_customer_file_path)
+    extractor = ExtractAttributes(attr_customer_file_path)
 
     customer_data = extractor.extract_attributes(customer_data_list)
 
@@ -110,7 +110,9 @@ if __name__ == "__main__":
     # ----------------------------------------------------------------------------------------------------------------
 
     # Instanziieren der Klasse und Verarbeitung der Daten
-    processed_customer_data = BuildCoreData(customer_data,attributes_customer_file_path)
+    BuildCoreData_instance = BuildCoreData(customer_data, attr_customer_file_path)
+
+    processed_customer_data = BuildCoreData_instance.processed_data
 
     # ----------------------------------------------------------------------------------------------------------------
     # Erweitern der Kundendaten um Konstanten
@@ -120,7 +122,7 @@ if __name__ == "__main__":
     extended_data_instance = ExtendData(processed_customer_data, extend_customer_data_file_path)
 
     # Daten aus der ExtendData-Instanz extrahieren
-    data_for_csv = extended_data_instance.processed_data
+    data_for_csv = extended_data_instance.data
 
     # print(data_for_csv)
 
@@ -132,17 +134,17 @@ if __name__ == "__main__":
     conv_data_to_csv(data_for_csv,'import','customer_data_import')
 
     # Abspeichern der Daten in XLSX
-    conv_csv_to_xlsx('customer_data_import','customer_data_import')
+    conv_csv_to_xlsx('import','customer_data_import','customer_data_import')
     
-    #if os.path.isfile(os.path.join(base_dir,'import','customer_data_import.csv')):
+    if os.path.isfile(os.path.join(base_dir,'import','customer_data_import.csv')):
         process = subprocess.Popen([os.path.join(base_dir, 'erpadmin', 'import.bat'), base_dir,global_config['mandant'],
                   'customer_data_import', '_syscara_Adressen.BPL', 'Import Syscara Adressen',
                   '/NoFileNotExistError', '/NoLockError', ''], shell=True, stdout=subprocess.PIPE,
                                    stderr=subprocess.PIPE, text=True, encoding="latin1")
 
-        #stdout, stderr = process.communicate()
-        #process.wait()
-    
+        stdout, stderr = process.communicate()
+        process.wait()
+    '''
     # ----------------------------------------------------------------------------------------------------------------
     # Abruf der Fahrzeugdaten
     # ----------------------------------------------------------------------------------------------------------------
@@ -327,7 +329,8 @@ if __name__ == "__main__":
 
     if os.path.isfile(os.path.join(base_dir, 'import', 'delete.csv')):
         process = subprocess.Popen([os.path.join(base_dir, 'erpadmin', 'deleteDataFromFile.bat'), base_dir,
-                                    global_config['mandant'], 'VorgangPosition', str(input_column_index), "BelegNr", "delete", "import"], shell=True, stdout=subprocess.PIPE,
+                                    global_config['mandant'], 'VorgangPosition', str(input_column_index), "BelegNr", 
+                                    "delete", "import"], shell=True, stdout=subprocess.PIPE,
                                    stderr=subprocess.PIPE, text=True, encoding="latin1")
 
         stdout, stderr = process.communicate()
@@ -337,7 +340,8 @@ if __name__ == "__main__":
 
     for data in data_for_csv:
         process = subprocess.Popen([os.path.join(base_dir, 'erpadmin', 'vorgangPositionAdd.bat'), base_dir,
-                                    global_config['mandant'], data['Vog.BelegNr'], data['VPO.Mge'], data['VPo.ArtNr'], 'Import Syscara Fahrzeug Auftragsbestaetigungen'], shell=True, stdout=subprocess.PIPE,
+                                    global_config['mandant'], data['Vog.BelegNr'], data['VPO.Mge'], data['VPo.ArtNr'], 
+                                    'Import Syscara Fahrzeug Auftragsbestaetigungen'], shell=True, stdout=subprocess.PIPE,
                                    stderr=subprocess.PIPE, text=True, encoding="latin1")
 
         stdout, stderr = process.communicate()
@@ -502,14 +506,14 @@ if __name__ == "__main__":
     # Import des Nachlasses
     if os.path.isfile(os.path.join(base_dir, 'import', 'syscara_orders_discount.csv')):
         process = subprocess.Popen([os.path.join(base_dir, 'erpadmin', 'vorgangPositionAddFromFile.bat'), base_dir,
-                                    global_config['mandant'], 'syscara_orders_discount', 'import', 'Import Syscara Fahrzeug Auftragsbestaetigungen'],
-                                   shell=True, stdout=subprocess.PIPE,
+                                    global_config['mandant'], 'syscara_orders_discount', 'import', 
+                                    'Import Syscara Fahrzeug Auftragsbestaetigungen'],shell=True, stdout=subprocess.PIPE,
                                    stderr=subprocess.PIPE, text=True, encoding="latin1")
 
         stdout, stderr = process.communicate()
         process.wait()
 
-    '''
+    
     # ----------------------------------------------------------------------------------------------------------------
     # Abruf der Work-Order-Daten
     # ----------------------------------------------------------------------------------------------------------------
@@ -563,4 +567,5 @@ if __name__ == "__main__":
 
         stdout, stderr = process.communicate()
         process.wait()
-
+    
+    '''
