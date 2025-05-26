@@ -80,7 +80,7 @@ if __name__ == "__main__":
     #Auf Existenz der Config-Files ueberpruefen
     config_is_present(path_list)
 
-
+    '''
     # ----------------------------------------------------------------------------------------------------------------
     # Abruf der Kundendaten
     # ----------------------------------------------------------------------------------------------------------------
@@ -148,7 +148,7 @@ if __name__ == "__main__":
 
         stdout, stderr = process.communicate()
         process.wait()
-    '''
+    
     # ----------------------------------------------------------------------------------------------------------------
     # Abruf der Fahrzeugdaten
     # ----------------------------------------------------------------------------------------------------------------
@@ -676,6 +676,6 @@ if __name__ == "__main__":
     # Extraktor Instanz initalisieren und auf Daten anwenden
     extractor = ExtractAttributes(attr_work_order_equip_file_path)
 
-    work_order_data = extractor.extract_attributes(work_order_timestamp_path)
+    work_order_data = extractor.extract_attributes(work_order_data_list)
 
     print(work_order_data)

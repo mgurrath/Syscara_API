@@ -24,13 +24,6 @@ class ExtractAttributes:
             attributes_info = self.load_attributes_from_json(self.file_path)
 
             extracted_data = []  # Liste zur Speicherung der extrahierten Daten
-            key_values = set()  # Menge zur Verfolgung bereits gesehener Primärschlüsselwerte
-
-            #primary_key_attr = None
-            # Bestimme den Primärschlüsselattributnamen
-            #for attr_name, attr_info in attributes_info.items():
-            #    if attr_info.get("key", False):
-            #        primary_key_attr = attr_info["name"]
 
             # Iteriere über die verarbeiteten Daten
             for processing_data in processing_data_list:
@@ -41,20 +34,22 @@ class ExtractAttributes:
                 # Auf eine weitere Einbettung überprüfen
                 if isinstance(first_child, dict):
                     for data_key, data in processing_data.items():
-                        self.extract_attributes_operator(data,extracted_data,key_values, attributes_info)
+                        self.extract_attributes_operator(data,extracted_data, attributes_info)
                 else:
                     # Sofern keine weitere Einbettung vorhanden ist
-                    self.extract_attributes_operator(processing_data,extracted_data, key_values, attributes_info)
+                    self.extract_attributes_operator(processing_data,extracted_data, attributes_info)
 
             return extracted_data
 
+        except KeyError as e:
+            print(f'An Error has appeared at processing the data, the following column is missing {e}')
         except Exception as e:
             print(f"Error: an error has appeared at extracting attributes, please check the config: {self.file_path}")
             print(f"Error: {e}")
             traceback.print_exc()
 
     @staticmethod
-    def extract_attributes_operator(data, extracted_data, key_values, attributes_info):
+    def extract_attributes_operator(data, extracted_data, attributes_info):
         # Extrahiere Attribute aus den Daten gemäß der Konfiguration
         extracted_attributes = {}
         for attr_name, attr_info in attributes_info.items():
@@ -98,6 +93,7 @@ class ExtractAttributes:
 
                 # config-werte einlesen
                 target_property = attr_info["name"]
+                print(target_property)
                 # Plain-werte erkennen und durchgeben
                 if target_property == 'none':
                     attr_value = attr_info['plain_input']
