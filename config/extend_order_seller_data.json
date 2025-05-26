@@ -1,6 +1,0 @@
-{
-  "1": { "label": "all", "replace_from": "\t", "replace_to": ";"},
-  "2": {"label":  "Verk", "compare_from": "Verk", "expect": "", "notFound": "None","found": "DELETE",
-    "accurate": true
-  }
-}

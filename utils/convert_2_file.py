@@ -1,4 +1,5 @@
 import base64
+import json
 import os
 import sys
 
@@ -56,3 +57,10 @@ def conv_b64_to_image_file(b64_data, filename, file_end, dest_dir):
 
     print(f"Data saved as {output_file}")
 
+
+def conv_data_to_lock_file(data, dest_dir, filename):
+    # In Lockfile schreiben
+    with open(os.path.join(base_dir, dest_dir, filename + '.lock'), 'w') as file:
+        json.dump(data, file , indent=2)
+
+    print(f"Data saved as {os.path.join(base_dir, dest_dir, filename + '.lock')}")

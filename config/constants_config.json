@@ -12,7 +12,7 @@
   "attributes_vehicle_doc": {
     "vehicle_id": "MW"
   },
-  "attributes_order_seller": {
+  "attributes_order": {
     "beleg_nr": ["ABF", "SC"],
     "sale_order_nrPlate": "column_name:Vog.Sel2",
     "sale_order_producer": "column_name:Vog.Sel12",
@@ -23,7 +23,7 @@
     "sale_order_ez": "column_name:Vog.Sel19",
     "sale_order_km": "column_name:Vog.Sel29"
   },
-  "extend_order_seller_data": {
+  "extend_order_data": {
     "17": {"value": "WAHR"},
     "18": {"value": "WAHR"},
     "19": {"value": "WAHR"},
@@ -62,6 +62,20 @@
     "vog_ez_dat": "column_name:Vog.Sel19"
   },
   "extend_work_order_data": {
-    "6": {"value": "70000"}
+    "6": {"value": "70000"},
+    "20": {"value": "WA"},
+    "21": {"value": "AB"},
+    "22": {"value": "WA-I"},
+    "23": {"value": "WA-I"},
+    "24": {"value": "SC"},
+    "26": {"label": "Sel26"},
+    "27": {"label": "Sel26"},
+    "28": {"buero_table_column": "Sel26"},
+    "31": {"value": "101"},
+    "32": {"value": "30"},
+    "33": {"value": "117"},
+    "34": {"value": "117"},
+    "39": {"label": "Vog.Sel19"},
+    "74": {"rename_to": "Sel26"}
   }
 }

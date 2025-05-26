@@ -19,5 +19,6 @@
   "11": { "label": "Vog.AdrNr", "delete": true },
   "12": { "label": "Ref", "delete": true },
   "13": { "label": "%VEHICLES_SEL_Vat%", "replace_from": "Nein", "replace_to": "WAHR"},
-  "14": { "label": "%VEHICLES_SEL_Vat%", "replace_from": "Ja", "replace_to": "FALSCH"}
+  "14": { "label": "%VEHICLES_SEL_Vat%", "replace_from": "Ja", "replace_to": "FALSCH"},
+
 }

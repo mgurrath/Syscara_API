@@ -9,8 +9,9 @@ import pandas as pd
 
 from data_processing.build_core_data import BuildCoreData
 from data_processing.extend_data import ExtendData
-from utils.config_checker import ConfigChecker
-from utils.convert_2_file import conv_csv_to_xlsx, conv_data_to_csv, conv_b64_to_image_file, conv_data_to_csv_0_header
+from utils.config_checker import config_is_present
+from utils.convert_2_file import conv_csv_to_xlsx, conv_data_to_csv, conv_b64_to_image_file, conv_data_to_csv_0_header, \
+    conv_data_to_lock_file
 from utils.helper import is_timestamp_file_present
 from service.syscara_service import SysCaraService
 from manager.syscara_manager import SysCaraManager
@@ -38,7 +39,7 @@ work_order_timestamp_path = os.path.join(base_dir, 'logs', 'timestamps','work_or
 attributes_customer_file_path = os.path.join(exec_dir, 'config', 'attributes_customer.json')
 attributes_vehicle_file_path = os.path.join(exec_dir, 'config', 'attributes_vehicle.json')
 attributes_vehicle_doc_file_path = os.path.join(exec_dir, 'config', 'attributes_vehicle_doc.json')
-attributes_order_seller_file_path = os.path.join(exec_dir, 'config', 'attributes_order_seller.json')
+attributes_order_file_path = os.path.join(exec_dir, 'config', 'attributes_order.json')
 attributes_order_selector_file_path = os.path.join(exec_dir, 'config', 'attributes_order_selector.json')
 attributes_order_disc_file_path = os.path.join(exec_dir, 'config', 'attributes_order_disc.json')
 attributes_work_order_file_path = os.path.join(exec_dir, 'config', 'attributes_work_order.json')
@@ -46,7 +47,7 @@ attributes_work_order_file_path = os.path.join(exec_dir, 'config', 'attributes_w
 extend_customer_data_file_path = os.path.join(exec_dir, 'config', 'extend_customer_data.json')
 extend_vehicle_data_file_path = os.path.join(exec_dir, 'config', 'extend_vehicle_data.json')
 extend_order_data_file_path = os.path.join(exec_dir, 'config', 'extend_order_data.json')
-extend_order_seller_data_file_path = os.path.join(exec_dir, 'config', 'extend_order_seller_data.json')
+extend_order_seller_data_file_path = os.path.join(exec_dir, 'config', 'extend_order_data.json')
 extend_order_selector_data_file_path = os.path.join(exec_dir, 'config', 'extend_order_selector_data.json')
 extend_order_disc_data_file_path = os.path.join(exec_dir, 'config', 'extend_order_disc_data.json')
 extend_work_order_data_file_path = os.path.join(exec_dir, 'config', 'extend_work_order_data.json')
@@ -55,10 +56,10 @@ constants_config_file_path = os.path.join(exec_dir,'config','constants_config.js
 
 # Liste der config-paths zum ueberpruefen
 path_list = [attributes_customer_file_path, attributes_vehicle_file_path, attributes_vehicle_doc_file_path,
-             attributes_order_seller_file_path, attributes_order_disc_file_path, attributes_work_order_file_path,
-             extend_customer_data_file_path,attributes_order_selector_file_path,extend_vehicle_data_file_path,
-             extend_order_data_file_path,extend_order_seller_data_file_path,extend_order_selector_data_file_path,
-             extend_order_disc_data_file_path, extend_work_order_data_file_path,constants_config_file_path]
+             attributes_order_file_path, attributes_order_disc_file_path, attributes_work_order_file_path,
+             extend_customer_data_file_path, attributes_order_selector_file_path, extend_vehicle_data_file_path,
+             extend_order_data_file_path, extend_order_seller_data_file_path, extend_order_selector_data_file_path,
+             extend_order_disc_data_file_path, extend_work_order_data_file_path, constants_config_file_path]
 
 with open(constants_config_file_path, 'r') as constant_file:
     config_data = json.load(constant_file)
@@ -73,9 +74,7 @@ if __name__ == "__main__":
     syscara_manager = SysCaraManager(syscara_service)
 
     #Auf Existenz der Config-Files ueberpruefen
-    configChecker = ConfigChecker()
-
-    configChecker.config_is_present(path_list)
+    config_is_present(path_list)
 
     '''
     # ----------------------------------------------------------------------------------------------------------------
@@ -544,10 +543,24 @@ if __name__ == "__main__":
 
     processed_work_order_data = BuildCoreData_instance.processed_data
 
+    test_list = []
+    test_list.append(processed_work_order_data[0])
+
     # Weitere Aufbereitung und Manipulierung der Daten
     extended_data_instance = ExtendData(processed_work_order_data, extend_work_order_data_file_path)
 
     # Einlesen der vorbereiteten Daten
     data_for_csv = extended_data_instance.data
 
-    conv_data_to_csv(data_for_csv, "_work", "test")
+    # Import der neuen Vorgaenge
+
+    if os.path.isfile(os.path.join(base_dir, 'import', 'Vorgang_Import.csv')):
+        process = subprocess.Popen(
+            [os.path.join(base_dir, 'erpadmin', 'import.bat'), base_dir, global_config['mandant'],
+             'Vorgang_Import', '_syscara_API_WORK_Vorgang.BPL', 'Import Syscara Werkstattauftraege',
+             '/NoLockError', '/NoOKEMail', ''], shell=True, stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE, text=True, encoding="latin1")
+
+        stdout, stderr = process.communicate()
+        process.wait()
+

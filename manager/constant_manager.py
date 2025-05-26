@@ -2,23 +2,79 @@ import json
 import os.path
 import sys
 
+from utils.config_checker import is_config_file_present
+
+if getattr(sys, 'frozen', False) and hasattr(sys, '_MEIPASS'):
+    exec_dir = os.path.dirname(sys.executable)
+else:
+    exec_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 class ConstantManager:
-    def __init__(self):
-        pass
+    _setup_done = False
 
+    def __init__(self):
+        if not ConstantManager._setup_done:
+            self.setup_constant_vars()
+            ConstantManager._setup_done = True
+
+    def setup_constant_vars(self):
+        # Auf Existenz ueberpruefen
+        is_config_file_present(os.path.join(exec_dir, 'config', 'config.json'))
+
+        # Config-Vars einlesen
+        config_file_path = os.path.join(exec_dir, 'config', 'config.json')
+
+        with open(config_file_path, 'r') as config_file:
+            config = json.load(config_file)
+
+        # Constant-Config einlesen zum bearbeiten
+        constants_config_file_path = os.path.join(exec_dir, 'config', 'constants_config.json')
+
+        with open(constants_config_file_path, 'r') as constant_manager_file:
+            constants = json.load(constant_manager_file)
+
+        # Ueber Config-Mandant-Attr. iterieren und in Constant-config einfuegen
+        if not 'mandant' in config:
+            print('Mandant-Attribute is missing in config.json')
+
+        mand_config = config['mandant']
+
+        # Mandant-Config iterieren
+        for mand_conf_key, mand_conf_value in mand_config.items():
+            # Konstanten iterieren
+            for const_key, const_value in constants.items():
+                # Konstant-Attribute iterieren um Mandant-Infos zu uebertragen
+                for const_attr_key, const_attr_value in const_value.items():
+                    # Konstant-Information einsetzen sofern Key gesetzt wurde
+                    # wenn Liste
+                    if isinstance(const_attr_value, list):
+                        for index, item in enumerate(const_attr_value):
+                            if mand_conf_key in item:
+                                const_value[const_attr_key][index] = (str(const_value[const_attr_key][index])
+                                                                      .replace(mand_conf_key, mand_conf_value))
+                    # wenn Dict
+                    elif isinstance(const_attr_value, dict):
+                        for const_attr_dict_key, const_attr_dict_value in const_attr_value.items():
+                            if mand_conf_key in const_attr_dict_value:
+                                const_value[const_attr_key][const_attr_dict_key] = (str(const_value[const_attr_key]
+                                                                                       [const_attr_dict_key])
+                                                                                    .replace(mand_conf_key,
+                                                                                             mand_conf_value))
+                    else:
+                        if mand_conf_key in const_value[const_attr_key]:
+                            const_value[const_attr_key] = (str(const_value[const_attr_key])
+                                                       .replace(mand_conf_key, mand_conf_value))
+
+        print(constants)
+        sys.exit()
     @staticmethod
     def insert_attributes_constants(file_path):
-        if getattr(sys, 'frozen', False) and hasattr(sys, '_MEIPASS'):
-            base_dir = sys._MEIPASS
-        else:
-            base_dir = os.path.dirname(os.path.abspath(__file__))
 
         with open(file_path, 'r') as file:
             attributes = json.load(file)
 
         # Konstanten einlesen
-        constants_config_file_path = os.path.join(base_dir, '..', 'config', 'constants_config.json')
+        constants_config_file_path = os.path.join(exec_dir, 'config', 'constants_config.json')
 
         with open(constants_config_file_path, 'r') as file:
             constants = json.load(file)
@@ -62,16 +118,12 @@ class ConstantManager:
 
     @staticmethod
     def insert_extended_data_constants(file_path):
-        if getattr(sys, 'frozen', False) and hasattr(sys, '_MEIPASS'):
-            base_dir = os.path.join(sys._MEIPASS)
-        else:
-            base_dir = os.path.dirname(os.path.abspath(__file__))
 
         with open(file_path, 'r') as file:
             ext_conf_data = json.load(file)
 
         # Konstanten einlesen
-        constants_config_file_path = os.path.join(base_dir, '..', 'config', 'constants_config.json')
+        constants_config_file_path = os.path.join(exec_dir, 'config', 'constants_config.json')
 
         with open(constants_config_file_path, 'r') as file:
             constants_config = json.load(file)

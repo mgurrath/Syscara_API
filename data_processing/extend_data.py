@@ -12,7 +12,7 @@ import operator as op
 import pandas as pd
 
 from manager.constant_manager import ConstantManager
-from utils.convert_2_file import conv_data_to_csv
+from utils.convert_2_file import conv_data_to_csv, conv_data_to_csv_0_header
 
 # Runtime in Editor oder EXE
 if getattr(sys, 'frozen', False) and hasattr(sys, '_MEIPASS'):
@@ -49,19 +49,22 @@ class ExtendData:
 
     def extend_data(self):
         try:
-            # Iterieren über die Config
+            # Iterieren ueber die Config
             for key, value in self.attributes.items():
-                op_is_present = False # Bool zum Überprüfen ob valide Manipulierung angegeben wurde
+                op_is_present = False # Bool zum ueberpruefen ob valide Manipulierung angegeben wurde
+                inner_loop_active = False
 
-                # Iterieren über den aktuellen Datensatz reversed
+                # Iterieren ueber den aktuellen Datensatz reversed
                 for entry_index in reversed(range(len(self.data))):
+                    inner_loop_active = True
                     del_row = False # Bool zum möglichen Löschen von Reihen
                     processed_entry = self.data[entry_index] # Reference auf originale Datenreihe zum bearbeiten
 
                     if value['label'] == 'all':
-                        op_is_present = True
-                        # In allen Spalten, Zeichen austauschen
-                        self.data[entry_index] = self.replace_all_proc(processed_entry, value)
+                        if 'replace_from' in value and 'replace_to' in value:
+                            op_is_present = True
+                            # In allen Spalten, Zeichen austauschen
+                            self.data[entry_index] = self.replace_all_proc(processed_entry, value)
                     else:
                         # Alle anderen Operationen (Single-Spalte)
                         if 'add_column' in value:
@@ -72,7 +75,6 @@ class ExtendData:
                             op_is_present = True
                             # Zeichen in Zellenfeld austauschen
                             self.data[entry_index] = self.replace_proc(processed_entry, value)
-
                         elif 'rename_to' in value:
                             # Spaltenname ändern
                             op_is_present = True
@@ -88,10 +90,13 @@ class ExtendData:
                             op_is_present = True
                             # Werte nach rechts abschneiden , nach Position oder Char.
                             self.data[entry_index] = self.cutRight_proc(processed_entry, value)
-
+                        elif 'cutLeft' in value:
+                            op_is_present = True
+                            # Werte nach Links abschneiden , nach Position oder Char.
+                            self.data[entry_index] = self.cutLeft_proc(processed_entry, value)
                         elif 'dbLookup' in value:
                             op_is_present = True
-                            # DB-Lookup Operation mittels ERP-Admin ausführen
+                            # DB-Lookup Operation mittels ERP-Admin ausfuehren
                             self.data[entry_index] = self.dbLookup_proc(processed_entry, value)
 
                         elif 'file' in value:
@@ -113,10 +118,13 @@ class ExtendData:
                             # Alten wert aus Ziel-Spalte löschen
                             self.data[entry_index] = self.concat_proc(processed_entry, value)
                         elif 'addString' in value:
-                            # Substring in Spaltenwert an optionaler Position einfügen
+                            # Substring in Spaltenwert an optionaler Position einfuegen
                             op_is_present = True
                             self.data[entry_index] = self.addString_proc(processed_entry, value)
-
+                        elif 'copyMid' in value:
+                            # Substring aus einer Spalte in eine andere kopieren
+                            op_is_present = True
+                            self.data[entry_index] = self.copyMid_proc(processed_entry, value)
                         elif 'compare_from' in value:
                             op_is_present = True
                             # Spaltenabgleich
@@ -126,12 +134,12 @@ class ExtendData:
                     if del_row:
                         del self.data[entry_index]
 
-                if not op_is_present:
+                if not op_is_present and inner_loop_active:
                     raise KeyError("Main-Processor")
 
         except KeyError as e:
             print(f"An error has occured at manipulating the data, please check the config: {self.file_path}")
-            print(f"Error: the following key: {e} is missing in config: {key}")
+            print(f"Error: the following key: {e} is missing or has an invalid value in config: {key}")
             traceback.print_exc()
         except ValueError as e:
             print(f"An error has occured at manipulating the data, please check the config: {self.file_path}")
@@ -154,7 +162,7 @@ class ExtendData:
         return processed_entry
 
     def addColumn_proc(self, processed_entry, value):
-        # Bei genauer Postition (Spalte) hinzufügen?
+        # Bei genauer Postition (Spalte) hinzufuegen?
         if 'column_index' in value:
             processed_entry_list = list(processed_entry.items())
             processed_entry_list.insert((value['column_index'] - 1),
@@ -175,20 +183,37 @@ class ExtendData:
 
 
     def rename_proc(self, processed_entry, value):
-        new_key = value['rename_to']
-        if value['label'] in processed_entry:
-            processed_entry[new_key] = processed_entry.pop(value['label'])
+        if value['label'] == value['rename_to']:
+            return processed_entry
+
+        if value['label'] not in processed_entry:
+            raise KeyError(f'{value['label']}')
+
+        # Sub-methode fuer rekonstruieren von dict
+        def reconstruct_dict(entry, old_key, new_key):
+            keys = list(entry.keys())
+            index = keys.index(old_key)
+            values = list(entry.values())
+
+            keys[index] = new_key
+
+            return dict(zip(keys, values))
+
+        # Uebertragen in originales entry
+        processed_entry = reconstruct_dict(processed_entry, value['label'], value['rename_to'])
+
         return processed_entry
 
 
     def del_proc(self, processed_entry, value):
-        del processed_entry[value['label']]
+        if value['label'] in processed_entry:
+            del processed_entry[value['label']]
         return processed_entry
 
 
     def setValue_proc(self, processed_entry, value, entry_index):
         row_list = value["rows"]
-        # Werte in Reihe von Spalte eintragen sofern in Config berücksichtigt
+        # Werte in Reihe von Spalte eintragen sofern in Config beruecksichtigt
         if value["rows"] == 'all':
             processed_entry[value['label']] = value['setValue']
         else:
@@ -204,24 +229,37 @@ class ExtendData:
     def cutRight_proc(self, processed_entry, value):
         if value['label'] in processed_entry:
             # Werte nach rechts abschneiden , nach Position oder Char.
-            if "position" in value:
-                processed_entry[value['label']] = processed_entry[value['label']][:value['position']]
-            if 'character' in value:
-                char_index = processed_entry[value['label']].find(value['character'])
-                if not char_index == -1:
-                    processed_entry[value['label']] = processed_entry[value['label']][:char_index]
             if 'position' in value and 'column' in value:
                 processed_entry[value['column']] = processed_entry[value['label']][:value['position']]
-            if 'character' in value and 'column' in value:
+            elif 'character' in value and 'column' in value:
                 char_index = processed_entry[value['label']].find(value['character'])
                 if not char_index == -1:
                     processed_entry[value['column']] = processed_entry[value['label']][:char_index]
-
+            elif "position" in value:
+                processed_entry[value['label']] = processed_entry[value['label']][:value['position']]
+            elif 'character' in value:
+                char_index = processed_entry[value['label']].find(value['character'])
+                if not char_index == -1:
+                    processed_entry[value['label']] = processed_entry[value['label']][:char_index]
+        else:
+            raise KeyError(f'{value['label']}')
         return processed_entry
 
 
+    def cutLeft_proc(self, processed_entry, value):
+        if value['label'] in processed_entry:
+            # Reversiere den Wert um cutRight anzuwenden
+            processed_entry[value['label']] = processed_entry[value['label']][::-1]
+
+            processed_entry = self.cutRight_proc(processed_entry, value)
+            # Zurück transformieren um richtigen Wert zu bekommen
+            processed_entry[value['label']] = processed_entry[value['label']][::-1]
+        else:
+            raise KeyError(f'{value['label']}')
+        return processed_entry
+
     def dbLookup_proc(self, processed_entry, value):
-        # Nachschauen ob DB-Lookup für diese Spalte bereits getan wurde, wenn nein ausführen
+        # Nachschauen ob DB-Lookup fuer diese Spalte bereits getan wurde, wenn nein ausfuehren
         if not self.buero_plus_data.get(value['label']):
             try:
                 # Daten abgleichen und Ergebnisse als tupel mit id in buero_plus_data-Liste abspeichern
@@ -231,10 +269,10 @@ class ExtendData:
                                  f"while doing the Lookup-Operation: {e} , please check the config to ensure "
                                  f"the existence of the column")
 
-        # Daten aus büro+ anhand von identifier in originales Entry übergeben
-        for data_entry in self.buero_plus_data.get(value['label']):
-            if data_entry[value['identifier']] == processed_entry[value['identifier']]:
-                processed_entry[value['label']] = data_entry[value['label']]
+        # Daten aus buero+ anhand von identifier in originales Entry uebergeben
+        for data_entry in reversed(self.buero_plus_data.get(value['label'])):
+            if str(data_entry[value['identifier']]) == processed_entry[value['identifier']]:
+                processed_entry[value['label']] = str(data_entry[value['label']])
                 break
 
         return processed_entry
@@ -243,7 +281,10 @@ class ExtendData:
     def file_proc(self, data, value):
         if value['isFirst']:
             # Zwischendatensatz abspeichern
-            conv_data_to_csv(data, '_work', value['filename'])
+            if 'header' in value:
+                conv_data_to_csv_0_header(data, value['dirname'], value['filename'])
+            else:
+                conv_data_to_csv(data, value['dirname'], value['filename'])
             value['isFirst'] = False
 
         return value
@@ -312,25 +353,27 @@ class ExtendData:
         return processed_entry
 
     def concat_proc(self, processed_entry, value):
-        # Alten wert aus Ziel-Spalte löschen
-        processed_entry[value['label']] = ''
 
-        # Über mitgegeben Spalten iterieren und als concat in Ziel Spalte abspeichern
+        isFirst = True
+        tmp_value = ''
+        # ueber mitgegeben Spalten iterieren und als concat in Ziel Spalte abspeichern
         for column in value['columns']:
-            # sofern trennzeichen mitgegeben dieses mit einfügen
+            # sofern trennzeichen mitgegeben dieses mit einfuegen
             if 'delimiter' in value:
-                if processed_entry[value['label']] == '':
-                    processed_entry[value['label']] = processed_entry[column]
+                if isFirst:
+                    tmp_value = processed_entry[column]
+                    isFirst = False
                 else:
-                    processed_entry[value['label']] = (processed_entry[value['label']] +
-                                                       value['delimiter'] + processed_entry[column])
+                    tmp_value = (tmp_value + value['delimiter'] + processed_entry[column])
             else:
                 # ansonsten direkt miteinander verketten
-                if processed_entry[value['label']] == '':
-                    processed_entry[value['label']] = processed_entry[column]
+                if isFirst:
+                    tmp_value = processed_entry[column]
+                    isFirst = False
                 else:
-                    processed_entry[value['label']] = (processed_entry[value['label']]
-                                                       + processed_entry[column])
+                    tmp_value = (tmp_value + processed_entry[column])
+
+        processed_entry[value['label']] = tmp_value
 
         return processed_entry
 
@@ -354,9 +397,9 @@ class ExtendData:
                 if value['comp_val'] != processed_entry[value['comp_col']]:
                     if 'position' in value:
                         processed_entry[value['label']] = (
-                                processed_entry[value['label']][:int(value['position'])]
+                                processed_entry[value['label']][:int(value['position']) - 1]
                                 + value['value'] +
-                                processed_entry[value['label']][int(value['position']):])
+                                processed_entry[value['label']][int(value['position']) - 1:])
                     else:
                         processed_entry[value['label']] = processed_entry[value['label']] + value[
                             'value']
@@ -364,11 +407,28 @@ class ExtendData:
             # sofern keine Condition, wird immer durchgesetzt
             if 'position' in value:
                 processed_entry[value['label']] = (
-                        processed_entry[value['label']][:int(value['position'])]
+                        processed_entry[value['label']][:int(value['position']) - 1]
                         + value['value'] +
-                        processed_entry[value['label']][int(value['position']):])
+                        processed_entry[value['label']][int(value['position']) - 1:])
             else:
                 processed_entry[value['label']] = processed_entry[value['label']] + value['value']
+
+        return processed_entry
+
+
+    def copyMid_proc(self, processed_entry, value):
+        if not isinstance(value['position'], int):
+            raise KeyError('position')
+        if not isinstance(value['amount'], int):
+            raise KeyError('amount')
+
+        if value['extraction'] == "except":
+            processed_entry[value['label']] = (processed_entry[value['input_col']][:value['position'] - 1] +
+                                               processed_entry[value['input_col']][
+                                               value['position'] + value['amount'] - 1:])
+        elif value['extraction'] == "extract":
+            processed_entry[value['label']] = (processed_entry[value['input_col']]
+                                                [value['position'] - 1:value['position'] + value['amount'] - 1])
 
         return processed_entry
 
@@ -381,7 +441,7 @@ class ExtendData:
             # Strings oder Equal-Ableichungen
             # Werte abgleichen (nur vorkommen oder exakt?)
             if 'accurate' in value:
-                # Teilwert hinzufügen oder ganze Zelle ersetzen:
+                # Teilwert hinzufuegen oder ganze Zelle ersetzen:
                 if 'addValue' in value:
                     if str(cmp_col) == str(value['expect']):
                         processed_entry, del_row = self.modify_value_with_addValue(
@@ -404,7 +464,7 @@ class ExtendData:
                                                                         value['notFound'],
                                                                         del_row)
             else:
-                # Teilwert hinzufügen oder ganze Zelle ersetzen:
+                # Teilwert hinzufuegen oder ganze Zelle ersetzen:
                 if 'addValue' in value:
                     if str(value['expect']) in cmp_col:
                         processed_entry, del_row = self.modify_value_with_addValue(processed_entry,
@@ -470,21 +530,21 @@ class ExtendData:
         if not isPresent:
             self.data = modified_data
 
-        # CSV erstellen um ERP-Admin DBLookup in bat durchzuführen
+        # CSV erstellen um ERP-Admin DBLookup in bat durchzufuehren
         conv_data_to_csv(self.data, '_work', value['filename'])
 
-        # Auf Existenz überprüfen
+        # Auf Existenz ueberpruefen
         if not os.path.isfile(os.path.join(base_dir, '_work', value['filename'] + '.csv')):
             raise FileNotFoundError(f"Error: {os.path.join(base_dir, '_work', value['filename'] + '.csv')}"
                                     f" couldnt be found or doesnt exist")
 
-        # Index für Spalten bekommen für dblookup operation
+        # Index fuer Spalten bekommen fuer dblookup operation
         result_column_index = list(self.data[0]).index(value['label']) + 1
         input_column_index = list(self.data[0]).index(value['input_column']) + 1
 
-        print(f"Starte DBLookup-Operation für Zielspalte: {value['label']}")
+        print(f"Starte DBLookup-Operation fuer Zielspalte: {value['label']}")
 
-        # Bat - DBLookup durchführen
+        # Bat - DBLookup durchfuehren
         process = subprocess.Popen(
             [os.path.join(base_dir, 'erpadmin', 'dbLookup.bat'), base_dir, global_config['mandant'],
              str(result_column_index), value['table_name'], value['search_index'], str(input_column_index),
@@ -515,7 +575,7 @@ class ExtendData:
         if value != 'None' and value != 'DELETE':
             processed_entry[label] = value
 
-        # Reihe löschen sofern "DELETE" als Wert übergeben wurde
+        # Reihe löschen sofern "DELETE" als Wert uebergeben wurde
         if value == 'DELETE':
             del_row = True
         return processed_entry, del_row
@@ -526,7 +586,7 @@ class ExtendData:
         if value != 'None' and value != 'DELETE':
             processed_entry[label] = processed_entry[label] + " " + value
 
-        # Reihe löschen sofern "DELETE" als Wert übergeben wurde
+        # Reihe löschen sofern "DELETE" als Wert uebergeben wurde
         if value == 'DELETE':
             del_row = True
         return processed_entry, del_row
