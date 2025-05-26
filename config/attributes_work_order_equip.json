@@ -1,0 +1,128 @@
+{
+  "beleg_nr": {
+    "name": {
+      "identifier": "uid"
+    },
+    "label": "BelegNr",
+    "key": false
+  },
+  "status": {
+    "name": "status",
+    "label": "%WORK_ORDERS_EQUIPMENT_Status%",
+    "key": false
+  },
+  "adr_nr": {
+    "name": {
+      "customer": "number"
+    },
+    "label": "AdrNr",
+    "key": false
+  },
+  "ref": {
+    "name": {
+      "identifier": "internal"
+    },
+    "label": "Ref",
+    "key": false
+  },
+  "vpo_art_nr": {
+    "name": "equipment",
+    "label": "VPo.ArtNr",
+    "key": false
+  },
+  "beleg_nr": {
+    "name": "",
+    "label": "VPo.Bez",
+    "key": false
+  },
+  "beleg_nr": {
+    "name": "",
+    "label": "VPo.EPrBt",
+    "key": false
+  },
+  "beleg_nr": {
+    "name": "",
+    "label": "VPo.Mge",
+    "key": false
+  },
+  "beleg_nr": {
+    "name": "",
+    "label": "VPo.EGew",
+    "key": false
+  },
+  "beleg_nr": {
+    "name": "",
+    "label": "%WORK_ORDERS_EQUIPMENT_Abteilung%",
+    "key": false
+  },
+  "beleg_nr": {
+    "name": "",
+    "label": "%WORK_ORDERS_EQUIPMENT_GeplZeit%",
+    "key": false
+  },
+  "beleg_nr": {
+    "name": "",
+    "label": "%WORK_ORDERS_EQUIPMENT_GestZeit%",
+    "key": false
+  },
+  "beleg_nr": {
+    "name": "",
+    "label": "%WORK_ORDERS_EQUIPMENT_Regulierer%",
+    "key": false
+  },
+  "beleg_nr": {
+    "name": "",
+    "label": "%WORK_ORDERS_EQUIPMENT_Abteilung%",
+    "key": false
+  },
+  "beleg_nr": {
+    "name": "",
+    "label": "%WORK_ORDERS_EQUIPMENT_TEXTS_REMARKS%",
+    "key": false
+  },
+  "beleg_nr": {
+    "name": "",
+    "label": "%WORK_ORDERS_EQUIPMENT_TEXTS_QUALITY%",
+    "key": false
+  },
+  "beleg_nr": {
+    "name": "",
+    "label": "%WORK_ORDERS_EQUIPMENT_TEXTS_SALES%",
+    "key": false
+  },
+  "beleg_nr": {
+    "name": "",
+    "label": "%WORK_ORDERS_EQUIPMENT_TEXTS_WORK%",
+    "key": false
+  },
+  "beleg_nr": {
+    "name": "",
+    "label": "setKey",
+    "key": false
+  },
+  "beleg_nr": {
+    "name": "",
+    "label": "Key",
+    "key": false
+  },
+  "beleg_nr": {
+    "name": "",
+    "label": "%WORK_ORDERS_EQUIPMENT_Lager%",
+    "key": false
+  },
+  "beleg_nr": {
+    "name": "",
+    "label": "%WORK_ORDERS_EQUIPMENT_LagerPos%",
+    "key": false
+  },
+  "beleg_nr": {
+    "name": "",
+    "label": "DUMMY_check",
+    "key": false
+  },
+  "beleg_nr": {
+    "name": "",
+    "label": "%category%",
+    "key": false
+  }
+}

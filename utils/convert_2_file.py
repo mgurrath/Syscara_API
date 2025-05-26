@@ -1,6 +1,7 @@
 import base64
 import json
 import os
+import shutil
 import sys
 
 import pandas as pd
@@ -64,3 +65,6 @@ def conv_data_to_lock_file(data, dest_dir, filename):
         json.dump(data, file , indent=2)
 
     print(f"Data saved as {os.path.join(base_dir, dest_dir, filename + '.lock')}")
+
+def copy_file(input_file, output_file):
+    shutil.copy2(input_file, output_file)
