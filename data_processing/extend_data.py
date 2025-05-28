@@ -53,6 +53,7 @@ class ExtendData:
             for key, value in self.attributes.items():
                 op_is_present = False # Bool zum ueberpruefen ob valide Manipulierung angegeben wurde
                 inner_loop_active = False
+                seen = [] # Liste zum Speichern von Unikaten -> anderes rausloeschen
 
                 # Iterieren ueber den aktuellen Datensatz reversed
                 for entry_index in reversed(range(len(self.data))):
@@ -125,6 +126,10 @@ class ExtendData:
                             # Substring aus einer Spalte in eine andere kopieren
                             op_is_present = True
                             self.data[entry_index] = self.copyMid_proc(processed_entry, value)
+                        elif 'duplicate' in value:
+                            # Duplikate rausloeschen
+                            op_is_present = True
+                            seen, del_row = self.del_dupl_proc(processed_entry, seen, del_row)
                         elif 'compare_from' in value:
                             op_is_present = True
                             # Spaltenabgleich
@@ -151,6 +156,17 @@ class ExtendData:
             print(f"Error: {e}")
             traceback.print_exc()
 
+
+    def del_dupl_proc(self,processed_entry, filtered_data, del_row):
+        # Dict in Set umformen, um auf Existenz zu ueberpruefen
+        key = tuple(sorted(processed_entry.items()))
+
+        if key not in filtered_data:
+            filtered_data.append(key)
+        else:
+            del_row = True
+
+        return filtered_data, del_row
 
     def replace_all_proc(self, processed_entry, value):
         processed_entry_copy = processed_entry.copy()

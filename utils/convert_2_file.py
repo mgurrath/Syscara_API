@@ -45,6 +45,17 @@ def conv_csv_to_xlsx(src_dir ,input_filename,output_filename):
     df.to_excel(output_file, index=False)
     print(f'Data saved as {output_file}')
 
+def conv_csv_to_xlsx_0_header(src_dir ,input_filename,output_filename):
+    input_file_path = os.path.join(base_dir, src_dir, input_filename + '.csv')
+    if not os.path.isfile(input_file_path):
+        print(f"Error at converting csv into xlsx: File {input_file_path} cant be found or doesnt exist")
+        return
+
+    df = pd.read_csv(input_file_path, encoding='latin1', sep=';')
+    output_file = os.path.join(base_dir, 'import', output_filename + '.xlsx')
+    df.to_excel(output_file, index=False, header=False)
+    print(f'Data saved as {output_file}')
+
 
 def conv_b64_to_image_file(b64_data, filename, file_end, dest_dir):
     # Ordner auf Existenz ueberpruefen, wenn nicht erstellen

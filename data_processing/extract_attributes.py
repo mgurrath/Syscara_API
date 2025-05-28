@@ -93,7 +93,6 @@ class ExtractAttributes:
 
                 # config-werte einlesen
                 target_property = attr_info["name"]
-                print(target_property)
                 # Plain-werte erkennen und durchgeben
                 if target_property == 'none':
                     attr_value = attr_info['plain_input']

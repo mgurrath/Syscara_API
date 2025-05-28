@@ -46,5 +46,7 @@
   "30": {"label": "«Adr.Re.LandKennz»", "replace_from": "SM", "replace_to": "RSM"},
   "31": {"label": "«Adr.Re.LandKennz»", "replace_from": "ES", "replace_to": "E"},
   "32": {"label": "«Adr.Re.LandKennz»", "replace_from": "HU", "replace_to": "H"},
-  "33": {"label": "«Adr.Re.LandKennz»", "replace_from": "VA", "replace_to": "V"}
+  "33": {"label": "«Adr.Re.LandKennz»", "replace_from": "VA", "replace_to": "V"},
+  "34": { "label": "«Adr.AdrNr»", "compare_from": "«Adr.AdrNr»", "expect": "", "found": "DELETE", "notFound": "None", "accurate": true},
+  "35": { "label": "none", "duplicate": true}
 }

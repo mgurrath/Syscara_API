@@ -12,7 +12,7 @@ from data_processing.build_core_data import BuildCoreData
 from data_processing.extend_data import ExtendData
 from utils.config_checker import config_is_present
 from utils.convert_2_file import conv_csv_to_xlsx, conv_data_to_csv, conv_b64_to_image_file, conv_data_to_csv_0_header, \
-    conv_data_to_lock_file
+    conv_data_to_lock_file, conv_csv_to_xlsx_0_header
 from utils.helper import is_timestamp_file_present
 from service.syscara_service import SysCaraService
 from manager.syscara_manager import SysCaraManager
@@ -80,7 +80,7 @@ if __name__ == "__main__":
     #Auf Existenz der Config-Files ueberpruefen
     config_is_present(path_list)
 
-    '''
+
     # ----------------------------------------------------------------------------------------------------------------
     # Abruf der Kundendaten
     # ----------------------------------------------------------------------------------------------------------------
@@ -102,7 +102,7 @@ if __name__ == "__main__":
         sys.exit()
 
     # Erhalten der Kundendaten basierend auf dem angegebenen Datum
-    customer_data_list = syscara_manager.get_customer_data_from_orders(prev_customer_timestamp)
+    customer_data_list = syscara_manager.get_customer_data_from_orders("2025-02-01")
 
     # Erstellen eines ExtractAttributes-Objekts zum Extrahieren von Attributen
     extractor = ExtractAttributes(attr_customer_file_path)
@@ -135,10 +135,10 @@ if __name__ == "__main__":
     # ----------------------------------------------------------------------------------------------------------------
 
     # Abspeichern der Daten in CSV
-    conv_data_to_csv(data_for_csv,'import','customer_data_import')
+    conv_data_to_csv_0_header(data_for_csv,'import','customer_data_import')
 
     # Abspeichern der Daten in XLSX
-    conv_csv_to_xlsx('import','customer_data_import','customer_data_import')
+    conv_csv_to_xlsx_0_header('import','customer_data_import','customer_data_import')
     
     if os.path.isfile(os.path.join(base_dir,'import','customer_data_import.csv')):
         process = subprocess.Popen([os.path.join(base_dir, 'erpadmin', 'import.bat'), base_dir,global_config['mandant'],
@@ -148,7 +148,7 @@ if __name__ == "__main__":
 
         stdout, stderr = process.communicate()
         process.wait()
-    
+    '''
     # ----------------------------------------------------------------------------------------------------------------
     # Abruf der Fahrzeugdaten
     # ----------------------------------------------------------------------------------------------------------------
@@ -648,7 +648,7 @@ if __name__ == "__main__":
         stdout, stderr = process.communicate()
         process.wait()
     
-    '''
+    
 
     # ----------------------------------------------------------------------------------------------------------------
     # Abruf der WORK Order Ausruestung Daten
@@ -679,3 +679,5 @@ if __name__ == "__main__":
     work_order_data = extractor.extract_attributes(work_order_data_list)
 
     print(work_order_data)
+    
+    '''

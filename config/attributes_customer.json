@@ -15,7 +15,12 @@
         "key": false,
         "concat": "part0, part1"
     },
-    "salutation": {
+    "salutation_0": {
+        "name": "salutation",
+        "label": "«Adr.Re.Asp.Anr[;;;salutation]»",
+        "key": false
+    },
+    "salutation_1": {
         "name": "salutation",
         "label": "«Adr.Re.Na1»",
         "key": false
@@ -101,7 +106,7 @@
     },
     "vat_number": {
         "name": "vat_number",
-        "label": "vat_number",
+        "label": "«Adr.UStId»",
         "key": false
     }
 }
