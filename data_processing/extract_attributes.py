@@ -25,19 +25,30 @@ class ExtractAttributes:
 
             extracted_data = []  # Liste zur Speicherung der extrahierten Daten
 
-            # Iteriere Ã¼ber die verarbeiteten Daten
+            # Iteriere über die Raw Daten
             for processing_data in processing_data_list:
 
+                # Auf ID->Dict Struktur überprüfen
+                key_amount = len(processing_data.keys())
                 # Einbettungen entfernen
                 first_child = next(iter(processing_data.values()))
 
-                # Auf eine weitere Einbettung Ã¼berprÃ¼fen
-                if isinstance(first_child, dict):
+                # Auf eine weitere Einbettung überprüfen
+                if isinstance(first_child, dict) and key_amount == 1:
                     for data_key, data in processing_data.items():
-                        self.extract_attributes_operator(data,extracted_data, attributes_info)
+                        # Auf Parent-Child Hierachie überprüfen
+                        if 'parent' in attributes_info:
+                            parent_attr = attributes_info['parent']
+                            self.extract_attr_parent_proc(data, extracted_data, attributes_info, parent_attr)
+                        else:
+                            self.extract_attr_proc(data, extracted_data, attributes_info)
                 else:
                     # Sofern keine weitere Einbettung vorhanden ist
-                    self.extract_attributes_operator(processing_data,extracted_data, attributes_info)
+                    if 'parent' in attributes_info:
+                        parent_attr = attributes_info['parent']
+                        self.extract_attr_parent_proc(processing_data, extracted_data, attributes_info, parent_attr)
+                    else:
+                        self.extract_attr_proc(processing_data, extracted_data, attributes_info)
 
             return extracted_data
 
@@ -49,14 +60,57 @@ class ExtractAttributes:
             traceback.print_exc()
 
     @staticmethod
-    def extract_attributes_operator(data, extracted_data, attributes_info):
-        # Extrahiere Attribute aus den Daten gemÃ¤ÃŸ der Konfiguration
+    def extract_attr_parent_proc(data, extracted_data, attributes_info, parent_attr):
+        extracted_attributes = {}
+
+        # Parent-Attribute in Datenstruktur finden und Kind-Objekte Anzahl ausfindig machen
+        child_amount = ExtractAttributes.find_parent_attr_amount(data, parent_attr)
+
+        # Sofern Kind-Objekte vorhanden diese iterieren und Datensätze einlesen
+        if child_amount > 0:
+
+
+
+
+    @staticmethod
+    def find_parent_attr_amount(data, parent_attr):
+        # sofern dict (also neseted Parent-Attribut), rekursiv iterieren bis negiert ist
+        child_amount = None
+        isFirst = True
+        temp_data = None
+        print(data['id'])
+        if isinstance(parent_attr, dict):
+            while isinstance(parent_attr, dict):
+                if isFirst:
+                    for key, value in parent_attr.items():
+                        temp_data = data.get(key, "null")
+                        parent_attr = value
+                    isFirst = False
+                else:
+                    if not temp_data == "null":
+                        for key, value in parent_attr.items():
+                            temp_data = temp_data.get(key, "null")
+                            parent_attr = value
+
+            if not temp_data is None and temp_data != "null":
+                # Wert aus den Daten einlesen
+                child_amount = len(temp_data.get(parent_attr, []))
+        else:
+            # sofern wert simple ist, einfach einlesen
+            child_amount = len(data.get(parent_attr, []))
+
+        return child_amount
+
+
+    @staticmethod
+    def extract_attr_proc(data, extracted_data, attributes_info):
+        # Extrahiere Attribute aus den Daten gemäß der Konfiguration
         extracted_attributes = {}
         for attr_name, attr_info in attributes_info.items():
 
             attr_value = None
 
-            # Attribute auf Listen Ã¼berprÃ¼fen und ggf. als diese behandeln
+            # Attribute auf Listen überprüfen und ggf. als diese behandeln
             if isinstance(attr_info["name"], list):
                 attr_value = []
 
@@ -122,9 +176,9 @@ class ExtractAttributes:
                         attr_value = str(data.get(target_property, "null")).strip()
 
 
-            # FÃ¼ge das Attribut zum extrahierten Daten-WÃ¶rterbuch hinzu
+            # Füge das Attribut zum extrahierten Daten-Wörterbuch hinzu
             extracted_attributes[attr_info["label"]] = attr_value
 
 
-        # Wenn alle Attribute erfolgreich extrahiert wurden, fÃ¼ge das extrahierte Daten-WÃ¶rterbuch hinzu
+        # Wenn alle Attribute erfolgreich extrahiert wurden, füge das extrahierte Daten-Wörterbuch hinzu
         extracted_data.append(extracted_attributes)

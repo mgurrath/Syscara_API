@@ -80,7 +80,7 @@ if __name__ == "__main__":
     #Auf Existenz der Config-Files ueberpruefen
     config_is_present(path_list)
 
-
+    '''
     # ----------------------------------------------------------------------------------------------------------------
     # Abruf der Kundendaten
     # ----------------------------------------------------------------------------------------------------------------
@@ -102,7 +102,7 @@ if __name__ == "__main__":
         sys.exit()
 
     # Erhalten der Kundendaten basierend auf dem angegebenen Datum
-    customer_data_list = syscara_manager.get_customer_data_from_orders("2025-02-01")
+    customer_data_list = syscara_manager.get_customer_data_from_orders(prev_customer_timestamp)
 
     # Erstellen eines ExtractAttributes-Objekts zum Extrahieren von Attributen
     extractor = ExtractAttributes(attr_customer_file_path)
@@ -148,7 +148,7 @@ if __name__ == "__main__":
 
         stdout, stderr = process.communicate()
         process.wait()
-    '''
+
     # ----------------------------------------------------------------------------------------------------------------
     # Abruf der Fahrzeugdaten
     # ----------------------------------------------------------------------------------------------------------------
@@ -653,7 +653,7 @@ if __name__ == "__main__":
     # ----------------------------------------------------------------------------------------------------------------
     # Abruf der WORK Order Ausruestung Daten
     # ----------------------------------------------------------------------------------------------------------------
-
+    '''
     try:
         # Timestamp file vorhanden?
         is_timestamp_file_present(work_order_equip_timestamp_path)
@@ -680,4 +680,3 @@ if __name__ == "__main__":
 
     print(work_order_data)
     
-    '''

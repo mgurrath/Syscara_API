@@ -22,7 +22,7 @@ class SysCaraManager:
                         customer_data = self.syscara_service.get_customer_data_by_id(customer_id)
 
                         if customer_data:
-                            customer_data_list.append(customer_data)  # Kundeninformationen zur Liste hinzufügen
+                            customer_data_list.append(customer_data)  # Kundeninformationen zur Liste hinzuf?gen
 
         # Work Orders nach Datum abrufen
         work_orders_data_by_date = self.syscara_service.get_work_orders_by_date(update_date)
@@ -37,7 +37,7 @@ class SysCaraManager:
                         customer_data = self.syscara_service.get_customer_data_by_id(customer_id)
 
                         if customer_data:
-                            customer_data_list.append(customer_data)  # Kundeninformationen zur Liste hinzufügen
+                            customer_data_list.append(customer_data)  # Kundeninformationen zur Liste hinzuf?gen
 
         # Rent Orders nach Datum abrufen
         rent_orders_data_by_date = self.syscara_service.get_rent_orders_by_date(update_date)
@@ -52,9 +52,9 @@ class SysCaraManager:
                         customer_data = self.syscara_service.get_customer_data_by_id(customer_id)
 
                         if customer_data:
-                            customer_data_list.append(customer_data)  # Kundeninformationen zur Liste hinzufügen
+                            customer_data_list.append(customer_data)  # Kundeninformationen zur Liste hinzuf?gen
 
-        return customer_data_list  # Die Liste mit den Kundeninformationen zurückgeben
+        return customer_data_list  # Die Liste mit den Kundeninformationen zur?ckgeben
 
 
     def get_vehicle_data_by_date(self, update_date):
@@ -89,7 +89,7 @@ class SysCaraManager:
                     vehicle_doc_data = self.syscara_service.get_documents_by_id(vehicle_id, 'sale/ads', '')
 
                     if vehicle_doc_data:
-                        vehicle_doc_data_list.append(vehicle_doc_data[0]) # Fahrzeug-Dokument zur Liste hinzufügen
+                        vehicle_doc_data_list.append(vehicle_doc_data[0]) # Fahrzeug-Dokument zur Liste hinzuf?gen
 
             return vehicle_doc_data_list
         except ValueError as e:

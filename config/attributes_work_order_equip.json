@@ -1,4 +1,5 @@
 {
+  "parent": "equipment",
   "beleg_nr": {
     "name": {
       "identifier": "uid"
