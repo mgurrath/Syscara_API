@@ -32,6 +32,10 @@ class BuildCoreData:
                     if isinstance(value, list):
                         # config-attribut finden
                         for config_key, config_value in self.attributes.items():
+                            # Parent-Attr. skippen
+                            if isinstance(config_value, str):
+                                continue
+
                             # Normallfall:
                             if config_value.get("label") == key:
                                 # concat durchführen sofern nötig
@@ -48,6 +52,10 @@ class BuildCoreData:
                         # Auf sonstige concats überprüfen
                         # Attribute durchiterieren
                         for config_key, config_value in self.attributes.items():
+                            # Parent-Attr. skippen
+                            if isinstance(config_value, str):
+                                continue
+
                             # Spaltenwerte überschreiben und alte Werte neu anlegen (zB. Firmenname)
                             if config_value.get("label") == key and "shift_data" in config_value:
                                 entry = self.shift_data(entry, config_value)

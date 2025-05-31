@@ -438,11 +438,11 @@ class ExtendData:
         if not isinstance(value['amount'], int):
             raise KeyError('amount')
 
-        if value['extraction'] == "except":
+        if value['extraction'] == "except": # CutMid
             processed_entry[value['label']] = (processed_entry[value['input_col']][:value['position'] - 1] +
                                                processed_entry[value['input_col']][
                                                value['position'] + value['amount'] - 1:])
-        elif value['extraction'] == "extract":
+        elif value['extraction'] == "extract": # CutLeft and CutRight
             processed_entry[value['label']] = (processed_entry[value['input_col']]
                                                 [value['position'] - 1:value['position'] + value['amount'] - 1])
 

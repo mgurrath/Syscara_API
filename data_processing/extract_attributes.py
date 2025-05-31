@@ -78,26 +78,26 @@ class ExtractAttributes:
 
     def replace_parent_with_child(self, data, parent_attr, child):
         isFirst = True
-        target_property = parent_attr
         temp_data = None
         parent_dict = None
         last_key = None
 
-        if isinstance(target_property, dict):
-            while isinstance(target_property, dict):
+        # Tiefensuche bei nested attrs.
+        if isinstance(parent_attr, dict):
+            while isinstance(parent_attr, dict):
                 if isFirst:
-                    for key, value in target_property.items():
+                    for key, value in parent_attr.items():
                         parent_dict = data
                         temp_data = data.get(key, "null")
-                        target_property = value
+                        parent_attr = value
                         last_key = key
                     isFirst = False
                 else:
                     if temp_data != "null":
-                        for key, value in target_property.items():
+                        for key, value in parent_attr.items():
                             parent_dict = temp_data
                             temp_data = temp_data.get(key, "null")
-                            target_property = value
+                            parent_attr = value
                             last_key = key
 
             if not temp_data is None and temp_data != "null" and parent_dict is not None and last_key is not None:
@@ -198,7 +198,7 @@ class ExtractAttributes:
                         target_property = value
                     isFirst = False
                 else:
-                    if not temp_data == "null":
+                    if temp_data != "null":
                         for key, value in target_property.items():
                             temp_data = temp_data.get(key, "null")
                             target_property = value

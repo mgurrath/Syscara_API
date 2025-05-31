@@ -55,6 +55,7 @@ extend_order_data_file_path = os.path.join(exec_dir, 'config', 'extend_sale_orde
 extend_order_selector_data_file_path = os.path.join(exec_dir, 'config', 'extend_sale_order_selector_data.json')
 extend_order_disc_data_file_path = os.path.join(exec_dir, 'config', 'extend_sale_order_disc_data.json')
 extend_work_order_data_file_path = os.path.join(exec_dir, 'config', 'extend_work_order_data.json')
+extend_work_order_equip_data_file_path = os.path.join(exec_dir, 'config', 'extend_work_order_equip_data.json')
 
 constants_config_file_path = os.path.join(exec_dir,'config','constants_config.json')
 
@@ -559,9 +560,6 @@ if __name__ == "__main__":
 
     processed_work_order_data = BuildCoreData_instance.processed_data
 
-    test_list = []
-    test_list.append(processed_work_order_data[0])
-
     # Weitere Aufbereitung und Manipulierung der Daten
     extended_data_instance = ExtendData(processed_work_order_data, extend_work_order_data_file_path)
 
@@ -678,4 +676,15 @@ if __name__ == "__main__":
 
     work_order_data = extractor.extract_attributes(work_order_data_list)
 
-    conv_data_to_csv(work_order_data,'import','test')
+    # Erste Aufbereitung der Work-Order-Equipment Daten (concats)
+    BuildCoreData_instance = BuildCoreData(work_order_data, attr_work_order_equip_file_path)
+
+    processed_work_order_data = BuildCoreData_instance.processed_data
+
+    # Weitere Aufbereitung und Manipulierung der Daten
+    extended_data_instance = ExtendData(processed_work_order_data, extend_work_order_equip_data_file_path)
+
+    # Einlesen der vorbereiteten Daten
+    data_for_csv = extended_data_instance.data
+
+    conv_data_to_csv(data_for_csv,'import','test')

@@ -95,5 +95,13 @@
     "storage": "column_name:WORK_ORDERS_EQUIPMENT_Lager",
     "storage_pos": "column_name:WORK_ORDERS_EQUIPMENT_LagerPos_2",
     "category": "column_name:category"
+  },
+  "extend_work_order_equip_data": {
+    "17": { "replace_to": "BP_ArtNrSonstige"},
+    "24": { "value": "WORK_ORDERS_BelegArtKuBezService"},
+    "25": { "value": "WORK_ORDERS_BelegArtKuBezParts"},
+    "26": { "value": "WORK_ORDERS_BelegArtKuBezIntern"},
+    "27": { "value": "WORK_ORDERS_BelegArtKuBezAuslieferung"},
+    "28": { "value": "BP_SyscaraIdent"}
   }
 }

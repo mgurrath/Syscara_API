@@ -1,6 +1,6 @@
 {
     "1": { "label": "all", "replace_from": "\t", "replace_to": ";"},
-    "2": { "label": "all", "replace_from": "\"", "replace_to": "'"},
+    "2": { "label": "all", "replace_from": "\"", "replace_to": "''"},
     "3": { "label": "BelegArtNr", "add_column": true, "value": "", "column_index": 5},
     "4": { "label": "Vog.Bez", "addString": true, "position": 1 ,"condition": "equal", "value": "STORNIERT - ", "comp_val": "CANCELLATION", "comp_col": "DUMMY_Status"},
     "5": { "label": "DUMMY_Status", "compare_from": "DUMMY_Status", "expect": "OFFER", "found": "DELETE", "notFound": "None", "accurate": true},
