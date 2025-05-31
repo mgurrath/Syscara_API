@@ -9,14 +9,15 @@ class ExtractAttributes:
     def __init__(self, file_path):
         self.file_path = file_path
 
-    @staticmethod
-    def load_attributes_from_json(file_path):
+
+    def load_attributes_from_json(self, file_path):
         # Statische Methode zum Laden der Attributskonfiguration aus einer JSON-Datei
         Constant_manager = ConstantManager()
 
         attributes = Constant_manager.insert_attributes_constants(file_path)
 
         return attributes
+
 
     def extract_attributes(self, processing_data_list):
         try:
@@ -59,26 +60,63 @@ class ExtractAttributes:
             print(f"Error: {e}")
             traceback.print_exc()
 
-    @staticmethod
-    def extract_attr_parent_proc(data, extracted_data, attributes_info, parent_attr):
+
+    def extract_attr_parent_proc(self, data, extracted_data, attributes_info, parent_attr):
         extracted_attributes = {}
 
         # Parent-Attribute in Datenstruktur finden und Kind-Objekte Anzahl ausfindig machen
-        child_amount = ExtractAttributes.find_parent_attr_amount(data, parent_attr)
+        childs, child_count = self.find_parent_attr_amount(data, parent_attr)
 
-        # Sofern Kind-Objekte vorhanden diese iterieren und Datensätze einlesen
-        if child_amount > 0:
+        # Parent-Objekt mit Kind-Objekt in iteration ersetzen und normale Extrahierung fortfahren
+        for index in range(child_count):
+
+            processed_data = self.replace_parent_with_child(data, parent_attr, childs[index])
+
+            self.extract_attr_proc(processed_data,extracted_data,attributes_info)
 
 
 
+    def replace_parent_with_child(self, data, parent_attr, child):
+        isFirst = True
+        target_property = parent_attr
+        temp_data = None
+        parent_dict = None
+        last_key = None
 
-    @staticmethod
-    def find_parent_attr_amount(data, parent_attr):
+        if isinstance(target_property, dict):
+            while isinstance(target_property, dict):
+                if isFirst:
+                    for key, value in target_property.items():
+                        parent_dict = data
+                        temp_data = data.get(key, "null")
+                        target_property = value
+                        last_key = key
+                    isFirst = False
+                else:
+                    if temp_data != "null":
+                        for key, value in target_property.items():
+                            parent_dict = temp_data
+                            temp_data = temp_data.get(key, "null")
+                            target_property = value
+                            last_key = key
+
+            if not temp_data is None and temp_data != "null" and parent_dict is not None and last_key is not None:
+                # Parent-Objekt mit Kind ersetzen
+                parent_dict[last_key] = child
+        else:
+            # sofern wert simple ist, einfach Parent mit Kind ersetzen
+            data[parent_attr] = child
+
+        return data
+
+
+    def find_parent_attr_amount(self, data, parent_attr):
         # sofern dict (also neseted Parent-Attribut), rekursiv iterieren bis negiert ist
-        child_amount = None
+        child_count = 0
         isFirst = True
         temp_data = None
-        print(data['id'])
+        childs = []
+
         if isinstance(parent_attr, dict):
             while isinstance(parent_attr, dict):
                 if isFirst:
@@ -94,21 +132,27 @@ class ExtractAttributes:
 
             if not temp_data is None and temp_data != "null":
                 # Wert aus den Daten einlesen
-                child_amount = len(temp_data.get(parent_attr, []))
+                child_count = len(temp_data.get(parent_attr, []))
+                childs = temp_data.get(parent_attr, [])
         else:
             # sofern wert simple ist, einfach einlesen
-            child_amount = len(data.get(parent_attr, []))
+            child_count = len(data.get(parent_attr, []))
+            childs = data.get(parent_attr, [])
 
-        return child_amount
+        return childs, child_count
 
 
-    @staticmethod
-    def extract_attr_proc(data, extracted_data, attributes_info):
+    def extract_attr_proc(self, data, extracted_data, attributes_info):
         # Extrahiere Attribute aus den Daten gemäß der Konfiguration
         extracted_attributes = {}
+
         for attr_name, attr_info in attributes_info.items():
 
-            attr_value = None
+            # sofern parent-attr vorhanden also String, dieses skippen
+            if isinstance(attr_info, str):
+                continue
+
+            attr_value = ''
 
             # Attribute auf Listen überprüfen und ggf. als diese behandeln
             if isinstance(attr_info["name"], list):
@@ -118,62 +162,19 @@ class ExtractAttributes:
                 for item in attr_info["name"]:
                     # config-werte einlesen
                     target_property = item
-                    temp_data = None
-                    isFirst = True
 
-                    # sofern dict (also eingebetter wert), rekursiv iterieren bis negiert ist
-                    if isinstance(target_property, dict):
-                        while isinstance(target_property, dict):
-                            if isFirst:
-                                for key, value in target_property.items():
-                                    temp_data = data.get(key, "null")
-                                    target_property = value
-                                isFirst = False
-                            else:
-                                if not temp_data == "null":
-                                    for key, value in target_property.items():
-                                        temp_data = temp_data.get(key, "null")
-                                        target_property = value
+                    attr_sub_value = self.get_data_attr_rek(data,target_property)
 
-                        if not temp_data is None and temp_data != "null":
-                            # Wert aus den Daten einlesen
-                            attr_value.append(str(temp_data.get(target_property, "null")).strip())
-                    else:
-                        # sofern wert simple ist, einfach einlesen
-                        attr_value.append(str(data.get(target_property, "null")).strip())
-
+                    attr_value.append(attr_sub_value)
 
             else:
-
                 # config-werte einlesen
                 target_property = attr_info["name"]
                 # Plain-werte erkennen und durchgeben
                 if target_property == 'none':
                     attr_value = attr_info['plain_input']
                 else:
-                    temp_data = None
-                    isFirst = True
-
-                    # sofern dict also eingebetter wert, rekursiv iterieren bis negiert ist
-                    if isinstance(target_property, dict):
-                        while isinstance(target_property, dict):
-                            if isFirst:
-                                for key, value in target_property.items():
-                                    temp_data = data.get(key, "null")
-                                    target_property = value
-                                isFirst = False
-                            else:
-                                for key, value in target_property.items():
-                                    temp_data = temp_data.get(key, "null")
-                                    target_property = value
-
-                        if not temp_data is None and temp_data != "null":
-                            # Wert aus den Daten einlesen
-                            attr_value = str(temp_data.get(target_property, "null")).strip()
-
-                    else:
-                        # sofern wert simple ist, einfach einlesen
-                        attr_value = str(data.get(target_property, "null")).strip()
+                    attr_value = self.get_data_attr_rek(data, target_property)
 
 
             # Füge das Attribut zum extrahierten Daten-Wörterbuch hinzu
@@ -182,3 +183,29 @@ class ExtractAttributes:
 
         # Wenn alle Attribute erfolgreich extrahiert wurden, füge das extrahierte Daten-Wörterbuch hinzu
         extracted_data.append(extracted_attributes)
+
+
+    def get_data_attr_rek(self, data, target_property):
+        temp_data = None
+        isFirst = True
+
+        # sofern dict (also eingebetter wert), rekursiv iterieren bis negiert ist
+        if isinstance(target_property, dict):
+            while isinstance(target_property, dict):
+                if isFirst:
+                    for key, value in target_property.items():
+                        temp_data = data.get(key, "null")
+                        target_property = value
+                    isFirst = False
+                else:
+                    if not temp_data == "null":
+                        for key, value in target_property.items():
+                            temp_data = temp_data.get(key, "null")
+                            target_property = value
+
+            if not temp_data is None and temp_data != "null":
+                # Wert aus den Daten einlesen
+                return str(temp_data.get(target_property, "")).strip()
+        else:
+            # sofern wert simple ist, einfach einlesen
+            return str(data.get(target_property, "")).strip()

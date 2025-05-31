@@ -148,7 +148,7 @@ if __name__ == "__main__":
 
         stdout, stderr = process.communicate()
         process.wait()
-
+    
     # ----------------------------------------------------------------------------------------------------------------
     # Abruf der Fahrzeugdaten
     # ----------------------------------------------------------------------------------------------------------------
@@ -649,11 +649,11 @@ if __name__ == "__main__":
         process.wait()
     
     
-
+    '''
     # ----------------------------------------------------------------------------------------------------------------
     # Abruf der WORK Order Ausruestung Daten
     # ----------------------------------------------------------------------------------------------------------------
-    '''
+
     try:
         # Timestamp file vorhanden?
         is_timestamp_file_present(work_order_equip_timestamp_path)
@@ -678,5 +678,4 @@ if __name__ == "__main__":
 
     work_order_data = extractor.extract_attributes(work_order_data_list)
 
-    print(work_order_data)
-    
+    conv_data_to_csv(work_order_data,'import','test')

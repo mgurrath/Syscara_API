@@ -54,8 +54,8 @@
 
         "WORK_ORDERS_EQUIPMENT_Regulierer": "VPo.Sel5",
         "WORK_ORDERS_EQUIPMENT_Abteilung": "VPo.Sel4",
-        "WORK_ORDERS_EQUIPMENT_Lager": "VPo.Sel6",
         "WORK_ORDERS_EQUIPMENT_LagerPos": "VPo.Sel6",
+        "WORK_ORDERS_EQUIPMENT_Lager": "VPo.Sel6",
         "WORK_ORDERS_EQUIPMENT_Status": "VPo.Sel2",
         "WORK_ORDERS_EQUIPMENT_GeplZeit": "VPo.Sel8",
         "WORK_ORDERS_EQUIPMENT_GestZeit": "VPo.Sel9",

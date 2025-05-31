@@ -1,0 +1,12 @@
+ERPAdmin V 3.44 vom 24.05.2023
+------------------------------------------
+Startzeit: 31.05.2025 14:12:39
+Endzeit:   31.05.2025 14:12:39
+Laufzeit:  0 Sek.
+
+Status:    Error CreateObject(BpNT.Application): (429) ActiveX component can't create object
+
+ErrorLevel:1------------------------------------------
+Pos;Timestamp;Level;Funktion;Nachricht;Typ
+
+------------------------------------------
