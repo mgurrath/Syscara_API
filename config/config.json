@@ -64,7 +64,12 @@
         "WORK_ORDERS_EQUIPMENT_TEXTS_SALES": "VPo.Sel12",
         "WORK_ORDERS_EQUIPMENT_TEXTS_REMARKS": "VPo.Sel7",
 
+        "WORK_ORDERS_EQUIPMENT_NoDiscount": "FALSCH",
+        "WORK_ORDERS_EQUIPMENT_Sets": "WAHR",
+        "WORK_ORDERS_EQUIPMENT_MergeStorage": "WAHR",
+
         "VEHICLES_PreArtNr": "MW",
         "VEHICLES_SEL_Vat": "Sel39"
+
     }
 }

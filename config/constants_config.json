@@ -97,11 +97,22 @@
     "category": "column_name:category"
   },
   "extend_work_order_equip_data": {
-    "17": { "replace_to": "BP_ArtNrSonstige"},
-    "24": { "value": "WORK_ORDERS_BelegArtKuBezService"},
-    "25": { "value": "WORK_ORDERS_BelegArtKuBezParts"},
-    "26": { "value": "WORK_ORDERS_BelegArtKuBezIntern"},
-    "27": { "value": "WORK_ORDERS_BelegArtKuBezAuslieferung"},
-    "28": { "value": "BP_SyscaraIdent"}
+    "9": { "constant": "WORK_ORDERS_EQUIPMENT_Sets" },
+    "18": { "replace_to": "BP_ArtNrSonstige"},
+    "25": { "value": "WORK_ORDERS_BelegArtKuBezService"},
+    "26": { "value": "WORK_ORDERS_BelegArtKuBezParts"},
+    "27": { "value": "WORK_ORDERS_BelegArtKuBezIntern"},
+    "28": { "value": "WORK_ORDERS_BelegArtKuBezAuslieferung"},
+    "29": { "value": "BP_SyscaraIdent"},
+    "31": { "label": "WORK_ORDERS_abrechnen"},
+    "32": { "label": "WORK_ORDERS_abrechnen"},
+    "33": { "buero_table_column": "WORK_ORDERS_abrechnen"},
+    "48": { "label": "WORK_ORDERS_abrechnen"},
+    "39": { "label": "WORK_ORDERS_EQUIPMENT_Regulierer"},
+    "40": { "label": "WORK_ORDERS_EQUIPMENT_Regulierer"},
+    "41": { "label": "WORK_ORDERS_EQUIPMENT_Status"},
+    "42": { "constant": "WORK_ORDERS_EQUIPMENT_NoDiscount"},
+    "44": { "input_col": "WORK_ORDERS_EQUIPMENT_Regulierer", "comp_col": "WORK_ORDERS_EQUIPMENT_Regulierer"},
+    "45": { "input_col": "WORK_ORDERS_EQUIPMENT_Regulierer", "comp_col": "WORK_ORDERS_EQUIPMENT_Regulierer"}
   }
 }

@@ -687,4 +687,13 @@ if __name__ == "__main__":
     # Einlesen der vorbereiteten Daten
     data_for_csv = extended_data_instance.data
 
+    print(data_for_csv)
+
     conv_data_to_csv(data_for_csv,'import','test')
+
+    '''
+    "13": { "label": "Vog.AdrNr", "dbLookup": true, "table_name": "Adressen", "search_index": "AdrNr", "input_column": "DUMMY_AdrNr",
+    "buero_table_column": "AdrNr", "filename": "syscara_work_order_equip", "directory": "_work","identifier": "DUMMY_AdrNr"},
+    "32": { "label": "DUMMY_check", "dbLookup": true, "table_name": "Vorgang", "search_index": "BelegNr", "input_column": "Vog.BelegNr",
+    "buero_table_column": "%WORK_ORDERS_abrechnen%", "filename": "syscara_work_order_equip", "directory": "_work","identifier": "DUMMY_AdrNr"},
+    '''

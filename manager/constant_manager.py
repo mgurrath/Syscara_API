@@ -61,6 +61,7 @@ class ConstantManager:
                             const_value[const_attr_key] = (str(const_value[const_attr_key])
                                                        .replace(mand_conf_key, mand_conf_value))
 
+        print(constants)
         return constants
 
     def insert_attributes_constants(self,file_path):

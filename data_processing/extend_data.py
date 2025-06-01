@@ -49,8 +49,17 @@ class ExtendData:
 
     def extend_data(self):
         try:
+
+            # Configs skippen sofern Konstanten TRUE/FALSE gesetzt werden
+            skip_configs = 0
+
             # Iterieren ueber die Config
             for key, value in self.attributes.items():
+                # Config skippen sofern variable gesetzt
+                if skip_configs > 0:
+                    skip_configs = skip_configs - 1
+                    continue
+
                 op_is_present = False # Bool zum ueberpruefen ob valide Manipulierung angegeben wurde
                 inner_loop_active = False
                 seen = [] # Liste zum Speichern von Unikaten -> anderes rausloeschen
@@ -130,6 +139,9 @@ class ExtendData:
                             # Duplikate rausloeschen
                             op_is_present = True
                             seen, del_row = self.del_dupl_proc(processed_entry, seen, del_row)
+                        elif 'skip_config' in value:
+                            op_is_present = True
+                            skip_configs = self.skip_config_proc(skip_configs, value)
                         elif 'compare_from' in value:
                             op_is_present = True
                             # Spaltenabgleich
@@ -155,6 +167,19 @@ class ExtendData:
             print(f"An error has occured at manipulating the data, please check the config: {self.file_path}")
             print(f"Error: {e}")
             traceback.print_exc()
+
+
+    def skip_config_proc(self, skip_configs, value):
+        # Config-Anzahl zum Skippen einlesen sofern Konstante TRUE/FALSE ist
+        if value['expect'] == 'WAHR':
+            if value['constant'] == 'WAHR':
+                skip_configs = value['skip_config']
+
+        if not value['expect'] == 'FALSCH':
+            if value['constant'] == 'FALSCH':
+                skip_configs = value['skip_config']
+
+        return skip_configs
 
 
     def del_dupl_proc(self,processed_entry, filtered_data, del_row):
