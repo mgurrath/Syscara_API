@@ -6,7 +6,7 @@ import subprocess
 import time
 import traceback
 from os.path import isfile
-from datetime import datetime
+from datetime import date
 import operator as op
 
 import pandas as pd
@@ -142,6 +142,9 @@ class ExtendData:
                         elif 'skip_config' in value:
                             op_is_present = True
                             skip_configs = self.skip_config_proc(skip_configs, value)
+                        elif 'date' in value:
+                            op_is_present = True
+                            self.data[entry_index] = self.conv_date_proc(processed_entry, value)
                         elif 'compare_from' in value:
                             op_is_present = True
                             # Spaltenabgleich
@@ -168,6 +171,24 @@ class ExtendData:
             print(f"Error: {e}")
             traceback.print_exc()
 
+
+    def conv_date_proc(self, processed_entry, value):
+
+        old_date = processed_entry[value['label']]
+
+        if old_date:
+            old_date_list = old_date.split('-')
+
+            day = old_date_list[2]
+            month = old_date_list[1]
+            year = old_date_list[0]
+
+            new_date = date(int(year),int(month),int(day))
+            formatted_date = new_date.strftime('%d.%m.%Y')
+
+            processed_entry[value['label']] = formatted_date
+
+        return processed_entry
 
     def skip_config_proc(self, skip_configs, value):
         # Config-Anzahl zum Skippen einlesen sofern Konstante TRUE/FALSE ist
@@ -253,12 +274,12 @@ class ExtendData:
 
 
     def setValue_proc(self, processed_entry, value, entry_index):
-        row_list = value["rows"]
         # Werte in Reihe von Spalte eintragen sofern in Config beruecksichtigt
         if value["rows"] == 'all':
             processed_entry[value['label']] = value['setValue']
         else:
             # nur bestimmete Rows
+            row_list = value["rows"]
             for row in row_list:
                 if row == entry_index:
                     processed_entry[value['label']] = value['setValue']

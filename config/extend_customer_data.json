@@ -16,13 +16,11 @@
   },
   "12": {
     "label": "«Adr.Re.Asp.GebDat[;;;;11]»",
-    "replace_from": "-",
-    "replace_to": ""
+    "date": true
   },
   "13": {
     "label": "«Adr.Sel22[;;;Geburtsdatum;11]»",
-    "replace_from": "-",
-    "replace_to": ""
+    "date": true
   },
   "14": {
     "label": "AusweisNr",
@@ -48,5 +46,6 @@
   "32": {"label": "«Adr.Re.LandKennz»", "replace_from": "HU", "replace_to": "H"},
   "33": {"label": "«Adr.Re.LandKennz»", "replace_from": "VA", "replace_to": "V"},
   "34": { "label": "«Adr.AdrNr»", "compare_from": "«Adr.AdrNr»", "expect": "", "found": "DELETE", "notFound": "None", "accurate": true},
-  "35": { "label": "none", "duplicate": true}
+  "35": { "label": "none", "duplicate": true},
+  "36": { "label": "«Adr.SuchBeg»", "replace_from": "?", "replace_to": ""}
 }

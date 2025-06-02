@@ -1,6 +1,6 @@
--CSVKonverter C:\Users\mg\Documents\PycharmProjects\Erp-Admin\SysCara_API\_work\syscara_work_order_equip.csv DBLookUp 24 Vorgang BelegNr 1 Sel26 /Header /MandBP_Mandant 
-Startzeit: 02.06.2025 15:33:59
-Endzeit:   02.06.2025 15:34:11
-Laufzeit:  12 Sek.
+-SendAtOnce "Import Syscara Adressen" 
+Startzeit: 02.06.2025 17:34:48
+Endzeit:   02.06.2025 17:34:48
+Laufzeit:  0 Sek.
 
 Status: OK

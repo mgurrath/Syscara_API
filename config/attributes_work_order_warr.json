@@ -1,0 +1,163 @@
+{
+  "parent": "equipment",
+  "beleg_nr": {
+    "name": {
+      "identifier": "uid"
+    },
+    "label": "BelegNr",
+    "key": false
+  },
+  "status": {
+    "name": "status",
+    "label": "%WORK_ORDERS_EQUIPMENT_Status%",
+    "key": false
+  },
+  "adr_nr": {
+    "name": {
+      "customer": "number"
+    },
+    "label": "AdrNr",
+    "key": false
+  },
+  "vog_ref": {
+    "name": {
+      "identifier": "internal"
+    },
+    "label": "Vog.Ref",
+    "key": false
+  },
+  "vpo_art_nr": {
+    "name": {
+      "equipment": "code"
+    },
+    "label": "VPo.ArtNr",
+    "key": false
+  },
+  "vpo_bez": {
+    "name": {
+      "equipment": "name"
+    },
+    "label": "VPo.Bez",
+    "key": false
+  },
+  "vpo_eprbt": {
+    "name": {
+      "equipment": "eprice"
+    },
+    "label": "VPo.EPrBt",
+    "key": false
+  },
+  "vpo_mge": {
+    "name": {
+      "equipment": "number"
+    },
+    "label": "VPo.Mge",
+    "key": false
+  },
+  "vpo_egew": {
+    "name": {
+      "equipment": "weight"
+    },
+    "label": "VPo.EGew",
+    "key": false
+  },
+  "department": {
+    "name": {
+      "equipment": "category"
+    },
+    "label": "%WORK_ORDERS_EQUIPMENT_Abteilung%",
+    "key": false
+  },
+  "planed_time": {
+    "name": {
+      "equipment": "ctime"
+    },
+    "label": "%WORK_ORDERS_EQUIPMENT_GeplZeit%",
+    "key": false
+  },
+  "struckoff_time": {
+    "name": {
+      "equipment": "stime"
+    },
+    "label": "%WORK_ORDERS_EQUIPMENT_GestZeit%",
+    "key": false
+  },
+  "regulator": {
+    "name": {
+      "equipment": "billing"
+    },
+    "label": "%WORK_ORDERS_EQUIPMENT_Regulierer%",
+    "key": false
+  },
+  "department_2": {
+    "name": {
+      "equipment": "category"
+    },
+    "label": "%WORK_ORDERS_EQUIPMENT_Abteilung%",
+    "key": false
+  },
+  "text_work": {
+    "name": {
+      "equipment": {
+        "texts": "remarks"
+      }
+    },
+    "label": "%WORK_ORDERS_EQUIPMENT_TEXTS_WORK%",
+    "key": false
+  },
+  "text_quality": {
+    "name": {
+      "equipment": {
+        "texts": "work"
+      }
+    },
+    "label": "%WORK_ORDERS_EQUIPMENT_TEXTS_QUALITY%",
+    "key": false
+  },
+  "text_sales": {
+    "name": {
+      "equipment": {
+        "texts": "quality"
+      }
+    },
+    "label": "%WORK_ORDERS_EQUIPMENT_TEXTS_SALES%",
+    "key": false
+  },
+  "vpo_sel3": {
+    "name": {
+      "equipment": {
+        "texts": "sales"
+      }
+    },
+    "label": "VPo.Sel3",
+    "key": false
+  },
+  "set_key": {
+    "name": {
+      "equipment": "setKey"
+    },
+    "label": "setKey",
+    "key": false
+  },
+  "key": {
+    "name": {
+      "equipment": "key"
+    },
+    "label": "Key",
+    "key": false
+  },
+  "dummy_check": {
+    "name": {
+      "progress": {
+        "check": "DONE"
+      }
+    },
+    "label": "DUMMY_check",
+    "key": false
+  },
+  "category": {
+    "name": "category",
+    "label": "category",
+    "key": false
+  }
+}

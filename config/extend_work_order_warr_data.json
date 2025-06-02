@@ -1,0 +1,9 @@
+{
+  "1": { "label": "all", "replace_from": "\t", "replace_to": ";"},
+  "2": { "label": "all", "replace_from": "\"", "replace_to": "''"},
+  "3": { "label": "all", "replace_from": "None", "replace_to": ""},
+  "4": { "label": "%WORK_ORDERS_EQUIPMENT_Regulierer%", "compare_from": "%WORK_ORDERS_EQUIPMENT_Regulierer%", "expect": "WARRANTY", "found": "None", "notFound": "DELETE", "accurate": true},
+  "5": { "label": "AdrNr", "setValue": "%WORK_ORDERS_BelegArtKuBezInternAdrNr%", "rows": "all"},
+  "6": { "label": "AdrNr", "compare_from": "AdrNr", "expect": "", "found": "DELETE", "notFound": "None", "accurate": true},
+  "7": { "label": "setKey", "compare_from": "setKey", "expect": "", "found": "None", "notFound": "DELETE", "accurate": true}
+}
