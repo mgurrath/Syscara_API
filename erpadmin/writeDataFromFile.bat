@@ -10,7 +10,7 @@ ECHO.
 ECHO WriteDataFromFile (configurell)
 ECHO.
 
-"%work%\erpadmin\ERPAdmin.exe" -WriteDataFromFile %table_name% %search_index% /Datei:"%work%\%directory%\%filename%.csv" /Mand%mandant%
+"%work%\erpadmin\ERPAdmin.exe" -WriteDataFromFile %table_name% %search_index% /Datei:"%work%\%directory%\%filename%" /Mand%mandant%
 
 "%work%\erpadmin\ERPAdmin.exe" -SendAtOnce %msg%
 

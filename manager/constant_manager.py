@@ -61,7 +61,6 @@ class ConstantManager:
                             const_value[const_attr_key] = (str(const_value[const_attr_key])
                                                        .replace(mand_conf_key, mand_conf_value))
 
-        print(constants)
         return constants
 
     def insert_attributes_constants(self,file_path):
@@ -137,9 +136,7 @@ class ConstantManager:
                                         if isinstance(conf_attr_value, list):
                                             # Value in Konstant-Config entspricht index in der Liste:Neuer wert
                                             const_attr_dict_value_list = const_attr_dict_value.split(":")
-                                            print(const_attr_dict_value_list)
                                             ext_conf_value[conf_attr_key][int(const_attr_dict_value_list[0])] = const_attr_dict_value_list[1]
-                                            print(ext_conf_value)
                                         else:
                                             # ansonsten einfach übertragen
                                             ext_conf_value[conf_attr_key] = const_attr_dict_value

@@ -412,7 +412,7 @@ if __name__ == "__main__":
         
         # Verkaeufer in Vorgang schreiben
         process = subprocess.Popen([os.path.join(base_dir, 'erpadmin', 'writeDataFromFile.bat'), base_dir,
-                                    global_config['mandant'], 'Vorgang', 'BelegNr', 'syscara_order_sellers', 'import',
+                                    global_config['mandant'], 'Vorgang', 'BelegNr', 'syscara_order_sellers.csv', 'import',
                                     'Import Syscara Vorgaenge Selektionen'],
                                     shell=True, stdout=subprocess.PIPE,stderr=subprocess.PIPE, text=True,
                                     encoding="latin1")
@@ -465,7 +465,7 @@ if __name__ == "__main__":
 
         # Selektionen in Vorgang schreiben
         process = subprocess.Popen([os.path.join(base_dir, 'erpadmin', 'writeDataFromFile.bat'), base_dir,
-                                    global_config['mandant'], 'Vorgang', 'BelegNr', 'syscara_orders_sel', 'import',
+                                    global_config['mandant'], 'Vorgang', 'BelegNr', 'syscara_orders_sel.csv', 'import',
                                     'Import Syscara Vorgaenge Selektionen'],
                                    shell=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True,
                                    encoding="latin1")
@@ -520,7 +520,8 @@ if __name__ == "__main__":
     if os.path.isfile(os.path.join(base_dir, 'import', 'syscara_orders_discount.csv')):
         process = subprocess.Popen([os.path.join(base_dir, 'erpadmin', 'vorgangPositionAddFromFile.bat'), base_dir,
                                     global_config['mandant'], 'syscara_orders_discount', 'import', 
-                                    'Import Syscara Fahrzeug Auftragsbestaetigungen'],shell=True, stdout=subprocess.PIPE,
+                                    'Import Syscara Fahrzeug Auftragsbestaetigungen', '/NoSort',
+                                    '', ''],shell=True, stdout=subprocess.PIPE,
                                    stderr=subprocess.PIPE, text=True, encoding="latin1")
 
         stdout, stderr = process.communicate()
@@ -638,7 +639,7 @@ if __name__ == "__main__":
 
         # Verkaeufer in Vorgang schreiben
         process = subprocess.Popen([os.path.join(base_dir, 'erpadmin', 'writeDataFromFile.bat'), base_dir,
-                                    global_config['mandant'], 'Vorgang', 'BelegNr', 'syscara_order_sellers', 'import',
+                                    global_config['mandant'], 'Vorgang', 'BelegNr', 'syscara_order_sellers.csv', 'import',
                                     'Import Syscara Vorgaenge Selektionen'],
                                    shell=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True,
                                    encoding="latin1")
@@ -687,13 +688,32 @@ if __name__ == "__main__":
     # Einlesen der vorbereiteten Daten
     data_for_csv = extended_data_instance.data
 
-    print(data_for_csv)
+    if data_for_csv:
+        conv_data_to_csv_0_header(data_for_csv,'import','Vorgang_Position_Import')
 
-    conv_data_to_csv(data_for_csv,'import','test')
+        # Import der Positionen
+        if os.path.isfile(os.path.join(base_dir, 'import', 'Vorgang_Position_Import.csv')):
+            process = subprocess.Popen([os.path.join(base_dir, 'erpadmin', 'vorgangPositionAddFromFile.bat'), base_dir,
+                                        global_config['mandant'], 'Vorgang_Position_Import', 'import',
+                                        'Import Syscara Werkstattaufträge Positionen', '/DeletePos',
+                                        '/NoSort', '/NoLockError'], shell=True,
+                                       stdout=subprocess.PIPE,
+                                       stderr=subprocess.PIPE, text=True, encoding="latin1")
 
-    '''
-    "13": { "label": "Vog.AdrNr", "dbLookup": true, "table_name": "Adressen", "search_index": "AdrNr", "input_column": "DUMMY_AdrNr",
-    "buero_table_column": "AdrNr", "filename": "syscara_work_order_equip", "directory": "_work","identifier": "DUMMY_AdrNr"},
-    "32": { "label": "DUMMY_check", "dbLookup": true, "table_name": "Vorgang", "search_index": "BelegNr", "input_column": "Vog.BelegNr",
-    "buero_table_column": "%WORK_ORDERS_abrechnen%", "filename": "syscara_work_order_equip", "directory": "_work","identifier": "DUMMY_AdrNr"},
-    '''
+            stdout, stderr = process.communicate()
+            process.wait()
+
+        if os.path.isfile(os.path.join(base_dir, 'import', 'syscara_work_orders.lock')):
+            # Verkaeufer in Vorgang schreiben
+            process = subprocess.Popen([os.path.join(base_dir, 'erpadmin', 'writeDataFromFile.bat'), base_dir,
+                                        global_config['mandant'], 'Vorgang', 'BelegNr', 'syscara_work_orders.lock',
+                                        'import',
+                                        'Import Syscara Vorgaenge Selektionen'],
+                                       shell=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True,
+                                       encoding="latin1")
+
+            stdout, stderr = process.communicate()
+            process.wait()
+
+
+
