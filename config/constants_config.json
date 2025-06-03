@@ -152,6 +152,13 @@
   },
   "extend_work_order_warr_data": {
       "4": { "label": "WORK_ORDERS_EQUIPMENT_Regulierer", "compare_from": "WORK_ORDERS_EQUIPMENT_Regulierer"},
-      "5": { "setValue": "WORK_ORDERS_BelegArtKuBezInternAdrNr"}
+      "5": { "setValue": "WORK_ORDERS_BelegArtKuBezInternAdrNr"},
+      "13": { "replace_to": "BP_ArtNrSonstige"},
+      "20": { "value": "WORK_ORDERS_BelegArtKuBezGarantie", "comp_col": "WORK_ORDERS_EQUIPMENT_Regulierer"},
+      "21": { "value": "BP_SyscaraIdent"},
+      "23": { "label": "WORK_ORDERS_abrechnen"},
+      "24": { "label": "WORK_ORDERS_abrechnen"},
+      "25": { "buero_table_column": "WORK_ORDERS_abrechnen"}
+
   }
 }
