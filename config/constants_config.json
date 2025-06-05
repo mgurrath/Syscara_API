@@ -42,14 +42,14 @@
     "beleg_nr": ["SALE_ORDERS_BelegArtKuBez", "BP_SyscaraIdent"]
   },
   "extend_sale_order_selector_data": {
-    "4": {"label": "SALE_ORDERS_SEL_Vat"},
-    "5": { "label": "SALE_ORDERS_SEL_Vat", "buero_table_column": "VEHICLES_SEL_Vat"},
-    "6": { "label": "SALE_ORDERS_SEL_Vat"},
-    "7": { "label": "SALE_ORDERS_SEL_ArtNr"},
+    "5": {"label": "SALE_ORDERS_SEL_Vat"},
+    "6": { "label": "SALE_ORDERS_SEL_Vat", "buero_table_column": "VEHICLES_SEL_Vat"},
+    "7": { "label": "SALE_ORDERS_SEL_Vat"},
     "8": { "label": "SALE_ORDERS_SEL_ArtNr"},
     "9": { "label": "SALE_ORDERS_SEL_ArtNr"},
-    "13": { "label": "VEHICLES_SEL_Vat"},
-    "14": { "label": "VEHICLES_SEL_Vat"}
+    "10": { "label": "SALE_ORDERS_SEL_ArtNr"},
+    "14": { "label": "VEHICLES_SEL_Vat"},
+    "15": { "label": "VEHICLES_SEL_Vat"}
   },
   "attributes_sale_order_disc": {
     "vog_beleg_nr": ["SALE_ORDERS_BelegArtKuBez", "BP_SyscaraIdent"]

@@ -5,7 +5,7 @@
     },
     "label": "Vog.BelegNr",
     "key": false,
-    "concat": "const0 part0 const1"
+    "concat": "const0part0const1"
   },
   "status": {
     "name": "status",

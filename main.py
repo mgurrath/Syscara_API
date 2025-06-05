@@ -52,7 +52,7 @@ attr_work_order_position_id_file_path = os.path.join(exec_dir, 'config', 'attrib
 
 extend_customer_data_file_path = os.path.join(exec_dir, 'config', 'extend_customer_data.json')
 extend_vehicle_data_file_path = os.path.join(exec_dir, 'config', 'extend_vehicle_data.json')
-extend_order_sel_data_file_path = os.path.join(exec_dir, 'config', 'extend_order_sel_data.json')
+extend_order_seller_data_file_path = os.path.join(exec_dir, 'config', 'extend_sale_order_seller_data.json')
 extend_order_data_file_path = os.path.join(exec_dir, 'config', 'extend_sale_order_data.json')
 extend_order_selector_data_file_path = os.path.join(exec_dir, 'config', 'extend_sale_order_selector_data.json')
 extend_order_disc_data_file_path = os.path.join(exec_dir, 'config', 'extend_sale_order_disc_data.json')
@@ -72,7 +72,7 @@ path_list = [attr_customer_file_path, attr_vehicle_file_path, attr_vehicle_doc_f
              attr_sale_order_file_path, attr_sale_order_disc_file_path, attr_work_order_file_path,
              attr_sale_order_selector_file_path, attr_work_order_equip_file_path, attr_work_order_position_file_path,
              attr_work_order_position_id_file_path, extend_customer_data_file_path, extend_vehicle_data_file_path,
-             extend_order_data_file_path, extend_order_sel_data_file_path, extend_order_selector_data_file_path,
+             extend_order_data_file_path, extend_order_seller_data_file_path, extend_order_selector_data_file_path,
              extend_order_disc_data_file_path, extend_work_data_file_path, extend_work_equip_data_file_path,
              extend_work_position_data_file_path, constants_config_file_path,
              extend_work_position_id_data_file_path]
@@ -310,7 +310,7 @@ if __name__ == "__main__":
     for f in files:
         os.remove(f)
 
-    '''
+    
     # ----------------------------------------------------------------------------------------------------------------
     # Abruf der Sales-Order-Daten
     # ----------------------------------------------------------------------------------------------------------------
@@ -394,7 +394,7 @@ if __name__ == "__main__":
         stdout, stderr = process.communicate()
         process.wait()
 
-    '''
+
     # ----------------------------------------------------------------------------------------------------------------
     # Abruf der SALE Verkaeufer Daten
     # ----------------------------------------------------------------------------------------------------------------
@@ -415,7 +415,7 @@ if __name__ == "__main__":
         print(f'Error at handling timestamp files: {e}')
         sys.exit()
 
-    # Einlesen der Order-Seller Daten
+    # Einlesen der Sale-Order-Verkaeufer Daten
     df = pd.read_csv(os.path.join(base_dir, '_work', 'syscara_orders_sellers_ID' + '.csv'), sep=";", encoding="latin1")
     order_seller_data = df.to_dict(orient='records')
 
@@ -438,7 +438,7 @@ if __name__ == "__main__":
 
             filtered_order_sel_data.append(tmp_dict)
 
-    # Manipulierung der Order-Seller-Daten und Entfernen von unrelevanten Daten
+    # Manipulierung der Sale-order-Seller-Daten und Entfernen von unrelevanten Daten
     extended_data_instance = ExtendData(filtered_order_sel_data,extend_order_sel_data_file_path)
 
     # Sofern Daten vorhanden, diese nach Import abspeichern und mit ErpAdmin WriteDataFromFile durchfuehren
@@ -455,21 +455,22 @@ if __name__ == "__main__":
 
         stdout, stderr = process.communicate()
         process.wait()
-    
+
+    '''
     # ----------------------------------------------------------------------------------------------------------------
     # Abruf der Sale-Order-Selektoren Daten
     # ----------------------------------------------------------------------------------------------------------------
 
     try:
         # Timestamp file vorhanden?
-        is_timestamp_file_present(order_selector_timestamp_path)
+        is_timestamp_file_present(sale_order_selector_timestamp_path)
 
         now = datetime.now()
 
-        with open(order_selector_timestamp_path, 'r') as timestamp_file:
+        with open(sale_order_selector_timestamp_path, 'r') as timestamp_file:
             prev_order_selector_timestamp = timestamp_file.read().strip()
 
-        with open(order_selector_timestamp_path, "w") as timestamp_file:
+        with open(sale_order_selector_timestamp_path, "w") as timestamp_file:
             timestamp_file.write(now.strftime('%Y-%m-%d'))
 
     except Exception as e:
@@ -479,13 +480,13 @@ if __name__ == "__main__":
     order_data_list = syscara_manager.get_sale_order_data_by_date(prev_order_selector_timestamp)
 
     # Initialisieren der Extraktor-Klasse mit entspr. Config
-    extractor = ExtractAttributes(attributes_order_selector_file_path)
+    extractor = ExtractAttributes(attr_sale_order_selector_file_path)
 
     # Filtern der Order Daten per Datum
     order_data = extractor.extract_attributes(order_data_list)
 
     # Erste Aufbereitung der Selektoren Daten (concats)
-    BuildCoreData_instance = BuildCoreData(order_data,attributes_order_selector_file_path)
+    BuildCoreData_instance = BuildCoreData(order_data,attr_sale_order_selector_file_path)
     
     processed_order_data = BuildCoreData_instance.processed_data
     
@@ -508,11 +509,10 @@ if __name__ == "__main__":
 
         stdout, stderr = process.communicate()
         process.wait()
-    
-    
-    
+
+    '''
     # ----------------------------------------------------------------------------------------------------------------
-    # Abruf der Sale Order Selektoren Daten
+    # Abruf der Sale Order Rabatt Daten
     # ----------------------------------------------------------------------------------------------------------------
 
     try:
