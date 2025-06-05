@@ -47,7 +47,8 @@ attr_sale_order_selector_file_path = os.path.join(exec_dir, 'config', 'attribute
 attr_sale_order_disc_file_path = os.path.join(exec_dir, 'config', 'attributes_sale_order_disc.json')
 attr_work_order_file_path = os.path.join(exec_dir, 'config', 'attributes_work_order.json')
 attr_work_order_equip_file_path = os.path.join(exec_dir, 'config', 'attributes_work_order_equip.json')
-attr_work_order_warr_file_path = os.path.join(exec_dir, 'config', 'attributes_work_order_warr.json')
+attr_work_order_position_file_path = os.path.join(exec_dir, 'config', 'attributes_work_order_position.json')
+attr_work_order_position_id_file_path = os.path.join(exec_dir, 'config', 'attributes_work_order_position_id.json')
 
 extend_customer_data_file_path = os.path.join(exec_dir, 'config', 'extend_customer_data.json')
 extend_vehicle_data_file_path = os.path.join(exec_dir, 'config', 'extend_vehicle_data.json')
@@ -55,20 +56,22 @@ extend_order_sel_data_file_path = os.path.join(exec_dir, 'config', 'extend_order
 extend_order_data_file_path = os.path.join(exec_dir, 'config', 'extend_sale_order_data.json')
 extend_order_selector_data_file_path = os.path.join(exec_dir, 'config', 'extend_sale_order_selector_data.json')
 extend_order_disc_data_file_path = os.path.join(exec_dir, 'config', 'extend_sale_order_disc_data.json')
-extend_work_order_data_file_path = os.path.join(exec_dir, 'config', 'extend_work_order_data.json')
-extend_work_order_equip_data_file_path = os.path.join(exec_dir, 'config', 'extend_work_order_equip_data.json')
-extend_work_order_warr_data_file_path = os.path.join(exec_dir, 'config', 'extend_work_order_warr_data.json')
+extend_work_data_file_path = os.path.join(exec_dir, 'config', 'extend_work_order_data.json')
+extend_work_equip_data_file_path = os.path.join(exec_dir, 'config', 'extend_work_order_equip_data.json')
+extend_work_position_data_file_path = os.path.join(exec_dir, 'config', 'extend_work_order_position_data.json')
+extend_work_position_id_data_file_path = os.path.join(exec_dir, 'config', 'extend_work_order_position_id_data.json')
 
 constants_config_file_path = os.path.join(exec_dir,'config','constants_config.json')
 
 # Liste der config-paths zum ueberpruefen
 path_list = [attr_customer_file_path, attr_vehicle_file_path, attr_vehicle_doc_file_path,
              attr_sale_order_file_path, attr_sale_order_disc_file_path, attr_work_order_file_path,
-             attr_sale_order_selector_file_path, attr_work_order_equip_file_path, attr_work_order_warr_file_path,
-             extend_customer_data_file_path, extend_vehicle_data_file_path,
+             attr_sale_order_selector_file_path, attr_work_order_equip_file_path, attr_work_order_position_file_path,
+             attr_work_order_position_id_file_path, extend_customer_data_file_path, extend_vehicle_data_file_path,
              extend_order_data_file_path, extend_order_sel_data_file_path, extend_order_selector_data_file_path,
-             extend_order_disc_data_file_path, extend_work_order_data_file_path, extend_work_order_equip_data_file_path,
-             extend_work_order_warr_data_file_path, constants_config_file_path]
+             extend_order_disc_data_file_path, extend_work_data_file_path, extend_work_equip_data_file_path,
+             extend_work_position_data_file_path, constants_config_file_path,
+             extend_work_position_id_data_file_path]
 
 with open(constants_config_file_path, 'r') as constant_file:
     config_data = json.load(constant_file)
@@ -743,21 +746,71 @@ if __name__ == "__main__":
 
     work_order_data_list = syscara_manager.get_work_order_data_by_date(prev_work_order_equip_timestamp)
 
-    extractor = ExtractAttributes(attr_work_order_warr_file_path)
+    extractor = ExtractAttributes(attr_work_order_position_file_path)
 
     work_order_data = extractor.extract_attributes(work_order_data_list)
 
     # Erste Aufbereitung der Work-Order-Warranty Daten (concats)
-    BuildCoreData_instance = BuildCoreData(work_order_data, attr_work_order_warr_file_path)
+    BuildCoreData_instance = BuildCoreData(work_order_data, attr_work_order_position_file_path)
 
     processed_work_order_data = BuildCoreData_instance.processed_data
 
     # Weitere Aufbereitung und Manipulierung der Daten
-    extended_data_instance = ExtendData(processed_work_order_data, extend_work_order_warr_data_file_path)
+    extended_data_instance = ExtendData(processed_work_order_data, extend_work_position_data_file_path)
 
     # Einlesen der vorbereiteten Daten
-    data_for_csv = extended_data_instance.data
+    work_order_data = extended_data_instance.data
 
-    conv_data_to_csv(data_for_csv, '_work', 'syscara_work_order_warr')
+    conv_data_to_csv(work_order_data, '_work', 'syscara_work_orders_warranty_get_heads')
 
+    work_order_list = []
 
+    for order in work_order_data:
+
+        belegNr = order['Vog.BelegNr']
+        uid = order['VPo.AuftrNr']
+
+        # Bestellungen abrufen anhand der ID
+        order_data = syscara_manager.get_work_order_data_by_id(uid)
+
+        work_order_list.append(order_data)
+
+    # Attribute fuer Bestellungen extrahieren
+    extractor = ExtractAttributes(attr_work_order_position_id_file_path)
+
+    work_order_data = extractor.extract_attributes(work_order_list)
+
+    # Aufbereitung der Work-Bestellungen (concats)
+    BuildCoreData_instance = BuildCoreData(work_order_data, attr_work_order_position_id_file_path)
+
+    processed_work_order_data = BuildCoreData_instance.processed_data
+
+    # Weitere Aufbereitung und Manipulierung der Daten
+    extended_data_instance = ExtendData(processed_work_order_data, extend_work_position_id_data_file_path)
+
+    # Einlesen der vorbereiteten Daten
+    work_order_data = extended_data_instance.data
+
+    if work_order_data:
+        conv_data_to_csv_0_header(processed_work_order_data, 'import', 'syscara_work_orders_warranty_head_import')
+
+        # Import der neuen Vorgänge
+        if os.path.isfile(os.path.join(base_dir, 'import', 'syscara_work_orders_warranty_head_import.csv')):
+            process = subprocess.Popen(
+                [os.path.join(base_dir, 'erpadmin', 'import.bat'), base_dir, global_config['mandant'],
+                 'syscara_work_orders_warranty_head_import', '_syscara_API_WORK_Vorgang.BPL',
+                 'Import Syscara Werkstattauftraege','/NoLockError', '/NoOKEMail', ''],
+                shell=True, stdout=subprocess.PIPE,stderr=subprocess.PIPE, text=True, encoding="latin1")
+
+            stdout, stderr = process.communicate()
+            process.wait()
+
+        # Import der Positionen
+        if os.path.isfile(os.path.join(base_dir, 'import', 'syscara_work_orders_warranty_positions_import.csv')):
+            process = subprocess.Popen(
+                [os.path.join(base_dir, 'erpadmin', 'vorgangPositionAddFromFile.bat'), base_dir,
+                 global_config['mandant'], 'syscara_work_orders_warranty_positions_import', 'import',
+                 'Import Syscara Werkstattauftraege Positionen', '/DeletePos',
+                 '/NoSort', '/NoLockError'], shell=True,
+                stdout=subprocess.PIPE,
+                stderr=subprocess.PIPE, text=True, encoding="latin1")

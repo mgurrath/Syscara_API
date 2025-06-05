@@ -1,28 +1,28 @@
-BelegNr;VPo.Sel2;AdrNr;Vog.Ref;VPo.ArtNr;VPo.Bez;VPo.EPrBt;VPo.Mge;VPo.EGew;VPo.Sel4;VPo.Sel8;VPo.Sel9;VPo.Sel5;VPo.Sel4_2;VPo.Sel10;VPo.Sel11;VPo.Sel12;VPo.Sel3;setKey;Key;DUMMY_check;category
-2100123;ORDER;70000;CA8/2021;;Reklamation Dach (Bearbeitung beim Hersteller) - Rückinfo zu Kostenbeteiligung folgt;5000;1;;Werkstatt;0;0;WARRANTY;Werkstatt;;;;;;8057P65CAF;100;SERVICE
-2100125;ORDER;70000;;;Kühlschrank ohne Funktion (Garantie);150;1;;Werkstatt;10;0;WARRANTY;Werkstatt;;;;;;gRQOtg4J2L;100;SERVICE
-2300023;ORDER;70000;FRA1/2021;;Anbauteile überprüfen;0;1;;Werkstatt;0;0;WARRANTY;Werkstatt;;;;;YaDJ1O7OjK;HD0EgnGY5Q;100;INTERN
-2300023;ORDER;70000;FRA1/2021;;Befestigungen überprüfen;0;1;;Werkstatt;0;0;WARRANTY;Werkstatt;;;;;YaDJ1O7OjK;JloFqhSyxW;100;INTERN
-2300023;ORDER;70000;FRA1/2021;;Aufkleber anbringen;0;1;;Werkstatt;0;0;WARRANTY;Werkstatt;;;;;YaDJ1O7OjK;08cQFHcC9L;100;INTERN
-2300023;ORDER;70000;FRA1/2021;301/361;Abschlussdeckel (Schraubkappe) für Fäkalientank C2/C3/C4/C200;9.2;1;;Shop;0;0;WARRANTY;Shop;;;;;;CIwLU3x97o;100;INTERN
-2300035;ORDER;70000;DE3/2021;301/134;Ablassschlauch für Toilette C402 und C403;10.6;1;;Shop;0;0;WARRANTY;Shop;bestellt am 05.09.23 SH;;;;;ygNs1932Bj;100;INTERN
-2300085;ORDER;70000;;;Kühlschrank defekt - bitte prüfen;250;1;;Werkstatt;20;0;WARRANTY;Werkstatt;;;;;;8H1Fkt2Jrh;100;SERVICE
-2300085;ORDER;70000;;514785;Erssatzteil XY;280;1;;Original;0;0;WARRANTY;Original;bestellt am 15.11.2023;;;;;Wr0bOg3W3w;100;SERVICE
-2300085;ORDER;70000;;;Tausch Teile;120;1;;Werkstatt;10;0;WARRANTY;Werkstatt;;;;;;BsJILq85dE;100;SERVICE
-2400127;ORDER;70000;RM-23-0073;;Delle Schiebtür;0;1;;Werkstatt;0;0;WARRANTY;Werkstatt;;;;;;lg3wAZbGmv;100;INTERN
-2400148;ORDER;70000;RM-2400186;Mover-Pkt;Mover Truma SX + Power Set XT4 für Einachser + Einbau;4500;1;50;Shop;40;0;WARRANTY;Shop;bcvbcvncvnvbnvb;;;;;yQQNf98tBS;100;DELIVERY
-2500016;ORDER;70000;RM-2400151;;Kühlschrank defekt - prüfen - Garantie?;0;1;;Werkstatt;10;0;WARRANTY;Werkstatt;;;;;;ArMZlWswf2;100;SERVICE
-2500020;ORDER;70000;RM-2400108;-;Fahrradträger für Deichsel (2 Fahrräder, Nutzlast 60 kg, inkl. Einbau);250;1;10;Shop;20;0;WARRANTY;Shop;;;;;;HoyPl3OTHU;100;DELIVERY
-2500080;ORDER;70000;WO-22-00005;;Kühlschrank kühlt nicht - bitte prüfen;0;1;;Werkstatt;10;0;WARRANTY;Werkstatt;;;;;;3JEPQWAx2Y;100;SERVICE
-2500096;ORDER;70000;RM-2500115;;Kratzer Fahrerspiegel - bitte beheben;0;1;;Werkstatt;10;0;WARRANTY;Werkstatt;;;;;;hztX6r7W4F;100;INTERN
-2500097;ORDER;70000;RM-2500175;;Kratzer Fahrerspiegel - bitte beheben;0;1;;Werkstatt;10;0;WARRANTY;Werkstatt;;;;;;kHaghqyfgP;100;INTERN
-2500099;ORDER;70000;RM-2500239;;Kratzer Fahrerspiegel - bitte beheben;0;1;;Werkstatt;10;0;WARRANTY;Werkstatt;;;;;;eDrGPOLsDn;100;INTERN
-2500100;ORDER;70000;RM-23-0103;;Kratzer Fahrerspiegel - bitte beheben;0;1;;Werkstatt;10;0;WARRANTY;Werkstatt;;;;;;yaOv1C5VrO;100;INTERN
-2500109;ORDER;70000;RM-2500265;;Kratzer Fahrerspiegel;0;1;;Werkstatt;10;0;WARRANTY;Werkstatt;;;;;;eBrsMqWcPk;100;INTERN
-2500113;ORDER;70000;;9942782;Fahrradträger BLACK - Caravan Thule Deichsel - klappbar + Anbau (Superb XT Short Version schwarz - Traglast 60 kg);519;1;10;Shop;0;0;WARRANTY;Shop;;;;;;l2hCjVLn0A;100;SERVICE
-2500133;CANCELLATION;70000;;;Kratzer neben Spülbecken;0;1;;Werkstatt;0;0;WARRANTY;Werkstatt;;;;;;MnlUUa3sP1;0;7
-2500140;ORDER;70000;RM-2400128;;Tischplatte verzogen - Garantietausch;0;1;;Werkstatt;20;0;WARRANTY;Werkstatt;;;;;;YQeMTXMxXI;100;SERVICE
-2500140;ORDER;70000;RM-2400128;987478;Tischplatte - Garantie;0;1;;Original;0;0;WARRANTY;Original;;;;;;VN7ymWRN7T;100;SERVICE
-2500149;ORDER;70000;;;Wasserhahn undicht, bitte prüfen;0;1;;Werkstatt;0;0;WARRANTY;Werkstatt;;;;;;jwFHTqRZXu;100;SERVICE
-2500170;ORDER;70000;;D3215089;Design-Aufkleber Design Motorhaube Matte Pine Green met. Mj21-XLI Edition90;53.13;1;;Original;0;0;WARRANTY;Original;;;;;;nNatOBZEVL;100;SERVICE
-2500176;ORDER;70000;KN14/2021;;Rücklicht rechts ohne Funktion;0;1;;Werkstatt;10;0;WARRANTY;Werkstatt;;;;;;Jm8yW9elNc;0;INTERN
+Vog.BelegNr;VPo.Sel2;VPo.AuftrNr;Vog.AdrNr;Vog.Ref;VPo.ArtNr;VPo.Bez;VPo.EPrBt;VPo.Mge;VPo.EGew;VPo.Sel4;VPo.Sel8;VPo.Sel9;VPo.Sel5;VPo.Sel4_2;VPo.Sel10;VPo.Sel11;VPo.Sel12;VPo.Sel3;setKey;Key;DUMMY_check;Sel26;category
+GA2100123SC;ORDER;2100123;70000;CA8/2021;;Reklamation Dach (Bearbeitung beim Hersteller) - Rückinfo zu Kostenbeteiligung folgt;5000;1;;Werkstatt;0;0;WARRANTY;Werkstatt;;;;;;8057P65CAF;100;WAHR;SERVICE
+GA2100125SC;ORDER;2100125;70000;;;Kühlschrank ohne Funktion (Garantie);150;1;;Werkstatt;10;0;WARRANTY;Werkstatt;;;;;;gRQOtg4J2L;100;WAHR;SERVICE
+GA2300023SC;ORDER;2300023;70000;FRA1/2021;;Anbauteile überprüfen;0;1;;Werkstatt;0;0;WARRANTY;Werkstatt;;;;;YaDJ1O7OjK;HD0EgnGY5Q;;WAHR;INTERN
+GA2300023SC;ORDER;2300023;70000;FRA1/2021;;Befestigungen überprüfen;0;1;;Werkstatt;0;0;WARRANTY;Werkstatt;;;;;YaDJ1O7OjK;JloFqhSyxW;;WAHR;INTERN
+GA2300023SC;ORDER;2300023;70000;FRA1/2021;;Aufkleber anbringen;0;1;;Werkstatt;0;0;WARRANTY;Werkstatt;;;;;YaDJ1O7OjK;08cQFHcC9L;;WAHR;INTERN
+GA2300023SC;ORDER;2300023;70000;FRA1/2021;301/361;Abschlussdeckel (Schraubkappe) für Fäkalientank C2/C3/C4/C200;9.2;1;;Shop;0;0;WARRANTY;Shop;;;;;;CIwLU3x97o;;WAHR;INTERN
+GA2300035SC;ORDER;2300035;70000;DE3/2021;301/134;Ablassschlauch für Toilette C402 und C403;10.6;1;;Shop;0;0;WARRANTY;Shop;bestellt am 05.09.23 SH;;;;;ygNs1932Bj;;WAHR;INTERN
+GA2300085SC;ORDER;2300085;70000;;;Kühlschrank defekt - bitte prüfen;250;1;;Werkstatt;20;0;WARRANTY;Werkstatt;;;;;;8H1Fkt2Jrh;;WAHR;SERVICE
+GA2300085SC;ORDER;2300085;70000;;514785;Erssatzteil XY;280;1;;Original;0;0;WARRANTY;Original;bestellt am 15.11.2023;;;;;Wr0bOg3W3w;;WAHR;SERVICE
+GA2300085SC;ORDER;2300085;70000;;;Tausch Teile;120;1;;Werkstatt;10;0;WARRANTY;Werkstatt;;;;;;BsJILq85dE;;WAHR;SERVICE
+GA2400127SC;ORDER;2400127;70000;RM-23-0073;;Delle Schiebtür;0;1;;Werkstatt;0;0;WARRANTY;Werkstatt;;;;;;lg3wAZbGmv;;WAHR;INTERN
+GA2400148SC;ORDER;2400148;70000;RM-2400186;Mover-Pkt;Mover Truma SX + Power Set XT4 für Einachser + Einbau;4500;1;50;Shop;40;0;WARRANTY;Shop;bcvbcvncvnvbnvb;;;;;yQQNf98tBS;;WAHR;DELIVERY
+GA2500016SC;ORDER;2500016;70000;RM-2400151;;Kühlschrank defekt - prüfen - Garantie?;0;1;;Werkstatt;10;0;WARRANTY;Werkstatt;;;;;;ArMZlWswf2;;WAHR;SERVICE
+GA2500020SC;ORDER;2500020;70000;RM-2400108;-;Fahrradträger für Deichsel (2 Fahrräder, Nutzlast 60 kg, inkl. Einbau);250;1;10;Shop;20;0;WARRANTY;Shop;;;;;;HoyPl3OTHU;;WAHR;DELIVERY
+GA2500080SC;ORDER;2500080;70000;WO-22-00005;;Kühlschrank kühlt nicht - bitte prüfen;0;1;;Werkstatt;10;0;WARRANTY;Werkstatt;;;;;;3JEPQWAx2Y;;WAHR;SERVICE
+GA2500096SC;ORDER;2500096;70000;RM-2500115;;Kratzer Fahrerspiegel - bitte beheben;0;1;;Werkstatt;10;0;WARRANTY;Werkstatt;;;;;;hztX6r7W4F;;WAHR;INTERN
+GA2500097SC;ORDER;2500097;70000;RM-2500175;;Kratzer Fahrerspiegel - bitte beheben;0;1;;Werkstatt;10;0;WARRANTY;Werkstatt;;;;;;kHaghqyfgP;;WAHR;INTERN
+GA2500099SC;ORDER;2500099;70000;RM-2500239;;Kratzer Fahrerspiegel - bitte beheben;0;1;;Werkstatt;10;0;WARRANTY;Werkstatt;;;;;;eDrGPOLsDn;;WAHR;INTERN
+GA2500100SC;ORDER;2500100;70000;RM-23-0103;;Kratzer Fahrerspiegel - bitte beheben;0;1;;Werkstatt;10;0;WARRANTY;Werkstatt;;;;;;yaOv1C5VrO;;WAHR;INTERN
+GA2500109SC;ORDER;2500109;70000;RM-2500265;;Kratzer Fahrerspiegel;0;1;;Werkstatt;10;0;WARRANTY;Werkstatt;;;;;;eBrsMqWcPk;;WAHR;INTERN
+GA2500113SC;ORDER;2500113;70000;;9942782;Fahrradträger BLACK - Caravan Thule Deichsel - klappbar + Anbau (Superb XT Short Version schwarz - Traglast 60 kg);519;1;10;Shop;0;0;WARRANTY;Shop;;;;;;l2hCjVLn0A;;WAHR;SERVICE
+GA2500133SC;CANCELLATION;2500133;70000;;;Kratzer neben Spülbecken;0;1;;Werkstatt;0;0;WARRANTY;Werkstatt;;;;;;MnlUUa3sP1;0;FALSCH;7
+GA2500140SC;ORDER;2500140;70000;RM-2400128;;Tischplatte verzogen - Garantietausch;0;1;;Werkstatt;20;0;WARRANTY;Werkstatt;;;;;;YQeMTXMxXI;;WAHR;SERVICE
+GA2500140SC;ORDER;2500140;70000;RM-2400128;987478;Tischplatte - Garantie;0;1;;Original;0;0;WARRANTY;Original;;;;;;VN7ymWRN7T;;WAHR;SERVICE
+GA2500149SC;ORDER;2500149;70000;;;Wasserhahn undicht, bitte prüfen;0;1;;Werkstatt;0;0;WARRANTY;Werkstatt;;;;;;jwFHTqRZXu;;WAHR;SERVICE
+GA2500170SC;ORDER;2500170;70000;;D3215089;Design-Aufkleber Design Motorhaube Matte Pine Green met. Mj21-XLI Edition90;53.13;1;;Original;0;0;WARRANTY;Original;;;;;;nNatOBZEVL;100;WAHR;SERVICE
+GA2500176SC;ORDER;2500176;70000;KN14/2021;;Rücklicht rechts ohne Funktion;0;1;;Werkstatt;10;0;WARRANTY;Werkstatt;;;;;;Jm8yW9elNc;;WAHR;INTERN

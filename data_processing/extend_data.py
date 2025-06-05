@@ -139,6 +139,10 @@ class ExtendData:
                             # Duplikate rausloeschen
                             op_is_present = True
                             seen, del_row = self.del_dupl_proc(processed_entry, seen, del_row)
+                        elif 'duplicate_row' in value:
+                            # Duplikate rausloeschen
+                            op_is_present = True
+                            seen, del_row = self.del_dupl_row_proc(processed_entry, value, seen, del_row)
                         elif 'skip_config' in value:
                             op_is_present = True
                             skip_configs = self.skip_config_proc(skip_configs, value)
@@ -206,6 +210,18 @@ class ExtendData:
     def del_dupl_proc(self,processed_entry, filtered_data, del_row):
         # Dict in Set umformen, um auf Existenz zu ueberpruefen
         key = tuple(sorted(processed_entry.items()))
+
+        if key not in filtered_data:
+            filtered_data.append(key)
+        else:
+            del_row = True
+
+        return filtered_data, del_row
+
+
+    def del_dupl_row_proc(self, processed_entry, value, filtered_data, del_row):
+        # Spalte einlesen
+        key = processed_entry[value['label']]
 
         if key not in filtered_data:
             filtered_data.append(key)
@@ -344,7 +360,10 @@ class ExtendData:
         if value['isFirst']:
             # Zwischendatensatz abspeichern
             if 'header' in value:
-                conv_data_to_csv_0_header(data, value['dirname'], value['filename'])
+                if not value['header']:
+                    conv_data_to_csv_0_header(data, value['dirname'], value['filename'])
+                elif value['header']:
+                    conv_data_to_csv(data, value['dirname'], value['filename'])
             else:
                 conv_data_to_csv(data, value['dirname'], value['filename'])
             value['isFirst'] = False

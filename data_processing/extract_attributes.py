@@ -206,6 +206,7 @@ class ExtractAttributes:
             if not temp_data is None and temp_data != "null":
                 # Wert aus den Daten einlesen
                 return str(temp_data.get(target_property, "")).strip()
+
         else:
             # sofern wert simple ist, einfach einlesen
             return str(data.get(target_property, "")).strip()

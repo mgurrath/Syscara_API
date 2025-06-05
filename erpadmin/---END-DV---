@@ -1,6 +1,6 @@
--SendAtOnce "Import Syscara Adressen" 
-Startzeit: 02.06.2025 17:34:48
-Endzeit:   02.06.2025 17:34:48
-Laufzeit:  0 Sek.
+-CSVKonverter C:\Users\mg\Documents\PycharmProjects\Erp-Admin\SysCara_API\_work\syscara_work_orders_warranty_head.csv DBLookUp 12 Artikel Ref 11 ArtNr /Header /MandBP_Mandant 
+Startzeit: 05.06.2025 16:42:09
+Endzeit:   05.06.2025 16:42:31
+Laufzeit:  22 Sek.
 
 Status: OK

@@ -139,26 +139,42 @@
     "63": { "label": "WORK_ORDERS_abrechnen"}
   },
 
-  "attributes_work_order_warr":{
+  "attributes_work_order_position":{
     "status": "column_name:WORK_ORDERS_EQUIPMENT_Status",
     "department": "column_name:WORK_ORDERS_EQUIPMENT_Abteilung",
     "planed_time": "column_name:WORK_ORDERS_EQUIPMENT_GeplZeit",
     "struckoff_time": "column_name:WORK_ORDERS_EQUIPMENT_GestZeit",
     "regulator": "column_name:WORK_ORDERS_EQUIPMENT_Regulierer",
-    "department_2": "column_name:WORK_ORDERS_EQUIPMENT_Abteilung_2",
     "text_work": "column_name:WORK_ORDERS_EQUIPMENT_TEXTS_WORK",
     "text_quality": "column_name:WORK_ORDERS_EQUIPMENT_TEXTS_QUALITY",
     "text_sales": "column_name:WORK_ORDERS_EQUIPMENT_TEXTS_SALES"
   },
-  "extend_work_order_warr_data": {
+  "extend_work_order_position_data": {
       "4": { "label": "WORK_ORDERS_EQUIPMENT_Regulierer", "compare_from": "WORK_ORDERS_EQUIPMENT_Regulierer"},
       "5": { "setValue": "WORK_ORDERS_BelegArtKuBezInternAdrNr"},
-      "13": { "replace_to": "BP_ArtNrSonstige"},
-      "20": { "value": "WORK_ORDERS_BelegArtKuBezGarantie", "comp_col": "WORK_ORDERS_EQUIPMENT_Regulierer"},
-      "21": { "value": "BP_SyscaraIdent"},
-      "23": { "label": "WORK_ORDERS_abrechnen"},
-      "24": { "label": "WORK_ORDERS_abrechnen"},
-      "25": { "buero_table_column": "WORK_ORDERS_abrechnen"}
-
+      "7": { "constant": "WORK_ORDERS_EQUIPMENT_Sets" },
+      "15": { "replace_to": "BP_ArtNrSonstige"},
+      "22": { "value": "WORK_ORDERS_BelegArtKuBezGarantie", "comp_col": "WORK_ORDERS_EQUIPMENT_Regulierer"},
+      "23": { "value": "BP_SyscaraIdent"},
+      "25": { "label": "WORK_ORDERS_abrechnen"},
+      "26": { "label": "WORK_ORDERS_abrechnen"},
+      "27": { "buero_table_column": "WORK_ORDERS_abrechnen"},
+      "36": { "label": "WORK_ORDERS_EQUIPMENT_TEXTS_QUALITY"},
+      "37": { "label": "WORK_ORDERS_EQUIPMENT_TEXTS_SALES"},
+      "42": { "label": "WORK_ORDERS_abrechnen"},
+      "44": { "label": "WORK_ORDERS_EQUIPMENT_Regulierer"},
+      "45": { "label": "WORK_ORDERS_EQUIPMENT_Regulierer"},
+      "46": { "label": "WORK_ORDERS_EQUIPMENT_Status"},
+      "49": { "input_col": "WORK_ORDERS_EQUIPMENT_Regulierer", "comp_col": "WORK_ORDERS_EQUIPMENT_Regulierer"},
+      "50": { "input_col": "WORK_ORDERS_EQUIPMENT_Regulierer", "comp_col": "WORK_ORDERS_EQUIPMENT_Regulierer"}
+  },
+  "attributes_work_order_position_id": {
+        "dummy_vog_beleg_nr": ["WORK_ORDERS_BelegArtKuBezGarantie", "BP_SyscaraIdent"]
+  },
+  "extend_work_order_position_id_data": {
+    "5": { "value": "WORK_ORDERS_BelegArtNrGarantie"},
+    "8": {"value": "WORK_ORDERS_BelegArtKuBezInternAdrNr"},
+    "14": { "buero_table_column": "WORK_ORDERS_abrechnen"},
+    "20": { "label": "Vog.WORK_ORDERS_EZDat"}
   }
 }

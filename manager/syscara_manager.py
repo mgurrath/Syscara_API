@@ -139,14 +139,23 @@ class SysCaraManager:
 
             if not work_order_data:
                 raise ValueError("No data available.")
-            counter = 0
 
             for key, value in work_order_data.items():
-                counter = counter + 1
                 work_order_data_list.append(value)
-            print(counter)
+
             return work_order_data_list
 
         except ValueError as e:
-            print(f"Error getting sale order data by date: {e}")
+            print(f"Error getting work order data by date: {e}")
+            sys.exit(1)
+
+
+    def get_work_order_data_by_id(self, uid):
+        try:
+            work_order_data = self.syscara_service.get_work_orders_by_id(uid)
+
+            return work_order_data
+
+        except ValueError as e:
+            print(f"Error getting work order data by id: {e}")
             sys.exit(1)
