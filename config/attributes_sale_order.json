@@ -1,22 +1,22 @@
 {
-  "beleg_nr": {
+  "vog_belegNr": {
     "name": {
       "identifier": "uid"
     },
     "label": "Vog.BelegNr",
     "key": false,
-    "concat": "const0part0const1"
+    "concat": "const0 part0 const1"
   },
   "status": {
     "name": "status",
     "label": "Status",
     "key": false
   },
-  "vog_date": {
+  "vog_dat": {
     "name": {
       "date": "create"
     },
-    "label": "Vog.Date",
+    "label": "Vog.Dat",
     "key": false
   },
   "vog_adr_nr": {
@@ -27,21 +27,19 @@
     "key": false
   },
   "vog_re_na2": {
-    "name": [{
-      "customer": "first_name"
-    },{
-      "customer": "last_name"
-    }],
+    "name": [
+      { "customer": "first_name" },
+      { "customer": "last_name" }
+    ],
     "label": "Vog.Re.Na2",
     "key": false,
     "concat": "part0 part1"
   },
   "vog_re_str": {
-    "name": [{
-      "customer": "street"
-    },{
-      "customer": "house_number"
-    }],
+    "name": [
+      { "customer": "street" },
+      { "customer": "house_number" }
+    ],
     "label": "Vog.Re.Str",
     "key": false,
     "concat": "part0 part1"
@@ -60,7 +58,7 @@
     "label": "Vog.Re.Ort",
     "key": false
   },
-  "vog_re_landKennz": {
+  "vog_re_landkennz": {
     "name": {
       "customer": "country"
     },
@@ -82,76 +80,69 @@
     "key": false
   },
   "vog_bez": {
-    "name": [{
-      "model": "producer"
-    },{
-      "model": "series"
-    },{
-      "model": "model"
-    }],
+    "name": [
+      { "model": "producer" },
+      { "model": "series" },
+      { "model": "model" },
+      { "identifier": "vin" }
+    ],
     "label": "Vog.Bez",
     "key": false,
-    "concat": "part0 part1 part2"
+    "concat": "part0 part1 part2, VIN: part3 (SYSCARA)"
   },
-  "vin":{
-    "name": {
-      "identifier": "vin"
-    },
-    "label": "VIN",
-    "key": false,
-    "concat": "part0 (Syscara)"
-  },
-  "sale_order_nrPlate": {
+  "sale_orders_numberPlate": {
     "name": "none",
     "label": "%SALE_ORDERS_NumberPlate%",
     "key": false,
-    "plain_input": "\\"
+    "plain_input": ""
   },
-  "sale_order_producer": {
+  "sale_orders_producer": {
     "name": {
       "model": "producer"
     },
     "label": "%SALE_ORDERS_Producer%",
     "key": false
   },
-  "sale_order_model": {
-    "name": [{
-      "model": "producer"
-    }, {
-      "model": "model"
-    }],
+  "sale_orders_model": {
+    "name": [
+      { "model": "series" },
+      { "model": "model" }
+    ],
     "label": "%SALE_ORDERS_Model%",
     "key": false,
     "concat": "part0 part1"
   },
-  "sale_order_type": {
-    "name": ["type", "typeof"],
+  "sale_orders_type": {
+    "name": [
+      "type",
+      "typeof"
+    ],
     "label": "%SALE_ORDERS_Type%",
     "key": false,
     "concat": "part0 part1"
   },
-  "sale_order_vin": {
+  "sale_orders_vin": {
     "name": {
       "identifier": "vin"
     },
     "label": "%SALE_ORDERS_VIN%",
     "key": false
   },
-  "sale_order_modelyear": {
+  "sale_orders_modelYear": {
     "name": {
       "model": "modelyear"
     },
     "label": "%SALE_ORDERS_ModelYear%",
     "key": false
   },
-  "sale_order_ez": {
+  "sale_orders_ez": {
     "name": {
       "date": "registration"
     },
     "label": "%SALE_ORDERS_EZ%",
     "key": false
   },
-  "sale_order_km": {
+  "sale_orders_km": {
     "name": "mileage",
     "label": "%SALE_ORDERS_KM%",
     "key": false

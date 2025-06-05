@@ -29,7 +29,6 @@ def conv_data_to_csv_0_header(data, dest_dir, filename):
     if not os.path.isdir(os.path.join(base_dir, dest_dir)):
         os.mkdir(os.path.join(base_dir, dest_dir))
     output_file = os.path.join(base_dir, dest_dir, filename + '.csv')
-    print(f"Path: {output_file}")
     df.to_csv(output_file, index=False, sep=';', header=False, encoding='latin1')  # encoding='latin1' für ANSI
     print(f'Data saved as {output_file}')
 

@@ -38,7 +38,7 @@ work_order_timestamp_path = os.path.join(base_dir, 'logs', 'timestamps','work_or
 work_order_equip_timestamp_path = os.path.join(base_dir, 'logs', 'timestamps','work_order_equip_timestamp.txt')
 work_order_warr_timestamp_path = os.path.join(base_dir, 'logs', 'timestamps', 'work_order_warr_timestamp.txt')
 
-#Config-Paths
+# Datei Config-Paths
 attr_customer_file_path = os.path.join(exec_dir, 'config', 'attributes_customer.json')
 attr_vehicle_file_path = os.path.join(exec_dir, 'config', 'attributes_vehicle.json')
 attr_vehicle_doc_file_path = os.path.join(exec_dir, 'config', 'attributes_vehicle_doc.json')
@@ -61,7 +61,11 @@ extend_work_equip_data_file_path = os.path.join(exec_dir, 'config', 'extend_work
 extend_work_position_data_file_path = os.path.join(exec_dir, 'config', 'extend_work_order_position_data.json')
 extend_work_position_id_data_file_path = os.path.join(exec_dir, 'config', 'extend_work_order_position_id_data.json')
 
+# Konstanten-Config
 constants_config_file_path = os.path.join(exec_dir,'config','constants_config.json')
+
+# Haupt-Config
+config_file_path = os.path.join(exec_dir, 'config', 'config.json')
 
 # Liste der config-paths zum ueberpruefen
 path_list = [attr_customer_file_path, attr_vehicle_file_path, attr_vehicle_doc_file_path,
@@ -72,11 +76,29 @@ path_list = [attr_customer_file_path, attr_vehicle_file_path, attr_vehicle_doc_f
              extend_order_disc_data_file_path, extend_work_data_file_path, extend_work_equip_data_file_path,
              extend_work_position_data_file_path, constants_config_file_path,
              extend_work_position_id_data_file_path]
+try:
+    if os.path.isfile(config_file_path):
+        with open(config_file_path, 'r') as config:
+            config_data = json.load(config)
+            if 'mandant' in config_data:
+                if 'BP_Mandant' in config_data['mandant']:
+                    MANDANT = config_data['mandant']['BP_Mandant']
+                else:
+                    raise KeyError('BP_Mandant')
+            else:
+                raise KeyError('mandant')
 
-with open(constants_config_file_path, 'r') as constant_file:
-    config_data = json.load(constant_file)
-    global_config = config_data.get("global")
+    else:
+        raise FileNotFoundError(config_file_path)
 
+except KeyError as e:
+    print(f'The attribute {e} is missing.')
+    print(f'Please check your Main-Config: {config_file_path}')
+    sys.exit(1)
+except FileNotFoundError as e:
+    print(f'The Main-Config couldnt be found or is missing.')
+    print(f"Please verify that {config_file_path} exists.")
+    sys.exit(1)
 
 if __name__ == "__main__":
     # Initialisierung des SysCaraConnector fuer die Verbindung zum System
@@ -149,7 +171,7 @@ if __name__ == "__main__":
     conv_csv_to_xlsx('import','customer_data_import','customer_data_import')
     
     if os.path.isfile(os.path.join(base_dir,'import','customer_data_import.csv')):
-        process = subprocess.Popen([os.path.join(base_dir, 'erpadmin', 'import.bat'), base_dir,global_config['mandant'],
+        process = subprocess.Popen([os.path.join(base_dir, 'erpadmin', 'import.bat'), base_dir,MANDANT,
                   'customer_data_import', '_syscara_Adressen.BPL', 'Import Syscara Adressen',
                   '/NoFileNotExistError', '/NoLockError', ''], shell=True, stdout=subprocess.PIPE,
                                    stderr=subprocess.PIPE, text=True, encoding="latin1")
@@ -180,7 +202,7 @@ if __name__ == "__main__":
     vehicle_data_list = syscara_manager.get_vehicle_data_by_date(prev_vehicle_timestamp)
 
     # Erstellen eines ExtractAttributes-Objekts zum Extrahieren von Attributen
-    extractor = ExtractAttributes(attributes_vehicle_file_path)
+    extractor = ExtractAttributes(attr_vehicle_file_path)
 
     vehicle_data = extractor.extract_attributes(vehicle_data_list)
 
@@ -189,12 +211,12 @@ if __name__ == "__main__":
     # ----------------------------------------------------------------------------------------------------------------
 
     # Instanziieren der Klasse und Verarbeitung der Daten
-    BuildCoreData_instance = BuildCoreData(vehicle_data,attributes_vehicle_file_path)
+    BuildCoreData_instance = BuildCoreData(vehicle_data,attr_vehicle_file_path)
 
     processed_vehicle_data = BuildCoreData_instance.processed_data
 
     # Annahme: extend_data ist eine Instanz von ExtendData
-    extended_data_instance = ExtendDataNew(processed_vehicle_data, extend_vehicle_data_file_path)
+    extended_data_instance = ExtendData(processed_vehicle_data, extend_vehicle_data_file_path)
 
     data_for_csv = extended_data_instance.data
 
@@ -209,7 +231,7 @@ if __name__ == "__main__":
     conv_csv_to_xlsx('import',"vehicle_data_import",'vehicle_data_import')
 
     if os.path.isfile(os.path.join(base_dir,'import','vehicle_data_import.csv')):
-        process = subprocess.Popen([os.path.join(base_dir, 'erpadmin', 'import.bat'), base_dir,global_config['mandant'],
+        process = subprocess.Popen([os.path.join(base_dir, 'erpadmin', 'import.bat'), base_dir,MANDANT,
                   'vehicle_data_import', '_syscara_Fahrzeugliste_api.BPL', 'Import Syscara Fahrzeuge', '/NoOKEMail',
                   '/NoLockError', ''], shell=True, stdout=subprocess.PIPE,
                   stderr=subprocess.PIPE, text=True, encoding="latin1")
@@ -243,16 +265,18 @@ if __name__ == "__main__":
     vehicle_doc_data_list = syscara_manager.get_vehicle_doc_data_by_date(prev_vehicle_timestamp)
 
     # Initialisieren einer Extraktor-Klasse entsprechend der Config-File
-    extractor = ExtractAttributes(attributes_vehicle_doc_file_path)
+    extractor = ExtractAttributes(attr_vehicle_doc_file_path)
 
     # Erhalten der Fahrzeug-Dokumente per Fahrzeug-ID
     vehicle_doc_data = extractor.extract_attributes(vehicle_doc_data_list)
     
     # Weiterverarbeitung der Daten und Initialisieren der Klasse
-    BuildCoreData_instance = BuildCoreData(vehicle_doc_data,attributes_vehicle_doc_file_path)
+    BuildCoreData_instance = BuildCoreData(vehicle_doc_data,attr_vehicle_doc_file_path)
     
     processed_vehicle_doc_data = BuildCoreData_instance.processed_data
-    
+
+    print(processed_vehicle_doc_data)
+
     # Erhalten der Fahrzeug-Dokument-Dateien sofern vorhanden und Import der Dateien
     for vehicle_data in processed_vehicle_doc_data:
         # Abrufen der Datei-Daten
@@ -264,11 +288,16 @@ if __name__ == "__main__":
 
             # Import der Fahrzeug-Dokument-Dateien
             filename = vehicle_data['name'] + vehicle_data['type']
-            
+
+            print(base_dir)
+            print(MANDANT)
+            print(vehicle_data['vehicle_id'])
+            print(filename)
+
             process = subprocess.Popen(
-                [os.path.join(base_dir, 'erpadmin', 'InsertDocument.bat'), base_dir, global_config['mandant'], 
-                vehicle_data['vehicle_id'], 'Artikel', f'/Von:Nr={vehicle_data['vehicle_id']}', 
-                f'/Bis:Nr={vehicle_data['vehicle_id']}', '/DELETE', 'Fahrzeug', filename, 'files'], 
+                [os.path.join(base_dir, 'erpadmin', 'InsertDocument.bat'), base_dir, MANDANT,
+                vehicle_data['vehicle_id'], 'Artikel', f'/Von:{vehicle_data['vehicle_id']}',
+                f'/Bis:{vehicle_data['vehicle_id']}', '/DELETE', 'Fahrzeug', filename, 'files'],
                 shell=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, encoding="latin1")
             
             stdout, stderr = process.communicate()
@@ -280,21 +309,22 @@ if __name__ == "__main__":
     files = glob.glob(os.path.join(base_dir, 'files','*'))
     for f in files:
         os.remove(f)
-    
+
+    '''
     # ----------------------------------------------------------------------------------------------------------------
     # Abruf der Sales-Order-Daten
     # ----------------------------------------------------------------------------------------------------------------
     
     try:
         # Timestamp file vorhanden?
-        is_timestamp_file_present(order_timestamp_path)
+        is_timestamp_file_present(sale_order_timestamp_path)
 
         now = datetime.now()
 
-        with open(order_timestamp_path, 'r') as timestamp_file:
+        with open(sale_order_timestamp_path, 'r') as timestamp_file:
             prev_order_timestamp = timestamp_file.read().strip()
 
-        with open(order_timestamp_path, "w") as timestamp_file:
+        with open(sale_order_timestamp_path, "w") as timestamp_file:
             timestamp_file.write(now.strftime('%Y-%m-%d'))
 
     except Exception as e:
@@ -302,16 +332,16 @@ if __name__ == "__main__":
         sys.exit()
 
     # Erhalten der Order-Daten entspr. des Datums
-    order_data_list = syscara_manager.get_sale_order_data_by_date(prev_order_timestamp)
+    sale_order_data_list = syscara_manager.get_sale_order_data_by_date(prev_order_timestamp)
 
     # Initialisieren der Extraktor-Klasse mit entspr. Config
-    extractor = ExtractAttributes(attributes_order_file_path)
+    extractor = ExtractAttributes(attr_sale_order_file_path)
 
     # Filtern der Order Daten
-    order_data = extractor.extract_attributes(order_data_list)
+    sale_order_data = extractor.extract_attributes(sale_order_data_list)
 
     # Weiterverarbeitung der Daten (concats) und Initialisierung der Klasse
-    BuildCoreData_instance = BuildCoreData(order_data, attributes_order_file_path)
+    BuildCoreData_instance = BuildCoreData(sale_order_data, attr_sale_order_file_path)
     
     processed_order_data = BuildCoreData_instance.processed_data
     
@@ -330,7 +360,7 @@ if __name__ == "__main__":
     
     if os.path.isfile(os.path.join(base_dir,'import','Vorgang_Import.csv')):
         process = subprocess.Popen([os.path.join(base_dir, 'erpadmin', 'import.bat'), base_dir,
-                                    global_config['mandant'],'Vorgang_Import','_syscara_API_Vorgang.BPL',
+                                    MANDANT,'Vorgang_Import','_syscara_API_Vorgang.BPL',
                                     'Import von Sales-Order Daten', '/NoOKEMail','',''], shell=True, stdout=subprocess.PIPE,
                                     stderr=subprocess.PIPE, text=True, encoding="latin1")
 
@@ -346,7 +376,7 @@ if __name__ == "__main__":
 
     if os.path.isfile(os.path.join(base_dir, 'import', 'delete.csv')):
         process = subprocess.Popen([os.path.join(base_dir, 'erpadmin', 'deleteDataFromFile.bat'), base_dir,
-                                    global_config['mandant'], 'VorgangPosition', str(input_column_index), "BelegNr", 
+                                    MANDANT, 'VorgangPosition', str(input_column_index), "BelegNr", 
                                     "delete", "import"], shell=True, stdout=subprocess.PIPE,
                                    stderr=subprocess.PIPE, text=True, encoding="latin1")
 
@@ -357,16 +387,14 @@ if __name__ == "__main__":
 
     for data in data_for_csv:
         process = subprocess.Popen([os.path.join(base_dir, 'erpadmin', 'vorgangPositionAdd.bat'), base_dir,
-                                    global_config['mandant'], data['Vog.BelegNr'], data['VPO.Mge'], data['VPo.ArtNr'], 
+                                    MANDANT, data['Vog.BelegNr'], data['VPO.Mge'], data['VPo.ArtNr'], 
                                     'Import Syscara Fahrzeug Auftragsbestaetigungen'], shell=True, stdout=subprocess.PIPE,
                                    stderr=subprocess.PIPE, text=True, encoding="latin1")
 
         stdout, stderr = process.communicate()
         process.wait()
 
-    # Send at once noch abschicken?
-
-    
+    '''
     # ----------------------------------------------------------------------------------------------------------------
     # Abruf der SALE Verkaeufer Daten
     # ----------------------------------------------------------------------------------------------------------------
@@ -420,7 +448,7 @@ if __name__ == "__main__":
         
         # Verkaeufer in Vorgang schreiben
         process = subprocess.Popen([os.path.join(base_dir, 'erpadmin', 'writeDataFromFile.bat'), base_dir,
-                                    global_config['mandant'], 'Vorgang', 'BelegNr', 'syscara_order_sellers.csv', 'import',
+                                    MANDANT, 'Vorgang', 'BelegNr', 'syscara_order_sellers.csv', 'import',
                                     'Import Syscara Vorgaenge Selektionen'],
                                     shell=True, stdout=subprocess.PIPE,stderr=subprocess.PIPE, text=True,
                                     encoding="latin1")
@@ -473,7 +501,7 @@ if __name__ == "__main__":
 
         # Selektionen in Vorgang schreiben
         process = subprocess.Popen([os.path.join(base_dir, 'erpadmin', 'writeDataFromFile.bat'), base_dir,
-                                    global_config['mandant'], 'Vorgang', 'BelegNr', 'syscara_orders_sel.csv', 'import',
+                                    MANDANT, 'Vorgang', 'BelegNr', 'syscara_orders_sel.csv', 'import',
                                     'Import Syscara Vorgaenge Selektionen'],
                                    shell=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True,
                                    encoding="latin1")
@@ -527,7 +555,7 @@ if __name__ == "__main__":
     # Import des Nachlasses
     if os.path.isfile(os.path.join(base_dir, 'import', 'syscara_orders_discount.csv')):
         process = subprocess.Popen([os.path.join(base_dir, 'erpadmin', 'vorgangPositionAddFromFile.bat'), base_dir,
-                                    global_config['mandant'], 'syscara_orders_discount', 'import', 
+                                    MANDANT, 'syscara_orders_discount', 'import', 
                                     'Import Syscara Fahrzeug Auftragsbestaetigungen', '/NoSort',
                                     '', ''],shell=True, stdout=subprocess.PIPE,
                                    stderr=subprocess.PIPE, text=True, encoding="latin1")
@@ -579,7 +607,7 @@ if __name__ == "__main__":
 
     if os.path.isfile(os.path.join(base_dir, 'import', 'Vorgang_Import.csv')):
         process = subprocess.Popen(
-            [os.path.join(base_dir, 'erpadmin', 'import.bat'), base_dir, global_config['mandant'],
+            [os.path.join(base_dir, 'erpadmin', 'import.bat'), base_dir, MANDANT,
              'Vorgang_Import', '_syscara_API_WORK_Vorgang.BPL', 'Import Syscara Werkstattauftraege',
              '/NoLockError', '/NoOKEMail', ''], shell=True, stdout=subprocess.PIPE,
             stderr=subprocess.PIPE, text=True, encoding="latin1")
@@ -647,7 +675,7 @@ if __name__ == "__main__":
 
         # Verkaeufer in Vorgang schreiben
         process = subprocess.Popen([os.path.join(base_dir, 'erpadmin', 'writeDataFromFile.bat'), base_dir,
-                                    global_config['mandant'], 'Vorgang', 'BelegNr', 'syscara_order_sellers.csv', 'import',
+                                    MANDANT, 'Vorgang', 'BelegNr', 'syscara_order_sellers.csv', 'import',
                                     'Import Syscara Vorgaenge Selektionen'],
                                    shell=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True,
                                    encoding="latin1")
@@ -702,7 +730,7 @@ if __name__ == "__main__":
         # Import der Positionen
         if os.path.isfile(os.path.join(base_dir, 'import', 'Vorgang_Position_Import.csv')):
             process = subprocess.Popen([os.path.join(base_dir, 'erpadmin', 'vorgangPositionAddFromFile.bat'), base_dir,
-                                        global_config['mandant'], 'Vorgang_Position_Import', 'import',
+                                        MANDANT, 'Vorgang_Position_Import', 'import',
                                         'Import Syscara Werkstattauftraege Positionen', '/DeletePos',
                                         '/NoSort', '/NoLockError'], shell=True,
                                        stdout=subprocess.PIPE,
@@ -714,7 +742,7 @@ if __name__ == "__main__":
         if os.path.isfile(os.path.join(base_dir, 'import', 'syscara_work_orders.lock')):
             # Verkaeufer in Vorgang schreiben
             process = subprocess.Popen([os.path.join(base_dir, 'erpadmin', 'writeDataFromFile.bat'), base_dir,
-                                        global_config['mandant'], 'Vorgang', 'BelegNr', 'syscara_work_orders.lock',
+                                        MANDANT, 'Vorgang', 'BelegNr', 'syscara_work_orders.lock',
                                         'import',
                                         'Import Syscara Werkstattauftraege Positionen'],
                                        shell=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True,
@@ -723,7 +751,7 @@ if __name__ == "__main__":
             stdout, stderr = process.communicate()
             process.wait()
     
-    '''
+    
     # ----------------------------------------------------------------------------------------------------------------
     # Abruf der WORK Order Ausruestung Daten
     # ----------------------------------------------------------------------------------------------------------------
@@ -794,10 +822,10 @@ if __name__ == "__main__":
     if work_order_data:
         conv_data_to_csv_0_header(processed_work_order_data, 'import', 'syscara_work_orders_warranty_head_import')
 
-        # Import der neuen Vorgänge
+        # Import der neuen Vorgaenge
         if os.path.isfile(os.path.join(base_dir, 'import', 'syscara_work_orders_warranty_head_import.csv')):
             process = subprocess.Popen(
-                [os.path.join(base_dir, 'erpadmin', 'import.bat'), base_dir, global_config['mandant'],
+                [os.path.join(base_dir, 'erpadmin', 'import.bat'), base_dir, MANDANT,
                  'syscara_work_orders_warranty_head_import', '_syscara_API_WORK_Vorgang.BPL',
                  'Import Syscara Werkstattauftraege','/NoLockError', '/NoOKEMail', ''],
                 shell=True, stdout=subprocess.PIPE,stderr=subprocess.PIPE, text=True, encoding="latin1")
@@ -809,8 +837,10 @@ if __name__ == "__main__":
         if os.path.isfile(os.path.join(base_dir, 'import', 'syscara_work_orders_warranty_positions_import.csv')):
             process = subprocess.Popen(
                 [os.path.join(base_dir, 'erpadmin', 'vorgangPositionAddFromFile.bat'), base_dir,
-                 global_config['mandant'], 'syscara_work_orders_warranty_positions_import', 'import',
+                 MANDANT, 'syscara_work_orders_warranty_positions_import', 'import',
                  'Import Syscara Werkstattauftraege Positionen', '/DeletePos',
                  '/NoSort', '/NoLockError'], shell=True,
                 stdout=subprocess.PIPE,
                 stderr=subprocess.PIPE, text=True, encoding="latin1")
+    
+    '''

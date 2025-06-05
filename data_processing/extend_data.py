@@ -629,7 +629,7 @@ class ExtendData:
         process = subprocess.Popen(
             [os.path.join(base_dir, 'erpadmin', 'dbLookup.bat'), base_dir, global_config['mandant'],
              str(result_column_index), value['table_name'], value['search_index'], str(input_column_index),
-             value['buero_table_column'], value['filename'], value['directory']],
+             value['buero_table_column'], value['filename'], value['dirname']],
             shell=True, stdout=subprocess.PIPE,stderr=subprocess.PIPE, text=True, encoding="latin1")
 
         stdout, stderr = process.communicate()

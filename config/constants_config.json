@@ -15,16 +15,16 @@
   "attributes_vehicle_doc": {
     "vehicle_id": "VEHICLES_PreArtNr"
   },
-  "attributes_order": {
-    "beleg_nr": ["SALE_ORDERS_BelegArtKuBez", "BP_SyscaraIdent"],
-    "sale_order_nrPlate": "column_name:SALE_ORDERS_NumberPlate",
-    "sale_order_producer": "column_name:SALE_ORDERS_Producer",
-    "sale_order_model": "column_name:SALE_ORDERS_Model",
-    "sale_order_type": "column_name:SALE_ORDERS_Type",
-    "sale_order_vin": "column_name:SALE_ORDERS_VIN",
-    "sale_order_modelyear": "column_name:SALE_ORDERS_ModelYear",
-    "sale_order_ez": "column_name:SALE_ORDERS_EZ",
-    "sale_order_km": "column_name:SALE_ORDERS_KM"
+  "attributes_sale_order": {
+    "vog_belegNr": ["SALE_ORDERS_BelegArtKuBez", "BP_SyscaraIdent"],
+    "sale_orders_numberPlate": "column_name:SALE_ORDERS_NumberPlate",
+    "sale_orders_producer": "column_name:SALE_ORDERS_Producer",
+    "sale_orders_model": "column_name:SALE_ORDERS_Model",
+    "sale_orders_type": "column_name:SALE_ORDERS_Type",
+    "sale_orders_vin": "column_name:SALE_ORDERS_VIN",
+    "sale_orders_modelYear": "column_name:SALE_ORDERS_ModelYear",
+    "sale_orders_ez": "column_name:SALE_ORDERS_EZ",
+    "sale_orders_km": "column_name:SALE_ORDERS_KM"
   },
   "extend_sale_order_data": {
     "17": {"value": "BP_ORDERS_TextKz4"},
