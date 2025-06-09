@@ -200,7 +200,7 @@ class ExtendData:
             if value['constant'] == 'WAHR':
                 skip_configs = value['skip_config']
 
-        if not value['expect'] == 'FALSCH':
+        if value['expect'] == 'FALSCH':
             if value['constant'] == 'FALSCH':
                 skip_configs = value['skip_config']
 

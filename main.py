@@ -52,7 +52,7 @@ attr_work_order_position_id_file_path = os.path.join(exec_dir, 'config', 'attrib
 
 extend_customer_data_file_path = os.path.join(exec_dir, 'config', 'extend_customer_data.json')
 extend_vehicle_data_file_path = os.path.join(exec_dir, 'config', 'extend_vehicle_data.json')
-extend_order_seller_data_file_path = os.path.join(exec_dir, 'config', 'extend_sale_order_seller_data.json')
+extend_order_seller_data_file_path = os.path.join(exec_dir, 'config', 'extend_order_seller_data.json')
 extend_order_data_file_path = os.path.join(exec_dir, 'config', 'extend_sale_order_data.json')
 extend_order_selector_data_file_path = os.path.join(exec_dir, 'config', 'extend_sale_order_selector_data.json')
 extend_order_disc_data_file_path = os.path.join(exec_dir, 'config', 'extend_sale_order_disc_data.json')
@@ -415,7 +415,7 @@ if __name__ == "__main__":
         print(f'Error at handling timestamp files: {e}')
         sys.exit()
 
-    # Einlesen der Sale-Order-Verkaeufer Daten
+    # Einlesen der SALE Verkaeufer Daten
     df = pd.read_csv(os.path.join(base_dir, '_work', 'syscara_orders_sellers_ID' + '.csv'), sep=";", encoding="latin1")
     order_seller_data = df.to_dict(orient='records')
 
@@ -423,23 +423,21 @@ if __name__ == "__main__":
     filtered_order_sel_data = []
     for entry in order_seller_data:
         # Pruefen ob BelegNr bereits vorhanden, wenn nicht hinzufuegen
-        if not any(d['Vog.BelegNr'] == entry['Vog.BelegNr'] for d in filtered_order_sel_data):
+        if not any(d['BelegNr'] == entry['Vog.BelegNr'] for d in filtered_order_sel_data):
             # Belegnr filtern
-            tmp_dict = {}
-            tmp_dict.update({'Vog.BelegNr': entry['Vog.BelegNr']})
+            seller_dict = {}
+            seller_dict.update({'BelegNr': entry['Vog.BelegNr']})
 
             # Seller-Daten fetchen
             seller_data = syscara_manager.get_seller_data_by_id(entry['User_Id'])
             if seller_data:
                 for key, value in seller_data.items():
-                    tmp_dict.update({'Verk': value['initials']})
-            else:
-                tmp_dict.update({'Verk': ''})
+                    seller_dict.update({'Verk': value['initials']})
+                
+                filtered_order_sel_data.append(seller_dict)
 
-            filtered_order_sel_data.append(tmp_dict)
-
-    # Manipulierung der Sale-order-Seller-Daten und Entfernen von unrelevanten Daten
-    extended_data_instance = ExtendData(filtered_order_sel_data,extend_order_sel_data_file_path)
+    # SALE Verkaeufer Daten auf Vorgang vorbereiten
+    extended_data_instance = ExtendData(filtered_order_sel_data,extend_order_seller_data_file_path)
 
     # Sofern Daten vorhanden, diese nach Import abspeichern und mit ErpAdmin WriteDataFromFile durchfuehren
     data_for_csv = extended_data_instance.data
@@ -456,7 +454,7 @@ if __name__ == "__main__":
         stdout, stderr = process.communicate()
         process.wait()
 
-    '''
+    
     # ----------------------------------------------------------------------------------------------------------------
     # Abruf der Sale-Order-Selektoren Daten
     # ----------------------------------------------------------------------------------------------------------------
@@ -510,21 +508,21 @@ if __name__ == "__main__":
         stdout, stderr = process.communicate()
         process.wait()
 
-    '''
+    
     # ----------------------------------------------------------------------------------------------------------------
     # Abruf der Sale Order Rabatt Daten
     # ----------------------------------------------------------------------------------------------------------------
 
     try:
         # Timestamp file vorhanden?
-        is_timestamp_file_present(order_disc_timestamp_path)
+        is_timestamp_file_present(sale_order_disc_timestamp_path)
 
         now = datetime.now()
 
-        with open(order_disc_timestamp_path, 'r') as timestamp_file:
+        with open(sale_order_disc_timestamp_path, 'r') as timestamp_file:
             prev_order_disc_timestamp = timestamp_file.read().strip()
 
-        with open(order_disc_timestamp_path, "w") as timestamp_file:
+        with open(sale_order_disc_timestamp_path, "w") as timestamp_file:
             timestamp_file.write(now.strftime('%Y-%m-%d'))
 
     except Exception as e:
@@ -534,13 +532,13 @@ if __name__ == "__main__":
     order_data_list = syscara_manager.get_sale_order_data_by_date(prev_order_disc_timestamp)
 
     # Initialisieren der Extraktor-Klasse mit entspr. Config
-    extractor = ExtractAttributes(attributes_order_disc_file_path)
+    extractor = ExtractAttributes(attr_sale_order_disc_file_path)
 
     # Filtern der Order Daten per Datum
     order_data = extractor.extract_attributes(order_data_list)
 
     # Erste Aufbereitung der Discount Daten (concats)
-    BuildCoreData_instance = BuildCoreData(order_data, attributes_order_disc_file_path)
+    BuildCoreData_instance = BuildCoreData(order_data, attr_sale_order_disc_file_path)
     
     processed_order_data = BuildCoreData_instance.processed_data
     
@@ -598,13 +596,14 @@ if __name__ == "__main__":
     processed_work_order_data = BuildCoreData_instance.processed_data
 
     # Weitere Aufbereitung und Manipulierung der Daten
-    extended_data_instance = ExtendData(processed_work_order_data, extend_work_order_data_file_path)
+    extended_data_instance = ExtendData(processed_work_order_data, extend_work_data_file_path)
 
-    # Einlesen der vorbereiteten Daten
-    data_for_csv = extended_data_instance.data
-    
+    # Daten zum Sperren von Vorgaengen abspeichern
+    work_order_lock_data = extended_data_instance.data
+    conv_data_to_lock_file(work_order_lock_data,'import', 'syscara_work_orders')
+
+
     # Import der neuen Vorgaenge
-
     if os.path.isfile(os.path.join(base_dir, 'import', 'Vorgang_Import.csv')):
         process = subprocess.Popen(
             [os.path.join(base_dir, 'erpadmin', 'import.bat'), base_dir, MANDANT,
@@ -614,7 +613,6 @@ if __name__ == "__main__":
 
         stdout, stderr = process.communicate()
         process.wait()
-    
 
     
     # ----------------------------------------------------------------------------------------------------------------
@@ -638,38 +636,33 @@ if __name__ == "__main__":
         sys.exit()
 
 
-    # Kopie von Work-Order Kundendaten anlegen
-    shutil.copy2(os.path.join(base_dir, '_work', 'syscara_work_orders_sellers_ID.csv'),
-                 os.path.join(base_dir, '_work', 'syscara_orders_sellers_ID.csv'))
-
-    # Einlesen der WORK Kundendaten
-    df = pd.read_csv(os.path.join(base_dir, '_work', 'syscara_orders_sellers_ID' + '.csv'), sep=";", encoding="latin1")
+    # Einlesen der WORK Verkaeuferdaten
+    df = pd.read_csv(os.path.join(base_dir, '_work', 'syscara_work_orders_sellers_ID' + '.csv'), sep=";", encoding="latin1")
     order_seller_data = df.to_dict(orient='records')
 
     # Filtern von BelegNr und ID -> Daten abfragen anhand von ID und abspeichern
     filtered_order_sel_data = []
     for entry in order_seller_data:
         # Pruefen ob BelegNr bereits vorhanden, wenn nicht hinzufuegen
-        if not any(d['Vog.BelegNr'] == entry['Vog.BelegNr'] for d in filtered_order_sel_data):
+        if not any(d['BelegNr'] == entry['Vog.BelegNr'] for d in filtered_order_sel_data):
             # Belegnr filtern
-            tmp_dict = {}
-            tmp_dict.update({'Vog.BelegNr': entry['Vog.BelegNr']})
+            seller_dict = {}
+            seller_dict.update({'BelegNr': entry['Vog.BelegNr']})
 
             # Seller-Daten fetchen
             seller_data = syscara_manager.get_seller_data_by_id(entry['User_Id'])
             if seller_data:
                 for key, value in seller_data.items():
-                    tmp_dict.update({'Verk': value['initials']})
-            else:
-                tmp_dict.update({'Verk': ''})
+                    seller_dict.update({'Verk': value['initials']})
 
-            filtered_order_sel_data.append(tmp_dict)
+                filtered_order_sel_data.append(seller_dict)
 
-    # Manipulierung der Order-Seller-Daten und Entfernen von unrelevanten Daten
-    extended_data_instance = ExtendData(filtered_order_sel_data, extend_order_sel_data_file_path)
+    # Verkaeufer-Daten fuer Vorgang vorbereiten
+    extended_data_instance = ExtendData(filtered_order_sel_data, extend_order_seller_data_file_path)
 
-    # Sofern Daten vorhanden, diese nach Import abspeichern und mit ErpAdmin WriteDataFromFile durchfuehren
+    # Sofern Daten vorhanden, diese abspeichern und in Vorgang schreiben
     data_for_csv = extended_data_instance.data
+
     if data_for_csv:
         conv_data_to_csv(data_for_csv, 'import', 'syscara_order_sellers')
 
@@ -682,8 +675,7 @@ if __name__ == "__main__":
 
         stdout, stderr = process.communicate()
         process.wait()
-    
-    
+
     
     # ----------------------------------------------------------------------------------------------------------------
     # Abruf der WORK Order Ausruestung Daten
@@ -705,27 +697,29 @@ if __name__ == "__main__":
         print(f'Error at handling timestamp files: {e}')
         sys.exit()
 
-    # Raw WORK ORDER Daten empfangen
+    # Abrufen der WORK Ausruestung Daten
     work_order_data_list = syscara_manager.get_work_order_data_by_date(prev_work_order_equip_timestamp)
 
     # Extraktor Instanz initalisieren und auf Daten anwenden
     extractor = ExtractAttributes(attr_work_order_equip_file_path)
 
+    # Work Ausruestung Attribute extrahieren
     work_order_data = extractor.extract_attributes(work_order_data_list)
 
-    # Erste Aufbereitung der Work-Order-Equipment Daten (concats)
+    # Erste Aufbereitung der Work Ausruestung Daten (concats)
     BuildCoreData_instance = BuildCoreData(work_order_data, attr_work_order_equip_file_path)
 
     processed_work_order_data = BuildCoreData_instance.processed_data
 
     # Weitere Aufbereitung und Manipulierung der Daten
-    extended_data_instance = ExtendData(processed_work_order_data, extend_work_order_equip_data_file_path)
+    extended_data_instance = ExtendData(processed_work_order_data, extend_work_equip_data_file_path)
 
-    # Einlesen der vorbereiteten Daten
+    # Aufladen der vorbereiteten Ausruestung Daten
     data_for_csv = extended_data_instance.data
 
+    # sofern Positionen vorhanden, diese abspeichern und importieren
     if data_for_csv:
-        conv_data_to_csv_0_header(data_for_csv,'import','Vorgang_Position_Import')
+        conv_data_to_csv(data_for_csv,'import','Vorgang_Position_Import')
 
         # Import der Positionen
         if os.path.isfile(os.path.join(base_dir, 'import', 'Vorgang_Position_Import.csv')):
@@ -739,8 +733,8 @@ if __name__ == "__main__":
             stdout, stderr = process.communicate()
             process.wait()
 
+        # Vorgaenge sperren?
         if os.path.isfile(os.path.join(base_dir, 'import', 'syscara_work_orders.lock')):
-            # Verkaeufer in Vorgang schreiben
             process = subprocess.Popen([os.path.join(base_dir, 'erpadmin', 'writeDataFromFile.bat'), base_dir,
                                         MANDANT, 'Vorgang', 'BelegNr', 'syscara_work_orders.lock',
                                         'import',
@@ -750,10 +744,11 @@ if __name__ == "__main__":
 
             stdout, stderr = process.communicate()
             process.wait()
-    
-    
+
+
+    '''
     # ----------------------------------------------------------------------------------------------------------------
-    # Abruf der WORK Order Ausruestung Daten
+    # Abruf der WORK Rabatt Daten
     # ----------------------------------------------------------------------------------------------------------------
 
     try:
@@ -772,7 +767,7 @@ if __name__ == "__main__":
         print(f'Error at handling timestamp files: {e}')
         sys.exit()
 
-    work_order_data_list = syscara_manager.get_work_order_data_by_date(prev_work_order_equip_timestamp)
+    work_order_data_list = syscara_manager.get_work_order_data_by_date(work_order_warr_timestamp_path)
 
     extractor = ExtractAttributes(attr_work_order_position_file_path)
 
@@ -843,4 +838,3 @@ if __name__ == "__main__":
                 stdout=subprocess.PIPE,
                 stderr=subprocess.PIPE, text=True, encoding="latin1")
     
-    '''

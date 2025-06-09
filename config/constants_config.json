@@ -42,24 +42,24 @@
     "beleg_nr": ["SALE_ORDERS_BelegArtKuBez", "BP_SyscaraIdent"]
   },
   "extend_sale_order_selector_data": {
-    "5": {"label": "SALE_ORDERS_SEL_Vat"},
-    "6": { "label": "SALE_ORDERS_SEL_Vat", "buero_table_column": "VEHICLES_SEL_Vat"},
-    "7": { "label": "SALE_ORDERS_SEL_Vat"},
+    "4": {"label": "SALE_ORDERS_SEL_Vat"},
+    "5": { "label": "SALE_ORDERS_SEL_Vat", "buero_table_column": "VEHICLES_SEL_Vat"},
+    "6": { "label": "SALE_ORDERS_SEL_Vat"},
+    "7": { "label": "SALE_ORDERS_SEL_ArtNr"},
     "8": { "label": "SALE_ORDERS_SEL_ArtNr"},
     "9": { "label": "SALE_ORDERS_SEL_ArtNr"},
-    "10": { "label": "SALE_ORDERS_SEL_ArtNr"},
-    "14": { "label": "VEHICLES_SEL_Vat"},
-    "15": { "label": "VEHICLES_SEL_Vat"}
+    "13": { "label": "SALE_ORDERS_SEL_Vat"},
+    "14": { "label": "SALE_ORDERS_SEL_Vat"}
   },
   "attributes_sale_order_disc": {
     "vog_beleg_nr": ["SALE_ORDERS_BelegArtKuBez", "BP_SyscaraIdent"]
   },
   "extend_sale_order_disc_data": {
-    "10": { "value": "SALE_ORDERS_DISCOUNT_ArtNr"},
-    "13": { "col2": "BP_MAND_Std_StSz"},
+    "8": { "value": "SALE_ORDERS_DISCOUNT_ArtNr"},
+    "14": { "col2": "BP_MAND_Std_StSz"},
     "15": { "value": "BP_MAND_LANDKZ"},
-    "19": {"value": "1BP_MAND_LANDKZBP_MAND_LANDKZ"},
-    "21": { "comp_val": "1BP_MAND_LANDKZBP_MAND_LANDKZ"}
+    "23": { "comp_val": "0BP_MAND_LANDKZBP_MAND_LANDKZ"},
+    "24": { "value": "1BP_MAND_LANDKZBP_MAND_LANDKZ"}
   },
   "attributes_work_order": {
     "vog_ez_dat": "column_name:SALE_ORDERS_EZ"
@@ -109,9 +109,10 @@
     "storage_pos": "column_name:WORK_ORDERS_EQUIPMENT_LagerPos_2"
   },
   "extend_work_order_equip_data": {
-    "5": { "label": "WORK_ORDERS_EQUIPMENT_Status", "compare_from": "WORK_ORDERS_EQUIPMENT_Status"},
+    "4": { "label": "WORK_ORDERS_EQUIPMENT_Status", "compare_from": "WORK_ORDERS_EQUIPMENT_Status"},
+    "5": { "label": "WORK_ORDERS_EQUIPMENT_Abteilung", "compare_from": "WORK_ORDERS_EQUIPMENT_Abteilung"},
     "6": { "label": "WORK_ORDERS_EQUIPMENT_Abteilung", "compare_from": "WORK_ORDERS_EQUIPMENT_Abteilung"},
-    "7": { "label": "WORK_ORDERS_EQUIPMENT_Abteilung", "compare_from": "WORK_ORDERS_EQUIPMENT_Abteilung"},
+    "7": { "value": "WORK_ORDERS_BelegArtKuBezInternAdrNr"},
     "9": { "constant": "WORK_ORDERS_EQUIPMENT_Sets" },
     "11": { "label": "WORK_ORDERS_EQUIPMENT_Regulierer", "compare_from": "WORK_ORDERS_EQUIPMENT_Regulierer"},
     "18": { "replace_to": "BP_ArtNrSonstige"},
@@ -124,19 +125,19 @@
     "32": { "label": "WORK_ORDERS_abrechnen"},
     "33": { "buero_table_column": "WORK_ORDERS_abrechnen"},
     "36": { "label": "WORK_ORDERS_EQUIPMENT_TEXTS_REMARKS"},
-    "48": { "label": "WORK_ORDERS_abrechnen"},
+    "40": { "label": "WORK_ORDERS_EQUIPMENT_Regulierer"},
     "41": { "label": "WORK_ORDERS_EQUIPMENT_Regulierer"},
-    "42": { "label": "WORK_ORDERS_EQUIPMENT_Regulierer"},
-    "43": { "label": "WORK_ORDERS_EQUIPMENT_Status"},
-    "44": { "constant": "WORK_ORDERS_EQUIPMENT_NoDiscount"},
+    "42": { "label": "WORK_ORDERS_EQUIPMENT_Status"},
+    "43": { "constant": "WORK_ORDERS_EQUIPMENT_NoDiscount"},
+    "45": { "input_col": "WORK_ORDERS_EQUIPMENT_Regulierer", "comp_col": "WORK_ORDERS_EQUIPMENT_Regulierer"},
     "46": { "input_col": "WORK_ORDERS_EQUIPMENT_Regulierer", "comp_col": "WORK_ORDERS_EQUIPMENT_Regulierer"},
-    "47": { "input_col": "WORK_ORDERS_EQUIPMENT_Regulierer", "comp_col": "WORK_ORDERS_EQUIPMENT_Regulierer"},
-    "52": { "label": "WORK_ORDERS_EQUIPMENT_LagerPos_2", "columns": "0:WORK_ORDERS_EQUIPMENT_LagerPos_2"},
-    "56": { "label": "WORK_ORDERS_EQUIPMENT_TEXTS_SALES"},
-    "57": { "label": "WORK_ORDERS_EQUIPMENT_TEXTS_WORK"},
-    "60": { "label": "WORK_ORDERS_EQUIPMENT_Lager"},
-    "61": { "label": "WORK_ORDERS_EQUIPMENT_LagerPos_2", "rename_to": "WORK_ORDERS_EQUIPMENT_Lager"},
-    "63": { "label": "WORK_ORDERS_abrechnen"}
+    "51": { "label": "WORK_ORDERS_EQUIPMENT_LagerPos_2", "columns": ["0:WORK_ORDERS_EQUIPMENT_Lager", "1:WORK_ORDERS_EQUIPMENT_LagerPos_2"]},
+    "55": { "label": "WORK_ORDERS_EQUIPMENT_TEXTS_SALES"},
+    "56": { "label": "WORK_ORDERS_EQUIPMENT_TEXTS_WORK"},
+    "59": { "label": "WORK_ORDERS_EQUIPMENT_Lager"},
+    "60": { "label": "WORK_ORDERS_EQUIPMENT_LagerPos_2", "rename_to": "WORK_ORDERS_EQUIPMENT_Lager"},
+    "62": { "label": "WORK_ORDERS_abrechnen"},
+    "63": { "label": "WORK_ORDERS_EQUIPMENT_TEXTS_QUALITY"}
   },
 
   "attributes_work_order_position":{
@@ -166,7 +167,10 @@
       "45": { "label": "WORK_ORDERS_EQUIPMENT_Regulierer"},
       "46": { "label": "WORK_ORDERS_EQUIPMENT_Status"},
       "49": { "input_col": "WORK_ORDERS_EQUIPMENT_Regulierer", "comp_col": "WORK_ORDERS_EQUIPMENT_Regulierer"},
-      "50": { "input_col": "WORK_ORDERS_EQUIPMENT_Regulierer", "comp_col": "WORK_ORDERS_EQUIPMENT_Regulierer"}
+      "50": { "input_col": "WORK_ORDERS_EQUIPMENT_Regulierer", "comp_col": "WORK_ORDERS_EQUIPMENT_Regulierer"},
+      "56": { "label": "WORK_ORDERS_EQUIPMENT_Regulierer"},
+      "57": { "label": "WORK_ORDERS_EQUIPMENT_Regulierer"},
+      "58": { "label": "WORK_ORDERS_EQUIPMENT_Status"}
   },
   "attributes_work_order_position_id": {
         "dummy_vog_beleg_nr": ["WORK_ORDERS_BelegArtKuBezGarantie", "BP_SyscaraIdent"]
