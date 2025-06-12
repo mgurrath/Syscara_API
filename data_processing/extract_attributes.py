@@ -31,6 +31,7 @@ class ExtractAttributes:
 
                 # Auf ID->Dict Struktur überprüfen
                 key_amount = len(processing_data.keys())
+
                 # Einbettungen entfernen
                 first_child = next(iter(processing_data.values()))
 
@@ -78,7 +79,7 @@ class ExtractAttributes:
 
     def replace_parent_with_child(self, data, parent_attr, child):
         isFirst = True
-        temp_data = None
+        target_dict = None
         parent_dict = None
         last_key = None
 
@@ -88,23 +89,23 @@ class ExtractAttributes:
                 if isFirst:
                     for key, value in parent_attr.items():
                         parent_dict = data
-                        temp_data = data.get(key, "null")
+                        target_dict = data.get(key, "null")
                         parent_attr = value
                         last_key = key
                     isFirst = False
                 else:
-                    if temp_data != "null":
+                    if target_dict != "null":
                         for key, value in parent_attr.items():
-                            parent_dict = temp_data
-                            temp_data = temp_data.get(key, "null")
+                            parent_dict = target_dict
+                            target_dict = target_dict.get(key, "null")
                             parent_attr = value
                             last_key = key
 
-            if not temp_data is None and temp_data != "null" and parent_dict is not None and last_key is not None:
-                # Parent-Objekt mit Kind ersetzen
+            if not target_dict is None and target_dict != "null" and parent_dict is not None and last_key is not None:
+                # Parent-Dict mit Kind ersetzen
                 parent_dict[last_key] = child
         else:
-            # sofern wert simple ist, einfach Parent mit Kind ersetzen
+            # sofern Parent, Trivial, einfach mit Kind-Dict ersetzen
             data[parent_attr] = child
 
         return data
@@ -152,40 +153,38 @@ class ExtractAttributes:
             if isinstance(attr_info, str):
                 continue
 
-            attr_value = ''
-
             # Attribute auf Listen überprüfen und ggf. als diese behandeln
             if isinstance(attr_info["name"], list):
                 attr_value = []
 
                 # Liste mit Attributen durchgehen
                 for item in attr_info["name"]:
-                    # config-werte einlesen
-                    target_property = item
-
-                    attr_sub_value = self.get_data_attr_rek(data,target_property)
-
+                    # config-Attr. einlesen
+                    target_attr = item
+                    # Attr. in daten finden und aufladen
+                    attr_sub_value = self.get_attr_data_rek(data, target_attr)
+                    # Attr.-Daten in Liste abspeichern
                     attr_value.append(attr_sub_value)
 
             else:
                 # config-werte einlesen
-                target_property = attr_info["name"]
+                target_attr = attr_info["name"]
                 # Plain-werte erkennen und durchgeben
-                if target_property == 'none':
+                if target_attr == 'None':
                     attr_value = attr_info['plain_input']
                 else:
-                    attr_value = self.get_data_attr_rek(data, target_property)
+                    attr_value = self.get_attr_data_rek(data, target_attr)
 
 
             # Füge das Attribut zum extrahierten Daten-Wörterbuch hinzu
             extracted_attributes[attr_info["label"]] = attr_value
 
 
-        # Wenn alle Attribute erfolgreich extrahiert wurden, füge das extrahierte Daten-Wörterbuch hinzu
+        # Wenn alle Attribute erfolgreich extrahiert wurden, füge das extrahierte Daten-Woerterbuch hinzu
         extracted_data.append(extracted_attributes)
 
 
-    def get_data_attr_rek(self, data, target_property):
+    def get_attr_data_rek(self, data, target_property):
         temp_data = None
         isFirst = True
 

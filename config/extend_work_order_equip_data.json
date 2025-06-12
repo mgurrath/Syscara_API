@@ -63,5 +63,7 @@
   "60": { "label": "%WORK_ORDERS_EQUIPMENT_LagerPos_2%", "rename_to": "%WORK_ORDERS_EQUIPMENT_Lager%"},
   "61": { "label": "category", "delete": true},
   "62": { "label": "%WORK_ORDERS_abrechnen%", "delete": true},
-  "63": { "label": "%WORK_ORDERS_EQUIPMENT_TEXTS_QUALITY%", "delete": true}
+  "63": { "label": "%WORK_ORDERS_EQUIPMENT_TEXTS_QUALITY%", "delete": true},
+  "64": { "label": "%WORK_ORDERS_EQUIPMENT_Abteilung%", "delete": true},
+  "65": { "label": "%WORK_ORDERS_EQUIPMENT_Abteilung_2%", "rename_to": "%WORK_ORDERS_EQUIPMENT_Abteilung%"}
 }

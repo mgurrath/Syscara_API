@@ -1,25 +1,20 @@
 {
-  "1": {"label": "«Adr.Status»", "value": "SysCara", "add_column": true},
-  "2": {"label": "«Adr.TextKz1»", "value": "FALSCH","add_column": true},
-  "3": {"label": "«Adr.TextKz2»", "value": "FALSCH","add_column": true},
-  "4": {"label": "«Adr.TextKz3»", "value": "FALSCH","add_column": true},
-  "5": {"label": "«Adr.TextKz4»", "value": "FALSCH","add_column": true},
-  "6": {"label": "«Adr.TextKz5»", "value": "FALSCH","add_column": true},
-  "7": {"label": "«Adr.ZahlBed»", "value": "sofort ohne Abzug","add_column": true},
-  "8": {"label": "«Adr.NettoTg»", "value": "7","add_column": true},
-  "9": {"label": "«Adr.RabKz»", "value": "WAHR","add_column": true},
-  "10": {"label": "«Adr.IklStKz»", "value": "WAHR","add_column": true},
-  "11": {
-    "label": "«Adr.Sel22[;;;Geburtsdatum;11]»",
-    "input_col": "«Adr.Re.Asp.GebDat[;;;;11]»",
-    "copy": true
-  },
+  "1": {"label": "«Adr.Status»", "value": "SysCara", "add_column": true, "column_index": 17},
+  "2": {"label": "«Adr.TextKz1»", "value": "FALSCH","add_column": true, "column_index": 18},
+  "3": {"label": "«Adr.TextKz2»", "value": "FALSCH","add_column": true, "column_index": 19},
+  "4": {"label": "«Adr.TextKz3»", "value": "FALSCH","add_column": true, "column_index": 20},
+  "5": {"label": "«Adr.TextKz4»", "value": "FALSCH","add_column": true, "column_index": 21},
+  "6": {"label": "«Adr.TextKz5»", "value": "FALSCH","add_column": true, "column_index": 22},
+  "7": {"label": "«Adr.ZahlBed»", "value": "sofort ohne Abzug","add_column": true, "column_index": 23},
+  "8": {"label": "«Adr.NettoTg»", "value": "7","add_column": true, "column_index": 24},
+  "9": {"label": "«Adr.RabKz»", "value": "WAHR","add_column": true, "column_index": 23},
+  "10": {"label": "«Adr.IklStKz»", "value": "WAHR","add_column": true, "column_index": 24},
   "12": {
-    "label": "«Adr.Re.Asp.GebDat[;;;;11]»",
+    "label": "Geburtsdatum",
     "date": true
   },
   "13": {
-    "label": "«Adr.Sel22[;;;Geburtsdatum;11]»",
+    "label": "Geburtsdatum_2",
     "date": true
   },
   "14": {

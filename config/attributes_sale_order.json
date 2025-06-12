@@ -91,7 +91,7 @@
     "concat": "part0 part1 part2, VIN: part3 (SYSCARA)"
   },
   "sale_orders_numberPlate": {
-    "name": "none",
+    "name": "None",
     "label": "%SALE_ORDERS_NumberPlate%",
     "key": false,
     "plain_input": ""

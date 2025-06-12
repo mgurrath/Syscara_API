@@ -20,11 +20,6 @@
         "label": "«Adr.Re.Asp.Anr[;;;salutation]»",
         "key": false
     },
-    "salutation_1": {
-        "name": "salutation",
-        "label": "«Adr.Re.Na1»",
-        "key": false
-    },
     "last_name": {
         "name": "last_name",
         "label": "«Adr.Re.Asp.NNa»",
@@ -47,6 +42,12 @@
         "label": "Firmenname",
         "key": false,
         "shift_data": true
+    },
+    "street_houseNumber": {
+        "name": ["street", "house_number"],
+        "label": "«Adr.Re.Str»",
+        "key": false,
+        "concat": "part0 part1"
     },
     "zipcode": {
         "name": "zipcode",
@@ -88,21 +89,25 @@
         "label": "Firmenname",
         "key": false
     },
-    "birth_date_1": {
+    "birth_date": {
         "name": "birth_date",
-        "label": "«Adr.Re.Asp.GebDat[;;;;11]»",
+        "label": "Geburtsdatum",
+        "key": false
+    },
+    "birth_date_2": {
+        "name": "birth_date",
+        "label": "Geburtsdatum_2",
+        "key": false
+    },
+    "salutation_1": {
+        "name": "salutation",
+        "label": "«Adr.Re.Na1»",
         "key": false
     },
     "id_number": {
         "name": "id_number",
         "label": "AusweisNr",
         "key": false
-    },
-    "street_houseNumber": {
-        "name": ["street", "house_number"],
-        "label": "«Adr.Re.Str»",
-        "key": false,
-        "concat": "part0 part1"
     },
     "vat_number": {
         "name": "vat_number",

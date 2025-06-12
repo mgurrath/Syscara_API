@@ -77,14 +77,43 @@ class BuildCoreData:
 
 
     def shift_data(self, entry, value):
+        # Sofern ein neuer Wert gefunden wird, dann alten Wert auf neue Speicherzelle auslagern
         target_column = entry.get(value.get("label"), '').strip()
+
+        # Auf Existenz eines neuen Werts ueberpruefen
         if target_column:
+
             # Kopie v. alten Wert erstellen
             old_value = str(entry[value.get("subName")]).strip()
-            entry[value.get("name")] = old_value # alten Wert neu abspeichern
+
+            # In Liste konvertieren fuer ordered structure
+            entry_list = list(entry.items())
+
+            # Index lokalisieren
+            attr_idx = self.find_attr_index(value.get("subName"), entry_list)
+
+            # Alten wert auf neue Speicherzelle neu auslagern
+            entry_list.insert(attr_idx + 1, (value.get("name"),old_value))
+
+            # zurueck konvertieren
+            entry = dict(entry_list)
+
             entry[value.get("subName")] = entry[value.get("label")] # alte Speicherzelle überschreiben
+
         else:
-            entry[value.get("name")] = ''
+
+            # In Liste konvertieren fuer ordered structure
+            entry_list = list(entry.items())
+
+            # Index lokalisieren
+            attr_idx = self.find_attr_index(value.get("subName"), entry_list)
+
+            # Alten wert auf neue Speicherzelle neu auslagern
+            entry_list.insert(attr_idx + 1, (value.get("name"), ''))
+
+            # zurueck konvertieren
+            entry = dict(entry_list)
+
 
         # Unbrauchbare Spalte löschen
         try:
@@ -93,6 +122,11 @@ class BuildCoreData:
             print(f"Error in shift_data: {e}")
 
         return entry
+
+    def find_attr_index(self, attr, entry_list):
+        for index, (key, val) in enumerate(entry_list):
+            if key == attr:
+                return index
 
     def __iter__(self):
         return iter(self.processed_data)

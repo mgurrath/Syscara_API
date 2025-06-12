@@ -623,8 +623,6 @@ class ExtendData:
         result_column_index = list(self.data[0]).index(value['label']) + 1
         input_column_index = list(self.data[0]).index(value['input_column']) + 1
 
-        print(f"Starte DBLookup-Operation fuer Zielspalte: {value['label']}")
-
         # Bat - DBLookup durchfuehren
         process = subprocess.Popen(
             [os.path.join(base_dir, 'erpadmin', 'dbLookup.bat'), base_dir, global_config['mandant'],

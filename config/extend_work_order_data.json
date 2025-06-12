@@ -52,7 +52,7 @@
     "45": { "label": "Vog.Bez", "replace_from": "DELIVERY", "replace_to": "AUSLIEFERUNG"},
     "46": { "label": "none", "file": true, "dirname": "_work","filename": "syscara_work_orders_sellers_ID", "isFirst": true, "header": true},
     "47": { "label": "User_Id", "delete": true},
-    "48": { "label": "none", "file": true, "dirname": "import","filename": "Vorgang_Import", "isFirst": true, "header": false},
+    "48": { "label": "none", "file": true, "dirname": "import","filename": "Work_Vorgang_Import", "isFirst": true, "header": false},
     "49": { "label": "DUMMY_Status", "delete": true},
     "50": { "label": "Vog.Dat", "delete": true},
     "51": { "label": "Vog.AdrNr", "delete": true},

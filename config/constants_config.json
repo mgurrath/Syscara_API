@@ -137,7 +137,9 @@
     "59": { "label": "WORK_ORDERS_EQUIPMENT_Lager"},
     "60": { "label": "WORK_ORDERS_EQUIPMENT_LagerPos_2", "rename_to": "WORK_ORDERS_EQUIPMENT_Lager"},
     "62": { "label": "WORK_ORDERS_abrechnen"},
-    "63": { "label": "WORK_ORDERS_EQUIPMENT_TEXTS_QUALITY"}
+    "63": { "label": "WORK_ORDERS_EQUIPMENT_TEXTS_QUALITY"},
+    "64": { "label": "WORK_ORDERS_EQUIPMENT_Abteilung"},
+    "65": { "label": "WORK_ORDERS_EQUIPMENT_Abteilung_2", "rename_to": "WORK_ORDERS_EQUIPMENT_Abteilung"}
   },
 
   "attributes_work_order_position":{

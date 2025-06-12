@@ -117,7 +117,7 @@
     "key": false
   },
   "vog_sel2": {
-    "name": "none",
+    "name": "None",
     "label": "Vog.Sel2",
     "key": false,
     "plain_input": ""
@@ -181,7 +181,7 @@
     "key": false
   },
   "vog_sel29": {
-    "name": "none",
+    "name": "None",
     "label": "Vog.Sel29",
     "key": false,
     "plain_input": ""
