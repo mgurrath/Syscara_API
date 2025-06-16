@@ -7,6 +7,7 @@ import sys
 import glob
 import time
 from datetime import datetime
+from utils.paths import TS, ATTR, EXT, CONST_PATH, PATH_LIST, CONFIG_PATH
 
 import pandas as pd
 
@@ -28,92 +29,50 @@ else:
     base_dir = os.path.dirname(os.path.abspath(__file__))
     exec_dir = os.path.dirname(os.path.abspath(__file__))
 
-# base directories
-ts_dir       = os.path.join(base_dir, 'logs', 'timestamps')
-config_dir   = os.path.join(exec_dir, 'config')
-
-#Timestamp
-cust_ts = os.path.join(ts_dir, 'customer.txt')
-vehicle_timestamp_path = os.path.join(base_dir, 'logs', 'timestamps','vehicle_timestamp.txt')
-vehicle_doc_timestamp_path = os.path.join(base_dir, 'logs', 'timestamps', 'vehicle_doc_timestamp.txt')
-sale_order_timestamp_path = os.path.join(base_dir, 'logs', 'timestamps', 'sale_order_timestamp.txt')
-order_seller_timestamp_path = os.path.join(base_dir, 'logs', 'timestamps', 'order_seller_timestamp.txt')
-sale_order_selector_timestamp_path = os.path.join(base_dir, 'logs', 'timestamps', 'sale_order_selector_timestamp.txt')
-sale_order_disc_timestamp_path = os.path.join(base_dir, 'logs', 'timestamps', 'sale_order_disc_timestamp.txt')
-work_order_timestamp_path = os.path.join(base_dir, 'logs', 'timestamps','work_order_timestamp.txt')
-work_order_equip_timestamp_path = os.path.join(base_dir, 'logs', 'timestamps','work_order_equip_timestamp.txt')
-work_order_warr_timestamp_path = os.path.join(base_dir, 'logs', 'timestamps', 'work_order_warr_timestamp.txt')
-
-# Datei Config-Paths
-attr_customer_file_path = os.path.join(exec_dir, 'config', 'attributes_customer.json')
-attr_vehicle_file_path = os.path.join(exec_dir, 'config', 'attributes_vehicle.json')
-attr_vehicle_doc_file_path = os.path.join(exec_dir, 'config', 'attributes_vehicle_doc.json')
-attr_sale_order_file_path = os.path.join(exec_dir, 'config', 'attributes_sale_order.json')
-attr_sale_order_selector_file_path = os.path.join(exec_dir, 'config', 'attributes_sale_order_selector.json')
-attr_sale_order_disc_file_path = os.path.join(exec_dir, 'config', 'attributes_sale_order_disc.json')
-attr_work_order_file_path = os.path.join(exec_dir, 'config', 'attributes_work_order.json')
-attr_work_order_equip_file_path = os.path.join(exec_dir, 'config', 'attributes_work_order_equip.json')
-attr_work_order_position_file_path = os.path.join(exec_dir, 'config', 'attributes_work_order_position.json')
-attr_work_order_position_id_file_path = os.path.join(exec_dir, 'config', 'attributes_work_order_position_id.json')
-
-extend_customer_data_file_path = os.path.join(exec_dir, 'config', 'extend_customer_data.json')
-extend_vehicle_data_file_path = os.path.join(exec_dir, 'config', 'extend_vehicle_data.json')
-extend_order_seller_data_file_path = os.path.join(exec_dir, 'config', 'extend_order_seller_data.json')
-extend_order_data_file_path = os.path.join(exec_dir, 'config', 'extend_sale_order_data.json')
-extend_order_selector_data_file_path = os.path.join(exec_dir, 'config', 'extend_sale_order_selector_data.json')
-extend_order_disc_data_file_path = os.path.join(exec_dir, 'config', 'extend_sale_order_disc_data.json')
-extend_work_data_file_path = os.path.join(exec_dir, 'config', 'extend_work_order_data.json')
-extend_work_equip_data_file_path = os.path.join(exec_dir, 'config', 'extend_work_order_equip_data.json')
-extend_work_position_data_file_path = os.path.join(exec_dir, 'config', 'extend_work_order_position_data.json')
-extend_work_position_id_data_file_path = os.path.join(exec_dir, 'config', 'extend_work_order_position_id_data.json')
-
-# Konstanten-Config
-constants_config_file_path = os.path.join(exec_dir,'config','constants_config.json')
-
-# Haupt-Config
-config_file_path = os.path.join(exec_dir, 'config', 'config.json')
-
-# Liste der config-paths zum ueberpruefen
-path_list = [attr_customer_file_path, attr_vehicle_file_path, attr_vehicle_doc_file_path,
-             attr_sale_order_file_path, attr_sale_order_disc_file_path, attr_work_order_file_path,
-             attr_sale_order_selector_file_path, attr_work_order_equip_file_path, attr_work_order_position_file_path,
-             attr_work_order_position_id_file_path, extend_customer_data_file_path, extend_vehicle_data_file_path,
-             extend_order_data_file_path, extend_order_seller_data_file_path, extend_order_selector_data_file_path,
-             extend_order_disc_data_file_path, extend_work_data_file_path, extend_work_equip_data_file_path,
-             extend_work_position_data_file_path, constants_config_file_path,
-             extend_work_position_id_data_file_path]
 try:
-    if os.path.isfile(config_file_path):
-        with open(config_file_path, 'r') as config:
+    if os.path.isfile(CONFIG_PATH):
+        with open(CONFIG_PATH, 'r') as config:
             config_data = json.load(config)
             if 'mandant' in config_data:
                 if 'BP_Mandant' in config_data['mandant']:
                     MANDANT = config_data['mandant']['BP_Mandant']
                 else:
                     raise KeyError('BP_Mandant')
+                if 'BP_LOOP' in config_data['mandant']:
+                    BP_LOOP = config_data['mandant']['BP_LOOP']
+                    if BP_LOOP == 'FALSCH' or BP_LOOP == 'FALSE':
+                        BP_LOOP = False
+                else:
+                    BP_LOOP = False
+                if 'SYNC_DATE' in config_data['mandant']:
+                    SYNC_DATE = config_data['mandant']['SYNC_DATE']
+                else:
+                    SYNC_DATE = None
             else:
                 raise KeyError('mandant')
 
     else:
-        raise FileNotFoundError(config_file_path)
+        raise FileNotFoundError(CONFIG_PATH)
 
 except KeyError as e:
     print(f'The attribute {e} is missing.')
-    print(f'Please check your Main-Config: {config_file_path}')
+    print(f'Please check your Main-Config: {CONFIG_PATH}')
     sys.exit(1)
 except FileNotFoundError as e:
     print(f'The Main-Config couldnt be found or is missing.')
-    print(f"Please verify that {config_file_path} exists.")
+    print(f"Please verify that the config at {CONFIG_PATH} exists.")
     sys.exit(1)
 
 
 counter = 0
 
-isFirst = True
+isLoop = True
 
 if __name__ == "__main__":
-
-    while counter < 2:
+    while isLoop:
+        # auf Loop ueberpruefen
+        if not BP_LOOP:
+            isLoop = False
 
         start = time.perf_counter()
 
@@ -124,7 +83,7 @@ if __name__ == "__main__":
         syscara_manager = SysCaraManager(syscara_service)
 
         #Auf Existenz der Config-Files ueberpruefen
-        config_is_present(path_list)
+        config_is_present(PATH_LIST)
 
         # ----------------------------------------------------------------------------------------------------------------
         # Abruf der Kundendaten
@@ -132,14 +91,17 @@ if __name__ == "__main__":
 
         # Customer-Timestamp einlesen und ueberschreiben
         try:
-            # Timestamp file vorhanden?
-            is_timestamp_file_present(cust_ts)
 
             now = datetime.now()
-            with open(cust_ts, 'r') as timestamp_file:
-                prev_customer_timestamp = timestamp_file.read().strip()
 
-            with open(cust_ts, "w") as timestamp_file:
+            # Timestamp file vorhanden?
+            if not is_timestamp_file_present(TS['cust']):
+                prev_customer_timestamp = ''
+            else:
+                with open(TS['cust'], 'r') as timestamp_file:
+                    prev_customer_timestamp = timestamp_file.read().strip()
+
+            with open(TS['cust'], "w") as timestamp_file:
                 timestamp_file.write(now.strftime('%Y-%m-%d'))
 
         except Exception as e:
@@ -157,7 +119,7 @@ if __name__ == "__main__":
             print('Kunden Daten wurden gefunden, starte Aufbereitung und Import...')
 
             #ExtractAttributes-Objekt auf Kundendaten init.
-            extractor = ExtractAttributes(attr_customer_file_path)
+            extractor = ExtractAttributes(ATTR['cust'])
 
             # Relevante Kundendaten filtern
             extr_cust_data = extractor.extract_attributes(cust_data_list)
@@ -167,13 +129,13 @@ if __name__ == "__main__":
             # ----------------------------------------------------------------------------------------------------------------
 
             # Buildcore-Objekt auf Kundendaten init.
-            BuildCoreData_instance = BuildCoreData(extr_cust_data, attr_customer_file_path)
+            BuildCoreData_instance = BuildCoreData(extr_cust_data, ATTR['cust'])
 
             # Erste Anpassung und Konkatenierung der Kundendaten
             proc_cust_data = BuildCoreData_instance.processed_data
 
             # Ext_Data-Objekt auf Kundendaten init.
-            extended_data_instance = ExtendData(proc_cust_data, extend_customer_data_file_path)
+            extended_data_instance = ExtendData(proc_cust_data, EXT['cust'])
 
             # Aufbereitete Kundendaten zurueckgeben
             final_cust_data = extended_data_instance.data
@@ -200,20 +162,32 @@ if __name__ == "__main__":
             print('Kunden Daten wurden nicht geliefert.')
 
 
+        end = time.perf_counter()
+
+        elapsed = end - start  # elapsed time in seconds (float)
+
+        minutes = int(elapsed // 60)
+        seconds = elapsed % 60  # remainder in seconds, may be fractional
+
+        print(f"Customer took: {minutes} minute(s) and {seconds:.3f} second(s)")
+
+        start = time.perf_counter()
         # ----------------------------------------------------------------------------------------------------------------
         # Abruf der Fahrzeugdaten
         # ----------------------------------------------------------------------------------------------------------------
 
         # Fahrzeug-Timestamp einlesen und ueberschreiben
         try:
-            # Timestamp file vorhanden?
-            is_timestamp_file_present(vehicle_timestamp_path)
-
             now = datetime.now()
-            with open(vehicle_timestamp_path, 'r') as timestamp_file:
-                prev_vehicle_timestamp = timestamp_file.read().strip()
 
-            with open(vehicle_timestamp_path, "w") as timestamp_file:
+            # Timestamp file vorhanden?
+            if not is_timestamp_file_present(TS['veh']):
+                prev_vehicle_timestamp = ''
+            else:
+                with open(TS['veh'], 'r') as timestamp_file:
+                    prev_vehicle_timestamp = timestamp_file.read().strip()
+
+            with open(TS['veh'], 'w') as timestamp_file:
                 timestamp_file.write(now.strftime('%Y-%m-%d'))
 
         except Exception as e:
@@ -231,7 +205,7 @@ if __name__ == "__main__":
             print('Fahrzeug Daten wurden gefunden, starte Aufbereitung und Import...')
 
             #ExtractAttributes-Objekt auf Fahrzeugdaten init.
-            extractor = ExtractAttributes(attr_vehicle_file_path)
+            extractor = ExtractAttributes(ATTR['veh'])
 
             # Fahrzeugdaten auf rel. Attr. filtern
             extr_veh_data = extractor.extract_attributes(vehicle_data_list)
@@ -241,13 +215,13 @@ if __name__ == "__main__":
             # ----------------------------------------------------------------------------------------------------------------
 
             # Instanziieren eines Buildcore-Objekts auf Fahrzeugdaten
-            BuildCoreData_instance = BuildCoreData(extr_veh_data,attr_vehicle_file_path)
+            BuildCoreData_instance = BuildCoreData(extr_veh_data,ATTR['veh'])
 
             # Erste Anpassung und Konkatenierung der Fahrzeugdaten
             proc_veh_data = BuildCoreData_instance.processed_data
 
             # Ext_Data-Objekt auf Fahrzeugdaten init.
-            extended_data_instance = ExtendData(proc_veh_data, extend_vehicle_data_file_path)
+            extended_data_instance = ExtendData(proc_veh_data, EXT['veh'])
 
             # Aufbereitete Fahrzeugdaten zurueckgeben
             final_veh_data = extended_data_instance.data
@@ -271,6 +245,7 @@ if __name__ == "__main__":
                     process.wait()
         else:
             print('Fahrzeug Daten wurden nicht geliefert.')
+        
 
         # ----------------------------------------------------------------------------------------------------------------
         # Abruf der Fahrzeug-Dokument-Dateien
@@ -278,15 +253,16 @@ if __name__ == "__main__":
 
         # Fahrzeug-Dokument-Timestamp einlesen und ueberschreiben
         try:
-            # Timestamp file vorhanden?
-            is_timestamp_file_present(vehicle_doc_timestamp_path)
-
             now = datetime.now()
 
-            with open(vehicle_doc_timestamp_path, 'r') as timestamp_file:
-                prev_vehicle_timestamp = timestamp_file.read().strip()
+            # Timestamp file vorhanden?
+            if not is_timestamp_file_present(TS['veh_doc']):
+                prev_veh_doc_timestamp = ''
+            else:
+                with open(TS['veh_doc'], 'r') as timestamp_file:
+                    prev_veh_doc_timestamp = timestamp_file.read().strip()
 
-            with open(vehicle_doc_timestamp_path, "w") as timestamp_file:
+            with open(TS['veh_doc'], 'w') as timestamp_file:
                 timestamp_file.write(now.strftime('%Y-%m-%d'))
 
         except Exception as e:
@@ -296,7 +272,7 @@ if __name__ == "__main__":
         print('Starte Abruf von Fahrzeug-Dokument Daten...')
 
         # API-Abruf der Fahrzeug_Dok. Daten
-        vehicle_doc_data_list = syscara_manager.get_vehicle_doc_data_by_date(prev_vehicle_timestamp)
+        vehicle_doc_data_list = syscara_manager.get_vehicle_doc_data_by_date(prev_veh_doc_timestamp)
 
         #sofern Fahrzeug_Dok. Daten vorhanden:
         if vehicle_doc_data_list:
@@ -304,37 +280,46 @@ if __name__ == "__main__":
             print('Fahrzeug-Dokument Daten wurden gefunden, starte Aufbereitung und Import...')
 
             #ExtractAttributes-Objekt auf Fahrzeug_Dok. Daten init.
-            extractor = ExtractAttributes(attr_vehicle_doc_file_path)
+            extractor = ExtractAttributes(ATTR['veh_doc'])
 
             # Erhalten der Fahrzeug-Dokumente per Fahrzeug-ID
             extr_veh_doc_data = extractor.extract_attributes(vehicle_doc_data_list)
 
             # Instanziieren eines Buildcore-Objekts auf Fahrzeug_Dok. Daten
-            BuildCoreData_instance = BuildCoreData(extr_veh_doc_data,attr_vehicle_doc_file_path)
+            BuildCoreData_instance = BuildCoreData(extr_veh_doc_data,ATTR['veh_doc'])
 
             # Aufbereitete Fahrzeug_Dok. Daten zurueckgeben
             proc_veh_doc_data = BuildCoreData_instance.processed_data
 
+            conv_data_to_csv(proc_veh_doc_data, '_work', 'currentFile')
+
             # Erhalten der Fahrzeug-Dokument-Dateien sofern vorhanden und Import der Dateien
             for vehicle_data in proc_veh_doc_data:
-                # Abrufen der Datei-Daten
-                b64_data = syscara_manager.get_vehicle_doc_file_by_id(vehicle_data['ID'])
+                if vehicle_data['date']:
 
-                # Sofern vorhanden, Dateien  einfuegen
-                if b64_data:
-                    conv_b64_to_image_file(b64_data, vehicle_data['name'], vehicle_data['type'], 'files')
+                    # darauf pruefen, ob Dokument seit letztem Zeitpunkt, veraendert wurden
+                    doc_date = str(vehicle_data['date']).split('T')[0]
 
-                    # Import der Fahrzeug-Dokument-Dateien
-                    filename = vehicle_data['name'] + vehicle_data['type']
+                    if doc_date >= prev_veh_doc_timestamp:
 
-                    process = subprocess.Popen(
-                        [os.path.join(base_dir, 'erpadmin', 'InsertDocument.bat'), base_dir, MANDANT,
-                        vehicle_data['vehicle_id'], 'Artikel', f'/Von:{vehicle_data['vehicle_id']}',
-                        f'/Bis:{vehicle_data['vehicle_id']}', '/DELETE', 'Fahrzeug', filename, 'files'],
-                        shell=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, encoding="latin1")
+                        # Abrufen der Datei-Daten
+                        b64_data = syscara_manager.get_vehicle_doc_file_by_id(vehicle_data['ID'])
 
-                    stdout, stderr = process.communicate()
-                    process.wait()
+                        # Sofern vorhanden, Dateien  einfuegen
+                        if b64_data:
+                            conv_b64_to_image_file(b64_data, vehicle_data['name'], vehicle_data['type'],'files')
+
+                            # Import der Fahrzeug-Dokument-Dateien
+                            filename = vehicle_data['name'] + vehicle_data['type']
+
+                            process = subprocess.Popen(
+                                [os.path.join(base_dir, 'erpadmin', 'InsertDocument.bat'), base_dir, MANDANT,
+                                vehicle_data['vehicle_id'], 'Artikel', f'/Von:{vehicle_data['vehicle_id']}',
+                                f'/Bis:{vehicle_data['vehicle_id']}', '/DELETE', 'Fahrzeug', filename, 'files'],
+                                shell=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True,encoding="latin1")
+
+                            stdout, stderr = process.communicate()
+                            process.wait()
 
 
             files = glob.glob(os.path.join(base_dir, 'files','*'))
@@ -345,20 +330,32 @@ if __name__ == "__main__":
             print('Fahrzeug-Dokument Daten wurden nicht geliefert.')
 
 
+        end = time.perf_counter()
+
+        elapsed = end - start  # elapsed time in seconds (float)
+
+        minutes = int(elapsed // 60)
+        seconds = elapsed % 60  # remainder in seconds, may be fractional
+
+        print(f"Vehicles took: {minutes} minute(s) and {seconds:.3f} second(s)")
+
+        start = time.perf_counter()
+
         # ----------------------------------------------------------------------------------------------------------------
         # Abruf der Sales-Order-Daten
         # ----------------------------------------------------------------------------------------------------------------
 
         try:
-            # Timestamp file vorhanden?
-            is_timestamp_file_present(sale_order_timestamp_path)
-
             now = datetime.now()
 
-            with open(sale_order_timestamp_path, 'r') as timestamp_file:
-                prev_order_timestamp = timestamp_file.read().strip()
+            # Timestamp file vorhanden?
+            if not is_timestamp_file_present(TS['sale']):
+                prev_order_timestamp = ''
+            else:
+                with open(TS['sale'], 'r') as timestamp_file:
+                    prev_order_timestamp = timestamp_file.read().strip()
 
-            with open(sale_order_timestamp_path, "w") as timestamp_file:
+            with open(TS['sale'], 'w') as timestamp_file:
                 timestamp_file.write(now.strftime('%Y-%m-%d'))
 
         except Exception as e:
@@ -367,8 +364,22 @@ if __name__ == "__main__":
 
         print('Starte Abruf von Sale-Order-Daten...')
 
+
+        substart = time.perf_counter()
+
         # Erhalten der Sale-Order-Daten entspr. des Datums
         sale_order_data_list = syscara_manager.get_sale_order_data_by_date(prev_order_timestamp)
+
+        subend = time.perf_counter()
+
+        subellaps = subend - substart
+
+        minutes = int(subellaps // 60)
+        seconds = subellaps % 60  # remainder in seconds, may be fractional
+
+        print(f"API-Abruf took: {minutes} minute(s) and {seconds:.3f} second(s)")
+
+        print(f'Anzahl an Sale-Bestellungen: {len(sale_order_data_list)}')
 
         # Wenn Daten vorhanden:
         if sale_order_data_list:
@@ -376,21 +387,20 @@ if __name__ == "__main__":
             print('Sale-Order-Daten wurden gefunden, starte Aufbereitung und Import...')
 
             # Extract-Attributes-Objekt auf Sale Order Daten init.
-            extractor = ExtractAttributes(attr_sale_order_file_path)
-
+            extractor = ExtractAttributes(ATTR['sale'])
             # Filtern der Sale Order Attr.
             extr_sale_data = extractor.extract_attributes(sale_order_data_list)
 
             # Erste Anpassungen u. Konkatenierung der Sale-Daten
-            BuildCoreData_instance = BuildCoreData(extr_sale_data, attr_sale_order_file_path)
-
+            BuildCoreData_instance = BuildCoreData(extr_sale_data, ATTR['sale'])
             processed_sale_data = BuildCoreData_instance.processed_data
 
             # Aufbereitung der Sale-Daten
-            extended_data_instance = ExtendData(processed_sale_data,extend_order_data_file_path)
-
+            extended_data_instance = ExtendData(processed_sale_data,EXT['sale'])
             # Zurueckgeben der vorbereiteten Sale Order Daten
             final_sale_data = extended_data_instance.data
+
+            print(f'Anzahl nach Aufbereitung: {len(final_sale_data)}')
 
             # sofern relevante Sale-Daten nach Aufbereitung vorhanden, diese importieren
             if final_sale_data:
@@ -441,26 +451,9 @@ if __name__ == "__main__":
         else:
             print('Sale-Order Daten wurden nicht geliefert.')
 
-
         # ----------------------------------------------------------------------------------------------------------------
         # Abruf der SALE Verkaeufer Daten
         # ----------------------------------------------------------------------------------------------------------------
-
-        try:
-            # Timestamp file vorhanden?
-            is_timestamp_file_present(order_seller_timestamp_path)
-
-            now = datetime.now()
-
-            with open(order_seller_timestamp_path, 'r') as timestamp_file:
-                prev_order_sel_timestamp = timestamp_file.read().strip()
-
-            with open(order_seller_timestamp_path, "w") as timestamp_file:
-                timestamp_file.write(now.strftime('%Y-%m-%d'))
-
-        except Exception as e:
-            print(f'Error at handling timestamp files: {e}')
-            sys.exit()
 
         print('Einlesen von Sale Verkaeufer Daten...')
 
@@ -494,12 +487,12 @@ if __name__ == "__main__":
                         filtered_order_sel_data.append(seller_dict)
 
             # SALE Verkaeufer Daten auf Vorgang vorbereiten
-            extended_data_instance = ExtendData(filtered_order_sel_data,extend_order_seller_data_file_path)
+            extended_data_instance = ExtendData(filtered_order_sel_data,EXT['seller'])
 
             # Sofern Daten vorhanden, diese nach Import abspeichern und mit ErpAdmin WriteDataFromFile durchfuehren
-            final_sale_order_sel_data = extended_data_instance.data
-            if final_sale_order_sel_data:
-                conv_data_to_csv(final_sale_order_sel_data,'import', 'syscara_sale_order_sellers')
+            final_sale_sel_data = extended_data_instance.data
+            if final_sale_sel_data:
+                conv_data_to_csv(final_sale_sel_data,'import', 'syscara_sale_order_sellers')
 
                 # Verkaeufer in Vorgang schreiben
                 process = subprocess.Popen([os.path.join(base_dir, 'erpadmin', 'writeDataFromFile.bat'), base_dir,
@@ -518,15 +511,16 @@ if __name__ == "__main__":
         # ----------------------------------------------------------------------------------------------------------------
 
         try:
-            # Timestamp file vorhanden?
-            is_timestamp_file_present(sale_order_selector_timestamp_path)
-
             now = datetime.now()
 
-            with open(sale_order_selector_timestamp_path, 'r') as timestamp_file:
-                prev_order_selector_timestamp = timestamp_file.read().strip()
+            # Timestamp file vorhanden?
+            if not is_timestamp_file_present(TS['sel']):
+                prev_order_selector_timestamp = ''
+            else:
+                with open(TS['sel'], 'r') as timestamp_file:
+                    prev_order_selector_timestamp = timestamp_file.read().strip()
 
-            with open(sale_order_selector_timestamp_path, "w") as timestamp_file:
+            with open(TS['sel'], 'w') as timestamp_file:
                 timestamp_file.write(now.strftime('%Y-%m-%d'))
 
         except Exception as e:
@@ -544,18 +538,18 @@ if __name__ == "__main__":
             print('Sale Selektoren Daten wurden gefunden, starte Aufbereitung und Import...')
 
             # Extrakt-Attributes-Objekt auf Sale-Selektoren Daten init.
-            extractor = ExtractAttributes(attr_sale_order_selector_file_path)
+            extractor = ExtractAttributes(ATTR['sel'])
 
             # Filtern der Sale-Selekt. Daten per Datum
             extr_sale_data = extractor.extract_attributes(sale_data_list)
 
             # Erste Aufbereitung der Selektoren Daten (concats)
-            BuildCoreData_instance = BuildCoreData(extr_sale_data,attr_sale_order_selector_file_path)
+            BuildCoreData_instance = BuildCoreData(extr_sale_data,ATTR['sel'])
 
             proc_order_data = BuildCoreData_instance.processed_data
 
             # Weitere Aufbereitung und Manipulierung der Daten
-            extended_data_instance = ExtendData(proc_order_data, extend_order_selector_data_file_path)
+            extended_data_instance = ExtendData(proc_order_data, EXT['sel'])
 
             # Einlesen der vorbereiteten Daten
             final_sale_selec_data = extended_data_instance.data
@@ -582,15 +576,16 @@ if __name__ == "__main__":
         # ----------------------------------------------------------------------------------------------------------------
 
         try:
-            # Timestamp file vorhanden?
-            is_timestamp_file_present(sale_order_disc_timestamp_path)
-
             now = datetime.now()
 
-            with open(sale_order_disc_timestamp_path, 'r') as timestamp_file:
-                prev_order_disc_timestamp = timestamp_file.read().strip()
+            # Timestamp file vorhanden?
+            if not is_timestamp_file_present(TS['disc']):
+                prev_order_disc_timestamp = ''
+            else:
+                with open(TS['disc'], 'r') as timestamp_file:
+                    prev_order_disc_timestamp = timestamp_file.read().strip()
 
-            with open(sale_order_disc_timestamp_path, "w") as timestamp_file:
+            with open(TS['disc'], 'w') as timestamp_file:
                 timestamp_file.write(now.strftime('%Y-%m-%d'))
 
         except Exception as e:
@@ -608,18 +603,18 @@ if __name__ == "__main__":
             print('Sale Rabatt Daten wurden gefunden, starte Aufbereitung und Import...')
 
             # Initialisieren der Extraktor-Klasse mit entspr. Config
-            extractor = ExtractAttributes(attr_sale_order_disc_file_path)
+            extractor = ExtractAttributes(ATTR['disc'])
 
             # Filtern der Order Daten per Datum
             extr_sale_disc_data = extractor.extract_attributes(sale_order_data_list)
 
             # Erste Aufbereitung der Discount Daten (concats)
-            BuildCoreData_instance = BuildCoreData(extr_sale_disc_data, attr_sale_order_disc_file_path)
+            BuildCoreData_instance = BuildCoreData(extr_sale_disc_data, ATTR['disc'])
 
             proc_sale_disc_data = BuildCoreData_instance.processed_data
 
             # Weitere Aufbereitung und Manipulierung der Daten
-            extended_data_instance = ExtendData(proc_sale_disc_data, extend_order_disc_data_file_path)
+            extended_data_instance = ExtendData(proc_sale_disc_data, EXT['disc'])
 
             # Einlesen der vorbereiteten Daten
             final_sale_disc_data = extended_data_instance.data
@@ -641,21 +636,32 @@ if __name__ == "__main__":
         else:
             print('Sale Rabatt Daten wurden nicht geliefert')
 
+        end = time.perf_counter()
+
+        elapsed = end - start  # elapsed time in seconds (float)
+
+        minutes = int(elapsed // 60)
+        seconds = elapsed % 60  # remainder in seconds, may be fractional
+
+        print(f"Sale took: {minutes} minute(s) and {seconds:.3f} second(s)")
+
+        start = time.perf_counter()
 
         # ----------------------------------------------------------------------------------------------------------------
         # Abruf der Work-Order-Daten
         # ----------------------------------------------------------------------------------------------------------------
 
         try:
-            # Timestamp file vorhanden?
-            is_timestamp_file_present(work_order_timestamp_path)
-
             now = datetime.now()
 
-            with open(work_order_timestamp_path, 'r') as timestamp_file:
-                prev_work_order_timestamp = timestamp_file.read().strip()
+            # Timestamp file vorhanden?
+            if not is_timestamp_file_present(TS['work']):
+                prev_work_order_timestamp = ''
+            else:
+                with open(TS['work'], 'r') as timestamp_file:
+                    prev_work_order_timestamp = timestamp_file.read().strip()
 
-            with open(work_order_timestamp_path, "w") as timestamp_file:
+            with open(TS['work'], 'w') as timestamp_file:
                 timestamp_file.write(now.strftime('%Y-%m-%d'))
 
         except Exception as e:
@@ -673,18 +679,18 @@ if __name__ == "__main__":
             print('Work-Order-Daten wurden gefunden, starte Aufbereitung und Import...')
 
             # Extrakt-Attributes-Objekt auf Work-Order-Daten init.
-            extractor = ExtractAttributes(attr_work_order_file_path)
+            extractor = ExtractAttributes(ATTR['work'])
 
             # Filtern der Work-Order Daten auf rel. Attr.
             extr_work_order_data = extractor.extract_attributes(work_order_data_list)
 
             # Erste Aufbereitung der Work-Order Daten (concats)
-            BuildCoreData_instance = BuildCoreData(extr_work_order_data, attr_work_order_file_path)
+            BuildCoreData_instance = BuildCoreData(extr_work_order_data, ATTR['work'])
 
             proc_work_order_data = BuildCoreData_instance.processed_data
 
             # Weitere Aufbereitung und Manipulierung der Daten
-            extended_data_instance = ExtendData(proc_work_order_data, extend_work_data_file_path)
+            extended_data_instance = ExtendData(proc_work_order_data, EXT['work'])
 
             # Daten zum Sperren von Vorgaengen abspeichern
             work_order_lock_data = extended_data_instance.data
@@ -710,15 +716,16 @@ if __name__ == "__main__":
         # ----------------------------------------------------------------------------------------------------------------
 
         try:
-            # Timestamp file vorhanden?
-            is_timestamp_file_present(order_seller_timestamp_path)
-
             now = datetime.now()
 
-            with open(order_seller_timestamp_path, 'r') as timestamp_file:
-                prev_order_sel_timestamp = timestamp_file.read().strip()
+            # Timestamp file vorhanden?
+            if not is_timestamp_file_present(TS['seller']):
+                prev_work_sel_timestamp = ''
+            else:
+                with open(TS['seller'], 'r') as timestamp_file:
+                    prev_work_sel_timestamp = timestamp_file.read().strip()
 
-            with open(order_seller_timestamp_path, "w") as timestamp_file:
+            with open(TS['seller'], 'w') as timestamp_file:
                 timestamp_file.write(now.strftime('%Y-%m-%d'))
 
         except Exception as e:
@@ -756,7 +763,7 @@ if __name__ == "__main__":
                         filtered_order_sel_data.append(seller_dict)
 
             # Verkaeufer-Daten fuer Vorgang vorbereiten
-            extended_data_instance = ExtendData(filtered_order_sel_data, extend_order_seller_data_file_path)
+            extended_data_instance = ExtendData(filtered_order_sel_data, EXT['seller'])
 
             # Aufbereitete Work_Verkaeufer-Daten zurueckgeben
             final_work_sel_data = extended_data_instance.data
@@ -783,15 +790,16 @@ if __name__ == "__main__":
         # ----------------------------------------------------------------------------------------------------------------
 
         try:
-            # Timestamp file vorhanden?
-            is_timestamp_file_present(work_order_equip_timestamp_path)
-
             now = datetime.now()
 
-            with open(work_order_equip_timestamp_path, 'r') as timestamp_file:
-                prev_work_order_equip_timestamp = timestamp_file.read().strip()
+            # Timestamp file vorhanden?
+            if not is_timestamp_file_present(TS['equip']):
+                prev_work_equip_timestamp = ''
+            else:
+                with open(TS['equip'], 'r') as timestamp_file:
+                    prev_work_equip_timestamp = timestamp_file.read().strip()
 
-            with open(work_order_equip_timestamp_path, "w") as timestamp_file:
+            with open(TS['equip'], 'w') as timestamp_file:
                 timestamp_file.write(now.strftime('%Y-%m-%d'))
 
         except Exception as e:
@@ -801,25 +809,25 @@ if __name__ == "__main__":
         print('Starte Abruf von Work Ausruestung Daten...')
 
         # Work-Order-Ausruestung Daten von API abrufen
-        work_order_data_list = syscara_manager.get_work_order_data_by_date(prev_work_order_equip_timestamp)
+        work_order_data_list = syscara_manager.get_work_order_data_by_date(prev_work_equip_timestamp)
 
         if work_order_data_list:
 
             print('Work Ausruestung Daten wurden gefunden, starte Aufbereitung und Import...')
 
             # Extrakt-Attributes-Objekt auf Work_Ausruestung Daten init.
-            extractor = ExtractAttributes(attr_work_order_equip_file_path)
+            extractor = ExtractAttributes(ATTR['equip'])
 
             # Work Ausruestung Attribute filtern
             extr_work_equip_data = extractor.extract_attributes(work_order_data_list)
 
             # Erste Aufbereitung der Work Ausruestung Daten (concats)
-            BuildCoreData_instance = BuildCoreData(extr_work_equip_data, attr_work_order_equip_file_path)
+            BuildCoreData_instance = BuildCoreData(extr_work_equip_data, ATTR['equip'])
 
             proc_work_equip_data = BuildCoreData_instance.processed_data
 
             # Weitere Aufbereitung und Manipulierung der Daten
-            extended_data_instance = ExtendData(proc_work_equip_data, extend_work_equip_data_file_path)
+            extended_data_instance = ExtendData(proc_work_equip_data, EXT['equip'])
 
             # Aufladen der vorbereiteten Ausruestung Daten
             final_work_equip_data = extended_data_instance.data
@@ -868,15 +876,16 @@ if __name__ == "__main__":
         # ----------------------------------------------------------------------------------------------------------------
 
         try:
-            # Timestamp file vorhanden?
-            is_timestamp_file_present(work_order_warr_timestamp_path)
-
             now = datetime.now()
 
-            with open(work_order_warr_timestamp_path, 'r') as timestamp_file:
-                prev_work_order_equip_timestamp = timestamp_file.read().strip()
+            # Timestamp file vorhanden?
+            if not is_timestamp_file_present(TS['warr']):
+                prev_work_warr_timestamp = ''
+            else:
+                with open(TS['warr'], 'r') as timestamp_file:
+                    prev_work_warr_timestamp = timestamp_file.read().strip()
 
-            with open(work_order_warr_timestamp_path, "w") as timestamp_file:
+            with open(TS['warr'], 'w') as timestamp_file:
                 timestamp_file.write(now.strftime('%Y-%m-%d'))
 
         except Exception as e:
@@ -886,7 +895,7 @@ if __name__ == "__main__":
         print('Starte Abruf der Work Rabatt Daten')
 
         # Work-Order-Rabatt Daten von API abrufen
-        work_order_data_list = syscara_manager.get_work_order_data_by_date(prev_work_order_equip_timestamp)
+        work_order_data_list = syscara_manager.get_work_order_data_by_date(prev_work_warr_timestamp)
 
         # Wenn Daten gefunden wurden, diese behandeln
         if work_order_data_list:
@@ -894,18 +903,18 @@ if __name__ == "__main__":
             print('Work Rabatt Daten wurden gefunden, starte Aufbereitung und Import...')
 
             # Extrakt-Attributes-Objekt auf Work Rabatt Daten init.
-            extractor = ExtractAttributes(attr_work_order_position_file_path)
+            extractor = ExtractAttributes(ATTR['pos'])
 
             # Work-Rabatt Daten filtern
             extr_work_warr_data = extractor.extract_attributes(work_order_data_list)
 
             # Erste Aufbereitung der Work-Order-Warranty Daten (concats)
-            BuildCoreData_instance = BuildCoreData(extr_work_warr_data, attr_work_order_position_file_path)
+            BuildCoreData_instance = BuildCoreData(extr_work_warr_data, ATTR['pos'])
 
             proc_work_warr_data = BuildCoreData_instance.processed_data
 
             # Weitere Aufbereitung und Manipulierung der Daten
-            extended_data_instance = ExtendData(proc_work_warr_data, extend_work_position_data_file_path)
+            extended_data_instance = ExtendData(proc_work_warr_data, EXT['pos'])
 
             # Einlesen der vorbereiteten Daten
             final_work_warr_data = extended_data_instance.data
@@ -925,17 +934,17 @@ if __name__ == "__main__":
                 work_order_list.append(order_data)
 
             # Attribute fuer Bestellungen extrahieren
-            extractor = ExtractAttributes(attr_work_order_position_id_file_path)
+            extractor = ExtractAttributes(ATTR['pos_id'])
 
             extr_work_pos_data = extractor.extract_attributes(work_order_list)
 
             # Aufbereitung der Work-Bestellungen (concats)
-            BuildCoreData_instance = BuildCoreData(extr_work_pos_data, attr_work_order_position_id_file_path)
+            BuildCoreData_instance = BuildCoreData(extr_work_pos_data, ATTR['pos_id'])
 
             proc_work_pos_data = BuildCoreData_instance.processed_data
 
             # Weitere Aufbereitung und Manipulierung der Daten
-            extended_data_instance = ExtendData(proc_work_pos_data, extend_work_position_id_data_file_path)
+            extended_data_instance = ExtendData(proc_work_pos_data, EXT['pos_id'])
 
             # Einlesen der vorbereiteten Daten
             final_work_pos_data = extended_data_instance.data
@@ -969,22 +978,15 @@ if __name__ == "__main__":
         else:
             print('Work Rabatt Daten wurden nicht geliefert')
 
+
         end = time.perf_counter()
 
         counter = counter + 1
 
-        if isFirst:
-            isFirst = False
-            elapsed = end - start  # elapsed time in seconds (float)
+        elapsed = end - start  # elapsed time in seconds (float)
 
-            minutes = int(elapsed // 60)
-            seconds = elapsed % 60  # remainder in seconds, may be fractional
+        minutes = int(elapsed // 60)
+        seconds = elapsed % 60  # remainder in seconds, may be fractional
 
-            print(f"Round 1 took: {minutes} minute(s) and {seconds:.3f} second(s)")
-        else:
-            elapsed = end - start  # elapsed time in seconds (float)
+        print(f"Work took: {minutes} minute(s) and {seconds:.3f} second(s)")
 
-            minutes = int(elapsed // 60)
-            seconds = elapsed % 60  # remainder in seconds, may be fractional
-
-            print(f"Round 2 took: {minutes} minute(s) and {seconds:.3f} second(s)")

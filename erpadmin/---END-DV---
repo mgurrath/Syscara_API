@@ -1,6 +1,6 @@
--SendAtOnce "Import Syscara Werkstattauftraege" 
-Startzeit: 16.06.2025 15:28:59
-Endzeit:   16.06.2025 15:29:00
-Laufzeit:  1 Sek.
+-VorgangPositionAddFromFile C:\Users\mg\Documents\PycharmProjects\Erp-Admin\SysCara_API\import\syscara_work_orders_warranty_positions_import.csv /DeletePos /NoSort /NoLockError /Mand1 
+Startzeit: 16.06.2025 20:08:45
+Endzeit:   16.06.2025 20:09:04
+Laufzeit:  19 Sek.
 
 Status: OK

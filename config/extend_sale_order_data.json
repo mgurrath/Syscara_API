@@ -1,14 +1,14 @@
 {
   "1": { "label": "all", "replace_from": "\t", "replace_to": ";"},
   "2": {"label":  "Status", "compare_from": "Status", "expect": "ORDER", "notFound": "DELETE","found": "None"},
-  "3": {"label":  "Status", "compare_from": "Status", "expect": "", "notFound": "None","found": "DELETE",
+  "3": {"label":  "Vog.AdrNr", "compare_from": "Vog.AdrNr", "expect": "", "notFound": "None","found": "DELETE",
     "accurate": true
   },
   "4": { "label": "Vog.Dat", "cutRight": true, "position": 10},
   "5": {"label": "Vog.Dat", "date": true},
-  "6": { "label": "Ref", "setValue": "DUMMY", "rows": [0]},
+  "6": { "label": "Ref", "rename_to": "DUMMY"},
   "7": { "label":  "VPo.ArtNr", "add_column": true, "column_index": 11, "value": ""},
-  "8": { "label": "VPo.ArtNr", "dbLookup": true, "table_name": "Artikel", "search_index": "Ref", "input_column": "Ref",
+  "8": { "label": "VPo.ArtNr", "dbLookup": true, "table_name": "Artikel", "search_index": "Ref", "input_column": "DUMMY",
     "buero_table_column": "ArtNr", "filename": "syscara_sale_orders_head", "dirname": "_work","identifier": "Vog.BelegNr"},
   "9": { "label": "VPo.ArtNr", "replace_from": "nan", "replace_to": ""},
   "10": {"label":  "VPo.ArtNr", "compare_from": "VPo.ArtNr", "expect": "", "notFound": "None","found": "DELETE",
