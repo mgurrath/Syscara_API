@@ -138,52 +138,53 @@ if __name__ == "__main__":
     print('Starte Abruf von Kunden Daten...')
 
     # Erhalten der Kundendaten basierend auf dem angegebenen Datum
-    customer_data_list = syscara_manager.get_customer_data_from_orders(prev_customer_timestamp)
+    cust_data_list = syscara_manager.get_customer_data_from_orders(prev_customer_timestamp)
 
     # Wenn Daten vorhanden, dann fortfahren
-    if customer_data_list:
+    if cust_data_list:
 
         print('Kunden Daten wurden gefunden, starte Aufbereitung und Import...')
 
-        # Erstellen eines ExtractAttributes-Objekts zum Extrahieren von Attributen
+        #ExtractAttributes-Objekt auf Kundendaten init.
         extractor = ExtractAttributes(attr_customer_file_path)
 
-        customer_data = extractor.extract_attributes(customer_data_list)
+        # Relevante Kundendaten filtern
+        extr_cust_data = extractor.extract_attributes(cust_data_list)
 
         # ----------------------------------------------------------------------------------------------------------------
         # Aufbereiten der Kundendaten
         # ----------------------------------------------------------------------------------------------------------------
 
-        # Instanziieren der Klasse und Verarbeitung der Daten
-        BuildCoreData_instance = BuildCoreData(customer_data, attr_customer_file_path)
+        # Buildcore-Objekt auf Kundendaten init.
+        BuildCoreData_instance = BuildCoreData(extr_cust_data, attr_customer_file_path)
 
-        processed_customer_data = BuildCoreData_instance.processed_data
+        # Erste Anpassung und Konkatenierung der Kundendaten
+        proc_cust_data = BuildCoreData_instance.processed_data
 
-        # ----------------------------------------------------------------------------------------------------------------
-        # Erweitern der Kundendaten um Konstanten
-        # ----------------------------------------------------------------------------------------------------------------
+        # Ext_Data-Objekt auf Kundendaten init.
+        extended_data_instance = ExtendData(proc_cust_data, extend_customer_data_file_path)
 
-        # Annahme: extend_data ist eine Instanz von ExtendData
-        extended_data_instance = ExtendData(processed_customer_data, extend_customer_data_file_path)
+        # Aufbereitete Kundendaten zurueckgeben
+        final_cust_data = extended_data_instance.data
 
-        # Daten aus der ExtendData-Instanz extrahieren
-        customer_data = extended_data_instance.data
+        # sofern Kundendaten vorhanden, diese importieren
+        if final_cust_data:
 
-        # Abspeichern der Kunden-Daten in CSV
-        conv_data_to_csv_0_header(customer_data,'import','syscara_customers_data_import')
+            # Abspeichern der Kunden-Daten in CSV
+            conv_data_to_csv_0_header(final_cust_data,'import','syscara_customers_data_import')
 
-        # Abspeichern der Daten in XLSX
-        conv_csv_to_xlsx('import','syscara_customers_data_import',
-                         'syscara_customers_data_import')
+            # Abspeichern der Daten in XLSX
+            conv_csv_to_xlsx('import','syscara_customers_data_import',
+                             'syscara_customers_data_import')
 
-        if os.path.isfile(os.path.join(base_dir,'import','syscara_customers_data_import.csv')):
-            process = subprocess.Popen([os.path.join(base_dir, 'erpadmin', 'import.bat'), base_dir,MANDANT,
-                      'syscara_customers_data_import', '_syscara_Adressen.BPL', 'Import Syscara Adressen',
-                      '/NoFileNotExistError', '/NoLockError', ''], shell=True, stdout=subprocess.PIPE,
-                                       stderr=subprocess.PIPE, text=True, encoding="latin1")
+            if os.path.isfile(os.path.join(base_dir,'import','syscara_customers_data_import.csv')):
+                process = subprocess.Popen([os.path.join(base_dir, 'erpadmin', 'import.bat'), base_dir,MANDANT,
+                          'syscara_customers_data_import', '_syscara_Adressen.BPL', 'Import Syscara Adressen',
+                          '/NoFileNotExistError', '/NoLockError', ''], shell=True, stdout=subprocess.PIPE,
+                                           stderr=subprocess.PIPE, text=True, encoding="latin1")
 
-            stdout, stderr = process.communicate()
-            process.wait()
+                stdout, stderr = process.communicate()
+                process.wait()
     else:
         print('Kunden Daten wurden nicht geliefert.')
 
@@ -210,6 +211,7 @@ if __name__ == "__main__":
 
     print('Starte Abruf von Fahrzeug Daten...')
 
+    # API-Abruf von Fahrzeug-Daten
     vehicle_data_list = syscara_manager.get_vehicle_data_by_date(prev_vehicle_timestamp)
 
     # Wenn Fahrzeug-Daten vorhanden:
@@ -217,43 +219,45 @@ if __name__ == "__main__":
 
         print('Fahrzeug Daten wurden gefunden, starte Aufbereitung und Import...')
 
-        # Erstellen eines ExtractAttributes-Objekts zum Extrahieren von Attributen
+        #ExtractAttributes-Objekt auf Fahrzeugdaten init.
         extractor = ExtractAttributes(attr_vehicle_file_path)
 
-        vehicle_data = extractor.extract_attributes(vehicle_data_list)
+        # Fahrzeugdaten auf rel. Attr. filtern
+        extr_veh_data = extractor.extract_attributes(vehicle_data_list)
 
         # ----------------------------------------------------------------------------------------------------------------
         # Aufbereiten der Fahrzeugdaten
         # ----------------------------------------------------------------------------------------------------------------
 
-        # Instanziieren der Klasse und Verarbeitung der Daten
-        BuildCoreData_instance = BuildCoreData(vehicle_data,attr_vehicle_file_path)
+        # Instanziieren eines Buildcore-Objekts auf Fahrzeugdaten
+        BuildCoreData_instance = BuildCoreData(extr_veh_data,attr_vehicle_file_path)
 
-        processed_vehicle_data = BuildCoreData_instance.processed_data
+        # Erste Anpassung und Konkatenierung der Fahrzeugdaten
+        proc_veh_data = BuildCoreData_instance.processed_data
 
-        # Annahme: extend_data ist eine Instanz von ExtendData
-        extended_data_instance = ExtendData(processed_vehicle_data, extend_vehicle_data_file_path)
+        # Ext_Data-Objekt auf Fahrzeugdaten init.
+        extended_data_instance = ExtendData(proc_veh_data, extend_vehicle_data_file_path)
 
-        data_for_csv = extended_data_instance.data
+        # Aufbereitete Fahrzeugdaten zurueckgeben
+        final_veh_data = extended_data_instance.data
 
-        # ----------------------------------------------------------------------------------------------------------------
-        # Speichern der Fahrzeugdaten als CSV
-        # ----------------------------------------------------------------------------------------------------------------
+        # sofern Fahrzeugdaten nach Aufbereiung vorhanden, diese importieren
+        if final_veh_data:
 
-        # Abpeichern der Daten in CSV
-        conv_data_to_csv(data_for_csv,'import','vehicle_data_import')
+            # Abpeichern der Daten in CSV
+            conv_data_to_csv(final_veh_data,'import','vehicle_data_import')
 
-        # Abspeichern der Daten in XLSX
-        conv_csv_to_xlsx('import',"vehicle_data_import",'vehicle_data_import')
+            # Abspeichern der Daten in XLSX
+            conv_csv_to_xlsx('import',"vehicle_data_import",'vehicle_data_import')
 
-        if os.path.isfile(os.path.join(base_dir,'import','vehicle_data_import.csv')):
-            process = subprocess.Popen([os.path.join(base_dir, 'erpadmin', 'import.bat'), base_dir,MANDANT,
-                      'vehicle_data_import', '_syscara_Fahrzeugliste_api.BPL', 'Import Syscara Fahrzeuge', '/NoOKEMail',
-                      '/NoLockError', ''], shell=True, stdout=subprocess.PIPE,
-                      stderr=subprocess.PIPE, text=True, encoding="latin1")
+            if os.path.isfile(os.path.join(base_dir,'import','vehicle_data_import.csv')):
+                process = subprocess.Popen([os.path.join(base_dir, 'erpadmin', 'import.bat'), base_dir,MANDANT,
+                          'vehicle_data_import', '_syscara_Fahrzeugliste_api.BPL', 'Import Syscara Fahrzeuge', '/NoOKEMail',
+                          '/NoLockError', ''], shell=True, stdout=subprocess.PIPE,
+                          stderr=subprocess.PIPE, text=True, encoding="latin1")
 
-            stdout, stderr = process.communicate()
-            process.wait()
+                stdout, stderr = process.communicate()
+                process.wait()
     else:
         print('Fahrzeug Daten wurden nicht geliefert.')
 
@@ -280,27 +284,28 @@ if __name__ == "__main__":
 
     print('Starte Abruf von Fahrzeug-Dokument Daten...')
 
-    # Erhalten der Fahrzeug-Dokumente entspr. des Datums
+    # API-Abruf der Fahrzeug_Dok. Daten
     vehicle_doc_data_list = syscara_manager.get_vehicle_doc_data_by_date(prev_vehicle_timestamp)
 
-    #sofern Daten vorhanden:
+    #sofern Fahrzeug_Dok. Daten vorhanden:
     if vehicle_doc_data_list:
 
         print('Fahrzeug-Dokument Daten wurden gefunden, starte Aufbereitung und Import...')
 
-        # Initialisieren einer Extraktor-Klasse entsprechend der Config-File
+        #ExtractAttributes-Objekt auf Fahrzeug_Dok. Daten init.
         extractor = ExtractAttributes(attr_vehicle_doc_file_path)
 
         # Erhalten der Fahrzeug-Dokumente per Fahrzeug-ID
-        vehicle_doc_data = extractor.extract_attributes(vehicle_doc_data_list)
+        extr_veh_doc_data = extractor.extract_attributes(vehicle_doc_data_list)
 
-        # Weiterverarbeitung der Daten und Initialisieren der Klasse
-        BuildCoreData_instance = BuildCoreData(vehicle_doc_data,attr_vehicle_doc_file_path)
+        # Instanziieren eines Buildcore-Objekts auf Fahrzeug_Dok. Daten
+        BuildCoreData_instance = BuildCoreData(extr_veh_doc_data,attr_vehicle_doc_file_path)
 
-        processed_vehicle_doc_data = BuildCoreData_instance.processed_data
+        # Aufbereitete Fahrzeug_Dok. Daten zurueckgeben
+        proc_veh_doc_data = BuildCoreData_instance.processed_data
 
         # Erhalten der Fahrzeug-Dokument-Dateien sofern vorhanden und Import der Dateien
-        for vehicle_data in processed_vehicle_doc_data:
+        for vehicle_data in proc_veh_doc_data:
             # Abrufen der Datei-Daten
             b64_data = syscara_manager.get_vehicle_doc_file_by_id(vehicle_data['ID'])
 
@@ -359,65 +364,68 @@ if __name__ == "__main__":
 
         print('Sale-Order-Daten wurden gefunden, starte Aufbereitung und Import...')
 
-        # Initialisieren der Extraktor-Klasse mit entspr. Config
+        # Extract-Attributes-Objekt auf Sale Order Daten init.
         extractor = ExtractAttributes(attr_sale_order_file_path)
 
-        # Filtern der Order Daten
-        sale_order_data = extractor.extract_attributes(sale_order_data_list)
+        # Filtern der Sale Order Attr.
+        extr_sale_data = extractor.extract_attributes(sale_order_data_list)
 
-        # Weiterverarbeitung der Daten (concats) und Initialisierung der Klasse
-        BuildCoreData_instance = BuildCoreData(sale_order_data, attr_sale_order_file_path)
+        # Erste Anpassungen u. Konkatenierung der Sale-Daten
+        BuildCoreData_instance = BuildCoreData(extr_sale_data, attr_sale_order_file_path)
 
-        processed_order_data = BuildCoreData_instance.processed_data
+        processed_sale_data = BuildCoreData_instance.processed_data
 
-        # Weitere Aufbereitung und Manipulierung der Daten
-        extended_data_instance = ExtendData(processed_order_data,extend_order_data_file_path)
+        # Aufbereitung der Sale-Daten
+        extended_data_instance = ExtendData(processed_sale_data,extend_order_data_file_path)
 
-        # Einlesen der vorbereiteten Daten
-        data_for_csv = extended_data_instance.data
+        # Zurueckgeben der vorbereiteten Sale Order Daten
+        final_sale_data = extended_data_instance.data
 
-        # Uebertragung in CSV/Excel-Dateien
-        conv_data_to_csv(data_for_csv, '_work', 'syscara_orders_head')
+        # sofern relevante Sale-Daten nach Aufbereitung vorhanden, diese importieren
+        if final_sale_data:
 
-        conv_data_to_csv_0_header(data_for_csv,"import", 'Sale_Vorgang_Import')
+            # Uebertragung in CSV/Excel-Dateien
+            conv_data_to_csv(final_sale_data, '_work', 'syscara_orders_head')
 
-        # Import der neuen Vorgaenge
+            conv_data_to_csv_0_header(final_sale_data,"import", 'Sale_Vorgang_Import')
 
-        if os.path.isfile(os.path.join(base_dir,'import','Sale_Vorgang_Import.csv')):
-            process = subprocess.Popen([os.path.join(base_dir, 'erpadmin', 'import.bat'), base_dir,
-                                        MANDANT,'Sale_Vorgang_Import','_syscara_API_Vorgang.BPL',
-                                        'Import von Sales-Order Daten', '/NoOKEMail','',''], shell=True,
-                                       stdout=subprocess.PIPE,stderr=subprocess.PIPE, text=True, encoding="latin1")
+            # Import der neuen Vorgaenge
 
-            stdout, stderr = process.communicate()
-            process.wait()
+            if os.path.isfile(os.path.join(base_dir,'import','Sale_Vorgang_Import.csv')):
+                process = subprocess.Popen([os.path.join(base_dir, 'erpadmin', 'import.bat'), base_dir,
+                                            MANDANT,'Sale_Vorgang_Import','_syscara_API_Vorgang.BPL',
+                                            'Import von Sales-Order Daten', '/NoOKEMail','',''], shell=True,
+                                           stdout=subprocess.PIPE,stderr=subprocess.PIPE, text=True, encoding="latin1")
+
+                stdout, stderr = process.communicate()
+                process.wait()
 
 
-        # Loeschen der alten Positionen
-        conv_data_to_csv(data_for_csv, 'import', 'delete')
+            # Loeschen der alten Positionen
+            conv_data_to_csv(final_sale_data, 'import', 'delete')
 
-        # Index fuer Input-Column bekommen
-        input_column_index = list(data_for_csv[0]).index("Vog.BelegNr") + 1
+            # Index fuer Input-Column bekommen
+            input_column_index = list(final_sale_data[0]).index("Vog.BelegNr") + 1
 
-        if os.path.isfile(os.path.join(base_dir, 'import', 'delete.csv')):
-            process = subprocess.Popen([os.path.join(base_dir, 'erpadmin', 'deleteDataFromFile.bat'), base_dir,
-                                        MANDANT, 'VorgangPosition', str(input_column_index), "BelegNr",
-                                        "delete", "import"], shell=True, stdout=subprocess.PIPE,
-                                       stderr=subprocess.PIPE, text=True, encoding="latin1")
+            if os.path.isfile(os.path.join(base_dir, 'import', 'delete.csv')):
+                process = subprocess.Popen([os.path.join(base_dir, 'erpadmin', 'deleteDataFromFile.bat'), base_dir,
+                                            MANDANT, 'VorgangPosition', str(input_column_index), "BelegNr",
+                                            "delete", "import"], shell=True, stdout=subprocess.PIPE,
+                                           stderr=subprocess.PIPE, text=True, encoding="latin1")
 
-            stdout, stderr = process.communicate()
-            process.wait()
+                stdout, stderr = process.communicate()
+                process.wait()
 
-        # Import der Positionen
+            # Import der Positionen
 
-        for data in data_for_csv:
-            process = subprocess.Popen([os.path.join(base_dir, 'erpadmin', 'vorgangPositionAdd.bat'), base_dir,
-                                        MANDANT, data['Vog.BelegNr'], data['VPO.Mge'], data['VPo.ArtNr'],
-                                        'Import Syscara Fahrzeug Auftragsbestaetigungen'], shell=True,
-                                       stdout=subprocess.PIPE,stderr=subprocess.PIPE, text=True, encoding="latin1")
+            for data in final_sale_data:
+                process = subprocess.Popen([os.path.join(base_dir, 'erpadmin', 'vorgangPositionAdd.bat'), base_dir,
+                                            MANDANT, data['Vog.BelegNr'], data['VPO.Mge'], data['VPo.ArtNr'],
+                                            'Import Syscara Fahrzeug Auftragsbestaetigungen'], shell=True,
+                                           stdout=subprocess.PIPE,stderr=subprocess.PIPE, text=True, encoding="latin1")
 
-            stdout, stderr = process.communicate()
-            process.wait()
+                stdout, stderr = process.communicate()
+                process.wait()
 
     else:
         print('Sale-Order Daten wurden nicht geliefert.')
@@ -448,17 +456,18 @@ if __name__ == "__main__":
     # Sale Verkaeufer-Dateipfad
     sale_seller_id_file = os.path.join(base_dir, '_work', 'syscara_orders_sellers_ID' + '.csv')
 
+    # Wenn Sale-Verkaeufer-Daten vorhanden, diese behandeln
     if os.path.isfile(sale_seller_id_file):
 
         print('Sale Verkaeufer Daten wurden gefunden.')
 
         # Einlesen der SALE Verkaeufer Daten
         df = pd.read_csv(sale_seller_id_file, sep=";", encoding="latin1")
-        order_seller_data = df.to_dict(orient='records')
+        sale_order_sel_data = df.to_dict(orient='records')
 
         # Filtern von BelegNr und ID -> Daten abfragen anhand von ID und abspeichern
         filtered_order_sel_data = []
-        for entry in order_seller_data:
+        for entry in sale_order_sel_data:
             # Pruefen ob BelegNr bereits vorhanden, wenn nicht hinzufuegen
             if not any(d['BelegNr'] == entry['Vog.BelegNr'] for d in filtered_order_sel_data):
                 # Belegnr filtern
@@ -477,9 +486,9 @@ if __name__ == "__main__":
         extended_data_instance = ExtendData(filtered_order_sel_data,extend_order_seller_data_file_path)
 
         # Sofern Daten vorhanden, diese nach Import abspeichern und mit ErpAdmin WriteDataFromFile durchfuehren
-        data_for_csv = extended_data_instance.data
-        if data_for_csv:
-            conv_data_to_csv(data_for_csv,'import', 'syscara_sale_order_sellers')
+        final_sale_order_sel_data = extended_data_instance.data
+        if final_sale_order_sel_data:
+            conv_data_to_csv(final_sale_order_sel_data,'import', 'syscara_sale_order_sellers')
 
             # Verkaeufer in Vorgang schreiben
             process = subprocess.Popen([os.path.join(base_dir, 'erpadmin', 'writeDataFromFile.bat'), base_dir,
@@ -516,33 +525,33 @@ if __name__ == "__main__":
     print('Starte Abruf von Sale Selektoren Daten...')
 
     # Sale-Order-Selekt. Daten von API abrufen
-    order_data_list = syscara_manager.get_sale_order_data_by_date(prev_order_selector_timestamp)
+    sale_data_list = syscara_manager.get_sale_order_data_by_date(prev_order_selector_timestamp)
 
     # Wenn Daten geliefert wurden:
-    if order_data_list:
+    if sale_data_list:
 
         print('Sale Selektoren Daten wurden gefunden, starte Aufbereitung und Import...')
 
-        # Initialisieren der Extraktor-Klasse mit entspr. Config
+        # Extrakt-Attributes-Objekt auf Sale-Selektoren Daten init.
         extractor = ExtractAttributes(attr_sale_order_selector_file_path)
 
-        # Filtern der Order Daten per Datum
-        order_data = extractor.extract_attributes(order_data_list)
+        # Filtern der Sale-Selekt. Daten per Datum
+        extr_sale_data = extractor.extract_attributes(sale_data_list)
 
         # Erste Aufbereitung der Selektoren Daten (concats)
-        BuildCoreData_instance = BuildCoreData(order_data,attr_sale_order_selector_file_path)
+        BuildCoreData_instance = BuildCoreData(extr_sale_data,attr_sale_order_selector_file_path)
 
-        processed_order_data = BuildCoreData_instance.processed_data
+        proc_order_data = BuildCoreData_instance.processed_data
 
         # Weitere Aufbereitung und Manipulierung der Daten
-        extended_data_instance = ExtendData(processed_order_data, extend_order_selector_data_file_path)
+        extended_data_instance = ExtendData(proc_order_data, extend_order_selector_data_file_path)
 
         # Einlesen der vorbereiteten Daten
-        data_for_csv = extended_data_instance.data
+        final_sale_selec_data = extended_data_instance.data
 
-        if data_for_csv:
+        if final_sale_selec_data:
             # Import
-            conv_data_to_csv(data_for_csv,'import','syscara_orders_sel')
+            conv_data_to_csv(final_sale_selec_data,'import','syscara_orders_sel')
 
             # Selektionen in Vorgang schreiben
             process = subprocess.Popen([os.path.join(base_dir, 'erpadmin', 'writeDataFromFile.bat'), base_dir,
@@ -580,10 +589,10 @@ if __name__ == "__main__":
     print('Starte Abruf von Sale Rabatt-Daten...')
 
     # Sale-Order-Rabatt Daten von API abrufen
-    order_data_list = syscara_manager.get_sale_order_data_by_date(prev_order_disc_timestamp)
+    sale_order_data_list = syscara_manager.get_sale_order_data_by_date(prev_order_disc_timestamp)
 
     # Wenn Rabatt-Daten geliefert wurden, diese behandeln
-    if order_data_list:
+    if sale_order_data_list:
 
         print('Sale Rabatt Daten wurden gefunden, starte Aufbereitung und Import...')
 
@@ -591,31 +600,32 @@ if __name__ == "__main__":
         extractor = ExtractAttributes(attr_sale_order_disc_file_path)
 
         # Filtern der Order Daten per Datum
-        order_data = extractor.extract_attributes(order_data_list)
+        extr_sale_disc_data = extractor.extract_attributes(sale_order_data_list)
 
         # Erste Aufbereitung der Discount Daten (concats)
-        BuildCoreData_instance = BuildCoreData(order_data, attr_sale_order_disc_file_path)
+        BuildCoreData_instance = BuildCoreData(extr_sale_disc_data, attr_sale_order_disc_file_path)
 
-        processed_order_data = BuildCoreData_instance.processed_data
+        proc_sale_disc_data = BuildCoreData_instance.processed_data
 
         # Weitere Aufbereitung und Manipulierung der Daten
-        extended_data_instance = ExtendData(processed_order_data, extend_order_disc_data_file_path)
+        extended_data_instance = ExtendData(proc_sale_disc_data, extend_order_disc_data_file_path)
 
         # Einlesen der vorbereiteten Daten
-        data_for_csv = extended_data_instance.data
+        final_sale_disc_data = extended_data_instance.data
 
-        conv_data_to_csv(data_for_csv,"import", "syscara_orders_discount")
+        if final_sale_disc_data:
+            conv_data_to_csv(final_sale_disc_data,"import", "syscara_orders_discount")
 
-        # Import des Nachlasses
-        if os.path.isfile(os.path.join(base_dir, 'import', 'syscara_orders_discount.csv')):
-            process = subprocess.Popen([os.path.join(base_dir, 'erpadmin', 'vorgangPositionAddFromFile.bat'),
-                                        base_dir,MANDANT, 'syscara_orders_discount', 'import',
-                                        'Import Syscara Fahrzeug Auftragsbestaetigungen', '/NoSort',
-                                        '', ''],shell=True, stdout=subprocess.PIPE,
-                                       stderr=subprocess.PIPE, text=True, encoding="latin1")
+            # Import des Nachlasses
+            if os.path.isfile(os.path.join(base_dir, 'import', 'syscara_orders_discount.csv')):
+                process = subprocess.Popen([os.path.join(base_dir, 'erpadmin', 'vorgangPositionAddFromFile.bat'),
+                                            base_dir,MANDANT, 'syscara_orders_discount', 'import',
+                                            'Import Syscara Fahrzeug Auftragsbestaetigungen', '/NoSort',
+                                            '', ''],shell=True, stdout=subprocess.PIPE,
+                                           stderr=subprocess.PIPE, text=True, encoding="latin1")
 
-            stdout, stderr = process.communicate()
-            process.wait()
+                stdout, stderr = process.communicate()
+                process.wait()
 
     else:
         print('Sale Rabatt Daten wurden nicht geliefert')
@@ -651,19 +661,19 @@ if __name__ == "__main__":
 
         print('Work-Order-Daten wurden gefunden, starte Aufbereitung und Import...')
 
-        # Initialisieren der Extraktor-Klasse mit entspr. Config
+        # Extrakt-Attributes-Objekt auf Work-Order-Daten init.
         extractor = ExtractAttributes(attr_work_order_file_path)
 
-        # Filtern der Work-Order Daten per Datum
-        work_order_data = extractor.extract_attributes(work_order_data_list)
+        # Filtern der Work-Order Daten auf rel. Attr.
+        extr_work_order_data = extractor.extract_attributes(work_order_data_list)
 
         # Erste Aufbereitung der Work-Order Daten (concats)
-        BuildCoreData_instance = BuildCoreData(work_order_data, attr_work_order_file_path)
+        BuildCoreData_instance = BuildCoreData(extr_work_order_data, attr_work_order_file_path)
 
-        processed_work_order_data = BuildCoreData_instance.processed_data
+        proc_work_order_data = BuildCoreData_instance.processed_data
 
         # Weitere Aufbereitung und Manipulierung der Daten
-        extended_data_instance = ExtendData(processed_work_order_data, extend_work_data_file_path)
+        extended_data_instance = ExtendData(proc_work_order_data, extend_work_data_file_path)
 
         # Daten zum Sperren von Vorgaengen abspeichern
         work_order_lock_data = extended_data_instance.data
@@ -715,11 +725,11 @@ if __name__ == "__main__":
 
         # Einlesen der WORK Verkaeuferdaten
         df = pd.read_csv(work_order_seller_file, sep=";", encoding="latin1")
-        order_seller_data = df.to_dict(orient='records')
+        work_order_sel_data = df.to_dict(orient='records')
 
         # Filtern von BelegNr und ID -> Daten abfragen anhand von ID und abspeichern
         filtered_order_sel_data = []
-        for entry in order_seller_data:
+        for entry in work_order_sel_data:
             # Pruefen ob BelegNr bereits vorhanden, wenn nicht hinzufuegen
             if not any(d['BelegNr'] == entry['Vog.BelegNr'] for d in filtered_order_sel_data):
                 # Belegnr filtern
@@ -737,11 +747,11 @@ if __name__ == "__main__":
         # Verkaeufer-Daten fuer Vorgang vorbereiten
         extended_data_instance = ExtendData(filtered_order_sel_data, extend_order_seller_data_file_path)
 
-        # Sofern Daten vorhanden, diese abspeichern und in Vorgang schreiben
-        data_for_csv = extended_data_instance.data
+        # Aufbereitete Work_Verkaeufer-Daten zurueckgeben
+        final_work_sel_data = extended_data_instance.data
 
-        if data_for_csv:
-            conv_data_to_csv(data_for_csv, 'import', 'syscara_work_order_sellers')
+        if final_work_sel_data:
+            conv_data_to_csv(final_work_sel_data, 'import', 'syscara_work_order_sellers')
 
             # Verkaeufer in Vorgang schreiben
             process = subprocess.Popen([os.path.join(base_dir, 'erpadmin', 'writeDataFromFile.bat'), base_dir,
@@ -786,26 +796,26 @@ if __name__ == "__main__":
 
         print('Work Ausruestung Daten wurden gefunden, starte Aufbereitung und Import...')
 
-        # Extraktor Instanz initalisieren und auf Daten anwenden
+        # Extrakt-Attributes-Objekt auf Work_Ausruestung Daten init.
         extractor = ExtractAttributes(attr_work_order_equip_file_path)
 
-        # Work Ausruestung Attribute extrahieren
-        work_order_data = extractor.extract_attributes(work_order_data_list)
+        # Work Ausruestung Attribute filtern
+        extr_work_equip_data = extractor.extract_attributes(work_order_data_list)
 
         # Erste Aufbereitung der Work Ausruestung Daten (concats)
-        BuildCoreData_instance = BuildCoreData(work_order_data, attr_work_order_equip_file_path)
+        BuildCoreData_instance = BuildCoreData(extr_work_equip_data, attr_work_order_equip_file_path)
 
-        processed_work_order_data = BuildCoreData_instance.processed_data
+        proc_work_equip_data = BuildCoreData_instance.processed_data
 
         # Weitere Aufbereitung und Manipulierung der Daten
-        extended_data_instance = ExtendData(processed_work_order_data, extend_work_equip_data_file_path)
+        extended_data_instance = ExtendData(proc_work_equip_data, extend_work_equip_data_file_path)
 
         # Aufladen der vorbereiteten Ausruestung Daten
-        work_equip_data = extended_data_instance.data
+        final_work_equip_data = extended_data_instance.data
 
         # sofern Positionen vorhanden, diese abspeichern und importieren
-        if work_equip_data:
-            conv_data_to_csv(work_equip_data,'import','Vorgang_Position_Import')
+        if final_work_equip_data:
+            conv_data_to_csv(final_work_equip_data,'import','Vorgang_Position_Import')
 
             # Import der Positionen
             if os.path.isfile(os.path.join(base_dir, 'import', 'Vorgang_Position_Import.csv')):
@@ -865,33 +875,35 @@ if __name__ == "__main__":
     print('Starte Abruf der Work Rabatt Daten')
 
     # Work-Order-Rabatt Daten von API abrufen
-    work_order_data_list = syscara_manager.get_work_order_data_by_date(work_order_warr_timestamp_path)
+    work_order_data_list = syscara_manager.get_work_order_data_by_date(prev_work_order_equip_timestamp)
 
     # Wenn Daten gefunden wurden, diese behandeln
     if work_order_data_list:
 
         print('Work Rabatt Daten wurden gefunden, starte Aufbereitung und Import...')
 
+        # Extrakt-Attributes-Objekt auf Work Rabatt Daten init.
         extractor = ExtractAttributes(attr_work_order_position_file_path)
 
-        work_order_data = extractor.extract_attributes(work_order_data_list)
+        # Work-Rabatt Daten filtern
+        extr_work_warr_data = extractor.extract_attributes(work_order_data_list)
 
         # Erste Aufbereitung der Work-Order-Warranty Daten (concats)
-        BuildCoreData_instance = BuildCoreData(work_order_data, attr_work_order_position_file_path)
+        BuildCoreData_instance = BuildCoreData(extr_work_warr_data, attr_work_order_position_file_path)
 
-        processed_work_order_data = BuildCoreData_instance.processed_data
+        proc_work_warr_data = BuildCoreData_instance.processed_data
 
         # Weitere Aufbereitung und Manipulierung der Daten
-        extended_data_instance = ExtendData(processed_work_order_data, extend_work_position_data_file_path)
+        extended_data_instance = ExtendData(proc_work_warr_data, extend_work_position_data_file_path)
 
         # Einlesen der vorbereiteten Daten
-        work_order_data = extended_data_instance.data
+        final_work_warr_data = extended_data_instance.data
 
-        conv_data_to_csv(work_order_data, '_work', 'syscara_work_orders_warranty_get_heads')
+        conv_data_to_csv(final_work_warr_data, '_work', 'syscara_work_orders_warranty_get_heads')
 
         work_order_list = []
 
-        for order in work_order_data:
+        for order in final_work_warr_data:
 
             belegNr = order['Vog.BelegNr']
             uid = order['VPo.AuftrNr']
@@ -904,21 +916,21 @@ if __name__ == "__main__":
         # Attribute fuer Bestellungen extrahieren
         extractor = ExtractAttributes(attr_work_order_position_id_file_path)
 
-        work_order_data = extractor.extract_attributes(work_order_list)
+        extr_work_pos_data = extractor.extract_attributes(work_order_list)
 
         # Aufbereitung der Work-Bestellungen (concats)
-        BuildCoreData_instance = BuildCoreData(work_order_data, attr_work_order_position_id_file_path)
+        BuildCoreData_instance = BuildCoreData(extr_work_pos_data, attr_work_order_position_id_file_path)
 
-        processed_work_order_data = BuildCoreData_instance.processed_data
+        proc_work_pos_data = BuildCoreData_instance.processed_data
 
         # Weitere Aufbereitung und Manipulierung der Daten
-        extended_data_instance = ExtendData(processed_work_order_data, extend_work_position_id_data_file_path)
+        extended_data_instance = ExtendData(proc_work_pos_data, extend_work_position_id_data_file_path)
 
         # Einlesen der vorbereiteten Daten
-        work_order_data = extended_data_instance.data
+        final_work_pos_data = extended_data_instance.data
 
-        if work_order_data:
-            conv_data_to_csv_0_header(processed_work_order_data, 'import',
+        if final_work_pos_data:
+            conv_data_to_csv_0_header(proc_work_pos_data, 'import',
                                       'syscara_work_orders_warranty_head_import')
 
             # Import der neuen Vorgaenge

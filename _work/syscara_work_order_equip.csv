@@ -1,621 +1,24 @@
 Vog.BelegNr;VPo.Sel2;VPo.AuftrNr;Vog.AdrNr;Ref;VPo.ArtNr;VPo.Bez;VPo.EPrBt;VPo.Mge;VPo.EGew;VPo.Sel4;VPo.Sel8;VPo.Sel9;VPo.Sel5;VPo.Sel4_2;VPo.Sel7;VPo.Sel11;VPo.Sel12;VPo.Sel10;setKey;Key;VPo.Sel6;VPo.Sel6_2;DUMMY_check;category;Sel26
-WA2200010SC;ORDER;2200010;50002;WO-21-00006;1254787;Fahrradträger für Deichsel (2 Fahrräder, Nutzlast 60 kg, inkl. Einbau);250;1;10;Shop;20;0;CUSTOMER;Shop;;;;Test;;4WPbu8Z6Kh;Lagerhalle1;A1;Ja;SERVICE;WAHR
-WA2200010SC;ORDER;2200010;50002;WO-21-00006;-;Mover Truma SX + Power Set XT4 für Einachser + Einbau;2150;1;50;Shop;20;0;CUSTOMER;Shop;bestellt am 08.12. SH;;;;;ulMUbKwj12;Lagerhalle1;A1;Ja;SERVICE;WAHR
-WA2200010SC;ORDER;2200010;50002;WO-21-00006;115/306;Rangierhilfe Mover smart A;0;1;;Shop;0;0;CUSTOMER;Shop;bestellt am 08.12. SH;;;;ulMUbKwj12;DTI5sl4Poj;Lagerhalle1;A1;Ja;SERVICE;WAHR
-WA2200010SC;ORDER;2200010;50002;WO-21-00006;322/690;PowerPack Classic Power;0;1;;Shop;0;0;CUSTOMER;Shop;bestellt am 08.12. SH;;;;ulMUbKwj12;VWdsdkbFk2;Lagerhalle1;A1;Ja;SERVICE;WAHR
-WA-I2200019SC;ORDER;2200019;50011;WO-21-00004;-;Mover Truma SX + Power Set XT4 für Einachser + Einbau;2150;1;50;Shop;20;0;CUSTOMER;Shop;;;;;;1ENd275pZ6;Bestandslager;;Ja;DELIVERY;WAHR
-WA-I2200019SC;ORDER;2200019;50011;WO-21-00004;115/306;Rangierhilfe Mover smart A;0;1;;Shop;0;0;CUSTOMER;Shop;;;;;1ENd275pZ6;Dvo54wZCqc;Bestandslager;;Ja;DELIVERY;WAHR
-WA-I2200019SC;ORDER;2200019;50011;WO-21-00004;322/690;PowerPack Classic Power;0;1;;Shop;0;0;CUSTOMER;Shop;;;;;1ENd275pZ6;bvhYwhblc;Bestandslager;;Ja;DELIVERY;WAHR
-WA-I2200019SC;ORDER;2200019;50011;WO-21-00004;-;Übergabeinspektion Wohnwagen;0;1;0;Werkstatt;10;0;CUSTOMER;Werkstatt;;;;;;lYYs00UJnU;;;Ja;DELIVERY;WAHR
-WA-I2200019SC;ORDER;2200019;50011;WO-21-00004;;Werksausstattung überprüfen;0;1;;Werkstatt;0;0;CUSTOMER;Werkstatt;;;;;lYYs00UJnU;KESSXC7YYe;;;Ja;DELIVERY;WAHR
-WA-I2200019SC;ORDER;2200019;50011;WO-21-00004;;Anbauteile überprüfen;0;1;;Werkstatt;0;0;CUSTOMER;Werkstatt;;;;;lYYs00UJnU;77UXAuljJz;;;Ja;DELIVERY;WAHR
-WA-I2200019SC;ORDER;2200019;50011;WO-21-00004;;Befestigungen überprüfen;0;1;;Werkstatt;0;0;CUSTOMER;Werkstatt;;;;;lYYs00UJnU;cgEyr1Bw3o;;;Ja;DELIVERY;WAHR
-WA-I2200019SC;ORDER;2200019;50011;WO-21-00004;;Nummernschild montieren;0;1;;Werkstatt;0;0;CUSTOMER;Werkstatt;;;;;lYYs00UJnU;zp5FoKWTv4;;;Ja;DELIVERY;WAHR
-WA-I2200019SC;ORDER;2200019;50011;WO-21-00004;;Aufkleber anbringen;0;1;;Werkstatt;0;0;CUSTOMER;Werkstatt;;;;;lYYs00UJnU;u2i2XagN7E;;;Ja;DELIVERY;WAHR
-WA-I2200019SC;ORDER;2200019;50011;WO-21-00004;;Fahrzeugunterlagen;0;1;;Werkstatt;0;0;CUSTOMER;Werkstatt;;;;;lYYs00UJnU;u8LGSvjbno;;;Ja;DELIVERY;WAHR
-WA-I2200019SC;ORDER;2200019;50011;WO-21-00004;309/728;Antriebseinheit A für Mover XT, XT2, XT4;1797;1;;Shop;0;0;CUSTOMER;Shop;;;;;;D8X7gY8B0L;Lagerhalle1;A3;Ja;DELIVERY;WAHR
-WA-I2300023SC;ORDER;2300023;70000;FRA1/2021;-;Übergabeinspektion Wohnwagen;0;1;0;Werkstatt;10;0;CUSTOMER;Werkstatt;;;;;;YaDJ1O7OjK;;;Ja;INTERN;WAHR
-WA-I2300023SC;ORDER;2300023;70000;FRA1/2021;;Werksausstattung überprüfen;0;1;;Werkstatt;0;0;CUSTOMER;Werkstatt;;;;;YaDJ1O7OjK;WSV3TmYZ3n;;;Ja;INTERN;WAHR
-WA-I2300023SC;ORDER;2300023;70000;FRA1/2021;;Nummernschild montieren;0;1;;Werkstatt;0;0;CUSTOMER;Werkstatt;;;;;YaDJ1O7OjK;v71CPJKXu2;;;Ja;INTERN;WAHR
-WA-I2300023SC;ORDER;2300023;70000;FRA1/2021;;Fahrzeugunterlagen;0;1;;Werkstatt;0;0;CUSTOMER;Werkstatt;;;;;YaDJ1O7OjK;yOaTqzov2o;;;Ja;INTERN;WAHR
-WA-I2300023SC;ORDER;2300023;70000;FRA1/2021;301/337;Ablauf für Toilette C250;10.1;1;;Shop;0;0;INTERN;Shop;;;;;;vHklqVijFX;Bestandslager;;Ja;INTERN;WAHR
-WA-I2300035SC;ORDER;2300035;70000;DE3/2021;;Fahrradträger 3 Fahrräder;0;1;;Shop;0;0;INTERN;Shop;;;;;;eDIwCCIAaK;Containerlager;108;Ja;INTERN;WAHR
-WA-I2300035SC;ORDER;2300035;70000;DE3/2021;;Doppel DIN Navi;0;1;;Shop;0;0;INTERN;Shop;;;;;;P3GNe7q75Y;Containerlager;108;Ja;INTERN;WAHR
-WA2300055SC;ORDER;2300055;50008;TEST-MW;A100;Dichtigkeitsprüfung Reisemobil / Wohnwagen;249;1;0;Werkstatt;10;0;CUSTOMER;Werkstatt;;;;;;lVFYtBF6UT;;;Ja;SERVICE;WAHR
-WA2300055SC;ORDER;2300055;50008;TEST-MW;FRA455/200;Moskitonetz Kasten weiß, 200 x 80 x 150 cm;21.5;1;;Shop;0;0;CUSTOMER;Shop;;;;;;4W9bru0AjI;Lagerhalle1;A1;Ja;SERVICE;WAHR
-WA2300060SC;ORDER;2300060;50061;;;Gasprüfung;150;1;;Werkstatt;10;0;CUSTOMER;Werkstatt;;;;;;INOP6Gzxzj;;;Ja;SERVICE;WAHR
-WA2300060SC;ORDER;2300060;50061;;A100;Dichtigkeitsprüfung Reisemobil / Wohnwagen;249;1;0;Werkstatt;10;0;CUSTOMER;Werkstatt;;;;;;j7MrFA7Oql;;;Ja;SERVICE;WAHR
-WA2300060SC;ORDER;2300060;50061;;-;Fahrradträger  (Fiama Pro C inkl. Einbau );590;1;8;Shop;20;0;CUSTOMER;Shop;;;;;;tEYgnoRdgG;Lagerhalle1;A1;Ja;SERVICE;WAHR
-WA2300069SC;ORDER;2300069;50065;;A100;Dichtigkeitsprüfung Reisemobil / Wohnwagen;149;1;0;Werkstatt;10;0;CUSTOMER;Werkstatt;;;;;;vtBQxKMk7x;;;Ja;SERVICE;WAHR
-WA2300069SC;ORDER;2300069;50065;;-;Fahrradträger  (Fiama Pro C inkl. Einbau );590;1;8;Shop;20;0;CUSTOMER;Shop;;;;;;YRzZsXPEwF;Lagerhalle1;A3;Ja;SERVICE;WAHR
-WA2300073SC;ORDER;2300073;50068;;-;Anhängerkupplung (Sawico Anhängerkupplung 1,8 Tonnen inkl. Montage );1900;1;38;Shop;30;0;CUSTOMER;Shop;;;;Test;;TtsVIROc18;Containerlager;104;Ja;SERVICE;WAHR
-WA2300073SC;ORDER;2300073;50068;;;Dachklimaanlage;3000;1;50;Shop;30;0;CUSTOMER;Shop;;;;;;L8Y0x7UFQY;Containerlager;104;Ja;SERVICE;WAHR
-WA-I2300079SC;ORDER;2300079;50016;RM-23-0011;FRACHT;Überführung;1800;1;0;Dokumente;0;0;CUSTOMER;Dokumente;;;;;;JKkaRVKtWZ;;;Ja;DELIVERY;WAHR
-WA-I2300079SC;ORDER;2300079;50016;RM-23-0011;BRIEF;Zulassungsdokumente;149;1;0;Dokumente;0;0;CUSTOMER;Dokumente;;;;;;H9YZBKUpGH;;;Ja;DELIVERY;WAHR
-WA-I2300079SC;ORDER;2300079;50016;RM-23-0011;-;Multimediapaket (10 Zoll Navigation, Soundsystem + DAB , Rückfahrkamera, inkl. Einbau );3499;1;25;Shop;40;0;CUSTOMER;Shop;;;;;;r2QhhYPiag;HIFI Lager;;Ja;DELIVERY;WAHR
-WA-I2300079SC;ORDER;2300079;50016;RM-23-0011;9938389;Naviceiver Z-E4626;0;1;;Shop;0;0;CUSTOMER;Shop;;;;;r2QhhYPiag;LWULkvqR9E;HIFI Lager;;Ja;DELIVERY;WAHR
-WA-I2300079SC;ORDER;2300079;50016;RM-23-0011;9952872;Soundsystem für Fiat Ducato, Peugeot Boxer, Citroen Jumper;0;1;;Shop;0;0;CUSTOMER;Shop;;;;;r2QhhYPiag;HvkcxKpTg1;HIFI Lager;;Ja;DELIVERY;WAHR
-WA-I2300079SC;ORDER;2300079;50016;RM-23-0011;9955737;Fernseher Oyster TV 32 Zoll LED TV;0;1;;Shop;0;0;CUSTOMER;Shop;;;;;r2QhhYPiag;DU8IEDW4BP;HIFI Lager;;Ja;DELIVERY;WAHR
-WA-I2300079SC;ORDER;2300079;50016;RM-23-0011;9940674;Doppelkamera PerfectView CAM 44;0;1;;Shop;0;0;CUSTOMER;Shop;;;;;r2QhhYPiag;W0DzISsaJY;HIFI Lager;;Ja;DELIVERY;WAHR
-WA2300086SC;ORDER;2300086;50083;;A100;Dichtigkeitsprüfung Reisemobil / Wohnwagen;149;1;0;Werkstatt;10;0;CUSTOMER;Werkstatt;;;;;;HgwMA3Di7m;;;Ja;SERVICE;WAHR
-WA2300086SC;ORDER;2300086;50083;;-;Anhängerkupplung (Sawico Anhängerkupplung 1,8 Tonnen inkl. Montage );1900;1;38;Shop;30;0;CUSTOMER;Shop;;;;;;PQpSCZiYxw;Bestandslager;;Ja;SERVICE;WAHR
-WA-I2400014SC;ORDER;2400014;50088;RM-23-0092;FRACHT;Überführung;148;1;0;Dokumente;0;0;CUSTOMER;Dokumente;;;;;;gkPXOiEK7Q;;;Ja;DELIVERY;WAHR
-WA-I2400014SC;ORDER;2400014;50088;RM-23-0092;BRIEF;Zulassungsdokumente;1490;1;0;Dokumente;0;0;CUSTOMER;Dokumente;;;;;;Ckgn7YMtd6;;;Ja;DELIVERY;WAHR
-WA-I2400014SC;ORDER;2400014;50088;RM-23-0092;-;Hundereisezimmer (Als Festeinbau mit Durchbruch in den Innenraum. Die Box wird individuell auf das Fahrzeug angepasst. );2500;1;40;Shop;0;0;CUSTOMER;Shop;;;;;;aVO0e10dcQ;Containerlager;114;Ja;DELIVERY;WAHR
-WA-I2400014SC;ORDER;2400014;50088;RM-23-0092;-;Multimediapaket (10 Zoll Navigation, Soundsystem + DAB , Rückfahrkamera, inkl. Einbau );3499;1;25;Shop;40;0;CUSTOMER;Shop;;;;;;a7py4fJPyt;Containerlager;114;Ja;DELIVERY;WAHR
-WA-I2400014SC;ORDER;2400014;50088;RM-23-0092;9938389;Naviceiver Z-E4626;0;1;;Shop;0;0;CUSTOMER;Shop;;;;;a7py4fJPyt;jZHFBI9rq4;Containerlager;114;Ja;DELIVERY;WAHR
-WA-I2400014SC;ORDER;2400014;50088;RM-23-0092;9952872;Soundsystem für Fiat Ducato, Peugeot Boxer, Citroen Jumper;0;1;;Shop;0;0;CUSTOMER;Shop;;;;;a7py4fJPyt;QYqGwWg0EE;Containerlager;114;Ja;DELIVERY;WAHR
-WA-I2400014SC;ORDER;2400014;50088;RM-23-0092;9955737;Fernseher Oyster TV 32 Zoll LED TV;0;1;;Shop;0;0;CUSTOMER;Shop;;;;;a7py4fJPyt;mlGVaTlQpO;Containerlager;114;Ja;DELIVERY;WAHR
-WA-I2400014SC;ORDER;2400014;50088;RM-23-0092;9940674;Doppelkamera PerfectView CAM 44;0;1;;Shop;0;0;CUSTOMER;Shop;;;;;a7py4fJPyt;ZZ1heYAjHF;Containerlager;114;Ja;DELIVERY;WAHR
-WA-I2400026SC;ORDER;2400026;70000;RM-23-0069;301/015;Klappe Schieber orange;15.95;1;;Shop;0;0;CUSTOMER;Shop;;;;;;jpXJ8KMesf;Bestandslager;;Ja;INTERN;WAHR
-WA-I2400027SC;ORDER;2400027;70000;WO-23-00005;KH1407N61071;Klappe 253 x 471 mm;110.94;1;;Original;0;0;CUSTOMER;Original;;;;;;kZdIIbTAUe;Lagerhalle1;A2;Ja;INTERN;WAHR
-WA-I2400027SC;ORDER;2400027;70000;WO-23-00005;;Montagekosten;5;10;;Werkstatt;15;0;CUSTOMER;Werkstatt;;;;;kZdIIbTAUe;zOMBkLPgHw;;;Ja;INTERN;WAHR
-WA-I2400027SC;ORDER;2400027;70000;WO-23-00005;;Montagekosten;135;0;;Werkstatt;10;0;CUSTOMER;Werkstatt;;;;;;6PkOe4ZEcf;;;Ja;INTERN;WAHR
-WA-I2400042SC;ORDER;2400042;50099;RM-23-0059;FRACHT;Überführung;1690;1;0;Dokumente;0;0;CUSTOMER;Dokumente;;;;;;gkPXOiEK7Q;;;Ja;DELIVERY;WAHR
-WA-I2400042SC;ORDER;2400042;50099;RM-23-0059;BRIEF;Zulassungsdokumente;165;1;0;Dokumente;0;0;CUSTOMER;Dokumente;;;;;;Ckgn7YMtd6;;;Ja;DELIVERY;WAHR
-WA-I2400042SC;ORDER;2400042;50099;RM-23-0059;-;Multimediapaket (10 Zoll Navigation, Soundsystem + DAB , Rückfahrkamera, inkl. Einbau );3499;1;25;Shop;40;0;CUSTOMER;Shop;;;;;;5E5OJOEh17;Bestandslager;;Ja;DELIVERY;WAHR
-WA-I2400042SC;ORDER;2400042;50099;RM-23-0059;9938389;Naviceiver Z-E4626;0;1;;Shop;0;0;CUSTOMER;Shop;;;;;5E5OJOEh17;FijuxmOwfL;Bestandslager;;Ja;DELIVERY;WAHR
-WA-I2400042SC;ORDER;2400042;50099;RM-23-0059;9952872;Soundsystem für Fiat Ducato, Peugeot Boxer, Citroen Jumper;0;1;;Shop;0;0;CUSTOMER;Shop;;;;;5E5OJOEh17;DWPEO3cDyj;Bestandslager;;Ja;DELIVERY;WAHR
-WA-I2400042SC;ORDER;2400042;50099;RM-23-0059;9955737;Fernseher Oyster TV 32 Zoll LED TV;0;1;;Shop;0;0;CUSTOMER;Shop;;;;;5E5OJOEh17;SnB1EivsJ8;Bestandslager;;Ja;DELIVERY;WAHR
-WA-I2400042SC;ORDER;2400042;50099;RM-23-0059;9940674;Doppelkamera PerfectView CAM 44;0;1;;Shop;0;0;CUSTOMER;Shop;;;;;5E5OJOEh17;G0ogHYoAeW;Bestandslager;;Ja;DELIVERY;WAHR
-WA-I2400054SC;ORDER;2400054;70000;RM-2400108;9927790;Gardinen Seitenwand WIGO (2 Seiten) zu Vorzel;104.95;1;;Shop;0;0;CUSTOMER;Shop;lager rechts;;;;;bFCSy1oVAJ;Lagerhalle1;A1;Ja;INTERN;WAHR
-WA-I2400054SC;ORDER;2400054;70000;RM-2400108;9944515;Dachhaubenrollo Vent (Dachhaubenrollo Vent inklusive Montage.);197.2;1;1;Shop;10;0;CUSTOMER;Shop;lager mitte;;;;;likhLgFaH5;Lagerhalle1;A1;Ja;INTERN;WAHR
-WA-I2400054SC;ORDER;2400054;70000;RM-2400108;-;Fahrradträger für Deichsel (2 Fahrräder, Nutzlast 60 kg, inkl. Einbau);250;1;10;Shop;20;0;CUSTOMER;Shop;;;;;;ccgRgPQsUk;Containerlager;102;Ja;INTERN;WAHR
-WA-I2400055SC;ORDER;2400055;70000;RM-23-0051;-;Übergabeinspektion Reisemobil;0;1;0;Werkstatt;10;0;CUSTOMER;Werkstatt;;;;;;2T4wpf7rhM;;;Ja;INTERN;WAHR
-WA-I2400055SC;ORDER;2400055;70000;RM-23-0051;;Werksausstattung auf Vollständigkeit prüfen;0;1;;Werkstatt;0;0;CUSTOMER;Werkstatt;;;;;2T4wpf7rhM;qeXYN7HreB;;;Ja;INTERN;WAHR
-WA-I2400055SC;ORDER;2400055;70000;RM-23-0051;;Anbauteile auf Vollständigkeit prüfen;0;1;;Werkstatt;0;0;CUSTOMER;Werkstatt;;;;;2T4wpf7rhM;neepspg7CP;;;Ja;INTERN;WAHR
-WA-I2400055SC;ORDER;2400055;70000;RM-23-0051;;sämtliche Befestigungen überprüfen;0;1;;Werkstatt;0;0;CUSTOMER;Werkstatt;;;;;2T4wpf7rhM;Gd0E1Hblix;;;Ja;INTERN;WAHR
-WA-I2400055SC;ORDER;2400055;70000;RM-23-0051;;Gasflasche montieren;0;1;;Werkstatt;0;0;CUSTOMER;Werkstatt;;;;;2T4wpf7rhM;f5ZUZXU936;;;Ja;INTERN;WAHR
-WA-I2400055SC;ORDER;2400055;70000;RM-23-0051;;Nummernschilder montieren;0;1;;Werkstatt;0;0;CUSTOMER;Werkstatt;;;;;2T4wpf7rhM;quWSga9coi;;;Ja;INTERN;WAHR
-WA-I2400055SC;ORDER;2400055;70000;RM-23-0051;;Aufkleber anbringen;0;1;;Werkstatt;0;0;CUSTOMER;Werkstatt;;;;;2T4wpf7rhM;hDFgwB4ful;;;Ja;INTERN;WAHR
-WA-I2400055SC;ORDER;2400055;70000;RM-23-0051;;Fahrzeugunterlagen;0;1;;Werkstatt;0;0;CUSTOMER;Werkstatt;;;;;2T4wpf7rhM;RYjoaCBytL;;;Ja;INTERN;WAHR
-WA-I2400055SC;ORDER;2400055;70000;RM-23-0051;-;Anhängerkupplung (Sawico Anhängerkupplung 1,8 Tonnen inkl. Montage );1900;1;38;Shop;30;0;CUSTOMER;Shop;;;;;;LS9NSVaDtN;Bestandslager;;Ja;INTERN;WAHR
-WA-I2400056SC;ORDER;2400056;70000;VM-24-00001;-;Fahrradträger  (Fiama Pro C inkl. Einbau );590;1;8;Shop;20;0;CUSTOMER;Shop;;;;;;J77DICMi9l;Containerlager;104;Ja;INTERN;WAHR
-WA-I2400061SC;ORDER;2400061;50095;WO-24-00002;9957365;Set Oyster Connect inkl. Smart TV 21,5 Zoll;1488;1;;Shop;0;0;CUSTOMER;Shop;;;;;;uyxu9RIsyN;HIFI Lager;;Ja;DELIVERY;WAHR
-WA-I2400061SC;ORDER;2400061;50095;WO-24-00002;-;1.350 kg Auflastung ohne technische Änderung;0;1;0;Chassis;0;0;CUSTOMER;Chassis;;;;;;oEmG0L3XmJ;Lagerhalle1;A2;Ja;DELIVERY;WAHR
-WA-I2400061SC;ORDER;2400061;50095;WO-24-00002;-;Reserverad mit Halter, anstatt Reifenreparaturset, Unterflurmontage;354;1;26;Werkstatt;0;0;CUSTOMER;Werkstatt;;;;;;VDc0VBKUK8;;;Ja;DELIVERY;WAHR
-AB2400068SC;ORDER;2400068;50054;;-;Fahrradträger für Deichsel (2 Fahrräder, Nutzlast 60 kg, inkl. Einbau);250;1;10;Shop;20;0;CUSTOMER;Shop;;;;;;xGcmd0CQ4I;;;;PARTS;FALSCH
-AB2400068SC;ORDER;2400068;50054;;9960631;Solarmodul Light & Flat SM-LFS, 120 W (Solarmodul Light & Flat SM-LFS, 120 W inkl. Montage);700;1;4;Shop;20;0;CUSTOMER;Shop;;;;;;avxyO3fOgZ;;;;PARTS;FALSCH
-AB2400068SC;ORDER;2400068;50054;;A100;Dichtigkeitsprüfung Reisemobil / Wohnwagen;149;1;0;Werkstatt;10;0;CUSTOMER;Werkstatt;;;;;;d6R3pku8I1;;;;PARTS;FALSCH
-WA-I2400069SC;ORDER;2400069;50095;;D964043;Kombi-Rollo Remiflair 4 R824x564-F750x465-RAL9001-in Mj16-KAS-Remiflair 4;215.94;1;;Original;0;0;CUSTOMER;Original;;;;;;Ybakaon8TO;Bestandslager;;Ja;DELIVERY;WAHR
-WA-I2400069SC;ORDER;2400069;50095;;D962799;Verdunklung f.Fahrerh-Frontscheibe 0x0-Remifront4-hellbeige-für X290 Standard-o.Blende unten-o.Rohrohne SensGehäuse;478.98;1;;Original;0;0;CUSTOMER;Original;;;;;;H4TfD8yqaT;Bestandslager;;Ja;DELIVERY;WAHR
-WA2400071SC;ORDER;2400071;50092;;-;Fahrradträger  (Fiama Pro C inkl. Einbau );590;1;8;Shop;20;0;CUSTOMER;Shop;;;;;;SMJR5eBQiT;Bestandslager;;Ja;SERVICE;WAHR
-WA2400071SC;ORDER;2400071;50092;;9960631;Solarmodul Light & Flat SM-LFS, 120 W (Solarmodul Light & Flat SM-LFS, 120 W inkl. Montage);700;1;4;Shop;20;0;CUSTOMER;Shop;;;;;;3X30xW8vF0;Bestandslager;;Ja;SERVICE;WAHR
-WA2400087SC;ORDER;2400087;50095;RM-2400136;;Servicepauschale anteilig (Beinhaltet: Energiekostenzuschuss, Entsorgungsgebür);10;1;0;Dokumente;0;0;CUSTOMER;Dokumente;;;;;;YFdTQrKELq;;;Ja;SERVICE;WAHR
-WA2400087SC;ORDER;2400087;50095;RM-2400136;9944515;Dachhaubenrollo Vent (Dachhaubenrollo Vent inklusive Montage.);197.2;1;1;Shop;15;0;CUSTOMER;Shop;;;;;;ZD4hlXTrpo;Bestandslager;;Ja;SERVICE;WAHR
-WA2400087SC;ORDER;2400087;50095;RM-2400136;9960631;Solarmodul Light & Flat SM-LFS, 120 W (Solarmodul Light & Flat SM-LFS, 120 W inkl. Montage);700;1;4;Shop;20;0;CUSTOMER;Shop;;;;;;U3iivkMs1t;Bestandslager;;Ja;SERVICE;WAHR
-WA2400087SC;ORDER;2400087;50095;RM-2400136;-;TV Paket  (TV 32 Zoll - alphatronics SL-Linie+ , Außeneinheit Oyster 85 Twin Außeneinheit);2499;1;20;Shop;30;0;CUSTOMER;Shop;;;;;;Ca3NiHAals;Bestandslager;;Ja;SERVICE;WAHR
-WA2400087SC;ORDER;2400087;50095;RM-2400136;70-284;alphatronics SL-Linie+ 32;0;1;;Shop;0;0;CUSTOMER;Shop;;;;;Ca3NiHAals;CrSofJzKfE;Bestandslager;;Ja;SERVICE;WAHR
-WA2400087SC;ORDER;2400087;50095;RM-2400136;9933979;Außeneinheit Oyster 85 Twin Außeneinheit ohne Sp;0;1;;Shop;0;0;CUSTOMER;Shop;;;;;Ca3NiHAals;JYt8fJaaaI;Bestandslager;;Ja;SERVICE;WAHR
-2400095SC;ORDER;2400095;50016;;;Test 1234;0;1;;Werkstatt;0;0;CUSTOMER;Werkstatt;;;;;;fKR5B9ED3H;;;Ja;7;WAHR
-2400095SC;ORDER;2400095;50016;;070/998;Gerätezelt Weser 230 x 180 x 190 cm;599.95;1;;Shop;20;0;CUSTOMER;Shop;;;;;;xhCWUavLoM;Bestandslager;;Ja;7;WAHR
-2400096SC;ORDER;2400096;50107;;;Kostenvoranschlag aus Vermietung: 2400040;0;1;;Dokumente;0;0;CUSTOMER;Dokumente;;;;;;jUD4xzF9Lh;;;Ja;7;WAHR
-2400096SC;ORDER;2400096;50107;;;Test 1234;0;1;;Werkstatt;10;0;CUSTOMER;Werkstatt;;;;;;PuS9ta05bG;;;Ja;7;WAHR
-2400096SC;ORDER;2400096;50107;;254784;Test 123456;0;1;;Shop;0;0;CUSTOMER;Shop;;;;;;JsvO6JZhvp;HIFI Lager;;Ja;7;WAHR
-2400096SC;ORDER;2400096;50107;;-;AW;8;30;0;Werkstatt;18;0;CUSTOMER;Werkstatt;;;;;;j7jDL9PxR3;;;Ja;7;WAHR
-WA-I2400098SC;ORDER;2400098;770014;RM-23-0025;;Übergabeinspektion;0;1;0;Werkstatt;10;0;CUSTOMER;Werkstatt;;;;;;mubOTHhkvX;;;Ja;DELIVERY;WAHR
-WA-I2400098SC;ORDER;2400098;770014;RM-23-0025;FRACHT;Überführung;1500;1;0;Dokumente;0;0;CUSTOMER;Dokumente;;;;;;gkPXOiEK7Q;;;Ja;DELIVERY;WAHR
-WA-I2400098SC;ORDER;2400098;770014;RM-23-0025;BRIEF;Zulassungsdokumente;185;1;0;Dokumente;0;0;CUSTOMER;Dokumente;;;;;;Ckgn7YMtd6;;;Ja;DELIVERY;WAHR
-WA-I2400098SC;ORDER;2400098;770014;RM-23-0025;-;TV Paket  (TV 32 Zoll - alphatronics SL-Linie+ , Außeneinheit Oyster 85 Twin Außeneinheit);2499;1;20;Shop;30;0;CUSTOMER;Shop;;;;;;vJCI3WuR6Z;Bestandslager;;Ja;DELIVERY;WAHR
-WA-I2400098SC;ORDER;2400098;770014;RM-23-0025;70-284;alphatronics SL-Linie+ 32;0;1;;Shop;0;0;CUSTOMER;Shop;;;;;vJCI3WuR6Z;W7V599zLGJ;Bestandslager;;Ja;DELIVERY;WAHR
-WA-I2400098SC;ORDER;2400098;770014;RM-23-0025;9933979;Außeneinheit Oyster 85 Twin Außeneinheit ohne Sp;0;1;;Shop;0;0;CUSTOMER;Shop;;;;;vJCI3WuR6Z;hZ2C1VzKoA;Bestandslager;;Ja;DELIVERY;WAHR
-WA-I2400098SC;ORDER;2400098;770014;RM-23-0025;-;Übergabeinspektion Reisemobil;0;1;0;Werkstatt;10;0;CUSTOMER;Werkstatt;;;;;;g9GFvWMTmr;;;Ja;DELIVERY;WAHR
-WA-I2400098SC;ORDER;2400098;770014;RM-23-0025;;Werksausstattung auf Vollständigkeit prüfen;0;1;;Werkstatt;0;0;CUSTOMER;Werkstatt;;;;;g9GFvWMTmr;taTgIUUwlW;;;Ja;DELIVERY;WAHR
-WA-I2400098SC;ORDER;2400098;770014;RM-23-0025;;Anbauteile auf Vollständigkeit prüfen;0;1;;Werkstatt;0;0;CUSTOMER;Werkstatt;;;;;g9GFvWMTmr;P031XvM0k7;;;Ja;DELIVERY;WAHR
-WA-I2400098SC;ORDER;2400098;770014;RM-23-0025;;sämtliche Befestigungen überprüfen;0;1;;Werkstatt;0;0;CUSTOMER;Werkstatt;;;;;g9GFvWMTmr;rc5b2nR8Mn;;;Ja;DELIVERY;WAHR
-WA-I2400098SC;ORDER;2400098;770014;RM-23-0025;;Gasflasche montieren;0;1;;Werkstatt;0;0;CUSTOMER;Werkstatt;;;;;g9GFvWMTmr;VfWQlx8RD0;;;Ja;DELIVERY;WAHR
-WA-I2400098SC;ORDER;2400098;770014;RM-23-0025;;Nummernschilder montieren;0;1;;Werkstatt;0;0;CUSTOMER;Werkstatt;;;;;g9GFvWMTmr;pRZlMXhaqr;;;Ja;DELIVERY;WAHR
-WA-I2400098SC;ORDER;2400098;770014;RM-23-0025;;Aufkleber anbringen;0;1;;Werkstatt;0;0;CUSTOMER;Werkstatt;;;;;g9GFvWMTmr;aKRM4ywNT3;;;Ja;DELIVERY;WAHR
-WA-I2400098SC;ORDER;2400098;770014;RM-23-0025;;Fahrzeugunterlagen;0;1;;Werkstatt;0;0;CUSTOMER;Werkstatt;;;;;g9GFvWMTmr;uvComgqSDp;;;Ja;DELIVERY;WAHR
-AB2400100SC;ORDER;2400100;50097;;-;Fahrradträger für Deichsel (2 Fahrräder, Nutzlast 60 kg, inkl. Einbau);250;1;10;Shop;20;0;CUSTOMER;Shop;;;;;;zkV7lLG4DJ;Containerlager;104;;PARTS;FALSCH
-AB2400100SC;ORDER;2400100;50097;;R-10;Rabatt (10% Rabatt );0-25.00;1;0;Werkstatt;0;0;CUSTOMER;Werkstatt;;;;;;MIe6eQulV9;;;;PARTS;FALSCH
-AB2400100SC;ORDER;2400100;50097;;9944515;Dachhaubenrollo Vent (Dachhaubenrollo Vent inklusive Montage.);200;1;1;Shop;10;0;CUSTOMER;Shop;;;;;;8sCxCltcxU;;;;PARTS;FALSCH
-WA-I2400103SC;ORDER;2400103;770017;RM-2400104;BRIEF;Zulassungsdokumente;183;1;0;Dokumente;0;0;CUSTOMER;Dokumente;;;;;;YRahFkErZA;;;Ja;DELIVERY;WAHR
-WA-I2400103SC;ORDER;2400103;770017;RM-2400104;Mover-Pkt;Mover Truma SX + Power Set XT4 für Einachser + Einbau;4500;1;50;Shop;40;0;CUSTOMER;Shop;;;;;;caFJaYkw8E;;;Ja;DELIVERY;WAHR
-WA-I2400103SC;ORDER;2400103;770017;RM-2400104;115/306;Rangierhilfe Mover smart A;0;1;;Shop;0;0;CUSTOMER;Shop;;;;;caFJaYkw8E;rPeErnxyCl;;;Ja;DELIVERY;WAHR
-WA-I2400103SC;ORDER;2400103;770017;RM-2400104;322/690;PowerPack Classic Power;0;1;;Shop;0;0;CUSTOMER;Shop;;;;;caFJaYkw8E;QQqyPM44VD;;;Ja;DELIVERY;WAHR
-WA-I2400103SC;ORDER;2400103;770017;RM-2400104;9918777;Auslegerrohr Edelstahl zu Fahrradträger 9983407 inkl. Montage;500;1;;Shop;0;0;CUSTOMER;Shop;;;;;;B6MLrwDbG2;;;Ja;DELIVERY;WAHR
-WA-I2400105SC;ORDER;2400105;70000;RM-2400154;BRIEF;Zulassungsdokumente;258;1;0;Dokumente;0;0;CUSTOMER;Dokumente;;;;;;H8GzZnHUpF;;;Ja;INTERN;WAHR
-WA-I2400105SC;ORDER;2400105;70000;RM-2400154;-;Hundereisezimmer (Als Festeinbau mit Durchbruch in den Innenraum. Die Box wird individuell auf das Fahrzeug angepasst. );2500;1;40;Shop;0;0;CUSTOMER;Shop;;;;;;Jq3e7nb4jM;Lagerhalle1;A3;Ja;INTERN;WAHR
-WA-I2400111SC;ORDER;2400111;770012;RM-24-0001;;Übergabeinspektion;0;1;0;Werkstatt;10;0;CUSTOMER;Werkstatt;;;;;;l8Yr4Aryun;;;Ja;DELIVERY;WAHR
-WA-I2400111SC;ORDER;2400111;770012;RM-24-0001;FRACHT;Überführung;150;1;0;Dokumente;0;0;CUSTOMER;Dokumente;;;;;;AdEGllYud6;;;Ja;DELIVERY;WAHR
-WA-I2400111SC;ORDER;2400111;770012;RM-24-0001;BRIEF;Zulassungsdokumente;209;1;0;Dokumente;0;0;CUSTOMER;Dokumente;;;;;;8FP8D4GWAw;;;Ja;DELIVERY;WAHR
-WA-I2400111SC;ORDER;2400111;770012;RM-24-0001;M001;Multimediapaket (10 Zoll Navigation, Soundsystem + DAB , Rückfahrkamera, inkl. Einbau );3699;1;25;Shop;40;0;CUSTOMER;Shop;;;;;;yMXEzeKKc3;Bestandslager;;Ja;DELIVERY;WAHR
-WA-I2400111SC;ORDER;2400111;770012;RM-24-0001;9938389;Naviceiver Z-E4626;0;1;;Shop;0;0;CUSTOMER;Shop;;;;;yMXEzeKKc3;wI4fz2vdKk;Bestandslager;;Ja;DELIVERY;WAHR
-WA-I2400111SC;ORDER;2400111;770012;RM-24-0001;9952872;Soundsystem für Fiat Ducato, Peugeot Boxer, Citroen Jumper;0;1;;Shop;0;0;CUSTOMER;Shop;;;;;yMXEzeKKc3;wqs9rlcLZn;Bestandslager;;Ja;DELIVERY;WAHR
-WA-I2400111SC;ORDER;2400111;770012;RM-24-0001;9955737;Fernseher Oyster TV 32 Zoll LED TV;0;1;;Shop;0;0;CUSTOMER;Shop;;;;;yMXEzeKKc3;AjGondICX0;Bestandslager;;Ja;DELIVERY;WAHR
-WA-I2400111SC;ORDER;2400111;770012;RM-24-0001;9940674;Doppelkamera PerfectView CAM 44;0;1;;Shop;0;0;CUSTOMER;Shop;;;;;yMXEzeKKc3;PAKScIJSkO;Bestandslager;;Ja;DELIVERY;WAHR
-WA-I2400127SC;ORDER;2400127;70000;RM-23-0073;-;Anhängerkupplung (Sawico Anhängerkupplung 1,8 Tonnen inkl. Montage);1900;1;38;Shop;30;0;CUSTOMER;Shop;;;;;;ORga1AgYEH;HIFI Lager;;Ja;INTERN;WAHR
-WA-I2400127SC;ORDER;2400127;70000;RM-23-0073;;Sawiko Anhängerkupplung;0;1;;Werkstatt;0;0;CUSTOMER;Werkstatt;;;;;ORga1AgYEH;Y0Ymdl4v8r;;;Ja;INTERN;WAHR
-WA-I2400127SC;ORDER;2400127;70000;RM-23-0073;;Sawiko E- Satz;0;1;;Werkstatt;0;0;CUSTOMER;Werkstatt;;;;;ORga1AgYEH;XgvHu9IFue;;;Ja;INTERN;WAHR
-WA-I2400140SC;ORDER;2400140;50095;RM-2400181;;Übergabeinspektion Reisemobil;0;1;0;Werkstatt;10;0;CUSTOMER;Werkstatt;;;;;;EXt8Yul5lJ;;;Ja;DELIVERY;WAHR
-WA-I2400140SC;ORDER;2400140;50095;RM-2400181;FRACHT;Überführung;1400;1;0;Dokumente;0;0;CUSTOMER;Dokumente;;;;;;WGmckyGuUd;;;Ja;DELIVERY;WAHR
-WA-I2400140SC;ORDER;2400140;50095;RM-2400181;BRIEF;Zulassungsdokumente;149;1;0;Dokumente;0;0;CUSTOMER;Dokumente;;;;;;yN8EPZsA0O;;;Ja;DELIVERY;WAHR
-WA-I2400140SC;ORDER;2400140;50095;RM-2400181;-;Anhängerkupplung (Sawico Anhängerkupplung 1,8 Tonnen inkl. Montage);1900;1;38;Shop;30;0;CUSTOMER;Shop;;;;;;CNRF6L8XCG;Containerlager;101;Ja;DELIVERY;WAHR
-WA-I2400140SC;ORDER;2400140;50095;RM-2400181;;Sawiko Anhängerkupplung;0;1;;Werkstatt;0;0;CUSTOMER;Werkstatt;;;;;CNRF6L8XCG;tYkKwQT6zQ;;;Ja;DELIVERY;WAHR
-WA-I2400140SC;ORDER;2400140;50095;RM-2400181;;Sawiko E- Satz;0;1;;Werkstatt;0;0;CUSTOMER;Werkstatt;;;;;CNRF6L8XCG;hzekHm56f2;;;Ja;DELIVERY;WAHR
-WA-I2400148SC;ORDER;2400148;50016;RM-2400186;FRACHT;Überführung;1490;1;0;Dokumente;0;0;CUSTOMER;Dokumente;;;;;;uTDy1Wrs2c;;;Ja;DELIVERY;WAHR
-WA-I2400148SC;ORDER;2400148;50016;RM-2400186;BRIEF;Zulassungsdokumente;183;1;0;Dokumente;0;0;CUSTOMER;Dokumente;;;;;;NhVYYtWtMT;;;Ja;DELIVERY;WAHR
-WA-I2400148SC;ORDER;2400148;50016;RM-2400186;115/306;Rangierhilfe Mover smart A;0;1;;Shop;0;0;CUSTOMER;Shop;;;;;yQQNf98tBS;zQeNloYE1o;;;Ja;DELIVERY;WAHR
-WA-I2400148SC;ORDER;2400148;50016;RM-2400186;322/690;PowerPack Classic Power;0;1;;Shop;0;0;CUSTOMER;Shop;;;;;yQQNf98tBS;h8dF7XA8S8;;;Ja;DELIVERY;WAHR
-WA2400150SC;ORDER;2400150;770013;RM-24-0010;123458;Fahrradträger für Deichsel (2 Fahrräder, Nutzlast 60 kg, inkl. Einbau);250;1;10;Shop;20;0;CUSTOMER;Shop;;;;;;MncTVSut8P;Containerlager;102;Ja;SERVICE;WAHR
-WA2400150SC;ORDER;2400150;770013;RM-24-0010;Mover-Pkt;Mover Truma SX + Power Set XT4 für Einachser + Einbau;4500;1;50;Shop;40;0;CUSTOMER;Shop;bestellt am 19.02. SH;;;;;FYXcVxcXlI;;;Ja;SERVICE;WAHR
-WA2400150SC;ORDER;2400150;770013;RM-24-0010;115/306;Rangierhilfe Mover smart A;0;1;;Shop;0;0;CUSTOMER;Shop;bestellt am 19.02. SH;;;;FYXcVxcXlI;RTha8QRjxK;;;Ja;SERVICE;WAHR
-WA2400150SC;ORDER;2400150;770013;RM-24-0010;322/690;PowerPack Classic Power;0;1;;Shop;0;0;CUSTOMER;Shop;bestellt am 19.02. SH;;;;FYXcVxcXlI;p652TttvJb;;;Ja;SERVICE;WAHR
-WA-I2500001SC;ORDER;2500001;50016;RM-23-0060;;Übergabeinspektion Reisemobil;0;1;0;Werkstatt;10;0;CUSTOMER;Werkstatt;;;;;;N20JjissmV;;;Ja;DELIVERY;WAHR
-WA-I2500001SC;ORDER;2500001;50016;RM-23-0060;FRACHT;Überführung;1600;1;0;Dokumente;0;0;CUSTOMER;Dokumente;;;;;;gkPXOiEK7Q;;;Ja;DELIVERY;WAHR
-WA-I2500001SC;ORDER;2500001;50016;RM-23-0060;BRIEF;Zulassungsdokumente;165;1;0;Dokumente;0;0;CUSTOMER;Dokumente;;;;;;Ckgn7YMtd6;;;Ja;DELIVERY;WAHR
-WA-I2500001SC;ORDER;2500001;50016;RM-23-0060;-;Anhängerkupplung (Sawico Anhängerkupplung 1,8 Tonnen inkl. Montage);1900;1;38;Shop;30;0;CUSTOMER;Shop;;;;;;dRtsSrbjRH;Bestandslager;;Ja;DELIVERY;WAHR
-WA-I2500001SC;ORDER;2500001;50016;RM-23-0060;;Sawiko Anhängerkupplung;0;1;;Werkstatt;0;0;CUSTOMER;Werkstatt;;;;;dRtsSrbjRH;xbLnsLK6yN;;;Ja;DELIVERY;WAHR
-WA-I2500001SC;ORDER;2500001;50016;RM-23-0060;;Sawiko E- Satz;0;1;;Werkstatt;0;0;CUSTOMER;Werkstatt;;;;;dRtsSrbjRH;spcUp03unM;;;Ja;DELIVERY;WAHR
-WA2500003SC;ORDER;2500003;50017;RM-22-0049;M001;Multimediapaket (10 Zoll Navigation, Soundsystem + DAB , Rückfahrkamera, inkl. Einbau );3699;1;25;Shop;40;0;CUSTOMER;Shop;;;;;;nnkhhVQMBn;HIFI Lager;;Ja;SERVICE;WAHR
-WA2500003SC;ORDER;2500003;50017;RM-22-0049;9938389;Naviceiver Z-E4626;0;1;;Shop;0;0;CUSTOMER;Shop;Bestellt 16.01.2025;;;;nnkhhVQMBn;GZpgRMVoBR;;;Ja;SERVICE;WAHR
-WA2500003SC;ORDER;2500003;50017;RM-22-0049;9952872;Soundsystem für Fiat Ducato, Peugeot Boxer, Citroen Jumper;0;1;;Shop;0;0;CUSTOMER;Shop;Bestellt 16.01.2025;;;;nnkhhVQMBn;znMWnt5Knb;;;Ja;SERVICE;WAHR
-WA2500003SC;ORDER;2500003;50017;RM-22-0049;9955737;Fernseher Oyster TV 32 Zoll LED TV;0;1;;Shop;0;0;CUSTOMER;Shop;;;;;nnkhhVQMBn;wXQrATbf5F;HIFI Lager;;Ja;SERVICE;WAHR
-WA2500003SC;ORDER;2500003;50017;RM-22-0049;9940674;Doppelkamera PerfectView CAM 44;0;1;;Shop;0;0;CUSTOMER;Shop;;;;;nnkhhVQMBn;aeMUF84axN;HIFI Lager;;Ja;SERVICE;WAHR
-WA-I2500004SC;ORDER;2500004;770031;RM-2500104;;Übergabeinspektion Reisemobil;0;1;0;Werkstatt;10;0;CUSTOMER;Werkstatt;;;;;;rLJsAlH1ra;;;Ja;DELIVERY;WAHR
-WA-I2500004SC;ORDER;2500004;770031;RM-2500104;FRACHT;Überführung;1490;1;0;Dokumente;0;0;CUSTOMER;Dokumente;;;;;;3VC1u2Dn73;;;Ja;DELIVERY;WAHR
-WA-I2500004SC;ORDER;2500004;770031;RM-2500104;-;Anhängerkupplung (Sawico Anhängerkupplung 1,8 Tonnen inkl. Montage);1900;1;38;Shop;30;0;CUSTOMER;Shop;;;;;;PaxeFRtUP5;;;Ja;DELIVERY;WAHR
-WA-I2500004SC;ORDER;2500004;770031;RM-2500104;;Sawiko Anhängerkupplung;0;1;;Werkstatt;0;0;CUSTOMER;Werkstatt;;;;;PaxeFRtUP5;54eoKabQvj;;;Ja;DELIVERY;WAHR
-WA-I2500004SC;ORDER;2500004;770031;RM-2500104;;Sawiko E- Satz;0;1;;Werkstatt;0;0;CUSTOMER;Werkstatt;;;;;PaxeFRtUP5;QMlBcTWtKh;;;Ja;DELIVERY;WAHR
-WA2500005SC;ORDER;2500005;770013;RM-2400153;M001;Multimediapaket (10 Zoll Navigation, Soundsystem + DAB , Rückfahrkamera, inkl. Einbau );3699;1;25;Shop;40;0;CUSTOMER;Shop;best. 11.02.2025;;;;;htM1Q4W527;;;Ja;SERVICE;WAHR
-WA2500005SC;ORDER;2500005;770013;RM-2400153;9938389;Naviceiver Z-E4626;0;1;;Shop;0;0;CUSTOMER;Shop;;;;;htM1Q4W527;MxOva8iYga;;;Ja;SERVICE;WAHR
-WA2500005SC;ORDER;2500005;770013;RM-2400153;9952872;Soundsystem für Fiat Ducato, Peugeot Boxer, Citroen Jumper;0;1;;Shop;0;0;CUSTOMER;Shop;;;;;htM1Q4W527;QMg16fySsm;HIFI Lager;;Ja;SERVICE;WAHR
-WA2500005SC;ORDER;2500005;770013;RM-2400153;9955737;Fernseher Oyster TV 32 Zoll LED TV;0;1;;Shop;0;0;CUSTOMER;Shop;LT 1.03.2025;;;;htM1Q4W527;ance2SXY05;;;Ja;SERVICE;WAHR
-WA2500005SC;ORDER;2500005;770013;RM-2400153;9940674;Doppelkamera PerfectView CAM 44;0;1;;Shop;0;0;CUSTOMER;Shop;;;;;htM1Q4W527;tKHC7gVNc4;;;Ja;SERVICE;WAHR
-WA2500005SC;ORDER;2500005;770013;RM-2400153;;Fliegenschutztür inkl. Montage;500;1;;Shop;20;0;CUSTOMER;Shop;;;;;;FvTXAQG33k;;;Ja;SERVICE;WAHR
-WA2500008SC;ORDER;2500008;50016;RM-23-0017;-;Anhängerkupplung (Sawico Anhängerkupplung 1,8 Tonnen inkl. Montage);1900;1;38;Shop;30;0;CUSTOMER;Shop;;;;;;CUUuW6JgVm;;;Ja;SERVICE;WAHR
-WA2500008SC;ORDER;2500008;50016;RM-23-0017;;Sawiko Anhängerkupplung;0;1;;Werkstatt;0;0;CUSTOMER;Werkstatt;;;;;CUUuW6JgVm;Ss4WstcmzQ;;;Ja;SERVICE;WAHR
-WA2500008SC;ORDER;2500008;50016;RM-23-0017;;Sawiko E- Satz;0;1;;Werkstatt;0;0;CUSTOMER;Werkstatt;;;;;CUUuW6JgVm;MBilyiVOp6;;;Ja;SERVICE;WAHR
-WA2500008SC;ORDER;2500008;50016;RM-23-0017;M001;Multimediapaket (10 Zoll Navigation, Soundsystem + DAB , Rückfahrkamera, inkl. Einbau );3699;1;25;Shop;40;0;CUSTOMER;Shop;;;;;;wL9Q2QuP34;;;Ja;SERVICE;WAHR
-WA2500008SC;ORDER;2500008;50016;RM-23-0017;9938389;Naviceiver Z-E4626;0;1;;Shop;0;0;CUSTOMER;Shop;;;;;wL9Q2QuP34;9cwLhS35CV;;;Ja;SERVICE;WAHR
-WA2500008SC;ORDER;2500008;50016;RM-23-0017;9952872;Soundsystem für Fiat Ducato, Peugeot Boxer, Citroen Jumper;0;1;;Shop;0;0;CUSTOMER;Shop;;;;;wL9Q2QuP34;aRlYaeop21;;;Ja;SERVICE;WAHR
-WA2500008SC;ORDER;2500008;50016;RM-23-0017;9955737;Fernseher Oyster TV 32 Zoll LED TV;0;1;;Shop;0;0;CUSTOMER;Shop;;;;;wL9Q2QuP34;kkIUYiViIB;;;Ja;SERVICE;WAHR
-WA2500008SC;ORDER;2500008;50016;RM-23-0017;9940674;Doppelkamera PerfectView CAM 44;0;1;;Shop;0;0;CUSTOMER;Shop;;;;;wL9Q2QuP34;8gKk10Ur0b;;;Ja;SERVICE;WAHR
-WA2500008SC;ORDER;2500008;50016;RM-23-0017;;Arbeitslohn;0;1;;Werkstatt;0;0;CUSTOMER;Werkstatt;;;;;wL9Q2QuP34;6DPBZxlKmy;;;Ja;SERVICE;WAHR
-WA2500008SC;ORDER;2500008;50016;RM-23-0017;A100;Dichtigkeitsprüfung Reisemobil / Wohnwagen;149;1;0;Werkstatt;10;0;CUSTOMER;Werkstatt;;;;;;PN1trxRsuT;;;Ja;SERVICE;WAHR
-WA2500008SC;ORDER;2500008;50016;RM-23-0017;R851088;Solarset 1x170W inkl.Dachdurchführung,Befestigungsspoiler;319;1;;Original;0;0;CUSTOMER;Original;;;;;;HOGlOKm1iS;;;Ja;SERVICE;WAHR
-WA2500008SC;ORDER;2500008;50016;RM-23-0017;;Montage Solarset 30 AW;500;1;;Werkstatt;30;0;CUSTOMER;Werkstatt;;;;;HOGlOKm1iS;LI8vn4chFY;;;Ja;SERVICE;WAHR
-WA2500014SC;ORDER;2500014;770013;RM-2400153;A100;Dichtigkeitsprüfung Reisemobil / Wohnwagen;149;1;0;Werkstatt;10;0;CUSTOMER;Werkstatt;;;;;;Stnq92bVR9;;;Ja;SERVICE;WAHR
-WA2500015SC;ORDER;2500015;770013;RM-2400153;A30083806915;Radio 2 x USB;570.71;1;;Original;20;0;CUSTOMER;Original;;;;;;FSnq6lttOa;;;Ja;SERVICE;WAHR
-WA2500016SC;ORDER;2500016;770013;RM-2400151;D456078;SCHLAUCH F.SCHEIBEN- WASCHANLAGE ART.NR. 910.449 ** S. ART. 456076 **;7.08;1;;Original;15;0;CUSTOMER;Original;;;;;;7VOZMXyNM0;;;Ja;SERVICE;WAHR
-WA-I2500017SC;ORDER;2500017;50054;RM-23-0042;;Übergabeinspektion Reisemobil;0;1;0;Werkstatt;10;0;CUSTOMER;Werkstatt;;;;;;suLekhwpfB;;;Ja;DELIVERY;WAHR
-WA-I2500018SC;ORDER;2500018;50016;RM-2400211;;Übergabeinspektion Reisemobil;0;1;0;Werkstatt;10;0;CUSTOMER;Werkstatt;;;;;;H444CrNZFR;;;Ja;DELIVERY;WAHR
-WA-I2500018SC;ORDER;2500018;50016;RM-2400211;FRACHT;Überführung;1450;1;0;Dokumente;0;0;CUSTOMER;Dokumente;;;;;;RqpJ6S9xvV;;;Ja;DELIVERY;WAHR
-WA-I2500018SC;ORDER;2500018;50016;RM-2400211;BRIEF;Zulassungsdokumente;165;1;0;Dokumente;0;0;CUSTOMER;Dokumente;;;;;;Mxll1Cxehb;;;Ja;DELIVERY;WAHR
-WA2500019SC;ORDER;2500019;50017;RM-22-0049;A100;Dichtigkeitsprüfung Reisemobil / Wohnwagen;149;1;0;Werkstatt;10;0;CUSTOMER;Werkstatt;;;;;;B2U9yNNsjU;;;Ja;SERVICE;WAHR
-WA-I2500020SC;ORDER;2500020;50025;RM-2400108;9927790;Gardinen Seitenwand WIGO (2 Seiten) zu Vorzel;104.95;1;;Shop;0;0;CUSTOMER;Shop;best. 11.02.2025;;;;;dgDhbQ4GwA;Bestandslager;;Ja;DELIVERY;WAHR
-WA-I2500020SC;ORDER;2500020;50025;RM-2400108;9944515;Dachhaubenrollo Vent (Dachhaubenrollo Vent inklusive Montage.);197.2;1;1;Shop;10;0;CUSTOMER;Shop;best. 11.02.2025;;;;;vEWQmCzXCA;Bestandslager;;Ja;DELIVERY;WAHR
-WA-I2500022SC;ORDER;2500022;770032;RM-2500154;;Übergabeinspektion Reisemobil;0;1;0;Werkstatt;10;0;CUSTOMER;Werkstatt;;;;;;w1reKftQQK;;;Ja;DELIVERY;WAHR
-WA-I2500022SC;ORDER;2500022;770032;RM-2500154;-;Fahrradträger  (Fiama Pro C inkl. Einbau );590;1;8;Werkstatt;20;0;CUSTOMER;Werkstatt;;;;;;tLnFRf5YoI;;;Ja;DELIVERY;WAHR
-WA-I2500023SC;ORDER;2500023;770029;RM-23-0027;;Übergabeinspektion Reisemobil;0;1;0;Werkstatt;10;0;CUSTOMER;Werkstatt;;;;;;1CbMc4MPzc;;;Ja;DELIVERY;WAHR
-WA-I2500023SC;ORDER;2500023;770029;RM-23-0027;FRACHT;Überführung;1600;1;0;Dokumente;0;0;CUSTOMER;Dokumente;;;;;;gkPXOiEK7Q;;;Ja;DELIVERY;WAHR
-WA-I2500023SC;ORDER;2500023;770029;RM-23-0027;BRIEF;Zulassungsdokumente;185;1;0;Dokumente;0;0;CUSTOMER;Dokumente;;;;;;Ckgn7YMtd6;;;Ja;DELIVERY;WAHR
-WA-I2500023SC;ORDER;2500023;770029;RM-23-0027;-;Anhängerkupplung (Sawico Anhängerkupplung 1,8 Tonnen inkl. Montage);1900;1;38;Shop;30;0;CUSTOMER;Shop;;;;;;zRFcYFlVCG;;;Ja;DELIVERY;WAHR
-WA-I2500023SC;ORDER;2500023;770029;RM-23-0027;;Sawiko Anhängerkupplung;0;1;;Werkstatt;0;0;CUSTOMER;Werkstatt;;;;;zRFcYFlVCG;PQEC6wRWqC;;;Ja;DELIVERY;WAHR
-WA-I2500023SC;ORDER;2500023;770029;RM-23-0027;;Sawiko E- Satz;0;1;;Werkstatt;0;0;CUSTOMER;Werkstatt;;;;;zRFcYFlVCG;HZomRtJ6fy;;;Ja;DELIVERY;WAHR
-WA-I2500023SC;ORDER;2500023;770029;RM-23-0027;-;2. Aufbaubatterie (95 Ah inkl. Einbau);800;1;20;Shop;20;0;CUSTOMER;Shop;;;;;;Op4I65Vzh0;;;Ja;DELIVERY;WAHR
-WA-I2500023SC;ORDER;2500023;770029;RM-23-0027;-;Montagekosten;0;1;;Shop;0;0;CUSTOMER;Shop;;;;;Op4I65Vzh0;65Dp5hdeMv;;;Ja;DELIVERY;WAHR
-WA-I2500023SC;ORDER;2500023;770029;RM-23-0027;-;2. Aufbaubatterie;0;1;;Shop;0;0;CUSTOMER;Shop;;;;;Op4I65Vzh0;Jox5cX9sHn;;;Ja;DELIVERY;WAHR
-WA2500024SC;ORDER;2500024;770041;987123;-;Fahrradträger  (Fiama Pro C inkl. Einbau );590;1;8;Shop;20;0;CUSTOMER;Shop;;;;;;pdh8kXyBdT;Lagerhalle1;A2;Ja;SERVICE;WAHR
-WA-I2500025SC;ORDER;2500025;770042;RM-22-0025;;Übergabeinspektion Reisemobil;0;1;0;Werkstatt;10;0;CUSTOMER;Werkstatt;;;;;;jxpl0wxJN4;;;Ja;DELIVERY;WAHR
-WA-I2500025SC;ORDER;2500025;770042;RM-22-0025;FRACHT;Überführung;1400;1;0;Dokumente;0;0;CUSTOMER;Dokumente;;;;;;gkPXOiEK7Q;;;Ja;DELIVERY;WAHR
-WA-I2500025SC;ORDER;2500025;770042;RM-22-0025;BRIEF;Zulassungsdokumente;159;1;0;Dokumente;0;0;CUSTOMER;Dokumente;;;;;;Ckgn7YMtd6;;;Ja;DELIVERY;WAHR
-AB2500026SC;ORDER;2500026;50095;;9960631;Solarmodul Light & Flat SM-LFS, 120 W (Solarmodul Light & Flat SM-LFS, 120 W inkl. Montage);700;1;4;Shop;20;0;CUSTOMER;Shop;;;;;;D00yvwqC0N;Lagerhalle1;A1;;PARTS;FALSCH
-AB2500027SC;ORDER;2500027;770033;;9944515;Dachhaubenrollo Vent (Dachhaubenrollo Vent inklusive Montage.);200;1;1;Shop;10;0;CUSTOMER;Shop;bestellt am 19.02. KA;;;;;sJEQvZl84d;Lagerhalle1;A1;;PARTS;FALSCH
-WA2500028SC;ORDER;2500028;770044;;A100;Dichtigkeitsprüfung Reisemobil / Wohnwagen;149;1;0;Werkstatt;10;0;CUSTOMER;Werkstatt;;;;;;6p9hmVSvJu;;;Ja;SERVICE;WAHR
-WA2500030SC;ORDER;2500030;770045;;A100;Dichtigkeitsprüfung Reisemobil / Wohnwagen;149;1;0;Werkstatt;10;0;CUSTOMER;Werkstatt;;;;;;TxvhUM1ae9;;;Ja;SERVICE;WAHR
-WA-I2500031SC;ORDER;2500031;770046;RM-2500229;;Übergabeinspektion Reisemobil;0;1;0;Werkstatt;10;0;CUSTOMER;Werkstatt;;;;;;UOHFlfp1jK;;;Ja;DELIVERY;WAHR
-WA-I2500031SC;ORDER;2500031;770046;RM-2500229;-;Anhängerkupplung (Sawico Anhängerkupplung 1,8 Tonnen inkl. Montage);1900;1;38;Shop;30;0;CUSTOMER;Shop;;;;;;socM0N3vUo;;;Ja;DELIVERY;WAHR
-WA-I2500031SC;ORDER;2500031;770046;RM-2500229;;Sawiko Anhängerkupplung;0;1;;Werkstatt;0;0;CUSTOMER;Werkstatt;;;;;socM0N3vUo;qjrWNmwPuw;;;Ja;DELIVERY;WAHR
-WA-I2500031SC;ORDER;2500031;770046;RM-2500229;;Sawiko E- Satz;0;1;;Werkstatt;0;0;CUSTOMER;Werkstatt;;;;;socM0N3vUo;vA8irPfzH4;;;Ja;DELIVERY;WAHR
-WA2500032SC;ORDER;2500032;770043;;A100;Dichtigkeitsprüfung Reisemobil / Wohnwagen;149;1;0;Werkstatt;10;0;CUSTOMER;Werkstatt;;;;;;U7GooBECu5;;;Ja;SERVICE;WAHR
-WA2500032SC;ORDER;2500032;770043;;-;Übergabeinspektion;0;1;0;Werkstatt;10;0;CUSTOMER;Werkstatt;;;;;;3iH7U6g0QX;;;Ja;SERVICE;WAHR
-WA2500032SC;ORDER;2500032;770043;;-;Übergabeinspektion Reisemobil;0;1;0;Werkstatt;10;0;CUSTOMER;Werkstatt;;;;;;VxZ2PiIJCQ;;;Ja;SERVICE;WAHR
-WA2500032SC;ORDER;2500032;770043;;;Werksausstattung auf Vollständigkeit prüfen;0;1;;Werkstatt;0;0;CUSTOMER;Werkstatt;;;;;VxZ2PiIJCQ;Srmhge1LP0;;;Ja;SERVICE;WAHR
-WA2500032SC;ORDER;2500032;770043;;;Anbauteile auf Vollständigkeit prüfen;0;1;;Werkstatt;0;0;CUSTOMER;Werkstatt;;;;;VxZ2PiIJCQ;j85NTqYFUL;;;Ja;SERVICE;WAHR
-WA2500032SC;ORDER;2500032;770043;;;sämtliche Befestigungen überprüfen;0;1;;Werkstatt;0;0;CUSTOMER;Werkstatt;;;;;VxZ2PiIJCQ;hKuQYpFrnO;;;Ja;SERVICE;WAHR
-WA2500032SC;ORDER;2500032;770043;;;Gasflasche montieren;0;1;;Werkstatt;0;0;CUSTOMER;Werkstatt;;;;;VxZ2PiIJCQ;MjuweDvl1e;;;Ja;SERVICE;WAHR
-WA2500032SC;ORDER;2500032;770043;;;Nummernschilder montieren;0;1;;Werkstatt;0;0;CUSTOMER;Werkstatt;;;;;VxZ2PiIJCQ;wUzUcEcpTc;;;Ja;SERVICE;WAHR
-WA2500032SC;ORDER;2500032;770043;;;Aufkleber anbringen;0;1;;Werkstatt;0;0;CUSTOMER;Werkstatt;;;;;VxZ2PiIJCQ;hOl1ecEbZl;;;Ja;SERVICE;WAHR
-WA2500032SC;ORDER;2500032;770043;;;Fahrzeugunterlagen;0;1;;Werkstatt;0;0;CUSTOMER;Werkstatt;;;;;VxZ2PiIJCQ;7Um5v8eS2H;;;Ja;SERVICE;WAHR
-WA-I2500033SC;ORDER;2500033;770047;;A100;Dichtigkeitsprüfung Reisemobil / Wohnwagen;149;1;0;Werkstatt;10;0;CUSTOMER;Werkstatt;;;;;;3poEk4kavD;;;Ja;DELIVERY;WAHR
-WA-I2500033SC;ORDER;2500033;770047;;9960631;Solarmodul Light & Flat SM-LFS, 120 W (Solarmodul Light & Flat SM-LFS, 120 W inkl. Montage);700;1;4;Shop;20;0;CUSTOMER;Shop;;;;;;1Zf6hdghKD;Containerlager;102;Ja;DELIVERY;WAHR
-AB2500034SC;ORDER;2500034;770010;RM-24-0008;M001;Multimediapaket (10 Zoll Navigation, Soundsystem + DAB , Rückfahrkamera, inkl. Einbau );3699;1;25;Shop;40;0;CUSTOMER;Shop;;;;;;WbqLFZ6lby;HIFI Lager;;;PARTS;FALSCH
-AB2500034SC;ORDER;2500034;770010;RM-24-0008;9938389;Naviceiver Z-E4626;0;1;;Shop;0;0;CUSTOMER;Shop;;;;;WbqLFZ6lby;T0YDVfe5D9;HIFI Lager;;;PARTS;FALSCH
-AB2500034SC;ORDER;2500034;770010;RM-24-0008;9952872;Soundsystem für Fiat Ducato, Peugeot Boxer, Citroen Jumper;0;1;;Shop;0;0;CUSTOMER;Shop;;;;;WbqLFZ6lby;hFuGu6eR5T;HIFI Lager;;;PARTS;FALSCH
-AB2500034SC;ORDER;2500034;770010;RM-24-0008;9955737;Fernseher Oyster TV 32 Zoll LED TV;0;1;;Shop;0;0;CUSTOMER;Shop;;;;;WbqLFZ6lby;X15LgS2mPp;HIFI Lager;;;PARTS;FALSCH
-AB2500034SC;ORDER;2500034;770010;RM-24-0008;9940674;Doppelkamera PerfectView CAM 44;0;1;;Shop;0;0;CUSTOMER;Shop;;;;;WbqLFZ6lby;wXwiaFpCkS;HIFI Lager;;;PARTS;FALSCH
-AB2500034SC;ORDER;2500034;770010;RM-24-0008;;Arbeitslohn;0;1;;Werkstatt;0;0;CUSTOMER;Werkstatt;;;;;WbqLFZ6lby;0Wib0hY5b8;;;;PARTS;FALSCH
-AB2500035SC;ORDER;2500035;770015;RM-2500225;A185232;PROFIL ALU. MOSKITONETZ EINGANGSTÜR;0;1;;Original;10;0;CUSTOMER;Original;Bestellt am 21.02.2025 KA;;;;;1cGZYfgmdq;Lagerhalle1;A2;;PARTS;FALSCH
-AB2500035SC;ORDER;2500035;770015;RM-2500225;BU241006021;Innenrahmen mit Moskitonetz und Verdunkelung;90.33;1;;Original;5;0;CUSTOMER;Original;Bestellt am 21.02.2025 KA;;;;;UNAL9nOASK;Lagerhalle1;A2;;PARTS;FALSCH
-AB2500035SC;ORDER;2500035;770015;RM-2500225;BU3568633;Vorzelt Heckzelt mit magnetischer Befestigung Ford Tourneo 2023;439;1;;Original;15;0;CUSTOMER;Original;Bestellt am 21.02.2025 KA;;;;;N0GGJI8nwY;Lagerhalle1;A2;;PARTS;FALSCH
-WA-I2500036SC;ORDER;2500036;50016;RM-2500108;;Übergabeinspektion Reisemobil;0;1;0;Werkstatt;10;0;CUSTOMER;Werkstatt;;;;;;DBPJuZHjK9;;;Ja;DELIVERY;WAHR
-WA-I2500036SC;ORDER;2500036;50016;RM-2500108;FRACHT;Überführung;1200;1;0;Dokumente;0;0;CUSTOMER;Dokumente;;;;;;nZlJ265N13;;;Ja;DELIVERY;WAHR
-WA-I2500036SC;ORDER;2500036;50016;RM-2500108;BRIEF;Zulassungsdokumente;149;1;0;Dokumente;0;0;CUSTOMER;Dokumente;;;;;;NR9PXIz5Fm;;;Ja;DELIVERY;WAHR
-WA2500037SC;ORDER;2500037;50092;RM-2500210;BRIEF;Zulassungsdokumente;199;1;0;Dokumente;0;0;CUSTOMER;Dokumente;;;;;;DvtHWwDnLI;;;Ja;SERVICE;WAHR
-WA2500037SC;ORDER;2500037;50092;RM-2500210;A30083806915;Radio 2 x USB;570.71;1;;Original;0;0;CUSTOMER;Original;Bestellt am 21.02.2025 KA;;;;;BA05tZh0PV;Containerlager;104;Ja;SERVICE;WAHR
-WA2500037SC;ORDER;2500037;50092;RM-2500210;9960631;Solarmodul Light & Flat SM-LFS, 120 W (Solarmodul Light & Flat SM-LFS, 120 W inkl. Montage);700;1;4;Shop;20;0;CUSTOMER;Shop;Bestellt am 21.02.2025 KA;;;;;uf6flRKqed;Containerlager;103;Ja;SERVICE;WAHR
-WA2500038SC;ORDER;2500038;770047;;9944515;Dachhaubenrollo Vent (Dachhaubenrollo Vent inklusive Montage.);200;1;1;Shop;10;0;CUSTOMER;Shop;;;;;;y5wY1eooKR;Lagerhalle1;A2;Ja;SERVICE;WAHR
-WA2500039SC;ORDER;2500039;770047;;Mover-Pkt;Mover Truma SX + Power Set XT4 für Einachser + Einbau;4500;1;50;Shop;40;0;CUSTOMER;Shop;;;;;;sFv3dqe6fX;Bestandslager;;Ja;SERVICE;WAHR
-WA2500039SC;ORDER;2500039;770047;;115/306;Rangierhilfe Mover smart A;0;1;;Shop;0;0;CUSTOMER;Shop;;;;;sFv3dqe6fX;MRGPKyoOwn;Bestandslager;;Ja;SERVICE;WAHR
-WA2500039SC;ORDER;2500039;770047;;322/690;PowerPack Classic Power;0;1;;Shop;0;0;CUSTOMER;Shop;;;;;sFv3dqe6fX;fs2wS1QOSv;Bestandslager;;Ja;SERVICE;WAHR
-WA2500042SC;ORDER;2500042;770047;;A100;Dichtigkeitsprüfung Reisemobil / Wohnwagen;149;1;0;Werkstatt;10;0;CUSTOMER;Werkstatt;;;;;;dh1P2aBelq;;;Ja;SERVICE;WAHR
-AB2500044SC;ORDER;2500044;50008;;301/200;Toilettenzusatz Aqua Kem Blue 2000 ml;17.95;1;;Shop;0;0;CUSTOMER;Shop;regal rechts;;;;;69V9XdW6FO;Containerlager;100;;PARTS;FALSCH
-WA2500045SC;ORDER;2500045;50017;RM-2400126;A100;Dichtigkeitsprüfung Reisemobil / Wohnwagen;149;1;0;Werkstatt;10;0;CUSTOMER;Werkstatt;;;;;;bOuUK4VZOm;;;Ja;SERVICE;WAHR
-WA2500049SC;ORDER;2500049;770027;RM-2500107;-;Navigationspaket  (Navi, Radio DAB, Rückfahrkamera);1650;1;10;Shop;20;0;CUSTOMER;Shop;;;;;;ncqc7MkpAM;HIFI Lager;;Ja;SERVICE;WAHR
-WA2500049SC;ORDER;2500049;770027;RM-2500107;-;Sonderpaket  (22 Zoll TV, Sat Antenne automatisch, RadioDAB, Navigationssystem, Rückfahrkamera inkl. Einbau );3500;1;40;Shop;60;0;CUSTOMER;Shop;;;;;;iHdOpWgehO;HIFI Lager;;Ja;SERVICE;WAHR
-WA2500049SC;ORDER;2500049;770027;RM-2500107;9943097;Fernseher 22 Zoll DVD, DVBT-2;0;1;;Shop;0;0;CUSTOMER;Shop;;;;;iHdOpWgehO;zQDkBgiKwo;HIFI Lager;;Ja;SERVICE;WAHR
-WA2500049SC;ORDER;2500049;770027;RM-2500107;9956578;Navigation Camper 780 inkl. Kamera BC40;0;1;;Shop;0;0;CUSTOMER;Shop;;;;;iHdOpWgehO;nhRNMTnPDK;HIFI Lager;;Ja;SERVICE;WAHR
-WA-I2500050SC;ORDER;2500050;770013;RM-2500105;;Übergabeinspektion Reisemobil;0;1;0;Werkstatt;10;0;CUSTOMER;Werkstatt;;;;;;K9JehVO73l;;;Ja;DELIVERY;WAHR
-WA-I2500050SC;ORDER;2500050;770013;RM-2500105;FRACHT;Überführung;1490;1;0;Dokumente;0;0;CUSTOMER;Dokumente;;;;;;3VC1u2Dn73;;;Ja;DELIVERY;WAHR
-WA2500051SC;ORDER;2500051;50005;SU24/2021;-;TV Paket  (TV 32 Zoll - alphatronics SL-Linie+ , Außeneinheit Oyster 85 Twin Außeneinheit);2499;1;20;Shop;30;0;CUSTOMER;Shop;;;;;;iNLNo4lt34;Lagerhalle1;A2;Ja;SERVICE;WAHR
-WA2500051SC;ORDER;2500051;50005;SU24/2021;70-284;alphatronics SL-Linie+ 32;0;1;;Shop;0;0;CUSTOMER;Shop;;;;;iNLNo4lt34;zUIBgC8l4R;Lagerhalle1;A2;Ja;SERVICE;WAHR
-WA2500051SC;ORDER;2500051;50005;SU24/2021;9933979;Außeneinheit Oyster 85 Twin Außeneinheit ohne Sp;0;1;;Shop;0;0;CUSTOMER;Shop;;;;;iNLNo4lt34;csMx1zE3HL;Lagerhalle1;A2;Ja;SERVICE;WAHR
-WA2500051SC;ORDER;2500051;50005;SU24/2021;-;2. Aufbaubatterie (95 Ah inkl. Einbau);800;1;20;Shop;20;0;CUSTOMER;Shop;;;;;;3IsR3QgWFN;HIFI Lager;;Ja;SERVICE;WAHR
-WA2500051SC;ORDER;2500051;50005;SU24/2021;-;Montagekosten;0;1;;Shop;0;0;CUSTOMER;Shop;;;;;3IsR3QgWFN;7nTHm647ln;HIFI Lager;;Ja;SERVICE;WAHR
-WA2500051SC;ORDER;2500051;50005;SU24/2021;-;2. Aufbaubatterie;0;1;;Shop;0;0;CUSTOMER;Shop;;;;;3IsR3QgWFN;BXWQDTGM2p;HIFI Lager;;Ja;SERVICE;WAHR
-WA2500051SC;ORDER;2500051;50005;SU24/2021;CP70117;DOMETIC Siphon AC 540;33.95;1;;Original;0;0;CUSTOMER;Original;;;;;;umSZ1CmsIf;HIFI Lager;;Ja;SERVICE;WAHR
-WA2500051SC;ORDER;2500051;50005;SU24/2021;CP68145;Patio-Mat 540;162;1;;Original;0;0;CUSTOMER;Original;;;;;;r5VDpCz0Ay;HIFI Lager;;Ja;SERVICE;WAHR
-WA2500052SC;ORDER;2500052;770032;RM-2500154;A100;Dichtigkeitsprüfung Reisemobil / Wohnwagen;149;1;0;Werkstatt;10;0;CUSTOMER;Werkstatt;;;;;;KW3WakHcWx;;;Ja;SERVICE;WAHR
-WA2500052SC;ORDER;2500052;770032;RM-2500154;-;Navigationspaket  (Navi, Radio DAB, Rückfahrkamera);1650;1;10;Shop;20;0;CUSTOMER;Shop;;;;;;S2MNG5cAVc;Lagerhalle1;A2;Ja;SERVICE;WAHR
-WA2500052SC;ORDER;2500052;770032;RM-2500154;-;Übergabeinspektion;0;1;0;Werkstatt;10;0;CUSTOMER;Werkstatt;;;;;;bAB3Hojnas;;;Ja;SERVICE;WAHR
-WA2500052SC;ORDER;2500052;770032;RM-2500154;-;2. Aufbaubatterie (95 Ah inkl. Einbau);800;1;20;Shop;10;0;CUSTOMER;Shop;;;;;;BDi1Cp7lTB;HIFI Lager;;Ja;SERVICE;WAHR
-WA2500052SC;ORDER;2500052;770032;RM-2500154;-;Anhängerkupplung (Sawico Anhängerkupplung 1,8 Tonnen inkl. Montage);1900;1;38;Shop;10;0;CUSTOMER;Shop;;;;;;ftDNdz4uqc;HIFI Lager;;Ja;SERVICE;WAHR
-WA2500052SC;ORDER;2500052;770032;RM-2500154;9944515;Dachhaubenrollo Vent (Dachhaubenrollo Vent inklusive Montage.);200;1;1;Shop;10;0;CUSTOMER;Shop;;;;;;FoCfFGtfMo;HIFI Lager;;Ja;SERVICE;WAHR
-WA2500053SC;ORDER;2500053;50005;;A100;Dichtigkeitsprüfung Reisemobil / Wohnwagen;149;1;0;Werkstatt;10;0;CUSTOMER;Werkstatt;;;;;;5DtqFHDtaB;;;Ja;SERVICE;WAHR
-WA2500054SC;ORDER;2500054;50017;RM-22-0049;-;Markise schwarz  (inkl. Einbau );1300;1;50;Shop;10;0;CUSTOMER;Shop;bestellt am 15.03. KA;;;;;P1Fp7RVNAL;Lager Markisen;;Ja;SERVICE;WAHR
-WA-I2500055SC;ORDER;2500055;770013;RM-24-0010;BRIEF;Zulassungsdokumente;183;1;0;Dokumente;0;0;CUSTOMER;Dokumente;;;;;;jW18G5rdcR;;;Ja;DELIVERY;WAHR
-WA2500057SC;ORDER;2500057;50104;RM-2500233;BRIEF;Zulassungsdokumente;199;1;0;Dokumente;0;0;CUSTOMER;Dokumente;;;;;;Pf5RgZKA0N;;;Ja;SERVICE;WAHR
-WA2500057SC;ORDER;2500057;50104;RM-2500233;M001;Multimediapaket (10 Zoll Navigation, Soundsystem + DAB , Rückfahrkamera, inkl. Einbau );3699;1;25;Shop;40;0;CUSTOMER;Shop;;;;;;F57Sb9r2vv;Containerlager;106;Ja;SERVICE;WAHR
-WA2500057SC;ORDER;2500057;50104;RM-2500233;9938389;Naviceiver Z-E4626;0;1;;Shop;0;0;CUSTOMER;Shop;;;;;F57Sb9r2vv;4GsKIgHdwt;Bestandslager;;Ja;SERVICE;WAHR
-WA2500057SC;ORDER;2500057;50104;RM-2500233;9952872;Soundsystem für Fiat Ducato, Peugeot Boxer, Citroen Jumper;0;1;;Shop;0;0;CUSTOMER;Shop;;;;;F57Sb9r2vv;T4Yhcd0J5u;Bestandslager;;Ja;SERVICE;WAHR
-WA2500057SC;ORDER;2500057;50104;RM-2500233;9955737;Fernseher Oyster TV 32 Zoll LED TV;0;1;;Shop;0;0;CUSTOMER;Shop;;;;;F57Sb9r2vv;Z7w7iJBqnd;Bestandslager;;Ja;SERVICE;WAHR
-WA2500057SC;ORDER;2500057;50104;RM-2500233;9940674;Doppelkamera PerfectView CAM 44;0;1;;Shop;0;0;CUSTOMER;Shop;;;;;F57Sb9r2vv;bOafoKKj4L;Bestandslager;;Ja;SERVICE;WAHR
-WA2500057SC;ORDER;2500057;50104;RM-2500233;;Arbeitslohn;0;1;;Werkstatt;0;0;CUSTOMER;Werkstatt;;;;;F57Sb9r2vv;b09vXGflvu;;;Ja;SERVICE;WAHR
-WA2500060SC;ORDER;2500060;770061;;A100;Dichtigkeitsprüfung Reisemobil / Wohnwagen;149;1;0;Werkstatt;10;0;CUSTOMER;Werkstatt;;;;;;NfBBPXgfhk;;;Ja;SERVICE;WAHR
-WA2500061SC;ORDER;2500061;50006;RM-22-0002;-;Anhängerkupplung (Sawico Anhängerkupplung 1,8 Tonnen inkl. Montage);1900;1;38;Shop;30;0;CUSTOMER;Shop;;;;;;vZNE4mIxkO;Containerlager;101;Ja;SERVICE;WAHR
-WA2500061SC;ORDER;2500061;50006;RM-22-0002;;Sawiko Anhängerkupplung;0;1;;Werkstatt;0;0;CUSTOMER;Werkstatt;;;;;vZNE4mIxkO;jjegRRsjoZ;;;Ja;SERVICE;WAHR
-WA2500061SC;ORDER;2500061;50006;RM-22-0002;;Sawiko E- Satz;0;1;;Werkstatt;0;0;CUSTOMER;Werkstatt;;;;;vZNE4mIxkO;GOGumqeqOC;;;Ja;SERVICE;WAHR
-WA-I2500062SC;CANCELLATION;2500062;770012;RM-2500140;CP87364;OPTICUM Camping-Sat-Anlage HD X300 (A);99.95;1;;Original;0;0;CUSTOMER;Original;eingelagert 12.03.2025;;;;;Gf8CCF2IhQ;Bestandslager;;Ja;DELIVERY;WAHR
-WA-I2500062SC;CANCELLATION;2500062;770012;RM-2500140;-;AW;8;10;0;Werkstatt;10;0;CUSTOMER;Werkstatt;;;;;Gf8CCF2IhQ;LljOhn4Ts1;;;Ja;DELIVERY;WAHR
-WA-I2500062SC;CANCELLATION;2500062;770012;RM-2500140;ARD0941390;Toilette C220;141.35;1;;Original;0;0;CUSTOMER;Original;eingelagert 12.03.2025;;;;;CGAI0fZcEm;Bestandslager;;Ja;DELIVERY;WAHR
-WA-I2500062SC;CANCELLATION;2500062;770012;RM-2500140;-;AW;8;15;0;Werkstatt;15;0;CUSTOMER;Werkstatt;;;;;;IRRcnUX051;;;Ja;DELIVERY;WAHR
-WA2500063SC;ORDER;2500063;770032;RM-2500154;M001;Multimediapaket (10 Zoll Navigation, Soundsystem + DAB , Rückfahrkamera, inkl. Einbau );3699;1;25;Shop;40;0;CUSTOMER;Shop;;;;;;dAsQoBkZA8;HIFI Lager;;Ja;SERVICE;WAHR
-WA2500063SC;ORDER;2500063;770032;RM-2500154;9938389;Naviceiver Z-E4626;0;1;;Shop;0;0;CUSTOMER;Shop;;;;;dAsQoBkZA8;FH8ls1aERk;HIFI Lager;;Ja;SERVICE;WAHR
-WA2500063SC;ORDER;2500063;770032;RM-2500154;9952872;Soundsystem für Fiat Ducato, Peugeot Boxer, Citroen Jumper;0;1;;Shop;0;0;CUSTOMER;Shop;;;;;dAsQoBkZA8;EnEv2dDbRb;HIFI Lager;;Ja;SERVICE;WAHR
-WA2500063SC;ORDER;2500063;770032;RM-2500154;9955737;Fernseher Oyster TV 32 Zoll LED TV;0;1;;Shop;0;0;CUSTOMER;Shop;;;;;dAsQoBkZA8;kATPQ9Eak2;HIFI Lager;;Ja;SERVICE;WAHR
-WA2500063SC;ORDER;2500063;770032;RM-2500154;9940674;Doppelkamera PerfectView CAM 44;0;1;;Shop;0;0;CUSTOMER;Shop;;;;;dAsQoBkZA8;2cxn2KcRpC;HIFI Lager;;Ja;SERVICE;WAHR
-WA2500064SC;ORDER;2500064;50056;;-;TV Paket  (TV 32 Zoll - alphatronics SL-Linie+ , Außeneinheit Oyster 85 Twin Außeneinheit);2499;1;20;Shop;30;0;CUSTOMER;Shop;Bestellt am 17.03.2025 KA;;;;;LYwOProxzF;;;Ja;SERVICE;WAHR
-WA2500064SC;ORDER;2500064;50056;;70-284;alphatronics SL-Linie+ 32;0;1;;Shop;0;0;CUSTOMER;Shop;Bestellt am 17.03.2025 KA;;;;LYwOProxzF;7yDYNBVNYp;;;Ja;SERVICE;WAHR
-WA2500064SC;ORDER;2500064;50056;;9933979;Außeneinheit Oyster 85 Twin Außeneinheit ohne Sp;0;1;;Shop;0;0;CUSTOMER;Shop;Bestellt am 17.03.2025 KA;;;;LYwOProxzF;LChddkcg5t;;;Ja;SERVICE;WAHR
-WA2500064SC;ORDER;2500064;50056;;9960631;Solarmodul Light & Flat SM-LFS, 120 W (Solarmodul Light & Flat SM-LFS, 120 W inkl. Montage);700;1;4;Shop;20;0;CUSTOMER;Shop;Bestellt am 17.03.2025 KA;;;;;ZQtt25Z3fr;;;Ja;SERVICE;WAHR
-WA-I2500065SC;ORDER;2500065;50016;RM-2500141;;Übergabeinspektion Reisemobil;0;1;0;Werkstatt;10;0;CUSTOMER;Werkstatt;;;;;;yb6AAkTL4Q;;;Ja;DELIVERY;WAHR
-WA-I2500065SC;ORDER;2500065;50016;RM-2500141;FRACHT;Überführung;1800;1;0;Dokumente;0;0;CUSTOMER;Dokumente;;;;;;r0idYfSv5G;;;Ja;DELIVERY;WAHR
-WA-I2500065SC;ORDER;2500065;50016;RM-2500141;BRIEF;Zulassungsdokumente;165;1;0;Dokumente;0;0;CUSTOMER;Dokumente;;;;;;oPay7C5ZJw;;;Ja;DELIVERY;WAHR
-WA-I2500065SC;ORDER;2500065;50016;RM-2500141;-;Anhängerkupplung (Sawico Anhängerkupplung 1,8 Tonnen inkl. Montage);1900;1;38;Shop;30;0;CUSTOMER;Shop;;;;;;TmzRyyTOij;Lagerhalle1;A2;Ja;DELIVERY;WAHR
-WA-I2500065SC;ORDER;2500065;50016;RM-2500141;;Sawiko Anhängerkupplung;0;1;;Werkstatt;0;0;CUSTOMER;Werkstatt;;;;;TmzRyyTOij;4aclzrDdBb;;;Ja;DELIVERY;WAHR
-WA-I2500065SC;ORDER;2500065;50016;RM-2500141;;Sawiko E- Satz;0;1;;Werkstatt;0;0;CUSTOMER;Werkstatt;;;;;TmzRyyTOij;EDm09dFphX;;;Ja;DELIVERY;WAHR
-WA-I2500066SC;ORDER;2500066;50005;RM-2500138;FRACHT;Überführung;1800;1;0;Dokumente;0;0;CUSTOMER;Dokumente;;;;;;AU4ljjeueX;;;Ja;DELIVERY;WAHR
-WA-I2500066SC;ORDER;2500066;50005;RM-2500138;BRIEF;Zulassungsdokumente;165;1;0;Dokumente;0;0;CUSTOMER;Dokumente;;;;;;syVAWtXDxG;;;Ja;DELIVERY;WAHR
-WA-I2500066SC;ORDER;2500066;50005;RM-2500138;;Ehlers Paket;5000;1;;Shop;30;0;CUSTOMER;Shop;;;;;;USAQgSOg89;Containerlager;112;Ja;DELIVERY;WAHR
-WA2500067SC;ORDER;2500067;770050;;M001;Multimediapaket (10 Zoll Navigation, Soundsystem + DAB , Rückfahrkamera, inkl. Einbau );3699;1;25;Shop;40;0;CUSTOMER;Shop;Bestellt am 10.03.2025 KA;;;;;9slJcHnq7M;Containerlager;103;Ja;SERVICE;WAHR
-WA2500067SC;ORDER;2500067;770050;;9938389;Naviceiver Z-E4626;0;1;;Shop;0;0;CUSTOMER;Shop;Bestellt am 10.03.2025 KA;;;;9slJcHnq7M;j4khubqt1f;Containerlager;103;Ja;SERVICE;WAHR
-WA2500067SC;ORDER;2500067;770050;;9952872;Soundsystem für Fiat Ducato, Peugeot Boxer, Citroen Jumper;0;1;;Shop;0;0;CUSTOMER;Shop;Bestellt am 10.03.2025 KA;;;;9slJcHnq7M;eCLaWupIvB;Containerlager;103;Ja;SERVICE;WAHR
-WA2500067SC;ORDER;2500067;770050;;9955737;Fernseher Oyster TV 32 Zoll LED TV;0;1;;Shop;0;0;CUSTOMER;Shop;Bestellt am 10.03.2025 KA;;;;9slJcHnq7M;B0Z8m7JHkb;Containerlager;104;Ja;SERVICE;WAHR
-WA2500067SC;ORDER;2500067;770050;;9940674;Doppelkamera PerfectView CAM 44;0;1;;Shop;0;0;CUSTOMER;Shop;Bestellt am 10.03.2025 KA;;;;9slJcHnq7M;TszvRirPTA;Containerlager;104;Ja;SERVICE;WAHR
-WA2500067SC;ORDER;2500067;770050;;;Arbeitslohn;0;1;;Werkstatt;0;0;CUSTOMER;Werkstatt;;;;;9slJcHnq7M;JcQe610bUE;;;Ja;SERVICE;WAHR
-WA2500068SC;ORDER;2500068;770047;;9944515;Dachhaubenrollo Vent (Dachhaubenrollo Vent inklusive Montage.);200;1;1;Shop;10;0;CUSTOMER;Shop;;;;;;cFeJ4gBiKY;Containerlager;104;Ja;SERVICE;WAHR
-WA2500068SC;ORDER;2500068;770047;;-;Fahrradträger für Deichsel (2 Fahrräder, Nutzlast 60 kg, inkl. Einbau);250;1;10;Shop;20;0;CUSTOMER;Shop;;;;;;Auf4Nbqdyb;Containerlager;104;Ja;SERVICE;WAHR
-WA-I2500069SC;ORDER;2500069;50037;;;Übergabeinspektion Reisemobil;0;1;0;Werkstatt;10;0;CUSTOMER;Werkstatt;;;;;;fdrK6RfAsP;;;Ja;DELIVERY;WAHR
-WA-I2500070SC;ORDER;2500070;770051;RM-2500239;;Übergabeinspektion Reisemobil;0;1;0;Werkstatt;10;0;CUSTOMER;Werkstatt;;;;;;L4pDHsOgIf;;;Ja;DELIVERY;WAHR
-WA-I2500070SC;ORDER;2500070;770051;RM-2500239;-;Navigationspaket  (Navi, Radio DAB, Rückfahrkamera);1650;1;10;Shop;20;0;CUSTOMER;Shop;;;;;;2MfPYdGmjw;Containerlager;105;Ja;DELIVERY;WAHR
-WA-I2500070SC;ORDER;2500070;770051;RM-2500239;M001;Multimediapaket (10 Zoll Navigation, Soundsystem + DAB , Rückfahrkamera, inkl. Einbau );3699;1;25;Shop;40;0;CUSTOMER;Shop;;;;;;1whDrEy8lJ;Containerlager;105;Ja;DELIVERY;WAHR
-WA-I2500070SC;ORDER;2500070;770051;RM-2500239;9938389;Naviceiver Z-E4626;0;1;;Shop;0;0;CUSTOMER;Shop;;;;;1whDrEy8lJ;t2q87780m2;Containerlager;105;Ja;DELIVERY;WAHR
-WA-I2500070SC;ORDER;2500070;770051;RM-2500239;9952872;Soundsystem für Fiat Ducato, Peugeot Boxer, Citroen Jumper;0;1;;Shop;0;0;CUSTOMER;Shop;;;;;1whDrEy8lJ;8cJzskH3rM;Containerlager;105;Ja;DELIVERY;WAHR
-WA-I2500070SC;ORDER;2500070;770051;RM-2500239;9955737;Fernseher Oyster TV 32 Zoll LED TV;0;1;;Shop;0;0;CUSTOMER;Shop;;;;;1whDrEy8lJ;I9DCqljflV;Containerlager;105;Ja;DELIVERY;WAHR
-WA-I2500070SC;ORDER;2500070;770051;RM-2500239;9940674;Doppelkamera PerfectView CAM 44;0;1;;Shop;0;0;CUSTOMER;Shop;;;;;1whDrEy8lJ;58WN6E44rm;Containerlager;105;Ja;DELIVERY;WAHR
-WA-I2500071SC;ORDER;2500071;770013;;;Fettkappe für ALKO-Bremsachse, d=48mm;9;1;;Shop;5;0;CUSTOMER;Shop;Bestellt am 05.03.2025 KA;;;;;IpfANgXlPE;Containerlager;112;Ja;DELIVERY;WAHR
-WA-I2500071SC;ORDER;2500071;770013;;;Bowdenzug BPW HL 730;39;1;;Shop;10;0;CUSTOMER;Shop;Bestellt am 05.03.2025 KA;;;;;Z30bAsmVNp;Containerlager;112;Ja;DELIVERY;WAHR
-WA2500072SC;ORDER;2500072;770013;RM-2400185;9944515;Dachhaubenrollo Vent (Dachhaubenrollo Vent inklusive Montage.);200;1;1;Shop;10;0;CUSTOMER;Shop;;;;;;2Hd4YLKZd2;Lagerhalle1;A3;Ja;SERVICE;WAHR
-WA2500072SC;ORDER;2500072;770013;RM-2400185;-;Fahrradträger für Deichsel (2 Fahrräder, Nutzlast 60 kg, inkl. Einbau);250;1;10;Shop;20;0;CUSTOMER;Shop;;;;;;IhEyPek8t5;Lagerhalle1;A3;Ja;SERVICE;WAHR
-WA2500073SC;ORDER;2500073;770032;RM-2500154;-;Fahrradträger für Deichsel (2 Fahrräder, Nutzlast 60 kg, inkl. Einbau);250;1;10;Shop;20;0;CUSTOMER;Shop;;;;;;LCWsq77i14;Lagerhalle1;A2;Ja;SERVICE;WAHR
-WA2500073SC;ORDER;2500073;770032;RM-2500154;-;Navigationspaket  (Navi, Radio DAB, Rückfahrkamera);1650;1;10;Shop;20;0;CUSTOMER;Shop;;;;;;3cCr1CAIhY;Lagerhalle1;A2;Ja;SERVICE;WAHR
-WA2500074SC;ORDER;2500074;770051;RM-2500239;9965851;Dachhaubenisolierung ThermoVent 40 x 40;15.8;1;;Shop;0;0;CUSTOMER;Shop;;;;;;2ijDoj1G6u;Containerlager;100;Ja;SERVICE;WAHR
-WA2500074SC;ORDER;2500074;770051;RM-2500239;-;AW;8;10;0;Werkstatt;10;0;CUSTOMER;Werkstatt;;;;;2ijDoj1G6u;ErlhBvbykj;;;Ja;SERVICE;WAHR
-WA2500074SC;ORDER;2500074;770051;RM-2500239;;Dichtband tauschen;0;20;;Werkstatt;20;0;CUSTOMER;Werkstatt;;;;;;CZac0KQQPI;;;Ja;SERVICE;WAHR
-WA2500075SC;ORDER;2500075;770012;RM-2400173;M001;Multimediapaket (10 Zoll Navigation, Soundsystem + DAB , Rückfahrkamera, inkl. Einbau );3699;1;25;Shop;40;0;CUSTOMER;Shop;;;;;;HfAlTWXzt9;Containerlager;104;Ja;SERVICE;WAHR
-WA2500075SC;ORDER;2500075;770012;RM-2400173;9938389;Naviceiver Z-E4626;0;1;;Shop;0;0;CUSTOMER;Shop;;;;;HfAlTWXzt9;Z83OyM2NWI;Containerlager;104;Ja;SERVICE;WAHR
-WA2500075SC;ORDER;2500075;770012;RM-2400173;9952872;Soundsystem für Fiat Ducato, Peugeot Boxer, Citroen Jumper;0;1;;Shop;0;0;CUSTOMER;Shop;;;;;HfAlTWXzt9;ki1cVxrmWi;Containerlager;104;Ja;SERVICE;WAHR
-WA2500075SC;ORDER;2500075;770012;RM-2400173;9955737;Fernseher Oyster TV 32 Zoll LED TV;0;1;;Shop;0;0;CUSTOMER;Shop;;;;;HfAlTWXzt9;0mHETrlaPt;Containerlager;104;Ja;SERVICE;WAHR
-WA2500075SC;ORDER;2500075;770012;RM-2400173;9940674;Doppelkamera PerfectView CAM 44;0;1;;Shop;0;0;CUSTOMER;Shop;;;;;HfAlTWXzt9;8QIKxeVoFi;Containerlager;104;Ja;SERVICE;WAHR
-WA2500075SC;ORDER;2500075;770012;RM-2400173;;Arbeitslohn;0;1;;Werkstatt;0;0;CUSTOMER;Werkstatt;;;;;HfAlTWXzt9;6dFcjbcW3H;;;Ja;SERVICE;WAHR
-WA2500076SC;ORDER;2500076;50017;RM-2400126;-;AW;8;1;0;Werkstatt;20;0;CUSTOMER;Werkstatt;;;;;;tsx23dYnXN;;;Ja;SERVICE;WAHR
-WA-I2500077SC;CANCELLATION;2500077;770062;RM-2500242;;Übergabeinspektion Reisemobil;0;1;0;Werkstatt;10;0;CUSTOMER;Werkstatt;;;;;;vtyUi8LvKj;;;;DELIVERY;FALSCH
-WA-I2500079SC;ORDER;2500079;50015;RM-22-0040;;Übergabeinspektion Reisemobil;0;1;0;Werkstatt;10;0;CUSTOMER;Werkstatt;;;;;;OKgFYkky3z;;;Ja;DELIVERY;WAHR
-WA-I2500079SC;ORDER;2500079;50015;RM-22-0040;-;Anhängerkupplung (Sawico Anhängerkupplung 1,8 Tonnen inkl. Montage);1900;1;38;Shop;30;0;CUSTOMER;Shop;;;;;;r60NgxCyfP;Lagerhalle1;A3;Ja;DELIVERY;WAHR
-WA-I2500079SC;ORDER;2500079;50015;RM-22-0040;;Sawiko Anhängerkupplung;0;1;;Werkstatt;0;0;CUSTOMER;Werkstatt;;;;;r60NgxCyfP;TA1lIUI63g;;;Ja;DELIVERY;WAHR
-WA-I2500079SC;ORDER;2500079;50015;RM-22-0040;;Sawiko E- Satz;0;1;;Werkstatt;0;0;CUSTOMER;Werkstatt;;;;;r60NgxCyfP;zzSGGurlVZ;;;Ja;DELIVERY;WAHR
-WA2500080SC;ORDER;2500080;50016;WO-22-00005;Mover-Pkt;Mover Truma SX + Power Set XT4 für Einachser + Einbau;4500;1;50;Shop;40;0;CUSTOMER;Shop;;;;;;vaKUslGKQZ;Bestandslager;;Ja;SERVICE;WAHR
-WA2500080SC;ORDER;2500080;50016;WO-22-00005;115/306;Rangierhilfe Mover smart A;0;1;;Shop;0;0;CUSTOMER;Shop;;;;;vaKUslGKQZ;01850OFd8D;Bestandslager;;Ja;SERVICE;WAHR
-WA2500080SC;ORDER;2500080;50016;WO-22-00005;322/690;PowerPack Classic Power;0;1;;Shop;0;0;CUSTOMER;Shop;;;;;vaKUslGKQZ;BnlpQ0pjWR;Bestandslager;;Ja;SERVICE;WAHR
-WA-I2500081SC;ORDER;2500081;50016;RM-2500116;;Übergabeinspektion Reisemobil;0;1;0;Werkstatt;10;0;CUSTOMER;Werkstatt;;;;zuiuu;;ChSrrxhqfo;;;Ja;DELIVERY;WAHR
-WA-I2500081SC;ORDER;2500081;50016;RM-2500116;FRACHT;Überführung;1390;1;0;Dokumente;0;0;CUSTOMER;Dokumente;;;;;;uYd1yCp8fb;;;Ja;DELIVERY;WAHR
-WA-I2500081SC;ORDER;2500081;50016;RM-2500116;BRIEF;Zulassungsdokumente;269;1;0;Dokumente;0;0;CUSTOMER;Dokumente;;;;;;vyv3mEVPrz;;;Ja;DELIVERY;WAHR
-WA-I2500081SC;ORDER;2500081;50016;RM-2500116;-;Anhängerkupplung (Sawico Anhängerkupplung 1,8 Tonnen inkl. Montage);1900;1;38;Shop;30;0;CUSTOMER;Shop;;;;;;7Oa2jndDoA;;;Ja;DELIVERY;WAHR
-WA-I2500081SC;ORDER;2500081;50016;RM-2500116;;Sawiko Anhängerkupplung;0;1;;Werkstatt;0;0;CUSTOMER;Werkstatt;;;;;7Oa2jndDoA;kTWdPI5L53;;;Ja;DELIVERY;WAHR
-WA-I2500081SC;ORDER;2500081;50016;RM-2500116;;Sawiko E- Satz;0;1;;Werkstatt;0;0;CUSTOMER;Werkstatt;;;;;7Oa2jndDoA;vsBMuo6v0T;;;Ja;DELIVERY;WAHR
-WA2500082SC;ORDER;2500082;770032;RM-2500154;M001;Multimediapaket (10 Zoll Navigation, Soundsystem + DAB , Rückfahrkamera, inkl. Einbau );3699;1;25;Shop;40;0;CUSTOMER;Shop;;;;;;AvXvU339Yq;Lagerhalle1;A1;Ja;SERVICE;WAHR
-WA2500082SC;ORDER;2500082;770032;RM-2500154;9938389;Naviceiver Z-E4626;0;1;;Shop;0;0;CUSTOMER;Shop;;;;;AvXvU339Yq;XmxdxieZXu;Lagerhalle1;A1;Ja;SERVICE;WAHR
-WA2500082SC;ORDER;2500082;770032;RM-2500154;9952872;Soundsystem für Fiat Ducato, Peugeot Boxer, Citroen Jumper;0;1;;Shop;0;0;CUSTOMER;Shop;;;;;AvXvU339Yq;w9MzMX7CZb;Lagerhalle1;A1;Ja;SERVICE;WAHR
-WA2500082SC;ORDER;2500082;770032;RM-2500154;9955737;Fernseher Oyster TV 32 Zoll LED TV;0;1;;Shop;0;0;CUSTOMER;Shop;;;;;AvXvU339Yq;FvmGNVucp8;Lagerhalle1;A1;Ja;SERVICE;WAHR
-WA2500082SC;ORDER;2500082;770032;RM-2500154;9940674;Doppelkamera PerfectView CAM 44;0;1;;Shop;0;0;CUSTOMER;Shop;;;;;AvXvU339Yq;fZOM21iLj7;Lagerhalle1;A1;Ja;SERVICE;WAHR
-WA2500082SC;ORDER;2500082;770032;RM-2500154;;Arbeitslohn;0;1;;Werkstatt;0;0;CUSTOMER;Werkstatt;;;;;AvXvU339Yq;rsoNiDHxVn;;;Ja;SERVICE;WAHR
-WA2500084SC;ORDER;2500084;770036;;9960631;Solarmodul Light & Flat SM-LFS, 120 W (Solarmodul Light & Flat SM-LFS, 120 W inkl. Montage);700;1;4;Shop;20;0;CUSTOMER;Shop;;;;;;WEGHkYz0R8;Containerlager;111;Ja;SERVICE;WAHR
-WA2500084SC;ORDER;2500084;770036;;-;Servicepauschale anteilig (Beinhaltet: Energiekostenzuschuss, Entsorgungsgebür);10;1;0;Dokumente;0;0;CUSTOMER;Dokumente;;;;;;H62ulfSnWO;;;Ja;SERVICE;WAHR
-WA2500084SC;ORDER;2500084;770036;;-;Navigationspaket  (Navi, Radio DAB, Rückfahrkamera);1650;1;10;Shop;20;0;CUSTOMER;Shop;;;;;;On4dKcXBYg;Containerlager;112;Ja;SERVICE;WAHR
-WA2500084SC;ORDER;2500084;770036;;-;TV Paket  (TV 32 Zoll - alphatronics SL-Linie+ , Außeneinheit Oyster 85 Twin Außeneinheit);2499;1;20;Shop;30;0;CUSTOMER;Shop;;;;;;CRmePYCp67;Containerlager;112;Ja;SERVICE;WAHR
-WA2500084SC;ORDER;2500084;770036;;9944515;Dachhaubenrollo Vent (Dachhaubenrollo Vent inklusive Montage.);200;1;1;Shop;10;0;CUSTOMER;Shop;;;;;;nQ8yypf8Rn;HIFI Lager;;Ja;SERVICE;WAHR
-WA2500085SC;ORDER;2500085;770044;;-;TV Paket  (TV 32 Zoll - alphatronics SL-Linie+ , Außeneinheit Oyster 85 Twin Außeneinheit);2499;1;20;Shop;30;0;CUSTOMER;Shop;;;;;;ZQ9YTUTtgD;Lagerhalle1;A2;Ja;SERVICE;WAHR
-WA2500085SC;ORDER;2500085;770044;;70-284;alphatronics SL-Linie+ 32;0;1;;Shop;0;0;CUSTOMER;Shop;;;;;ZQ9YTUTtgD;hzTZD8iFXS;Lagerhalle1;A3;Ja;SERVICE;WAHR
-WA2500085SC;ORDER;2500085;770044;;9933979;Außeneinheit Oyster 85 Twin Außeneinheit ohne Sp;0;1;;Shop;0;0;CUSTOMER;Shop;;;;;ZQ9YTUTtgD;MafpipK0cr;Lagerhalle1;A2;Ja;SERVICE;WAHR
-WA2500085SC;ORDER;2500085;770044;;-;Servicepauschale anteilig (Beinhaltet: Energiekostenzuschuss, Entsorgungsgebür);10;1;0;Dokumente;0;0;CUSTOMER;Dokumente;;;;;;fvoMqQQujI;;;Ja;SERVICE;WAHR
-WA2500085SC;ORDER;2500085;770044;;-;2. Aufbaubatterie (95 Ah inkl. Einbau);800;1;20;Shop;20;0;CUSTOMER;Shop;;;;;;Hb4BCCpxE8;Lagerhalle1;A1;Ja;SERVICE;WAHR
-WA2500085SC;ORDER;2500085;770044;;-;Montagekosten;0;1;;Shop;0;0;CUSTOMER;Shop;;;;;Hb4BCCpxE8;MZB0AvRvpR;Lagerhalle1;A2;Ja;SERVICE;WAHR
-WA2500085SC;ORDER;2500085;770044;;-;2. Aufbaubatterie;0;1;;Shop;0;0;CUSTOMER;Shop;;;;;Hb4BCCpxE8;oLl2hQW80s;Lagerhalle1;A2;Ja;SERVICE;WAHR
-WA-I2500086SC;CANCELLATION;2500086;50054;RM-2500117;-;Übergabeinspektion Wohnwagen;0;1;0;Werkstatt;10;0;CUSTOMER;Werkstatt;;;;;;CK2YJ01aZD;;;Ja;DELIVERY;WAHR
-WA-I2500086SC;CANCELLATION;2500086;50054;RM-2500117;;Werksausstattung überprüfen;0;1;;Werkstatt;0;0;CUSTOMER;Werkstatt;;;;;CK2YJ01aZD;FvGZZ2ejMN;;;Ja;DELIVERY;WAHR
-WA-I2500086SC;CANCELLATION;2500086;50054;RM-2500117;;Anbauteile überprüfen;0;1;;Werkstatt;0;0;CUSTOMER;Werkstatt;;;;;CK2YJ01aZD;iUYGNzwJl2;;;Ja;DELIVERY;WAHR
-WA-I2500086SC;CANCELLATION;2500086;50054;RM-2500117;;Befestigungen überprüfen;0;1;;Werkstatt;0;0;CUSTOMER;Werkstatt;;;;;CK2YJ01aZD;3Gac1ixjdh;;;Ja;DELIVERY;WAHR
-WA-I2500086SC;CANCELLATION;2500086;50054;RM-2500117;;Nummernschild montieren;0;1;;Werkstatt;0;0;CUSTOMER;Werkstatt;;;;;CK2YJ01aZD;eKXTvN27jb;;;Ja;DELIVERY;WAHR
-WA-I2500086SC;CANCELLATION;2500086;50054;RM-2500117;;Aufkleber anbringen;0;1;;Werkstatt;0;0;CUSTOMER;Werkstatt;;;;;CK2YJ01aZD;JZ4J3qhpJ6;;;Ja;DELIVERY;WAHR
-WA-I2500086SC;CANCELLATION;2500086;50054;RM-2500117;;Fahrzeugunterlagen;0;1;;Werkstatt;0;0;CUSTOMER;Werkstatt;;;;;CK2YJ01aZD;NqxYyFaUUE;;;Ja;DELIVERY;WAHR
-WA-I2500086SC;CANCELLATION;2500086;50054;RM-2500117;-;Fahrradträger für Deichsel (2 Fahrräder, Nutzlast 60 kg, inkl. Einbau);250;1;10;Shop;20;0;CUSTOMER;Shop;;;;;;W7y35sco3k;Containerlager;113;Ja;DELIVERY;WAHR
-WA-I2500087SC;ORDER;2500087;770010;RM-24-0008;;Übergabeinspektion Reisemobil;0;1;0;Werkstatt;10;0;CUSTOMER;Werkstatt;;;;;;RpIukdvHxQ;;;Ja;DELIVERY;WAHR
-WA-I2500088SC;ORDER;2500088;50078;RM-23-0095;;Übergabeinspektion Reisemobil;0;1;0;Werkstatt;10;0;CUSTOMER;Werkstatt;;;;;;tI2gvEArz7;;;Ja;DELIVERY;WAHR
-WA-I2500088SC;ORDER;2500088;50078;RM-23-0095;FRACHT;Überführung;1200;1;0;Dokumente;0;0;CUSTOMER;Dokumente;;;;;;gkPXOiEK7Q;;;Ja;DELIVERY;WAHR
-WA-I2500088SC;ORDER;2500088;50078;RM-23-0095;BRIEF;Zulassungsdokumente;149;1;0;Dokumente;0;0;CUSTOMER;Dokumente;;;;;;Ckgn7YMtd6;;;Ja;DELIVERY;WAHR
-WA-I2500088SC;ORDER;2500088;50078;RM-23-0095;-;Fahrradträger  (Fiama Pro C inkl. Einbau );590;1;8;Shop;20;0;CUSTOMER;Shop;bestellt am 31.03 KA;;;;;y9lir8HjH2;HIFI Lager;;Ja;DELIVERY;WAHR
-WA2500089SC;ORDER;2500089;770012;RM-2400176;9960631;Solarmodul Light & Flat SM-LFS, 120 W (Solarmodul Light & Flat SM-LFS, 120 W inkl. Montage);700;1;4;Shop;20;0;CUSTOMER;Shop;Bestellt am 31.03.2025 KA;;;;;jw9bWw4jjo;;;Ja;SERVICE;WAHR
-WA2500089SC;ORDER;2500089;770012;RM-2400176;SAT;Teleco FlatSat 65 inkl. Montage (Sat-Anlage Teleco Flatsat Classic BT 65 , wenn vom Kunden nicht anders vorgegeben, wird die Satanlage dort montiert, wo es platzmäßig und aus technischer Sicht am günstigsten ist.);2750;1;17;Shop;20;0;CUSTOMER;Shop;Bestellt am 31.03.2025 KA;;;;;TN9vrM4esa;;;Ja;SERVICE;WAHR
-WA2500089SC;ORDER;2500089;770012;RM-2400176;TEL-SAT-65BT-820;FLATSAT CLASSIC BT 65 BEDIENP. 16 SAT AUTOM. SAT-ANLAGE;0;1;;Shop;0;0;CUSTOMER;Shop;Bestellt am 31.03.2025 KA;;;;TN9vrM4esa;zD33Ui9kKT;;;Ja;SERVICE;WAHR
-WA2500089SC;ORDER;2500089;770012;RM-2400176;-;Anhängerkupplung (Sawico Anhängerkupplung 1,8 Tonnen inkl. Montage);1900;1;38;Shop;30;0;CUSTOMER;Shop;;;;;;hucQaPlXUu;;;Ja;SERVICE;WAHR
-WA2500089SC;ORDER;2500089;770012;RM-2400176;;Sawiko Anhängerkupplung;0;1;;Werkstatt;0;0;CUSTOMER;Werkstatt;;;;;hucQaPlXUu;k8CZy7AZTg;;;Ja;SERVICE;WAHR
-WA2500089SC;ORDER;2500089;770012;RM-2400176;;Sawiko E- Satz;0;1;;Werkstatt;0;0;CUSTOMER;Werkstatt;;;;;hucQaPlXUu;L3RYkjJhu1;;;Ja;SERVICE;WAHR
-AB2500090SC;ORDER;2500090;50092;RM-23-0091;9944515;Dachhaubenrollo Vent (Dachhaubenrollo Vent inklusive Montage.);200;1;1;Shop;10;0;CUSTOMER;Shop;;;;;;B5Mvcomq1j;Containerlager;101;;PARTS;FALSCH
-AB2500090SC;ORDER;2500090;50092;RM-23-0091;9941500;Cytrac Vision (Automatische Sat-Anlage Cytrac DX Vision, nur 14cm hoch, inkl. fachgerechter Montage, wenn vom Kunden nicht anders vorgegeben, wird die Satanlage dort montiert, wo es platzmäßig und aus technischer Sicht am günstigsten ist.);2690;1;16;Shop;20;0;CUSTOMER;Shop;;;;;;4keaKvvQbW;Containerlager;100;;PARTS;FALSCH
-AB2500091SC;COMMISSION;2500091;50017;;150Ah-Lith;150Ah Lithium Liontron oder Bulltron (LiFeP04 12V 150Ah Lithiumbatterie mit Montage inkl. Bluetoothfunktion und BMSMontage Untersitz Liegend Block Akku);1890;1;0;Shop;15;0;CUSTOMER;Shop;;;;;;BHnArQhwqw;Containerlager;103;;PARTS;FALSCH
-AB2500091SC;COMMISSION;2500091;50017;;54766;6,36er Markise Kastenwagen silber (Thule Omnistor-Markise 6300 für Kastenwagen, ohne Hoch- oder Aufstelldach, incl. Markiseadapter - Länge 4.00 m x 2,50 m in Silber mit grauen Endkappen);1490;1;30;Shop;0;0;CUSTOMER;Shop;;;;;;1ozslQlFXv;Containerlager;103;;PARTS;FALSCH
-WA2500092SC;ORDER;2500092;770032;RM-2500154;-;2. Aufbaubatterie (95 Ah inkl. Einbau);800;1;20;Shop;20;0;CUSTOMER;Shop;;;;;;z4bEk7puCs;Containerlager;102;Ja;SERVICE;WAHR
-WA2500092SC;ORDER;2500092;770032;RM-2500154;-;Montagekosten;0;1;;Shop;0;0;CUSTOMER;Shop;;;;;z4bEk7puCs;xj37mMQaXs;Containerlager;102;Ja;SERVICE;WAHR
-WA2500092SC;ORDER;2500092;770032;RM-2500154;-;2. Aufbaubatterie;0;1;;Shop;0;0;CUSTOMER;Shop;;;;;z4bEk7puCs;fVGFlGlZYf;Containerlager;102;Ja;SERVICE;WAHR
-WA2500092SC;ORDER;2500092;770032;RM-2500154;9944515;Dachhaubenrollo Vent (Dachhaubenrollo Vent inklusive Montage.);200;1;1;Shop;10;0;CUSTOMER;Shop;;;;;;8wTIBS8cnf;Containerlager;102;Ja;SERVICE;WAHR
-WA2500092SC;ORDER;2500092;770032;RM-2500154;A100;Dichtigkeitsprüfung Reisemobil / Wohnwagen;149;1;0;Werkstatt;10;0;CUSTOMER;Werkstatt;;;;;;7ue5ZQRIZ7;;;Ja;SERVICE;WAHR
-AB2500094SC;ORDER;2500094;770027;RM-2500107;9943392;2er Fahrradträger Heckwand Schwarz (Fahrradträger Bike Rack 2er, schwarz);499;1;3;Shop;10;0;CUSTOMER;Shop;;;;;;2dvXPbcAx2;Lagerhalle1;A3;;PARTS;FALSCH
-AB2500094SC;ORDER;2500094;770027;RM-2500107;;Lagerplatz Nebenraum;0;1;;Shop;0;0;CUSTOMER;Shop;;;;;2dvXPbcAx2;N1CIym795p;Lagerhalle1;A3;;PARTS;FALSCH
-AB2500094SC;ORDER;2500094;770027;RM-2500107;-;2. Aufbaubatterie (95 Ah inkl. Einbau);800;1;20;Shop;20;0;CUSTOMER;Shop;;;;;;poGhKd9yUZ;Lagerhalle1;A3;;PARTS;FALSCH
-AB2500094SC;ORDER;2500094;770027;RM-2500107;-;Montagekosten;0;1;;Shop;0;0;CUSTOMER;Shop;;;;;poGhKd9yUZ;g7QZZbbCVa;Lagerhalle1;A3;;PARTS;FALSCH
-AB2500094SC;ORDER;2500094;770027;RM-2500107;-;2. Aufbaubatterie;0;1;;Shop;0;0;CUSTOMER;Shop;;;;;poGhKd9yUZ;A0ySFVhlgz;Lagerhalle1;A3;;PARTS;FALSCH
-WA2500098SC;ORDER;2500098;50076;;M001;Multimediapaket (10 Zoll Navigation, Soundsystem + DAB , Rückfahrkamera, inkl. Einbau );3699;1;25;Shop;40;0;CUSTOMER;Shop;Bestellt am 07.04.2025 KA;;;;;Gfx6HWEWEu;Containerlager;104;Ja;SERVICE;WAHR
-WA2500098SC;ORDER;2500098;50076;;9938389;Naviceiver Z-E4626;0;1;;Shop;0;0;CUSTOMER;Shop;Bestellt am 07.04.2025 KA;;;;Gfx6HWEWEu;g7km7G3UVW;Containerlager;104;Ja;SERVICE;WAHR
-WA2500098SC;ORDER;2500098;50076;;9952872;Soundsystem für Fiat Ducato, Peugeot Boxer, Citroen Jumper;0;1;;Shop;0;0;CUSTOMER;Shop;Bestellt am 07.04.2025 KA;;;;Gfx6HWEWEu;DxXlXi9R4U;Containerlager;106;Ja;SERVICE;WAHR
-WA2500098SC;ORDER;2500098;50076;;9955737;Fernseher Oyster TV 32 Zoll LED TV;0;1;;Shop;0;0;CUSTOMER;Shop;Bestellt am 07.04.2025;;;;Gfx6HWEWEu;h1NXvt4DbI;Containerlager;106;Ja;SERVICE;WAHR
-WA2500098SC;ORDER;2500098;50076;;9940674;Doppelkamera PerfectView CAM 44;0;1;;Shop;0;0;CUSTOMER;Shop;Bestellt am 07.04.2025;;;;Gfx6HWEWEu;iK0X87aN9q;Containerlager;106;Ja;SERVICE;WAHR
-WA2500098SC;ORDER;2500098;50076;;;Arbeitslohn;0;1;;Werkstatt;0;0;CUSTOMER;Werkstatt;;;;;Gfx6HWEWEu;FduNyRtRA8;;;Ja;SERVICE;WAHR
-WA2500101SC;ORDER;2500101;770050;;-;Anhängerkupplung (Sawico Anhängerkupplung 1,8 Tonnen inkl. Montage);1900;1;38;Shop;30;0;CUSTOMER;Shop;;;;;;0WcsciXuVj;Lagerhalle1;A1;Ja;SERVICE;WAHR
-WA2500101SC;ORDER;2500101;770050;;;Sawiko Anhängerkupplung;0;1;;Werkstatt;0;0;CUSTOMER;Werkstatt;;;;;0WcsciXuVj;oPYUAIflDM;;;Ja;SERVICE;WAHR
-WA2500101SC;ORDER;2500101;770050;;;Sawiko E- Satz;0;1;;Werkstatt;0;0;CUSTOMER;Werkstatt;;;;;0WcsciXuVj;hkLr33mcfC;;;Ja;SERVICE;WAHR
-WA2500101SC;ORDER;2500101;770050;;M001;Multimediapaket (10 Zoll Navigation, Soundsystem + DAB , Rückfahrkamera, inkl. Einbau );3699;1;25;Shop;40;0;CUSTOMER;Shop;;;;;;3n69F9dHUE;Lagerhalle1;A1;Ja;SERVICE;WAHR
-WA2500101SC;ORDER;2500101;770050;;9938389;Naviceiver Z-E4626;0;1;;Shop;0;0;CUSTOMER;Shop;;;;;3n69F9dHUE;xU9yBOEYkr;Lagerhalle1;A1;Ja;SERVICE;WAHR
-WA2500101SC;ORDER;2500101;770050;;9952872;Soundsystem für Fiat Ducato, Peugeot Boxer, Citroen Jumper;0;1;;Shop;0;0;CUSTOMER;Shop;;;;;3n69F9dHUE;wdVRqOSydC;Containerlager;111;Ja;SERVICE;WAHR
-WA2500101SC;ORDER;2500101;770050;;9955737;Fernseher Oyster TV 32 Zoll LED TV;0;1;;Shop;0;0;CUSTOMER;Shop;;;;;3n69F9dHUE;N6dv3tYSGx;Containerlager;111;Ja;SERVICE;WAHR
-WA2500101SC;ORDER;2500101;770050;;9940674;Doppelkamera PerfectView CAM 44;0;1;;Shop;0;0;CUSTOMER;Shop;;;;;3n69F9dHUE;BYzRz24iHK;Containerlager;111;Ja;SERVICE;WAHR
-WA2500101SC;ORDER;2500101;770050;;;Arbeitslohn;0;1;;Werkstatt;0;0;CUSTOMER;Werkstatt;;;;;3n69F9dHUE;RCtH1oPate;;;Ja;SERVICE;WAHR
-WA-I2500102SC;ORDER;2500102;770036;;-;Fahrradträger für Deichsel (2 Fahrräder, Nutzlast 60 kg, inkl. Einbau);250;1;10;Shop;20;0;CUSTOMER;Shop;Bestellt am 07.04.2025 KA;;;;;FpIUO1k48J;Bestandslager;;Ja;DELIVERY;WAHR
-WA-I2500102SC;ORDER;2500102;770036;;9941500;Cytrac Vision (Automatische Sat-Anlage Cytrac DX Vision, nur 14cm hoch, inkl. fachgerechter Montage, wenn vom Kunden nicht anders vorgegeben, wird die Satanlage dort montiert, wo es platzmäßig und aus technischer Sicht am günstigsten ist.);2690;1;16;Shop;0;0;CUSTOMER;Shop;Bestellt am 07.04.2025 KA;;;;;8aggmSbyM0;Bestandslager;;Ja;DELIVERY;WAHR
-WA-I2500102SC;ORDER;2500102;770036;;12V;12V Steckdose Absicherung 10A (nicht für Kühlbox geeignet);150;1;0;Shop;0;0;CUSTOMER;Shop;Bestellt am 07.04.2025 KA;;;;;vdFTALtJQn;Bestandslager;;Ja;DELIVERY;WAHR
-WA2500104SC;ORDER;2500104;770036;;-;Fahrradträger  (Fiama Pro C inkl. Einbau );590;1;8;Shop;20;0;CUSTOMER;Shop;;;;;;G1q5a6fzI6;Lagerhalle1;A2;Ja;SERVICE;WAHR
-WA2500104SC;ORDER;2500104;770036;;-;Sonderpaket  (22 Zoll TV, Sat Antenne automatisch, RadioDAB, Navigationssystem, Rückfahrkamera inkl. Einbau );3500;1;40;Shop;60;0;CUSTOMER;Shop;;;;;;jgADyZxFrw;Containerlager;112;Ja;SERVICE;WAHR
-WA2500104SC;ORDER;2500104;770036;;9943097;Fernseher 22 Zoll DVD, DVBT-2;0;1;;Shop;0;0;CUSTOMER;Shop;;;;;jgADyZxFrw;TCq4ohJGse;Containerlager;110;Ja;SERVICE;WAHR
-WA2500104SC;ORDER;2500104;770036;;9956578;Navigation Camper 780 inkl. Kamera BC40;0;1;;Shop;0;0;CUSTOMER;Shop;;;;;jgADyZxFrw;sZsZwqJbgk;Containerlager;110;Ja;SERVICE;WAHR
-WA-I2500105SC;ORDER;2500105;770066;RM-2400120;;Übergabeinspektion Reisemobil;0;1;0;Werkstatt;10;0;CUSTOMER;Werkstatt;;;;;;iIX1F1YzoY;;;Ja;DELIVERY;WAHR
-WA-I2500105SC;ORDER;2500105;770066;RM-2400120;FRACHT;Überführung;1590;1;0;Dokumente;0;0;CUSTOMER;Dokumente;;;;;;1JhqIVignH;;;Ja;DELIVERY;WAHR
-WA-I2500105SC;ORDER;2500105;770066;RM-2400120;BRIEF;Zulassungsdokumente;149;1;0;Dokumente;0;0;CUSTOMER;Dokumente;;;;;;tDbhYYgRhi;;;Ja;DELIVERY;WAHR
-WA-I2500105SC;ORDER;2500105;770066;RM-2400120;-;Anhängerkupplung (Sawico Anhängerkupplung 1,8 Tonnen inkl. Montage);1900;1;38;Shop;30;0;CUSTOMER;Shop;;;;;;PYa3StemY3;Bestandslager;;Ja;DELIVERY;WAHR
-WA-I2500105SC;ORDER;2500105;770066;RM-2400120;;Sawiko Anhängerkupplung;0;1;;Werkstatt;0;0;CUSTOMER;Werkstatt;;;;;PYa3StemY3;ZVSRjr4oVj;;;Ja;DELIVERY;WAHR
-WA-I2500105SC;ORDER;2500105;770066;RM-2400120;;Sawiko E- Satz;0;1;;Werkstatt;0;0;CUSTOMER;Werkstatt;;;;;PYa3StemY3;DHvWyqDcx9;;;Ja;DELIVERY;WAHR
-AB2500106SC;ORDER;2500106;770033;;CWE3-3;Batteriepaket Lithium Wohnwagen - mit Batteriewächter inkl. Montage (Lithium-Batterie 100 Ah, Ladegerät, Batterieklemmen, Batterieschalter, Sicherungshalter inkl. Sicherung, Batteriewächter mit Montage Nähe der Batterie, Wechselrelaise, Boardaufschaltung der serienmäßigen 12 V Verbraucher, Mover-Aufschaltung möglich, Ladung nur über 230 V, inkl. Montage aller Teile);2143.7;1;15;Shop;30;0;CUSTOMER;Shop;;;;;;NOw3N8qMb0;Bestandslager;;;PARTS;FALSCH
-AB2500106SC;ORDER;2500106;770033;;9941500;Cytrac Vision (Automatische Sat-Anlage Cytrac DX Vision, nur 14cm hoch, inkl. fachgerechter Montage, wenn vom Kunden nicht anders vorgegeben, wird die Satanlage dort montiert, wo es platzmäßig und aus technischer Sicht am günstigsten ist.);2690;1;16;Shop;0;0;CUSTOMER;Shop;;;;;;XcTVtPNlYR;Bestandslager;;;PARTS;FALSCH
-AB2500106SC;ORDER;2500106;770033;;9957595;Internet Router (Caratec CET300R mit weißer Rundantenne - Internetrouter für WiFi vom Stellplatz oder LTE (in Verbindung mit einer o. 2 Simkarten) inkl. Montage);1199;1;1;Shop;0;0;CUSTOMER;Shop;;;;;;B9V7sQj9g3;Bestandslager;;;PARTS;FALSCH
-AB2500106SC;ORDER;2500106;770033;;Mover-Pkt;Mover Truma SX + Power Set XT4 für Einachser + Einbau;4500;1;50;Shop;40;0;CUSTOMER;Shop;;;;;;EOZ7zCXXZe;Bestandslager;;;PARTS;FALSCH
-AB2500106SC;ORDER;2500106;770033;;115/306;Rangierhilfe Mover smart A;0;1;;Shop;0;0;CUSTOMER;Shop;;;;;EOZ7zCXXZe;ppw556ajMA;Bestandslager;;;PARTS;FALSCH
-AB2500106SC;ORDER;2500106;770033;;322/690;PowerPack Classic Power;0;1;;Shop;0;0;CUSTOMER;Shop;;;;;EOZ7zCXXZe;FnRAV5cNmz;Bestandslager;;;PARTS;FALSCH
-WA2500107SC;ORDER;2500107;50017;;M001;Multimediapaket (10 Zoll Navigation, Soundsystem + DAB , Rückfahrkamera, inkl. Einbau );3699;1;25;Shop;40;0;CUSTOMER;Shop;;;;;;A9piCdiwTl;Bestandslager;;Ja;SERVICE;WAHR
-WA2500107SC;ORDER;2500107;50017;;9938389;Naviceiver Z-E4626;0;1;;Shop;0;0;CUSTOMER;Shop;;;;;A9piCdiwTl;dL9wIR0dP8;Bestandslager;;Ja;SERVICE;WAHR
-WA2500107SC;ORDER;2500107;50017;;9952872;Soundsystem für Fiat Ducato, Peugeot Boxer, Citroen Jumper;0;1;;Shop;0;0;CUSTOMER;Shop;;;;;A9piCdiwTl;BCZHeauJ6t;Bestandslager;;Ja;SERVICE;WAHR
-WA2500107SC;ORDER;2500107;50017;;9955737;Fernseher Oyster TV 32 Zoll LED TV;0;1;;Shop;0;0;CUSTOMER;Shop;;;;;A9piCdiwTl;4ZCVLh43ZN;Bestandslager;;Ja;SERVICE;WAHR
-WA2500107SC;ORDER;2500107;50017;;9940674;Doppelkamera PerfectView CAM 44;0;1;;Shop;0;0;CUSTOMER;Shop;;;;;A9piCdiwTl;sUWbd3LuxC;Bestandslager;;Ja;SERVICE;WAHR
-WA2500107SC;ORDER;2500107;50017;;;Arbeitslohn;0;1;;Werkstatt;0;0;CUSTOMER;Werkstatt;;;;;A9piCdiwTl;qoDBP1WZ1t;;;Ja;SERVICE;WAHR
-WA-I2500108SC;ORDER;2500108;70000;VM-24-00004;;Kratzer Fahrerspiegel - bitte beheben;0;1;;Werkstatt;10;0;CUSTOMER;Werkstatt;;;;;;2qk2Dbb31F;;;Ja;INTERN;WAHR
-WA-I2500110SC;ORDER;2500110;770032;RM-2500262;;Übergabeinspektion Reisemobil;0;1;0;Werkstatt;10;0;CUSTOMER;Werkstatt;;;;;;5imbGchGwq;;;Ja;DELIVERY;WAHR
-WA-I2500110SC;ORDER;2500110;770032;RM-2500262;M001;Multimediapaket (10 Zoll Navigation, Soundsystem + DAB , Rückfahrkamera, inkl. Einbau );3699;1;25;Shop;40;0;CUSTOMER;Shop;;;;;;U82IWlNNQW;HIFI Lager;;Ja;DELIVERY;WAHR
-WA-I2500110SC;ORDER;2500110;770032;RM-2500262;9938389;Naviceiver Z-E4626;0;1;;Shop;0;0;CUSTOMER;Shop;;;;;U82IWlNNQW;Whz3XEUUDX;HIFI Lager;;Ja;DELIVERY;WAHR
-WA-I2500110SC;ORDER;2500110;770032;RM-2500262;9952872;Soundsystem für Fiat Ducato, Peugeot Boxer, Citroen Jumper;0;1;;Shop;0;0;CUSTOMER;Shop;;;;;U82IWlNNQW;Qv1yRY3Edl;HIFI Lager;;Ja;DELIVERY;WAHR
-WA-I2500110SC;ORDER;2500110;770032;RM-2500262;9955737;Fernseher Oyster TV 32 Zoll LED TV;0;1;;Shop;0;0;CUSTOMER;Shop;;;;;U82IWlNNQW;k7NR16CTaO;HIFI Lager;;Ja;DELIVERY;WAHR
-WA-I2500110SC;ORDER;2500110;770032;RM-2500262;9940674;Doppelkamera PerfectView CAM 44;0;1;;Shop;0;0;CUSTOMER;Shop;;;;;U82IWlNNQW;3rVemXkvQx;HIFI Lager;;Ja;DELIVERY;WAHR
-WA-I2500111SC;ORDER;2500111;770015;RM-2500264;;Übergabeinspektion Reisemobil;0;1;0;Werkstatt;10;0;CUSTOMER;Werkstatt;;;;;;VXfqkzY2zT;;;Ja;DELIVERY;WAHR
-WA-I2500111SC;ORDER;2500111;770015;RM-2500264;BRIEF;Zulassungsdokumente;258;1;0;Dokumente;0;0;CUSTOMER;Dokumente;;;;;;DJQoxkaNiw;;;Ja;DELIVERY;WAHR
-WA-I2500112SC;ORDER;2500112;50016;RM-2500197;;Übergabeinspektion Reisemobil;0;1;0;Werkstatt;10;0;CUSTOMER;Werkstatt;;;;;;kd4JutWTiy;;;Ja;DELIVERY;WAHR
-WA-I2500112SC;ORDER;2500112;50016;RM-2500197;FRACHT;Überführung;1490;1;0;Dokumente;0;0;CUSTOMER;Dokumente;;;;;;T5DE8ceYQJ;;;Ja;DELIVERY;WAHR
-WA-I2500112SC;ORDER;2500112;50016;RM-2500197;BRIEF;Zulassungsdokumente;149;1;0;Dokumente;0;0;CUSTOMER;Dokumente;;;;;;ps4XnRCMaJ;;;Ja;DELIVERY;WAHR
-WA2500113SC;ORDER;2500113;50038;;CWE3-3;Batteriepaket Lithium Wohnwagen - mit Batteriewächter inkl. Montage (Lithium-Batterie 100 Ah, Ladegerät, Batterieklemmen, Batterieschalter, Sicherungshalter inkl. Sicherung, Batteriewächter mit Montage Nähe der Batterie, Wechselrelaise, Boardaufschaltung der serienmäßigen 12 V Verbraucher, Mover-Aufschaltung möglich, Ladung nur über 230 V, inkl. Montage aller Teile);2143.7;1;15;Shop;30;0;CUSTOMER;Shop;;;;;;ZZSixivbrE;Containerlager;107;Ja;SERVICE;WAHR
-WA2500113SC;ORDER;2500113;50038;;9957595;Internet Router (Caratec CET300R mit weißer Rundantenne - Internetrouter für WiFi vom Stellplatz oder LTE (in Verbindung mit einer o. 2 Simkarten) inkl. Montage);1199;1;1;Shop;0;0;CUSTOMER;Shop;;;;;;BGiaRx8X3I;Containerlager;107;Ja;SERVICE;WAHR
-WA2500114SC;ORDER;2500114;770013;RM-2400153;A100;Dichtigkeitsprüfung Reisemobil / Wohnwagen;149;1;0;Werkstatt;10;0;CUSTOMER;Werkstatt;;;;;;X6NtXkWsUy;;;Ja;SERVICE;WAHR
-WA2500118SC;ORDER;2500118;770036;;D732059;GARANTIE UND INSPEKTIONSHEFT DETHL.F. AUSLAND  DK,S,SF;131.56;1;;Original;0;0;CUSTOMER;Original;;;;;;DAxg6yNXu3;Containerlager;110;Ja;SERVICE;WAHR
-WA2500119SC;ORDER;2500119;770036;;TV22REFL;Flachbildschirm Reflexion 22 Zoll (Art. Nr. 9954953);515;1;0;Shop;15;0;CUSTOMER;Shop;;;;;;vPq7odkcNu;Containerlager;113;Ja;SERVICE;WAHR
-WA2500119SC;ORDER;2500119;770036;;-;Hundereisezimmer (Als Festeinbau mit Durchbruch in den Innenraum. Die Box wird individuell auf das Fahrzeug angepasst. );2500;1;40;Shop;20;0;CUSTOMER;Shop;;;;;;f0gTQHnfSn;Containerlager;113;Ja;SERVICE;WAHR
-WA2500119SC;ORDER;2500119;770036;;9960631;Solarmodul Light & Flat SM-LFS, 120 W (Solarmodul Light & Flat SM-LFS, 120 W inkl. Montage);700;1;4;Shop;20;0;CUSTOMER;Shop;;;;;;x7uhrUribK;Containerlager;113;Ja;SERVICE;WAHR
-WA-I2500122SC;ORDER;2500122;70000;RM-2400105;;Kratzer - bitte beheben;0;1;;Werkstatt;10;0;CUSTOMER;Werkstatt;;;;;;M0H39PFpeN;;;Ja;INTERN;WAHR
-WA2500123SC;ORDER;2500123;770064;;9943392;2er Fahrradträger Heckwand Schwarz (Fahrradträger Bike Rack 2er, schwarz);499;1;3;Shop;10;0;CUSTOMER;Shop;Bestellt am 25.04.2025 KA;;;;;igAxcQDI00;Lagerhalle1;A3;Ja;SERVICE;WAHR
-WA2500123SC;ORDER;2500123;770064;;;Lagerplatz Nebenraum;0;1;;Shop;0;0;CUSTOMER;Shop;Bestellt am 25.04.2025 KA;;;;igAxcQDI00;iNuYT0bmj9;Bestandslager;;Ja;SERVICE;WAHR
-WA2500123SC;ORDER;2500123;770064;;M001;Multimediapaket (10 Zoll Navigation, Soundsystem + DAB , Rückfahrkamera, inkl. Einbau );3699;1;25;Shop;40;0;CUSTOMER;Shop;Bestellt am 25.04.2025 KA;;;;;PaFGXgwblc;Containerlager;109;Ja;SERVICE;WAHR
-WA2500123SC;ORDER;2500123;770064;;9938389;Naviceiver Z-E4626;0;1;;Shop;0;0;CUSTOMER;Shop;Bestellt am 25.04.2025 KA;;;;PaFGXgwblc;BGNx05KR1j;Containerlager;109;Ja;SERVICE;WAHR
-WA2500123SC;ORDER;2500123;770064;;9952872;Soundsystem für Fiat Ducato, Peugeot Boxer, Citroen Jumper;0;1;;Shop;0;0;CUSTOMER;Shop;Bestellt am 25.04.2025 KA;;;;PaFGXgwblc;S25EiTnRjG;Containerlager;109;Ja;SERVICE;WAHR
-WA2500123SC;ORDER;2500123;770064;;9955737;Fernseher Oyster TV 32 Zoll LED TV;0;1;;Shop;0;0;CUSTOMER;Shop;Bestellt am 25.04.2025 KA;;;;PaFGXgwblc;vl1P5o2D4V;Containerlager;109;Ja;SERVICE;WAHR
-WA2500123SC;ORDER;2500123;770064;;9940674;Doppelkamera PerfectView CAM 44;0;1;;Shop;0;0;CUSTOMER;Shop;Bestellt am 25.04.2025 KA;;;;PaFGXgwblc;GsoNi9oGkX;Containerlager;109;Ja;SERVICE;WAHR
-WA2500123SC;ORDER;2500123;770064;;;Arbeitslohn;0;1;;Werkstatt;0;0;CUSTOMER;Werkstatt;;;;;PaFGXgwblc;FAVae0wgxq;;;Ja;SERVICE;WAHR
-WA-I2500126SC;ORDER;2500126;770067;RM-23-0085;;Übergabeinspektion Reisemobil;0;1;0;Werkstatt;10;0;CUSTOMER;Werkstatt;;;;;;NDggQ8tral;;;Ja;DELIVERY;WAHR
-WA-I2500126SC;ORDER;2500126;770067;RM-23-0085;FRACHT;Überführung;1390;1;0;Dokumente;0;0;CUSTOMER;Dokumente;;;;;;gkPXOiEK7Q;;;Ja;DELIVERY;WAHR
-WA-I2500126SC;ORDER;2500126;770067;RM-23-0085;BRIEF;Zulassungsdokumente;269;1;0;Dokumente;0;0;CUSTOMER;Dokumente;;;;;;Ckgn7YMtd6;;;Ja;DELIVERY;WAHR
-WA-I2500127SC;ORDER;2500127;50016;RM-2400187;;Übergabeinspektion Reisemobil;0;1;0;Werkstatt;10;0;CUSTOMER;Werkstatt;;;;;;krPdCmF808;;;Ja;DELIVERY;WAHR
-WA-I2500127SC;ORDER;2500127;50016;RM-2400187;M001;Multimediapaket (10 Zoll Navigation, Soundsystem + DAB , Rückfahrkamera, inkl. Einbau );3699;1;25;Shop;40;0;CUSTOMER;Shop;;;;;;eM3Ka5yN9Z;Bestandslager;;Ja;DELIVERY;WAHR
-WA-I2500127SC;ORDER;2500127;50016;RM-2400187;9938389;Naviceiver Z-E4626;0;1;;Shop;0;0;CUSTOMER;Shop;best. 23.04.2025;;;;eM3Ka5yN9Z;XQTx30gbCG;;;Ja;DELIVERY;WAHR
-WA-I2500127SC;ORDER;2500127;50016;RM-2400187;9952872;Soundsystem für Fiat Ducato, Peugeot Boxer, Citroen Jumper;0;1;;Shop;0;0;CUSTOMER;Shop;;;;;eM3Ka5yN9Z;56MDrzNkqV;;;Ja;DELIVERY;WAHR
-WA-I2500127SC;ORDER;2500127;50016;RM-2400187;9955737;Fernseher Oyster TV 32 Zoll LED TV;0;1;;Shop;0;0;CUSTOMER;Shop;LT 2.05.2025;;;;eM3Ka5yN9Z;wFqH2kJbCH;;;Ja;DELIVERY;WAHR
-WA-I2500127SC;ORDER;2500127;50016;RM-2400187;9940674;Doppelkamera PerfectView CAM 44;0;1;;Shop;0;0;CUSTOMER;Shop;;;;;eM3Ka5yN9Z;YjohvHa3Ag;;;Ja;DELIVERY;WAHR
-WA2500128SC;ORDER;2500128;770036;;9942782;Fahrradträger BLACK - Caravan Thule Deichsel - klappbar + Anbau (Superb XT Short Version schwarz - Traglast 60 kg);519;1;10;Shop;15;0;CUSTOMER;Shop;Bestellt am 25.04.2025 KA;;;;;TJGAopT9OY;Containerlager;106;Ja;SERVICE;WAHR
-WA2500128SC;ORDER;2500128;770036;;LED-Licht;LED Lichtband unter der Markise 5m bis 6m (mit Fernbedienung, dimmbar, inkl. Montageschiene und E-Anschluss für Wandmarkise 5m - 6m Markisenlänge);890;1;2;Shop;5;0;CUSTOMER;Shop;Bestellt am 25.04.2025 KA;;;;;T44ZN9DXyW;Containerlager;106;Ja;SERVICE;WAHR
-WA2500128SC;ORDER;2500128;770036;;14255;City-Wasseranschluss Steckdose reinweiss + Einbau (Steckdose reinweiss + Schwimmerventil / 9914255, 9977760);280;1;0;Shop;10;0;CUSTOMER;Shop;Bestellt am 25.04.2025 KA;;;;;1ZtZWLUSTo;Containerlager;106;Ja;SERVICE;WAHR
-WA2500128SC;ORDER;2500128;770036;;9957595;Internet Router (Caratec CET300R mit weißer Rundantenne - Internetrouter für WiFi vom Stellplatz oder LTE (in Verbindung mit einer o. 2 Simkarten) inkl. Montage);1199;1;1;Shop;5;0;CUSTOMER;Shop;Bestellt am 25.04.2025 KA;;;;;LHx0fDI8cm;Containerlager;106;Ja;SERVICE;WAHR
-WA2500128SC;ORDER;2500128;770036;;9960631;Solarmodul Light & Flat SM-LFS, 120 W (Solarmodul Light & Flat SM-LFS, 120 W inkl. Montage);700;1;4;Shop;20;0;CUSTOMER;Shop;Bestellt am 25.04.2025 KA;;;;;Y0LyKTdies;Containerlager;106;Ja;SERVICE;WAHR
-WA-I2500129SC;ORDER;2500129;50017;RM-2500128;;Übergabeinspektion Reisemobil;0;1;0;Werkstatt;10;0;CUSTOMER;Werkstatt;;;;;;7lFRM691Z3;;;Ja;DELIVERY;WAHR
-AB2500131SC;ORDER;2500131;770027;RM-2500107;9944238;6,36er Markise Hochdach anthrazit (Thule Omnistor-Markise 5200 für Kastenwagen, mit Hochdach incl. Markisenadapter 9940632 - Länge 4.00 m x 2,50 m in Anthrazit);1580;1;30;Shop;10;0;CUSTOMER;Shop;bestellt am 10.05 KA;;;;;7sEu6j5b3r;Containerlager;106;;PARTS;FALSCH
-AB2500131SC;ORDER;2500131;770027;RM-2500107;-;2. Aufbaubatterie (95 Ah inkl. Einbau);800;1;20;Shop;20;0;CUSTOMER;Shop;bestellt am 10.05 KA;;;;;TqXgAgvyiU;Containerlager;106;;PARTS;FALSCH
-AB2500131SC;ORDER;2500131;770027;RM-2500107;-;Montagekosten;0;1;;Shop;0;0;CUSTOMER;Shop;bestellt am 10.05 KA;;;;TqXgAgvyiU;TrjMPMVPlE;Containerlager;106;;PARTS;FALSCH
-AB2500131SC;ORDER;2500131;770027;RM-2500107;-;2. Aufbaubatterie;0;1;;Shop;0;0;CUSTOMER;Shop;bestellt am 10.05 KA;;;;TqXgAgvyiU;xPs2HQTKa6;Containerlager;106;;PARTS;FALSCH
-AB2500131SC;ORDER;2500131;770027;RM-2500107;9944515;Dachhaubenrollo Vent (Dachhaubenrollo Vent inklusive Montage.);200;1;1;Shop;10;0;CUSTOMER;Shop;bestellt am 10.05 KA;;;;;V9H1MfDAzE;Containerlager;106;;PARTS;FALSCH
-WA2500132SC;ORDER;2500132;50092;LM10/2021;1;Garantieverlängerung um 1 bis 3 Jahre;0;1;0;Dokumente;0;0;CUSTOMER;Dokumente;;;;;;mwoiQIMyyx;;;Ja;SERVICE;WAHR
-WA-I2500134SC;ORDER;2500134;70000;VM-24-00004;A100;Dichtigkeitsprüfung Reisemobil / Wohnwagen;149;1;0;Werkstatt;10;0;CUSTOMER;Werkstatt;;;;;;1bxNsq35k5;;;Ja;INTERN;WAHR
-WA-I2500135SC;ORDER;2500135;70000;RM-2400114;A100;Dichtigkeitsprüfung Reisemobil / Wohnwagen;149;1;0;Werkstatt;10;0;CUSTOMER;Werkstatt;;;;;;iWwc0FxYsI;;;Ja;INTERN;WAHR
-WA-I2500135SC;ORDER;2500135;70000;RM-2400114;D740472;Hakenleiste. ABS-sil ber-3 fach mit Schra ub-deckel,  Mj07- Ar t.Nr.KU 6114/6113***;3.56;1;;Original;0;0;CUSTOMER;Original;;;;;;zgJwWd8Bhp;;;Ja;INTERN;WAHR
-WA-I2500136SC;ORDER;2500136;770068;RM-2500160;;Übergabeinspektion Reisemobil;0;1;0;Werkstatt;10;0;CUSTOMER;Werkstatt;;;;;;bYJzWDwwUA;;;Ja;DELIVERY;WAHR
-WA-I2500136SC;ORDER;2500136;770068;RM-2500160;A100;Dichtigkeitsprüfung Reisemobil / Wohnwagen;149;1;0;Werkstatt;10;0;CUSTOMER;Werkstatt;;;;;;g06wJ2wezp;;;Ja;DELIVERY;WAHR
-WA-I2500137SC;ORDER;2500137;70000;RM-2500271;54766;6,36er Markise Kastenwagen silber (Thule Omnistor-Markise 6300 für Kastenwagen, ohne Hoch- oder Aufstelldach, incl. Markiseadapter - Länge 4.00 m x 2,50 m in Silber mit grauen Endkappen);1490;1;30;Shop;0;0;CUSTOMER;Shop;;;;;;5PKZPbgOJp;Containerlager;101;Ja;INTERN;WAHR
-WA-I2500137SC;ORDER;2500137;70000;RM-2500271;-;2. Aufbaubatterie (95 Ah inkl. Einbau);800;1;20;Shop;20;0;CUSTOMER;Shop;;;;;;YAIzdgDUJT;Containerlager;101;Ja;INTERN;WAHR
-WA-I2500137SC;ORDER;2500137;70000;RM-2500271;-;Montagekosten;0;1;;Shop;0;0;CUSTOMER;Shop;;;;;YAIzdgDUJT;9Ule7vZV98;Containerlager;101;Ja;INTERN;WAHR
-WA-I2500137SC;ORDER;2500137;70000;RM-2500271;-;2. Aufbaubatterie;0;1;;Shop;0;0;CUSTOMER;Shop;;;;;YAIzdgDUJT;xfZHHUznmi;Containerlager;101;Ja;INTERN;WAHR
-WA-I2500137SC;ORDER;2500137;70000;RM-2500271;9941500;Cytrac Vision (Automatische Sat-Anlage Cytrac DX Vision, nur 14cm hoch, inkl. fachgerechter Montage, wenn vom Kunden nicht anders vorgegeben, wird die Satanlage dort montiert, wo es platzmäßig und aus technischer Sicht am günstigsten ist.);2690;1;16;Shop;0;0;CUSTOMER;Shop;;;;;;T3VL3mRWj2;Containerlager;101;Ja;INTERN;WAHR
-WA2500138SC;ORDER;2500138;770036;;-;Anhängerkupplung (Sawico Anhängerkupplung 1,8 Tonnen inkl. Montage);1900;1;38;Shop;30;0;CUSTOMER;Shop;;;;;;0dX9ZIf2Fe;Lagerhalle1;A2;Ja;SERVICE;WAHR
-WA2500138SC;ORDER;2500138;770036;;;Sawiko Anhängerkupplung;0;1;;Werkstatt;0;0;CUSTOMER;Werkstatt;;;;;0dX9ZIf2Fe;BCm3vyzqKd;;;Ja;SERVICE;WAHR
-WA2500138SC;ORDER;2500138;770036;;;Sawiko E- Satz;0;1;;Werkstatt;0;0;CUSTOMER;Werkstatt;;;;;0dX9ZIf2Fe;FsbQ87mEZD;;;Ja;SERVICE;WAHR
-WA2500138SC;ORDER;2500138;770036;;9944515;Dachhaubenrollo Vent (Dachhaubenrollo Vent inklusive Montage.);200;1;1;Shop;10;0;CUSTOMER;Shop;;;;;;kJd8rMdEKZ;Lagerhalle1;A2;Ja;SERVICE;WAHR
-WA2500138SC;ORDER;2500138;770036;;-;Hundereisezimmer (Als Festeinbau mit Durchbruch in den Innenraum. Die Box wird individuell auf das Fahrzeug angepasst. );2500;1;40;Shop;0;0;CUSTOMER;Shop;;;;;;hsxvY7dq5O;Lagerhalle1;A2;Ja;SERVICE;WAHR
-WA2500138SC;ORDER;2500138;770036;;-;TV Paket  (TV 32 Zoll - alphatronics SL-Linie+ , Außeneinheit Oyster 85 Twin Außeneinheit);2499;1;20;Shop;30;0;CUSTOMER;Shop;;;;;;W335AnVbFl;Containerlager;111;Ja;SERVICE;WAHR
-WA2500138SC;ORDER;2500138;770036;;70-284;alphatronics SL-Linie+ 32;0;1;;Shop;0;0;CUSTOMER;Shop;;;;;W335AnVbFl;gZqxJACGdE;Containerlager;111;Ja;SERVICE;WAHR
-WA2500138SC;ORDER;2500138;770036;;9933979;Außeneinheit Oyster 85 Twin Außeneinheit ohne Sp;0;1;;Shop;0;0;CUSTOMER;Shop;;;;;W335AnVbFl;f8MAoBwnWr;Containerlager;111;Ja;SERVICE;WAHR
-WA2500139SC;ORDER;2500139;50016;;A100;Dichtigkeitsprüfung Reisemobil / Wohnwagen;149;1;0;Werkstatt;10;0;CUSTOMER;Werkstatt;;;;;;QFrVo62vPd;;;Ja;SERVICE;WAHR
-WA-I2500141SC;ORDER;2500141;70000;RM-2500144;14255;City-Wasseranschluss Steckdose reinweiss + Einbau (Steckdose reinweiss + Schwimmerventil / 9914255, 9977760);280;1;0;Shop;0;0;CUSTOMER;Shop;;;;;;xHaa7Z0P3X;Containerlager;104;Ja;INTERN;WAHR
-WA-I2500141SC;ORDER;2500141;70000;RM-2500144;645928;ATC mit Montage komplett (AL-KO Trailer Control mit Montage komplett);1160;1;0;Werkstatt;10;0;CUSTOMER;Werkstatt;;;;;;CvVRNhqbVi;;;Ja;INTERN;WAHR
 WA-I2500143SC;ORDER;2500143;70000;RM-2500270;M001;Multimediapaket (10 Zoll Navigation, Soundsystem + DAB , Rückfahrkamera, inkl. Einbau );3699;1;25;Shop;40;0;CUSTOMER;Shop;;;;;;jmsau6ECoV;Containerlager;104;Ja;INTERN;WAHR
 WA-I2500143SC;ORDER;2500143;70000;RM-2500270;9938389;Naviceiver Z-E4626;0;1;;Shop;0;0;CUSTOMER;Shop;;;;;jmsau6ECoV;nvJH85uAxX;Containerlager;104;Ja;INTERN;WAHR
 WA-I2500143SC;ORDER;2500143;70000;RM-2500270;9952872;Soundsystem für Fiat Ducato, Peugeot Boxer, Citroen Jumper;0;1;;Shop;0;0;CUSTOMER;Shop;;;;;jmsau6ECoV;Z4fqbEl4U7;Containerlager;104;Ja;INTERN;WAHR
 WA-I2500143SC;ORDER;2500143;70000;RM-2500270;9955737;Fernseher Oyster TV 32 Zoll LED TV;0;1;;Shop;0;0;CUSTOMER;Shop;;;;;jmsau6ECoV;sEuFRFsbVH;Containerlager;104;Ja;INTERN;WAHR
 WA-I2500143SC;ORDER;2500143;70000;RM-2500270;9940674;Doppelkamera PerfectView CAM 44;0;1;;Shop;0;0;CUSTOMER;Shop;;;;;jmsau6ECoV;XvqELLaV92;Containerlager;104;Ja;INTERN;WAHR
 WA-I2500143SC;ORDER;2500143;70000;RM-2500270;;Arbeitslohn;0;1;;Werkstatt;0;0;CUSTOMER;Werkstatt;;;;;jmsau6ECoV;zZB4dXyhOP;;;Ja;INTERN;WAHR
-WA-I2500144SC;ORDER;2500144;70000;RM-2400114;M001;Multimediapaket (10 Zoll Navigation, Soundsystem + DAB , Rückfahrkamera, inkl. Einbau );3699;1;25;Shop;40;0;CUSTOMER;Shop;Bestellt am 02.06.2025 KA;;;;;oacMUMzixY;;;;INTERN;FALSCH
-WA-I2500144SC;ORDER;2500144;70000;RM-2400114;9938389;Naviceiver Z-E4626;0;1;;Shop;0;0;CUSTOMER;Shop;Bestellt am 02.06.2025 KA;;;;oacMUMzixY;nNoCB76ESa;;;;INTERN;FALSCH
-WA-I2500144SC;ORDER;2500144;70000;RM-2400114;9952872;Soundsystem für Fiat Ducato, Peugeot Boxer, Citroen Jumper;0;1;;Shop;0;0;CUSTOMER;Shop;Bestellt am 02.06.2025 KA;;;;oacMUMzixY;nSSGIcmqYL;;;;INTERN;FALSCH
-WA-I2500144SC;ORDER;2500144;70000;RM-2400114;9955737;Fernseher Oyster TV 32 Zoll LED TV;0;1;;Shop;0;0;CUSTOMER;Shop;Bestellt am 02.06.2025 KA;;;;oacMUMzixY;1o2NFNRUsb;;;;INTERN;FALSCH
-WA-I2500144SC;ORDER;2500144;70000;RM-2400114;9940674;Doppelkamera PerfectView CAM 44;0;1;;Shop;0;0;CUSTOMER;Shop;Bestellt am 02.06.2025 KA;;;;oacMUMzixY;MXccsQG7zk;;;;INTERN;FALSCH
-WA-I2500144SC;ORDER;2500144;70000;RM-2400114;;Arbeitslohn;0;1;;Werkstatt;0;0;CUSTOMER;Werkstatt;;;;;oacMUMzixY;nDyxVeo7yA;;;;INTERN;FALSCH
-WA-I2500145SC;ORDER;2500145;50016;RM-2500137;;Übergabeinspektion Reisemobil;0;1;0;Werkstatt;10;0;CUSTOMER;Werkstatt;;;;;;BiINBIEBQE;;;Ja;DELIVERY;WAHR
-WA-I2500146SC;ORDER;2500146;770010;RM-2500103;43710;City-Wasseranschluss Colorado + Einbau (Stadtwasserreggler weiss + Schwimmerventil / 9943710, 9977760);245;1;1;Shop;0;0;CUSTOMER;Shop;Bestellt am 07.05.2025 KA;;;;;pLK5XlxONw;Lagerhalle1;A3;Ja;DELIVERY;WAHR
-WA-I2500146SC;ORDER;2500146;770010;RM-2500103;12V;12V Steckdose Absicherung 10A (nicht für Kühlbox geeignet);150;1;0;Shop;0;0;CUSTOMER;Shop;Bestellt am 07.05.2025 KA;;;;;gOQWcg88mk;Lagerhalle1;A3;Ja;DELIVERY;WAHR
-WA-I2500146SC;ORDER;2500146;770010;RM-2500103;645928;ATC mit Montage komplett (AL-KO Trailer Control mit Montage komplett);1160;1;0;Shop;0;0;CUSTOMER;Shop;Bestellt am 07.05.2025 KA;;;;;EFsar52H0X;Lagerhalle1;A3;Ja;DELIVERY;WAHR
-WA-I2500146SC;ORDER;2500146;770010;RM-2500103;9960631;Solarmodul Light & Flat SM-LFS, 120 W (Solarmodul Light & Flat SM-LFS, 120 W inkl. Montage);700;1;4;Shop;20;0;CUSTOMER;Shop;Bestellt am 07.05.2025 KA;;;;;XOy38Yu0TW;Lagerhalle1;A3;Ja;DELIVERY;WAHR
-WA-I2500146SC;ORDER;2500146;770010;RM-2500103;9984591;Clesana CI mit Rundsockel Wohnwagen (für Fahrzeuge mit freistehender Toilette / Stromaufnahme max. 22A. Energieverbrauch pro Schweißvorgang 0,55 Wh Spannung 12V, Traglast 150 KG. Inkl. notwendiger Möbelumbau. die vorhandenen Toilette bleibt beim Verkäufer / UNBEDINGT RÜCKSPRACHE MIT WERKSTATT OB MONTAGE MÖGLICH);2590;1;15;Shop;0;0;CUSTOMER;Shop;Bestellt am 07.05.2025 KA;;;;;rUCK9Zec9W;Lagerhalle1;A3;Ja;DELIVERY;WAHR
-WA-I2500146SC;ORDER;2500146;770010;RM-2500103;;Passendes Plattenmaterial für den Möbelbau.;0;1;;Shop;0;0;CUSTOMER;Shop;Bestellt am 07.05.2025 KA;;;;rUCK9Zec9W;EzTOOt3aba;Lagerhalle1;A3;Ja;DELIVERY;WAHR
-WA2500147SC;ORDER;2500147;770036;;9942782;Fahrradträger BLACK - Caravan Thule Deichsel - klappbar + Anbau (Superb XT Short Version schwarz - Traglast 60 kg);519;1;10;Shop;10;0;CUSTOMER;Shop;;;;;;ejTvixexJG;Containerlager;103;Ja;SERVICE;WAHR
-WA2500147SC;ORDER;2500147;770036;;SAT;Teleco FlatSat 65 inkl. Montage (Sat-Anlage Teleco Flatsat Classic BT 65 , wenn vom Kunden nicht anders vorgegeben, wird die Satanlage dort montiert, wo es platzmäßig und aus technischer Sicht am günstigsten ist.);2750;1;17;Shop;20;0;CUSTOMER;Shop;;;;;;pm8aJKGA4W;Containerlager;103;Ja;SERVICE;WAHR
-WA2500147SC;ORDER;2500147;770036;;TEL-SAT-65BT-820;FLATSAT CLASSIC BT 65 BEDIENP. 16 SAT AUTOM. SAT-ANLAGE;0;1;;Shop;0;0;CUSTOMER;Shop;;;;;pm8aJKGA4W;Neeq5Syvv5;Containerlager;102;Ja;SERVICE;WAHR
-WA2500147SC;ORDER;2500147;770036;;;Montage;0;1;;Werkstatt;0;0;CUSTOMER;Werkstatt;;;;;pm8aJKGA4W;AjqAmTIr0D;;;Ja;SERVICE;WAHR
-AB2500148SC;ORDER;2500148;50017;RM-2500128;9944238;6,36er Markise Hochdach anthrazit (Thule Omnistor-Markise 5200 für Kastenwagen, mit Hochdach incl. Markisenadapter 9940632 - Länge 4.00 m x 2,50 m in Anthrazit);1580;1;30;Shop;0;0;CUSTOMER;Shop;;;;;;hwGJnBtbF4;HIFI Lager;;;PARTS;FALSCH
-WA2500149SC;ORDER;2500149;50017;;A100;Dichtigkeitsprüfung Reisemobil / Wohnwagen;149;1;0;Werkstatt;10;0;CUSTOMER;Werkstatt;;;;;;Pgpk5tEQPe;;;Ja;SERVICE;WAHR
-WA2500149SC;ORDER;2500149;50017;;;Reifen prüfen;0;1;;Werkstatt;0;0;INTERN;Werkstatt;;;;;;SZhnSsSPfm;;;Ja;SERVICE;WAHR
-AB2500150SC;ORDER;2500150;770061;;9943392;2er Fahrradträger Heckwand Schwarz (Fahrradträger Bike Rack 2er, schwarz);499;1;3;Shop;0;0;CUSTOMER;Shop;;;;;;G153hRd4Vc;HIFI Lager;;;PARTS;FALSCH
-AB2500150SC;ORDER;2500150;770061;;;Lagerplatz Nebenraum;0;1;;Shop;0;0;CUSTOMER;Shop;;;;;G153hRd4Vc;P32uDSAqWt;HIFI Lager;;;PARTS;FALSCH
-AB2500150SC;ORDER;2500150;770061;;9941500;Cytrac Vision (Automatische Sat-Anlage Cytrac DX Vision, nur 14cm hoch, inkl. fachgerechter Montage, wenn vom Kunden nicht anders vorgegeben, wird die Satanlage dort montiert, wo es platzmäßig und aus technischer Sicht am günstigsten ist.);2690;1;16;Shop;0;0;CUSTOMER;Shop;;;;;;Zcn5JrULl3;HIFI Lager;;;PARTS;FALSCH
-AB2500150SC;ORDER;2500150;770061;;TV22REFL;Flachbildschirm Reflexion 22 Zoll (Art. Nr. 9954953);515;1;0;Shop;0;0;CUSTOMER;Shop;;;;;;hXc2s1s1OQ;HIFI Lager;;;PARTS;FALSCH
-WA2500151SC;ORDER;2500151;770012;;9944515;Dachhaubenrollo Vent (Dachhaubenrollo Vent inklusive Montage.);200;1;1;Shop;10;0;CUSTOMER;Shop;Bestellt am 16.05.2025 KA;;;;;DP6P0CIAVH;Lagerhalle1;A1;Ja;SERVICE;WAHR
-WA2500151SC;ORDER;2500151;770012;;9957595;Internet Router (Caratec CET300R mit weißer Rundantenne - Internetrouter für WiFi vom Stellplatz oder LTE (in Verbindung mit einer o. 2 Simkarten) inkl. Montage);1199;1;1;Shop;0;0;CUSTOMER;Shop;Bestellt am 16.05.2025 KA;;;;;PZ2l6eToix;Lagerhalle1;A1;Ja;SERVICE;WAHR
-WA2500151SC;ORDER;2500151;770012;;9960631;Solarmodul Light & Flat SM-LFS, 120 W (Solarmodul Light & Flat SM-LFS, 120 W inkl. Montage);700;1;4;Shop;20;0;CUSTOMER;Shop;Bestellt am 16.05.2025 KA;;;;;YmrDHvMCZU;Lagerhalle1;A1;Ja;SERVICE;WAHR
-WA-I2500155SC;ORDER;2500155;70000;RM-2500259;M001;Multimediapaket (10 Zoll Navigation, Soundsystem + DAB , Rückfahrkamera, inkl. Einbau );3699;1;25;Shop;40;0;CUSTOMER;Shop;bestellt am 02.05 KA;;;;;oNPhTHYxUI;Containerlager;107;Ja;INTERN;WAHR
-WA-I2500155SC;ORDER;2500155;70000;RM-2500259;9938389;Naviceiver Z-E4626;0;1;;Shop;0;0;CUSTOMER;Shop;bestellt am 02.05 KA;;;;oNPhTHYxUI;CHuwtlWVnS;Containerlager;107;Ja;INTERN;WAHR
-WA-I2500155SC;ORDER;2500155;70000;RM-2500259;9952872;Soundsystem für Fiat Ducato, Peugeot Boxer, Citroen Jumper;0;1;;Shop;0;0;CUSTOMER;Shop;bestellt am 02.05 KA;;;;oNPhTHYxUI;i7thui8Cwm;Lagerhalle1;A1;Ja;INTERN;WAHR
-WA-I2500155SC;ORDER;2500155;70000;RM-2500259;9955737;Fernseher Oyster TV 32 Zoll LED TV;0;1;;Shop;0;0;CUSTOMER;Shop;bestellt am 02.05 KA;;;;oNPhTHYxUI;63l5XCBOhW;Lagerhalle1;A1;Ja;INTERN;WAHR
-WA-I2500155SC;ORDER;2500155;70000;RM-2500259;9940674;Doppelkamera PerfectView CAM 44;0;1;;Shop;0;0;CUSTOMER;Shop;bestellt am 02.05 KA;;;;oNPhTHYxUI;mf760yd1r7;Containerlager;107;Ja;INTERN;WAHR
-WA-I2500155SC;ORDER;2500155;70000;RM-2500259;;Arbeitslohn;0;1;;Werkstatt;0;0;CUSTOMER;Werkstatt;;;;;oNPhTHYxUI;dBJVG07kG9;;;Ja;INTERN;WAHR
-WA-I2500155SC;ORDER;2500155;70000;RM-2500259;A100;Dichtigkeitsprüfung Reisemobil / Wohnwagen;149;1;0;Werkstatt;10;0;CUSTOMER;Werkstatt;;;;;;I34whlGCCp;;;Ja;INTERN;WAHR
-WA2500157SC;ORDER;2500157;770036;;-;Hundereisezimmer (Als Festeinbau mit Durchbruch in den Innenraum. Die Box wird individuell auf das Fahrzeug angepasst. );2500;1;40;Shop;0;0;CUSTOMER;Shop;;;;;;D44bK2byvw;Lagerhalle1;A2;Ja;SERVICE;WAHR
-WA2500157SC;ORDER;2500157;770036;;-;Anhängerkupplung (Sawico Anhängerkupplung 1,8 Tonnen inkl. Montage);1900;1;38;Shop;30;0;CUSTOMER;Shop;;;;;;mZlop5WJpE;Containerlager;105;Ja;SERVICE;WAHR
-WA2500157SC;ORDER;2500157;770036;;9960631;Solarmodul Light & Flat SM-LFS, 120 W (Solarmodul Light & Flat SM-LFS, 120 W inkl. Montage);700;1;4;Shop;20;0;CUSTOMER;Shop;;;;;;iIZlnoyY8w;Lagerhalle1;A3;Ja;SERVICE;WAHR
-WA2500157SC;ORDER;2500157;770036;;LED-Licht;LED Lichtband unter der Markise 5m bis 6m (mit Fernbedienung, dimmbar, inkl. Montageschiene und E-Anschluss für Wandmarkise 5m - 6m Markisenlänge);890;1;2;Shop;0;0;CUSTOMER;Shop;;;;;;ACFnUVnOR5;Containerlager;105;Ja;SERVICE;WAHR
-WA2500157SC;ORDER;2500157;770036;;052/163;Fernbedienung FFB8 RainTec RT 100;0;1;;Shop;0;0;CUSTOMER;Shop;;;;;ACFnUVnOR5;abwpT6ymir;Bestandslager;;Ja;SERVICE;WAHR
-WA2500157SC;ORDER;2500157;770036;;9908992;Markisenleuchte bis 5M;0;1;;Shop;0;0;CUSTOMER;Shop;;;;;ACFnUVnOR5;8XeJ8nwdwx;Containerlager;110;Ja;SERVICE;WAHR
-WA2500157SC;ORDER;2500157;770036;;;Montageschiene für Wandmarkise in passender Länge und Farbe wählen Movera Katalog 2025 Seite 16 Nr.3;0;1;;Shop;0;0;CUSTOMER;Shop;;;;;ACFnUVnOR5;yW0jp9iVIr;Containerlager;110;Ja;SERVICE;WAHR
-WA2500157SC;ORDER;2500157;770036;;9908809;Fixierleiste  für LED Strip Montageschiene bei Dachmarkise (1st= 6x1m);0;1;;Shop;0;0;CUSTOMER;Shop;;;;;ACFnUVnOR5;8N4be2tgYP;Containerlager;110;Ja;SERVICE;WAHR
-WA2500159SC;ORDER;2500159;50056;;9916004;Faltverdunkelung Fahrerhaus (Verdunklungssystem Remifront Fiat ab2014, beige);890;1;5;Shop;25;0;CUSTOMER;Shop;;;;;;nN3tqbE68R;Bestandslager;;Ja;SERVICE;WAHR
-WA2500159SC;ORDER;2500159;50056;;-;Fahrradträger  (Fiama Pro C inkl. Einbau );590;1;8;Shop;20;0;CUSTOMER;Shop;;;;;;q0YC9pHy7L;Bestandslager;;Ja;SERVICE;WAHR
-WA2500159SC;ORDER;2500159;50056;;LED-Licht;LED Lichtband unter der Markise 5m bis 6m (mit Fernbedienung, dimmbar, inkl. Montageschiene und E-Anschluss für Wandmarkise 5m - 6m Markisenlänge);890;1;2;Shop;0;0;CUSTOMER;Shop;;;;;;PC2TZkN8Po;Bestandslager;;Ja;SERVICE;WAHR
-WA2500159SC;ORDER;2500159;50056;;M001;Multimediapaket (10 Zoll Navigation, Soundsystem + DAB , Rückfahrkamera, inkl. Einbau );3699;1;25;Shop;40;0;CUSTOMER;Shop;;;;;;EMbComCJAl;Bestandslager;;Ja;SERVICE;WAHR
-WA2500159SC;ORDER;2500159;50056;;-;Navigationspaket  (Navi, Radio DAB, Rückfahrkamera);1650;1;10;Shop;20;0;CUSTOMER;Shop;;;;;;mSyYW11Vfp;Bestandslager;;Ja;SERVICE;WAHR
-WA2500160SC;ORDER;2500160;770050;;9916004;Faltverdunkelung Fahrerhaus (Verdunklungssystem Remifront Fiat ab2014, beige);890;1;5;Shop;25;0;CUSTOMER;Shop;;;;;;rsNum72w6i;Bestandslager;;Ja;SERVICE;WAHR
-WA2500160SC;ORDER;2500160;770050;;-;Fahrradträger  (Fiama Pro C inkl. Einbau );590;1;8;Shop;20;0;CUSTOMER;Shop;;;;;;IXpZBhWpZ2;Bestandslager;;Ja;SERVICE;WAHR
-WA2500160SC;ORDER;2500160;770050;;-;Hundereisezimmer (Als Festeinbau mit Durchbruch in den Innenraum. Die Box wird individuell auf das Fahrzeug angepasst. );2500;1;40;Shop;0;0;CUSTOMER;Shop;;;;;;K2ZSxMkEND;Bestandslager;;Ja;SERVICE;WAHR
-WA2500160SC;ORDER;2500160;770050;;-;Sonderpaket  (22 Zoll TV, Sat Antenne automatisch, RadioDAB, Navigationssystem, Rückfahrkamera inkl. Einbau );3500;1;40;Shop;60;0;CUSTOMER;Shop;;;;;;HXqnossA6P;Bestandslager;;Ja;SERVICE;WAHR
-WA2500160SC;ORDER;2500160;770050;;9943097;Fernseher 22 Zoll DVD, DVBT-2;0;1;;Shop;0;0;CUSTOMER;Shop;;;;;HXqnossA6P;bTCYmTwqfp;Bestandslager;;Ja;SERVICE;WAHR
-WA2500160SC;ORDER;2500160;770050;;9956578;Navigation Camper 780 inkl. Kamera BC40;0;1;;Shop;0;0;CUSTOMER;Shop;;;;;HXqnossA6P;NU5k4LpZVX;Bestandslager;;Ja;SERVICE;WAHR
-WA2500161SC;ORDER;2500161;770071;RM-2500289;FRACHT;Überführung;1800;1;0;Dokumente;0;0;CUSTOMER;Dokumente;;;;;;194y2TGmdD;;;Ja;SERVICE;WAHR
-WA2500161SC;ORDER;2500161;770071;RM-2500289;BRIEF;Zulassungsdokumente;165;1;0;Dokumente;0;0;CUSTOMER;Dokumente;;;;;;bqCS8RE304;;;Ja;SERVICE;WAHR
-WA2500161SC;ORDER;2500161;770071;RM-2500289;Mover-Pkt;Mover Truma SX + Power Set XT4 für Einachser + Einbau;4500;1;50;Shop;40;0;CUSTOMER;Shop;;;;;;tKnKVd7rjy;Containerlager;104;Ja;SERVICE;WAHR
-WA2500161SC;ORDER;2500161;770071;RM-2500289;115/306;Rangierhilfe Mover smart A;0;1;;Shop;0;0;CUSTOMER;Shop;;;;;tKnKVd7rjy;y0EjRzZ96f;Containerlager;104;Ja;SERVICE;WAHR
-WA2500161SC;ORDER;2500161;770071;RM-2500289;322/690;PowerPack Classic Power;0;1;;Shop;0;0;CUSTOMER;Shop;;;;;tKnKVd7rjy;XJGK0xOC0L;Containerlager;104;Ja;SERVICE;WAHR
-2500162SC;ORDER;2500162;770050;;;Schaden Test;0;1;;Werkstatt;0;0;CUSTOMER;Werkstatt;;;;;;N3Vfo9oRsX;;;Ja;7;WAHR
-WA2500163SC;ORDER;2500163;50005;SU24/2021;9916004;Faltverdunkelung Fahrerhaus (Verdunklungssystem Remifront Fiat ab2014, beige);890;1;5;Shop;25;0;CUSTOMER;Shop;Bestellt am 14.05.2025 KA;;;;;VqpYZQIFB3;Lagerhalle1;A3;Ja;SERVICE;WAHR
-WA2500163SC;ORDER;2500163;50005;SU24/2021;-;Rent Easy (Markise, Rückfahrkamera);2000;1;150;Shop;0;0;CUSTOMER;Shop;Bestellt am 14.05.2025 KA;;;;;Ag7HeLEM1n;Lagerhalle1;A3;Ja;SERVICE;WAHR
-WA2500163SC;ORDER;2500163;50005;SU24/2021;9960631;Solarmodul Light & Flat SM-LFS, 120 W (Solarmodul Light & Flat SM-LFS, 120 W inkl. Montage);700;1;4;Shop;20;0;CUSTOMER;Shop;Bestellt am 14.05.2025 KA;;;;;eg65oUjw3I;Lagerhalle1;A3;Ja;SERVICE;WAHR
-WA2500164SC;ORDER;2500164;50054;;SAT;Teleco FlatSat 65 inkl. Montage (Sat-Anlage Teleco Flatsat Classic BT 65 , wenn vom Kunden nicht anders vorgegeben, wird die Satanlage dort montiert, wo es platzmäßig und aus technischer Sicht am günstigsten ist.);2750;1;17;Shop;20;0;CUSTOMER;Shop;;;;;;h1ifnXdERL;Lagerhalle1;A2;Ja;SERVICE;WAHR
-WA2500164SC;ORDER;2500164;50054;;TEL-SAT-65BT-820;FLATSAT CLASSIC BT 65 BEDIENP. 16 SAT AUTOM. SAT-ANLAGE;0;1;;Shop;15;0;CUSTOMER;Shop;;;;;h1ifnXdERL;jHA0YmWZrJ;Lagerhalle1;A2;Ja;SERVICE;WAHR
-WA2500164SC;ORDER;2500164;50054;;9940198;Polster Reiniger 0,5 l;8.99;1;;Shop;0;0;CUSTOMER;Shop;;;;;;L3LG3wDDms;Lagerhalle1;A2;Ja;SERVICE;WAHR
-WA2500164SC;ORDER;2500164;50054;;RA9141981;Polster 2110x490x420 Klub Leaves;369.6;1;;Original;0;0;CUSTOMER;Original;;;;;;ubQN1OXc7f;Lagerhalle1;A2;Ja;SERVICE;WAHR
-WA-I2500165SC;ORDER;2500165;770036;RM-2500281;;Übergabeinspektion Reisemobil;0;1;0;Werkstatt;10;0;CUSTOMER;Werkstatt;;;;;;xQ8TmF49ql;;;Ja;DELIVERY;WAHR
-WA-I2500165SC;ORDER;2500165;770036;RM-2500281;FRACHT;Überführung;1200;1;0;Dokumente;0;0;CUSTOMER;Dokumente;;;;;;1clujwefOf;;;Ja;DELIVERY;WAHR
-WA-I2500165SC;ORDER;2500165;770036;RM-2500281;BRIEF;Zulassungsdokumente;149;1;0;Dokumente;0;0;CUSTOMER;Dokumente;;;;;;eW74ih11os;;;Ja;DELIVERY;WAHR
-WA-I2500165SC;ORDER;2500165;770036;RM-2500281;9944236;5,40er Markise Hochdach anthrazit (Thule Omnistor-Markise 5200 für Kastenwagen mit Hochdach,  incl. Markiseadapter 9940632 - Länge 3,00m x 2,50 m Anthrazit);1430;1;25;Shop;0;0;CUSTOMER;Shop;;;;;;hP7Qp94JVe;Containerlager;102;Ja;DELIVERY;WAHR
-WA-I2500165SC;ORDER;2500165;770036;RM-2500281;-;Anhängerkupplung (Sawico Anhängerkupplung 1,8 Tonnen inkl. Montage);1900;1;38;Shop;30;0;CUSTOMER;Shop;;;;;;wEnlXZAXQF;Containerlager;102;Ja;DELIVERY;WAHR
-WA-I2500165SC;ORDER;2500165;770036;RM-2500281;;Sawiko Anhängerkupplung;0;1;;Werkstatt;0;0;CUSTOMER;Werkstatt;;;;;wEnlXZAXQF;xtFpSF0axu;;;Ja;DELIVERY;WAHR
-WA-I2500165SC;ORDER;2500165;770036;RM-2500281;;Sawiko E- Satz;0;1;;Werkstatt;0;0;CUSTOMER;Werkstatt;;;;;wEnlXZAXQF;LvRiRRamkQ;;;Ja;DELIVERY;WAHR
-WA-I2500165SC;ORDER;2500165;770036;RM-2500281;-;Sonderpaket  (22 Zoll TV, Sat Antenne automatisch, RadioDAB, Navigationssystem, Rückfahrkamera inkl. Einbau );3500;1;40;Shop;60;0;CUSTOMER;Shop;;;;;;hoTQ3AFfni;Containerlager;110;Ja;DELIVERY;WAHR
-WA-I2500165SC;ORDER;2500165;770036;RM-2500281;9943097;Fernseher 22 Zoll DVD, DVBT-2;0;1;;Shop;0;0;CUSTOMER;Shop;;;;;hoTQ3AFfni;Ep2EO3CBLd;Containerlager;110;Ja;DELIVERY;WAHR
-WA-I2500165SC;ORDER;2500165;770036;RM-2500281;9956578;Navigation Camper 780 inkl. Kamera BC40;0;1;;Shop;0;0;CUSTOMER;Shop;;;;;hoTQ3AFfni;qkMJNhgXSj;Containerlager;110;Ja;DELIVERY;WAHR
-WA-I2500165SC;ORDER;2500165;770036;RM-2500281;9960631;Solarmodul Light & Flat SM-LFS, 120 W (Solarmodul Light & Flat SM-LFS, 120 W inkl. Montage);700;1;4;Shop;20;0;CUSTOMER;Shop;;;;;;ooHOau8yjX;Containerlager;110;Ja;DELIVERY;WAHR
-WA-I2500165SC;ORDER;2500165;770036;RM-2500281;9943392;2er Fahrradträger Heckwand Schwarz (Fahrradträger Bike Rack 2er, schwarz);499;1;3;Shop;0;0;CUSTOMER;Shop;;;;;;H17J3rLs9j;Containerlager;110;Ja;DELIVERY;WAHR
-WA-I2500165SC;ORDER;2500165;770036;RM-2500281;;Lagerplatz Nebenraum;0;1;;Shop;0;0;CUSTOMER;Shop;;;;;H17J3rLs9j;YQE0O1ynkj;Containerlager;113;Ja;DELIVERY;WAHR
-WA-I2500165SC;ORDER;2500165;770036;RM-2500281;54766;6,36er Markise Kastenwagen silber (Thule Omnistor-Markise 6300 für Kastenwagen, ohne Hoch- oder Aufstelldach, incl. Markiseadapter - Länge 4.00 m x 2,50 m in Silber mit grauen Endkappen);1490;1;30;Shop;0;0;CUSTOMER;Shop;;;;;;jd8wgh677P;Containerlager;113;Ja;DELIVERY;WAHR
-WA-I2500165SC;ORDER;2500165;770036;RM-2500281;9916004;Faltverdunkelung Fahrerhaus (Verdunklungssystem Remifront Fiat ab2014, beige);890;1;5;Shop;25;0;CUSTOMER;Shop;;;;;;MyvaHisL0W;Containerlager;113;Ja;DELIVERY;WAHR
-WA-I2500167SC;ORDER;2500167;770032;WO-25-00001;Mover-Pkt;Mover Truma SX + Power Set XT4 für Einachser + Einbau;4500;1;50;Shop;40;0;CUSTOMER;Shop;bestellt am 15.05 KA;;;;;eX3P0p7nCk;Lagerhalle1;A1;Ja;DELIVERY;WAHR
-WA-I2500167SC;ORDER;2500167;770032;WO-25-00001;115/306;Rangierhilfe Mover smart A;0;1;;Shop;0;0;CUSTOMER;Shop;bestellt am 15.05 KA;;;;eX3P0p7nCk;hExkzshUxM;Lagerhalle1;A1;Ja;DELIVERY;WAHR
-WA-I2500167SC;ORDER;2500167;770032;WO-25-00001;322/690;PowerPack Classic Power;0;1;;Shop;0;0;CUSTOMER;Shop;bestellt am 15.05 KA;;;;eX3P0p7nCk;1sJamYFvbS;Lagerhalle1;A3;Ja;DELIVERY;WAHR
-WA-I2500167SC;ORDER;2500167;770032;WO-25-00001;-;Ausseneinrichtung Kontrolle;0-55.00;1;0;Werkstatt;5;0;CUSTOMER;Werkstatt;;;;;;sCYwacnTBf;;;Ja;DELIVERY;WAHR
-WA-I2500167SC;ORDER;2500167;770032;WO-25-00001;-;Inneneinrichtung Kontrolle;0-55.00;1;0;Werkstatt;5;0;CUSTOMER;Werkstatt;;;;;;Vx6O0ptFnx;;;Ja;DELIVERY;WAHR
-AB2500168SC;ORDER;2500168;770012;RM-2400176;9944238;6,36er Markise Hochdach anthrazit (Thule Omnistor-Markise 5200 für Kastenwagen, mit Hochdach incl. Markisenadapter 9940632 - Länge 4.00 m x 2,50 m in Anthrazit);1580;1;30;Shop;10;0;CUSTOMER;Shop;;;;;;aCBRdCOtxj;;;;PARTS;FALSCH
-AB2500168SC;ORDER;2500168;770012;RM-2400176;9944515;Dachhaubenrollo Vent (Dachhaubenrollo Vent inklusive Montage.);200;1;1;Shop;10;0;CUSTOMER;Shop;;;;;;xZEIKDCCtu;;;;PARTS;FALSCH
-AB2500168SC;ORDER;2500168;770012;RM-2400176;M001;Multimediapaket (10 Zoll Navigation, Soundsystem + DAB , Rückfahrkamera, inkl. Einbau );3699;1;25;Shop;40;0;CUSTOMER;Shop;;;;;;RvSx23LD92;;;;PARTS;FALSCH
-AB2500168SC;ORDER;2500168;770012;RM-2400176;9938389;Naviceiver Z-E4626;0;1;;Shop;0;0;CUSTOMER;Shop;;;;;RvSx23LD92;860C3qQPJq;;;;PARTS;FALSCH
-AB2500168SC;ORDER;2500168;770012;RM-2400176;9952872;Soundsystem für Fiat Ducato, Peugeot Boxer, Citroen Jumper;0;1;;Shop;0;0;CUSTOMER;Shop;;;;;RvSx23LD92;K0zMDuBsrd;;;;PARTS;FALSCH
-AB2500168SC;ORDER;2500168;770012;RM-2400176;9955737;Fernseher Oyster TV 32 Zoll LED TV;0;1;;Shop;0;0;CUSTOMER;Shop;;;;;RvSx23LD92;7kQ6xyO86g;;;;PARTS;FALSCH
-AB2500168SC;ORDER;2500168;770012;RM-2400176;9940674;Doppelkamera PerfectView CAM 44;0;1;;Shop;0;0;CUSTOMER;Shop;;;;;RvSx23LD92;IgVIgjj0AB;;;;PARTS;FALSCH
+WA-I2500144SC;ORDER;2500144;70000;RM-2400114;M001;Multimediapaket (10 Zoll Navigation, Soundsystem + DAB , Rückfahrkamera, inkl. Einbau );3699;1;25;Shop;40;0;CUSTOMER;Shop;Bestellt am 02.06.2025 KA;;;;;oacMUMzixY;;;Ja;INTERN;WAHR
+WA-I2500144SC;ORDER;2500144;70000;RM-2400114;9938389;Naviceiver Z-E4626;0;1;;Shop;0;0;CUSTOMER;Shop;Bestellt am 02.06.2025 KA;;;;oacMUMzixY;nNoCB76ESa;;;Ja;INTERN;WAHR
+WA-I2500144SC;ORDER;2500144;70000;RM-2400114;9952872;Soundsystem für Fiat Ducato, Peugeot Boxer, Citroen Jumper;0;1;;Shop;0;0;CUSTOMER;Shop;Bestellt am 02.06.2025 KA;;;;oacMUMzixY;nSSGIcmqYL;;;Ja;INTERN;WAHR
+WA-I2500144SC;ORDER;2500144;70000;RM-2400114;9955737;Fernseher Oyster TV 32 Zoll LED TV;0;1;;Shop;0;0;CUSTOMER;Shop;Bestellt am 02.06.2025 KA;;;;oacMUMzixY;1o2NFNRUsb;;;Ja;INTERN;WAHR
+WA-I2500144SC;ORDER;2500144;70000;RM-2400114;9940674;Doppelkamera PerfectView CAM 44;0;1;;Shop;0;0;CUSTOMER;Shop;Bestellt am 02.06.2025 KA;;;;oacMUMzixY;MXccsQG7zk;;;Ja;INTERN;WAHR
+WA-I2500144SC;ORDER;2500144;70000;RM-2400114;;Arbeitslohn;0;1;;Werkstatt;0;0;CUSTOMER;Werkstatt;;;;;oacMUMzixY;nDyxVeo7yA;;;Ja;INTERN;WAHR
+AB2500168SC;ORDER;2500168;770012;RM-2400176;9944238;6,36er Markise Hochdach anthrazit (Thule Omnistor-Markise 5200 für Kastenwagen, mit Hochdach incl. Markisenadapter 9940632 - Länge 4.00 m x 2,50 m in Anthrazit);1580;1;30;Shop;10;0;CUSTOMER;Shop;Bestellt am 16.06.2025 KA;;;;;aCBRdCOtxj;;;;PARTS;FALSCH
+AB2500168SC;ORDER;2500168;770012;RM-2400176;9944515;Dachhaubenrollo Vent (Dachhaubenrollo Vent inklusive Montage.);200;1;1;Shop;10;0;CUSTOMER;Shop;Bestellt am 16.06.2025 KA;;;;;xZEIKDCCtu;;;;PARTS;FALSCH
+AB2500168SC;ORDER;2500168;770012;RM-2400176;M001;Multimediapaket (10 Zoll Navigation, Soundsystem + DAB , Rückfahrkamera, inkl. Einbau );3699;1;25;Shop;40;0;CUSTOMER;Shop;Bestellt am 16.06.2025 KA;;;;;RvSx23LD92;;;;PARTS;FALSCH
+AB2500168SC;ORDER;2500168;770012;RM-2400176;9938389;Naviceiver Z-E4626;0;1;;Shop;0;0;CUSTOMER;Shop;Bestellt am 16.06.2025 KA;;;;RvSx23LD92;860C3qQPJq;;;;PARTS;FALSCH
+AB2500168SC;ORDER;2500168;770012;RM-2400176;9952872;Soundsystem für Fiat Ducato, Peugeot Boxer, Citroen Jumper;0;1;;Shop;0;0;CUSTOMER;Shop;Bestellt am 16.06.2025 KA;;;;RvSx23LD92;K0zMDuBsrd;;;;PARTS;FALSCH
+AB2500168SC;ORDER;2500168;770012;RM-2400176;9955737;Fernseher Oyster TV 32 Zoll LED TV;0;1;;Shop;0;0;CUSTOMER;Shop;Bestellt am 16.06.2025 KA;;;;RvSx23LD92;7kQ6xyO86g;;;;PARTS;FALSCH
+AB2500168SC;ORDER;2500168;770012;RM-2400176;9940674;Doppelkamera PerfectView CAM 44;0;1;;Shop;0;0;CUSTOMER;Shop;Bestellt am 16.06.2025 KA;;;;RvSx23LD92;IgVIgjj0AB;;;;PARTS;FALSCH
 AB2500168SC;ORDER;2500168;770012;RM-2400176;;Arbeitslohn;0;1;;Werkstatt;0;0;CUSTOMER;Werkstatt;;;;;RvSx23LD92;46GZxOWtb8;;;;PARTS;FALSCH
-WA2500169SC;ORDER;2500169;770036;;A100;Dichtigkeitsprüfung Reisemobil / Wohnwagen;149;1;0;Werkstatt;10;0;CUSTOMER;Werkstatt;;;;;;PJN16DE72D;;;Ja;SERVICE;WAHR
-WA2500170SC;ORDER;2500170;770060;;-;Fahrradträger für Deichsel (2 Fahrräder, Nutzlast 60 kg, inkl. Einbau);250;1;10;Shop;20;0;CUSTOMER;Shop;;;;;;Nt7dJL6trG;Bestandslager;;Ja;SERVICE;WAHR
-WA2500170SC;ORDER;2500170;770060;;TV22REFL;Flachbildschirm Reflexion 22 Zoll (Art. Nr. 9954953);515;1;0;Shop;5;0;CUSTOMER;Shop;;;;;;Ym47yQo84S;Bestandslager;;Ja;SERVICE;WAHR
-WA2500170SC;ORDER;2500170;770060;;LED-Licht;LED Lichtband unter der Markise 5m bis 6m (mit Fernbedienung, dimmbar, inkl. Montageschiene und E-Anschluss für Wandmarkise 5m - 6m Markisenlänge);890;1;2;Shop;15;0;CUSTOMER;Shop;;;;;;WLbsSsKkBq;Bestandslager;;Ja;SERVICE;WAHR
-WA2500170SC;ORDER;2500170;770060;;052/163;Fernbedienung FFB8 RainTec RT 100;0;1;;Shop;0;0;CUSTOMER;Shop;;;;;WLbsSsKkBq;Ave9775OCf;Bestandslager;;Ja;SERVICE;WAHR
-WA2500170SC;ORDER;2500170;770060;;9908992;Markisenleuchte bis 5M;0;1;;Shop;0;0;CUSTOMER;Shop;;;;;WLbsSsKkBq;aqC5GNMPnF;Bestandslager;;Ja;SERVICE;WAHR
-WA2500170SC;ORDER;2500170;770060;;9913539;Markisenleuchte bis 6M;0;1;;Shop;0;0;CUSTOMER;Shop;;;;;WLbsSsKkBq;emBc8w9ZJT;Bestandslager;;Ja;SERVICE;WAHR
-WA2500170SC;ORDER;2500170;770060;;;Montageschiene für Wandmarkise in passender Länge und Farbe wählen Movera Katalog 2025 Seite 16 Nr.3;0;1;;Shop;0;0;CUSTOMER;Shop;;;;;WLbsSsKkBq;sVgGyOY2sS;Bestandslager;;Ja;SERVICE;WAHR
-WA2500170SC;ORDER;2500170;770060;;9908809;Fixierleiste  für LED Strip Montageschiene bei Dachmarkise (1st= 6x1m);0;1;;Shop;0;0;CUSTOMER;Shop;;;;;WLbsSsKkBq;nEmWLUWno2;Bestandslager;;Ja;SERVICE;WAHR
-WA2500170SC;ORDER;2500170;770060;;GARANTIE;Design-Aufkleber Design Motorhaube Matte Pine Green met. Mj21-XLI Edition90 GARANTIE 53,13€;0;1;;Dokumente;0;0;CUSTOMER;Dokumente;;;;;;5ohM08A01L;;;Ja;SERVICE;WAHR
 AB2500173SC;ORDER;2500173;770013;RM-24-0010;9944515;Dachhaubenrollo Vent (Dachhaubenrollo Vent inklusive Montage.);200;1;1;Shop;10;0;CUSTOMER;Shop;Bestellt am 05.06.2025;;;;;YXEa3r7LQd;Containerlager;106;;PARTS;FALSCH
 AB2500173SC;ORDER;2500173;770013;RM-24-0010;9942782;Fahrradträger BLACK - Caravan Thule Deichsel - klappbar + Anbau (Superb XT Short Version schwarz - Traglast 60 kg);519;1;10;Shop;10;0;CUSTOMER;Shop;Bestellt am 05.06.2025;;;;;UcNhTgpsQb;Containerlager;106;;PARTS;FALSCH
 AB2500173SC;ORDER;2500173;770013;RM-24-0010;CWC4-2;Mover Truma smart A + Power Set XT4 für Einachser + Einbau (Mover automatisch per Knopfdruck an- und abschwenkbar, bis 2000 kg - Batterie: Optima YT S 4.2, Ladegerät BC 10, Trennschalter, Polklemmen, Temperaturfühler);3353;1;52;Shop;10;0;CUSTOMER;Shop;Bestellt am 05.06.2025;;;;;ez0d8m8RVv;Containerlager;106;;PARTS;FALSCH
@@ -628,30 +31,25 @@ WA-I2500174SC;ORDER;2500174;770013;RM-2500110;;Lagerplatz Nebenraum;0;1;;Shop;0;
 WA2500177SC;ORDER;2500177;770060;;;Übergabeinspektion Reisemobil;0;1;0;Werkstatt;10;0;CUSTOMER;Werkstatt;;;;;;YzAbLr3f2t;;;Ja;SERVICE;WAHR
 WA2500177SC;ORDER;2500177;770060;;FRACHT;Überführung;1200;1;0;Dokumente;0;0;CUSTOMER;Dokumente;;;;;;I6dN0jK1RW;;;Ja;SERVICE;WAHR
 WA2500177SC;ORDER;2500177;770060;;BRIEF;Zulassungsdokumente;149;1;0;Dokumente;0;0;CUSTOMER;Dokumente;;;;;;ic8sB5gMUh;;;Ja;SERVICE;WAHR
-WA-I2500178SC;CANCELLATION;2500178;770047;;;Übergabeinspektion Reisemobil;0;1;0;Werkstatt;10;0;CUSTOMER;Werkstatt;;;;;;E3c05AFTtU;;;;DELIVERY;FALSCH
-WA-I2500178SC;CANCELLATION;2500178;770047;;FRACHT;Überführung;1490;1;0;Dokumente;0;0;CUSTOMER;Dokumente;;;;;;cOdegMGqR3;;;;DELIVERY;FALSCH
 WA-I2500179SC;ORDER;2500179;50016;;;Übergabeinspektion Reisemobil;0;1;0;Werkstatt;10;0;CUSTOMER;Werkstatt;;;;;;Ji0PmQlDD7;;;Ja;DELIVERY;WAHR
 WA-I2500179SC;ORDER;2500179;50016;;-;Inneneinrichtung Kontrolle;0-55.00;1;0;Werkstatt;5;0;CUSTOMER;Werkstatt;;;;;;Pc91Af1RH5;;;Ja;DELIVERY;WAHR
 WA-I2500179SC;ORDER;2500179;50016;;-;Ausseneinrichtung Kontrolle;0-55.00;1;0;Werkstatt;5;0;CUSTOMER;Werkstatt;;;;;;tKgnQID7Uw;;;Ja;DELIVERY;WAHR
 WA-I2500179SC;ORDER;2500179;50016;;-;2. Aufbaubatterie (95 Ah inkl. Einbau);800;1;20;Shop;20;0;CUSTOMER;Shop;;;;;;tlr07SjUmf;Bestandslager;;Ja;DELIVERY;WAHR
 WA-I2500179SC;ORDER;2500179;50016;;-;Montagekosten;0;1;;Shop;0;0;CUSTOMER;Shop;;;;;tlr07SjUmf;mNkWC23JJI;Bestandslager;;Ja;DELIVERY;WAHR
 WA-I2500179SC;ORDER;2500179;50016;;-;2. Aufbaubatterie;0;1;;Shop;0;0;CUSTOMER;Shop;;;;;tlr07SjUmf;2OOoVx0UlD;Bestandslager;;Ja;DELIVERY;WAHR
-WA-I2500180SC;ORDER;2500180;50095;;;Übergabeinspektion Reisemobil;0;1;0;Werkstatt;10;0;CUSTOMER;Werkstatt;;;;;;tbGnMq60Ul;;;;DELIVERY;FALSCH
-WA-I2500180SC;ORDER;2500180;50095;;9943392;2er Fahrradträger Heckwand Schwarz (Fahrradträger Bike Rack 2er, schwarz);499;1;3;Shop;0;0;CUSTOMER;Shop;Bestellt am 03.06.2025;;;;;r2vo7PZR4c;Containerlager;112;;DELIVERY;FALSCH
-WA-I2500180SC;ORDER;2500180;50095;;;Lagerplatz Nebenraum;0;1;;Shop;0;0;CUSTOMER;Shop;Bestellt am 03.06.2025;;;;r2vo7PZR4c;huokL0kZa0;Containerlager;112;;DELIVERY;FALSCH
-WA-I2500180SC;ORDER;2500180;50095;;M001;Multimediapaket (10 Zoll Navigation, Soundsystem + DAB , Rückfahrkamera, inkl. Einbau );3699;1;25;Shop;40;0;CUSTOMER;Shop;Bestellt am 03.06.2025;;;;;yb0j5DO5ys;Containerlager;112;;DELIVERY;FALSCH
-WA-I2500180SC;ORDER;2500180;50095;;9938389;Naviceiver Z-E4626;0;1;;Shop;0;0;CUSTOMER;Shop;Bestellt am 03.06.2025;;;;yb0j5DO5ys;MHYeopoXMz;Containerlager;112;;DELIVERY;FALSCH
-WA-I2500180SC;ORDER;2500180;50095;;9952872;Soundsystem für Fiat Ducato, Peugeot Boxer, Citroen Jumper;0;1;;Shop;0;0;CUSTOMER;Shop;Bestellt am 03.06.2025;;;;yb0j5DO5ys;uRGwWO1Twc;Containerlager;112;;DELIVERY;FALSCH
-WA-I2500180SC;ORDER;2500180;50095;;9955737;Fernseher Oyster TV 32 Zoll LED TV;0;1;;Shop;0;0;CUSTOMER;Shop;Bestellt am 03.06.2025;;;;yb0j5DO5ys;oclc1p0Tnh;Containerlager;112;;DELIVERY;FALSCH
-WA-I2500180SC;ORDER;2500180;50095;;9940674;Doppelkamera PerfectView CAM 44;0;1;;Shop;0;0;CUSTOMER;Shop;Bestellt am 03.06.2025;;;;yb0j5DO5ys;SdBhww5Giq;Containerlager;112;;DELIVERY;FALSCH
-WA-I2500180SC;ORDER;2500180;50095;;;Arbeitslohn;0;1;;Werkstatt;0;0;CUSTOMER;Werkstatt;;;;;yb0j5DO5ys;mOouHSU9i1;;;;DELIVERY;FALSCH
+WA-I2500180SC;ORDER;2500180;50095;;;Übergabeinspektion Reisemobil;0;1;0;Werkstatt;10;0;CUSTOMER;Werkstatt;;;;;;tbGnMq60Ul;;;Ja;DELIVERY;WAHR
+WA-I2500180SC;ORDER;2500180;50095;;9943392;2er Fahrradträger Heckwand Schwarz (Fahrradträger Bike Rack 2er, schwarz);499;1;3;Shop;0;0;CUSTOMER;Shop;Bestellt am 03.06.2025;;;;;r2vo7PZR4c;Containerlager;112;Ja;DELIVERY;WAHR
+WA-I2500180SC;ORDER;2500180;50095;;;Lagerplatz Nebenraum;0;1;;Shop;0;0;CUSTOMER;Shop;Bestellt am 03.06.2025;;;;r2vo7PZR4c;huokL0kZa0;Containerlager;112;Ja;DELIVERY;WAHR
+WA-I2500180SC;ORDER;2500180;50095;;M001;Multimediapaket (10 Zoll Navigation, Soundsystem + DAB , Rückfahrkamera, inkl. Einbau );3699;1;25;Shop;40;0;CUSTOMER;Shop;Bestellt am 03.06.2025;;;;;yb0j5DO5ys;Containerlager;112;Ja;DELIVERY;WAHR
+WA-I2500180SC;ORDER;2500180;50095;;9938389;Naviceiver Z-E4626;0;1;;Shop;0;0;CUSTOMER;Shop;Bestellt am 03.06.2025;;;;yb0j5DO5ys;MHYeopoXMz;Containerlager;112;Ja;DELIVERY;WAHR
+WA-I2500180SC;ORDER;2500180;50095;;9952872;Soundsystem für Fiat Ducato, Peugeot Boxer, Citroen Jumper;0;1;;Shop;0;0;CUSTOMER;Shop;Bestellt am 03.06.2025;;;;yb0j5DO5ys;uRGwWO1Twc;Containerlager;112;Ja;DELIVERY;WAHR
+WA-I2500180SC;ORDER;2500180;50095;;9955737;Fernseher Oyster TV 32 Zoll LED TV;0;1;;Shop;0;0;CUSTOMER;Shop;Bestellt am 03.06.2025;;;;yb0j5DO5ys;oclc1p0Tnh;Containerlager;112;Ja;DELIVERY;WAHR
+WA-I2500180SC;ORDER;2500180;50095;;9940674;Doppelkamera PerfectView CAM 44;0;1;;Shop;0;0;CUSTOMER;Shop;Bestellt am 03.06.2025;;;;yb0j5DO5ys;SdBhww5Giq;Containerlager;112;Ja;DELIVERY;WAHR
+WA-I2500180SC;ORDER;2500180;50095;;;Arbeitslohn;0;1;;Werkstatt;0;0;CUSTOMER;Werkstatt;;;;;yb0j5DO5ys;mOouHSU9i1;;;Ja;DELIVERY;WAHR
 AB2500181SC;ORDER;2500181;50032;RM-21-0013;150Ah-Lith;150Ah Lithium Liontron oder Bulltron (LiFeP04 12V 150Ah Lithiumbatterie mit Montage inkl. Bluetoothfunktion und BMSMontage Untersitz Liegend Block Akku);1890;1;0;Shop;15;0;CUSTOMER;Shop;;;;;;FAazhFkxMI;Containerlager;105;;PARTS;FALSCH
 AB2500181SC;ORDER;2500181;50032;RM-21-0013;9933111;Gas-Außenanschluß weiß / Länglich Rechteckig (Reich Gas-Außensteckdose, reinweiß.);525;1;2;Shop;5;0;CUSTOMER;Shop;;;;;;AOpdpEkOVy;Containerlager;105;;PARTS;FALSCH
 AB2500181SC;ORDER;2500181;50032;RM-21-0013;9933111;Gas-Außensteckdose;0;1;;Shop;0;0;CUSTOMER;Shop;;;;;AOpdpEkOVy;hF40P7S95r;Containerlager;105;;PARTS;FALSCH
 AB2500181SC;ORDER;2500181;50032;RM-21-0013;;Montage;0;1;;Werkstatt;0;0;CUSTOMER;Werkstatt;;;;;AOpdpEkOVy;8dWUax54gf;;;;PARTS;FALSCH
-WA-I2500182SC;ORDER;2500182;770032;RM-2500267;;Übergabeinspektion Reisemobil;0;1;0;Werkstatt;10;0;CUSTOMER;Werkstatt;;;;;;aJBtXEqR8k;;;;DELIVERY;FALSCH
-WA-I2500182SC;ORDER;2500182;770032;RM-2500267;FRACHT;Überführung;1390;1;0;Dokumente;0;0;CUSTOMER;Dokumente;;;;;;PDnuSUZCji;;;;DELIVERY;FALSCH
-WA-I2500182SC;ORDER;2500182;770032;RM-2500267;BRIEF;Zulassungsdokumente;269;1;0;Dokumente;0;0;CUSTOMER;Dokumente;;;;;;C5z56y0y3i;;;;DELIVERY;FALSCH
 WA2500183SC;ORDER;2500183;770051;RM-2500239;9933111;Gas-Außenanschluß weiß / Länglich Rechteckig (Reich Gas-Außensteckdose, reinweiß.);525;1;2;Shop;10;0;CUSTOMER;Shop;Bestellt am 06.06.2025;;;;;ujyebt7OUB;;;;SERVICE;FALSCH
 WA2500183SC;ORDER;2500183;770051;RM-2500239;9933111;Gas-Außensteckdose;0;1;;Shop;0;0;CUSTOMER;Shop;Bestellt am 06.06.2025;;;;ujyebt7OUB;UoWLIVXtTZ;;;;SERVICE;FALSCH
 WA2500183SC;ORDER;2500183;770051;RM-2500239;;Montage;0;1;;Werkstatt;0;0;CUSTOMER;Werkstatt;;;;;ujyebt7OUB;cyB1hxWZG7;;;;SERVICE;FALSCH
@@ -664,17 +62,21 @@ WA2500186SC;ORDER;2500186;770047;;645928;ATC mit Montage komplett (AL-KO Trailer
 WA2500186SC;ORDER;2500186;770047;;A100;Dichtigkeitsprüfung Reisemobil / Wohnwagen;149;1;0;Werkstatt;10;0;CUSTOMER;Werkstatt;;;;;;6cRzYhqLDc;;;Ja;SERVICE;WAHR
 WA2500186SC;ORDER;2500186;770047;;9960631;Solarmodul Light & Flat SM-LFS, 120 W (Solarmodul Light & Flat SM-LFS, 120 W inkl. Montage);700;1;4;Shop;20;0;CUSTOMER;Shop;;;;;;5OkATJCe6e;Bestandslager;;Ja;SERVICE;WAHR
 WA2500186SC;ORDER;2500186;770047;;SAT;Teleco FlatSat 65 inkl. Montage (Sat-Anlage Teleco Flatsat Classic BT 65 , wenn vom Kunden nicht anders vorgegeben, wird die Satanlage dort montiert, wo es platzmäßig und aus technischer Sicht am günstigsten ist.);2750;1;17;Shop;0;0;CUSTOMER;Shop;;;;;;KUsbk642ht;Bestandslager;;Ja;SERVICE;WAHR
+WA2500187SC;ORDER;2500187;770060;;TV22REFL;Flachbildschirm Reflexion 22 Zoll (Art. Nr. 9954953);515;1;0;Shop;0;0;CUSTOMER;Shop;;;;;;JLxvxhTWTQ;Containerlager;108;;SERVICE;FALSCH
+WA2500187SC;ORDER;2500187;770060;;9960631;Solarmodul Light & Flat SM-LFS, 120 W (Solarmodul Light & Flat SM-LFS, 120 W inkl. Montage);700;1;4;Shop;20;0;CUSTOMER;Shop;;;;;;QqAO9QyEgR;Containerlager;108;;SERVICE;FALSCH
+WA2500187SC;ORDER;2500187;770060;;SAT;Teleco FlatSat 65 inkl. Montage (Sat-Anlage Teleco Flatsat Classic BT 65 , wenn vom Kunden nicht anders vorgegeben, wird die Satanlage dort montiert, wo es platzmäßig und aus technischer Sicht am günstigsten ist.);2750;1;17;Shop;0;0;CUSTOMER;Shop;;;;;;Fr2125GPtn;Containerlager;108;;SERVICE;FALSCH
+WA2500187SC;ORDER;2500187;770060;;9942782;Fahrradträger BLACK - Caravan Thule Deichsel - klappbar + Anbau (Superb XT Short Version schwarz - Traglast 60 kg);519;1;10;Shop;0;0;CUSTOMER;Shop;;;;;;8LOyV69NKj;Containerlager;108;;SERVICE;FALSCH
 WA-I2500190SC;ORDER;2500190;50016;RM-2500177;CP73260;Waschbecken;59.95;1;;Original;0;0;CUSTOMER;Original;Bestellt am 12.06.2025;;;;;C3AtA6SLfr;;;;DELIVERY;FALSCH
 WA-I2500190SC;ORDER;2500190;50016;RM-2500177;A80208800205;Dachhaube mit Dachluke;3011.49;1;;Original;0;0;CUSTOMER;Original;Bestellt am 12.06.2025;;;;;tGQakVaYfp;;;;DELIVERY;FALSCH
 WA-I2500190SC;ORDER;2500190;50016;RM-2500177;CP40300;STAUBOX (R);31.5;1;;Original;0;0;CUSTOMER;Original;Bestellt am 12.06.2025;;;;;Xj2EoTq9yy;;;;DELIVERY;FALSCH
 WA-I2500191SC;ORDER;2500191;50110;RM-2500196;;Übergabeinspektion Reisemobil;0;1;0;Werkstatt;10;0;CUSTOMER;Werkstatt;;;;;;uOJeyyp0Ta;;;;DELIVERY;FALSCH
 WA-I2500191SC;ORDER;2500191;50110;RM-2500196;FRACHT;Überführung;1400;1;0;Dokumente;0;0;CUSTOMER;Dokumente;;;;;;kTVjwhgf9b;;;;DELIVERY;FALSCH
 WA-I2500191SC;ORDER;2500191;50110;RM-2500196;BRIEF;Zulassungsdokumente;149;1;0;Dokumente;0;0;CUSTOMER;Dokumente;;;;;;idtXDRcjkO;;;;DELIVERY;FALSCH
-WA-I2500192SC;ORDER;2500192;70000;RM-2500259;M001;Multimediapaket (10 Zoll Navigation, Soundsystem + DAB , Rückfahrkamera, inkl. Einbau );3699;1;25;Shop;40;0;CUSTOMER;Shop;Bestellt am 10.06.2025;;;;;oNPhTHYxUI;;;;INTERN;FALSCH
-WA-I2500192SC;ORDER;2500192;70000;RM-2500259;9938389;Naviceiver Z-E4626;0;1;;Shop;0;0;CUSTOMER;Shop;Bestellt am 10.06.2025;;;;oNPhTHYxUI;CHuwtlWVnS;;;;INTERN;FALSCH
-WA-I2500192SC;ORDER;2500192;70000;RM-2500259;9952872;Soundsystem für Fiat Ducato, Peugeot Boxer, Citroen Jumper;0;1;;Shop;0;0;CUSTOMER;Shop;Bestellt am 10.06.2025;;;;oNPhTHYxUI;i7thui8Cwm;;;;INTERN;FALSCH
-WA-I2500192SC;ORDER;2500192;70000;RM-2500259;9955737;Fernseher Oyster TV 32 Zoll LED TV;0;1;;Shop;0;0;CUSTOMER;Shop;Bestellt am 10.06.2025;;;;oNPhTHYxUI;63l5XCBOhW;;;;INTERN;FALSCH
-WA-I2500192SC;ORDER;2500192;70000;RM-2500259;9940674;Doppelkamera PerfectView CAM 44;0;1;;Shop;0;0;CUSTOMER;Shop;Bestellt am 10.06.2025;;;;oNPhTHYxUI;mf760yd1r7;;;;INTERN;FALSCH
+WA-I2500192SC;ORDER;2500192;70000;RM-2500259;M001;Multimediapaket (10 Zoll Navigation, Soundsystem + DAB , Rückfahrkamera, inkl. Einbau );3699;1;25;Shop;40;0;CUSTOMER;Shop;Bestellt am 10.06.2025;;;;;oNPhTHYxUI;Containerlager;104;;INTERN;FALSCH
+WA-I2500192SC;ORDER;2500192;70000;RM-2500259;9938389;Naviceiver Z-E4626;0;1;;Shop;0;0;CUSTOMER;Shop;Bestellt am 10.06.2025;;;;oNPhTHYxUI;CHuwtlWVnS;Containerlager;104;;INTERN;FALSCH
+WA-I2500192SC;ORDER;2500192;70000;RM-2500259;9952872;Soundsystem für Fiat Ducato, Peugeot Boxer, Citroen Jumper;0;1;;Shop;0;0;CUSTOMER;Shop;Bestellt am 10.06.2025;;;;oNPhTHYxUI;i7thui8Cwm;Containerlager;104;;INTERN;FALSCH
+WA-I2500192SC;ORDER;2500192;70000;RM-2500259;9955737;Fernseher Oyster TV 32 Zoll LED TV;0;1;;Shop;0;0;CUSTOMER;Shop;Bestellt am 10.06.2025;;;;oNPhTHYxUI;63l5XCBOhW;Containerlager;104;;INTERN;FALSCH
+WA-I2500192SC;ORDER;2500192;70000;RM-2500259;9940674;Doppelkamera PerfectView CAM 44;0;1;;Shop;0;0;CUSTOMER;Shop;Bestellt am 10.06.2025;;;;oNPhTHYxUI;mf760yd1r7;Containerlager;104;;INTERN;FALSCH
 WA-I2500192SC;ORDER;2500192;70000;RM-2500259;;Arbeitslohn;0;1;;Werkstatt;0;0;CUSTOMER;Werkstatt;;;;;oNPhTHYxUI;dBJVG07kG9;;;;INTERN;FALSCH
 WA-I2500192SC;ORDER;2500192;70000;RM-2500259;A100;Dichtigkeitsprüfung Reisemobil / Wohnwagen;149;1;0;Werkstatt;10;0;CUSTOMER;Werkstatt;;;;;;I34whlGCCp;;;;INTERN;FALSCH
 WA-I2500193SC;ORDER;2500193;70000;RM-2400105;;Kratzer - bitte beheben;0;1;;Werkstatt;10;0;CUSTOMER;Werkstatt;;;;;;M0H39PFpeN;;;;INTERN;FALSCH
@@ -684,7 +86,7 @@ WA2500195SC;ORDER;2500195;50017;;9952872;Soundsystem für Fiat Ducato, Peugeot Bo
 WA2500195SC;ORDER;2500195;50017;;9955737;Fernseher Oyster TV 32 Zoll LED TV;0;1;;Shop;0;0;CUSTOMER;Shop;Bestellt am 02.06.2025 KA;;;;A9piCdiwTl;4ZCVLh43ZN;Containerlager;109;Ja;SERVICE;WAHR
 WA2500195SC;ORDER;2500195;50017;;9940674;Doppelkamera PerfectView CAM 44;0;1;;Shop;0;0;CUSTOMER;Shop;Bestellt am 02.06.2025 KA;;;;A9piCdiwTl;sUWbd3LuxC;Containerlager;109;Ja;SERVICE;WAHR
 WA2500195SC;ORDER;2500195;50017;;;Arbeitslohn;0;1;;Werkstatt;0;0;CUSTOMER;Werkstatt;;;;;A9piCdiwTl;qoDBP1WZ1t;;;Ja;SERVICE;WAHR
-WA2500197SC;ORDER;2500197;770036;RM-2500281;9933111;Gas-Außenanschluß weiß / Länglich Rechteckig (Reich Gas-Außensteckdose, reinweiß.);525;1;2;Shop;20;0;CUSTOMER;Shop;;;;;;s4CHL0mQqc;Lagerhalle1;A3;;SERVICE;FALSCH
+WA2500197SC;ORDER;2500197;770036;RM-2500281;9933111;Gas-Außenanschluß weiß / Länglich Rechteckig (Reich Gas-Außensteckdose, reinweiß.);525;1;2;Shop;20;0;CUSTOMER;Shop;;;;;;s4CHL0mQqc;Lagerhalle1;A3;Ja;SERVICE;WAHR
 WA2500198SC;ORDER;2500198;50005;RM-2500138;-;Fahrradträger für Deichsel (2 Fahrräder, Nutzlast 60 kg, inkl. Einbau);250;1;10;Shop;20;0;CUSTOMER;Shop;Bestellt am 27.05.2025 KA;;;;;uWDNTDg6BO;Lagerhalle1;A2;Ja;SERVICE;WAHR
 WA2500198SC;ORDER;2500198;50005;RM-2500138;SAT;Teleco FlatSat 65 inkl. Montage (Sat-Anlage Teleco Flatsat Classic BT 65 , wenn vom Kunden nicht anders vorgegeben, wird die Satanlage dort montiert, wo es platzmäßig und aus technischer Sicht am günstigsten ist.);2750;1;17;Shop;35;0;CUSTOMER;Shop;Bestellt am 27.05.2025 KA;;;;;luZtSvJWx2;Lagerhalle1;A2;Ja;SERVICE;WAHR
 WA2500198SC;ORDER;2500198;50005;RM-2500138;TEL-SAT-65BT-820;FLATSAT CLASSIC BT 65 BEDIENP. 16 SAT AUTOM. SAT-ANLAGE;0;1;;Shop;0;0;CUSTOMER;Shop;Bestellt am 27.05.2025 KA;;;;luZtSvJWx2;nmt8YCiRMl;Lagerhalle1;A1;Ja;SERVICE;WAHR
@@ -693,22 +95,22 @@ WA2500199SC;ORDER;2500199;770036;RM-2500281;-;Anhängerkupplung (Sawico Anhängerk
 WA2500199SC;ORDER;2500199;770036;RM-2500281;;Sawiko Anhängerkupplung;0;1;;Werkstatt;0;0;CUSTOMER;Werkstatt;;;;;K1Ap0nnPvu;MifmHo6QJg;;;;SERVICE;FALSCH
 WA2500199SC;ORDER;2500199;770036;RM-2500281;;Sawiko E- Satz;0;1;;Werkstatt;0;0;CUSTOMER;Werkstatt;;;;;K1Ap0nnPvu;zWk8FMqFIP;;;;SERVICE;FALSCH
 WA2500199SC;ORDER;2500199;770036;RM-2500281;TV22REFL;Flachbildschirm Reflexion 22 Zoll (Art. Nr. 9954953);515;1;0;Shop;0;0;CUSTOMER;Shop;;;;;;p4UV0s3iSk;;;;SERVICE;FALSCH
-WA2500200SC;ORDER;2500200;770047;;9942782;Fahrradträger BLACK - Caravan Thule Deichsel - klappbar + Anbau (Superb XT Short Version schwarz - Traglast 60 kg);519;1;10;Shop;0;0;CUSTOMER;Shop;;;;;;0MpIQSppk2;;;;SERVICE;FALSCH
-WA2500200SC;ORDER;2500200;770047;;TV22REFL;Flachbildschirm Reflexion 22 Zoll (Art. Nr. 9954953);515;1;0;Shop;0;0;CUSTOMER;Shop;;;;;;L8lzSr8r3h;;;;SERVICE;FALSCH
-WA2500200SC;ORDER;2500200;770047;;Mover-Pkt;Mover Truma SX + Power Set XT4 für Einachser + Einbau;4500;1;50;Shop;40;0;CUSTOMER;Shop;;;;;;rlLxy1ToQ9;;;;SERVICE;FALSCH
-WA2500200SC;ORDER;2500200;770047;;115/306;Rangierhilfe Mover smart A;0;1;;Shop;0;0;CUSTOMER;Shop;;;;;rlLxy1ToQ9;Rz2lJhvFRg;;;;SERVICE;FALSCH
-WA2500200SC;ORDER;2500200;770047;;322/690;PowerPack Classic Power;0;1;;Shop;0;0;CUSTOMER;Shop;;;;;rlLxy1ToQ9;zRMU9PpRLk;;;;SERVICE;FALSCH
+WA2500200SC;ORDER;2500200;770047;;9942782;Fahrradträger BLACK - Caravan Thule Deichsel - klappbar + Anbau (Superb XT Short Version schwarz - Traglast 60 kg);519;1;10;Shop;0;0;CUSTOMER;Shop;Bestellt am 10.06.2025 KA;;;;;0MpIQSppk2;Lagerhalle1;A3;;SERVICE;FALSCH
+WA2500200SC;ORDER;2500200;770047;;TV22REFL;Flachbildschirm Reflexion 22 Zoll (Art. Nr. 9954953);515;1;0;Shop;0;0;CUSTOMER;Shop;Bestellt am 10.06.2025 KA;;;;;L8lzSr8r3h;Lagerhalle1;A3;;SERVICE;FALSCH
+WA2500200SC;ORDER;2500200;770047;;Mover-Pkt;Mover Truma SX + Power Set XT4 für Einachser + Einbau;4500;1;50;Shop;40;0;CUSTOMER;Shop;Bestellt am 10.06.2025 KA;;;;;rlLxy1ToQ9;Lagerhalle1;A3;;SERVICE;FALSCH
+WA2500200SC;ORDER;2500200;770047;;115/306;Rangierhilfe Mover smart A;0;1;;Shop;0;0;CUSTOMER;Shop;Bestellt am 10.06.2025 KA;;;;rlLxy1ToQ9;Rz2lJhvFRg;Lagerhalle1;A3;;SERVICE;FALSCH
+WA2500200SC;ORDER;2500200;770047;;322/690;PowerPack Classic Power;0;1;;Shop;0;0;CUSTOMER;Shop;Bestellt am 10.06.2025 KA;;;;rlLxy1ToQ9;zRMU9PpRLk;Lagerhalle1;A3;;SERVICE;FALSCH
 WA-I2500202SC;ORDER;2500202;70000;KN14/2021;;Kratzer Fahrerspiegel - bitte beheben;0;1;;Werkstatt;10;0;CUSTOMER;Werkstatt;;;;;;2qk2Dbb31F;;;;INTERN;FALSCH
 WA2500205SC;ORDER;2500205;50038;;CWE3-3;Batteriepaket Lithium Wohnwagen - mit Batteriewächter inkl. Montage (Lithium-Batterie 100 Ah, Ladegerät, Batterieklemmen, Batterieschalter, Sicherungshalter inkl. Sicherung, Batteriewächter mit Montage Nähe der Batterie, Wechselrelaise, Boardaufschaltung der serienmäßigen 12 V Verbraucher, Mover-Aufschaltung möglich, Ladung nur über 230 V, inkl. Montage aller Teile);2143.7;1;15;Shop;30;0;CUSTOMER;Shop;Bestellt am 11.06.2025;;;;;ZZSixivbrE;;;;SERVICE;FALSCH
 WA2500205SC;ORDER;2500205;50038;;9957595;Internet Router (Caratec CET300R mit weißer Rundantenne - Internetrouter für WiFi vom Stellplatz oder LTE (in Verbindung mit einer o. 2 Simkarten) inkl. Montage);1199;1;1;Shop;0;0;CUSTOMER;Shop;Bestellt am 11.06.2025;;;;;BGiaRx8X3I;;;;SERVICE;FALSCH
-WA2500207SC;ORDER;2500207;50056;;-;Anhängerkupplung (Sawico Anhängerkupplung 1,8 Tonnen inkl. Montage);1900;1;38;Shop;30;0;CUSTOMER;Shop;;;;;;NLWpovGXg8;Containerlager;106;;SERVICE;FALSCH
-WA2500207SC;ORDER;2500207;50056;;;Sawiko Anhängerkupplung;0;1;;Werkstatt;0;0;CUSTOMER;Werkstatt;;;;;NLWpovGXg8;kBn6tPBmKa;;;;SERVICE;FALSCH
-WA2500207SC;ORDER;2500207;50056;;;Sawiko E- Satz;0;1;;Werkstatt;0;0;CUSTOMER;Werkstatt;;;;;NLWpovGXg8;zWluZNPMgM;;;;SERVICE;FALSCH
-WA2500207SC;ORDER;2500207;50056;;M001;Multimediapaket (10 Zoll Navigation, Soundsystem + DAB , Rückfahrkamera, inkl. Einbau );3699;1;25;Shop;40;0;CUSTOMER;Shop;;;;;;lOCr5L44sy;Containerlager;106;;SERVICE;FALSCH
-WA2500207SC;ORDER;2500207;50056;;9938389;Naviceiver Z-E4626;0;1;;Shop;0;0;CUSTOMER;Shop;;;;;lOCr5L44sy;RFOSsFifdk;Containerlager;106;;SERVICE;FALSCH
-WA2500207SC;ORDER;2500207;50056;;9952872;Soundsystem für Fiat Ducato, Peugeot Boxer, Citroen Jumper;0;1;;Shop;0;0;CUSTOMER;Shop;;;;;lOCr5L44sy;Hre4e6FUPm;Containerlager;106;;SERVICE;FALSCH
-WA2500207SC;ORDER;2500207;50056;;9955737;Fernseher Oyster TV 32 Zoll LED TV;0;1;;Shop;0;0;CUSTOMER;Shop;;;;;lOCr5L44sy;boeV0mhsSJ;Containerlager;106;;SERVICE;FALSCH
-WA2500207SC;ORDER;2500207;50056;;9940674;Doppelkamera PerfectView CAM 44;0;1;;Shop;0;0;CUSTOMER;Shop;;;;;lOCr5L44sy;RoaCgZf49i;Containerlager;106;;SERVICE;FALSCH
-WA2500207SC;ORDER;2500207;50056;;;Arbeitslohn;0;1;;Werkstatt;0;0;CUSTOMER;Werkstatt;;;;;lOCr5L44sy;IRz7h67hpC;;;;SERVICE;FALSCH
-WA2500207SC;ORDER;2500207;50056;;-;Dichtigkeitsprüfung Kastenwagen;149;1;0;Werkstatt;10;0;CUSTOMER;Werkstatt;;;;;;0WjYeAGJkR;;;;SERVICE;FALSCH
-WA2500207SC;ORDER;2500207;50056;;9916004;Faltverdunkelung Fahrerhaus (Verdunklungssystem Remifront Fiat ab2014, beige);890;1;5;Shop;25;0;CUSTOMER;Shop;;;;;;IOmUvtgoY6;Containerlager;106;;SERVICE;FALSCH
+WA2500207SC;ORDER;2500207;50056;;-;Anhängerkupplung (Sawico Anhängerkupplung 1,8 Tonnen inkl. Montage);1900;1;38;Shop;30;0;CUSTOMER;Shop;;;;;;NLWpovGXg8;Containerlager;106;Ja;SERVICE;WAHR
+WA2500207SC;ORDER;2500207;50056;;;Sawiko Anhängerkupplung;0;1;;Werkstatt;0;0;CUSTOMER;Werkstatt;;;;;NLWpovGXg8;kBn6tPBmKa;;;Ja;SERVICE;WAHR
+WA2500207SC;ORDER;2500207;50056;;;Sawiko E- Satz;0;1;;Werkstatt;0;0;CUSTOMER;Werkstatt;;;;;NLWpovGXg8;zWluZNPMgM;;;Ja;SERVICE;WAHR
+WA2500207SC;ORDER;2500207;50056;;M001;Multimediapaket (10 Zoll Navigation, Soundsystem + DAB , Rückfahrkamera, inkl. Einbau );3699;1;25;Shop;40;0;CUSTOMER;Shop;;;;;;lOCr5L44sy;Containerlager;106;Ja;SERVICE;WAHR
+WA2500207SC;ORDER;2500207;50056;;9938389;Naviceiver Z-E4626;0;1;;Shop;0;0;CUSTOMER;Shop;;;;;lOCr5L44sy;RFOSsFifdk;Containerlager;106;Ja;SERVICE;WAHR
+WA2500207SC;ORDER;2500207;50056;;9952872;Soundsystem für Fiat Ducato, Peugeot Boxer, Citroen Jumper;0;1;;Shop;0;0;CUSTOMER;Shop;;;;;lOCr5L44sy;Hre4e6FUPm;Containerlager;106;Ja;SERVICE;WAHR
+WA2500207SC;ORDER;2500207;50056;;9955737;Fernseher Oyster TV 32 Zoll LED TV;0;1;;Shop;0;0;CUSTOMER;Shop;;;;;lOCr5L44sy;boeV0mhsSJ;Containerlager;106;Ja;SERVICE;WAHR
+WA2500207SC;ORDER;2500207;50056;;9940674;Doppelkamera PerfectView CAM 44;0;1;;Shop;0;0;CUSTOMER;Shop;;;;;lOCr5L44sy;RoaCgZf49i;Containerlager;106;Ja;SERVICE;WAHR
+WA2500207SC;ORDER;2500207;50056;;;Arbeitslohn;0;1;;Werkstatt;0;0;CUSTOMER;Werkstatt;;;;;lOCr5L44sy;IRz7h67hpC;;;Ja;SERVICE;WAHR
+WA2500207SC;ORDER;2500207;50056;;-;Dichtigkeitsprüfung Kastenwagen;149;1;0;Werkstatt;10;0;CUSTOMER;Werkstatt;;;;;;0WjYeAGJkR;;;Ja;SERVICE;WAHR
+WA2500207SC;ORDER;2500207;50056;;9916004;Faltverdunkelung Fahrerhaus (Verdunklungssystem Remifront Fiat ab2014, beige);890;1;5;Shop;25;0;CUSTOMER;Shop;;;;;;IOmUvtgoY6;Containerlager;106;Ja;SERVICE;WAHR
