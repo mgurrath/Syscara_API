@@ -46,6 +46,8 @@ try:
                     BP_LOOP = False
                 if 'SYNC_DATE' in config_data['mandant']:
                     SYNC_DATE = config_data['mandant']['SYNC_DATE']
+                    if SYNC_DATE == 'None':
+                        SYNC_DATE = None
                 else:
                     SYNC_DATE = None
             else:
@@ -111,7 +113,11 @@ if __name__ == "__main__":
         print('Starte Abruf von Kunden Daten...')
 
         # Erhalten der Kundendaten basierend auf dem angegebenen Datum
-        cust_data_list = syscara_manager.get_customer_data_from_orders(prev_customer_timestamp)
+        if not SYNC_DATE:
+            cust_data_list = syscara_manager.get_customer_data_from_orders(prev_customer_timestamp)
+        else:
+            cust_data_list = syscara_manager.get_customer_data_from_orders(SYNC_DATE)
+
 
         # Wenn Daten vorhanden, dann fortfahren
         if cust_data_list:
@@ -197,7 +203,10 @@ if __name__ == "__main__":
         print('Starte Abruf von Fahrzeug Daten...')
 
         # API-Abruf von Fahrzeug-Daten
-        vehicle_data_list = syscara_manager.get_vehicle_data_by_date(prev_vehicle_timestamp)
+        if not SYNC_DATE:
+            vehicle_data_list = syscara_manager.get_vehicle_data_by_date(prev_vehicle_timestamp)
+        else:
+            vehicle_data_list = syscara_manager.get_vehicle_data_by_date(SYNC_DATE)
 
         # Wenn Fahrzeug-Daten vorhanden:
         if vehicle_data_list:
@@ -272,7 +281,10 @@ if __name__ == "__main__":
         print('Starte Abruf von Fahrzeug-Dokument Daten...')
 
         # API-Abruf der Fahrzeug_Dok. Daten
-        vehicle_doc_data_list = syscara_manager.get_vehicle_doc_data_by_date(prev_veh_doc_timestamp)
+        if not SYNC_DATE:
+            vehicle_doc_data_list = syscara_manager.get_vehicle_doc_data_by_date(prev_veh_doc_timestamp)
+        else:
+            vehicle_doc_data_list = syscara_manager.get_vehicle_doc_data_by_date(SYNC_DATE)
 
         #sofern Fahrzeug_Dok. Daten vorhanden:
         if vehicle_doc_data_list:
@@ -368,7 +380,10 @@ if __name__ == "__main__":
         substart = time.perf_counter()
 
         # Erhalten der Sale-Order-Daten entspr. des Datums
-        sale_order_data_list = syscara_manager.get_sale_order_data_by_date(prev_order_timestamp)
+        if not SYNC_DATE:
+            sale_order_data_list = syscara_manager.get_sale_order_data_by_date(prev_order_timestamp)
+        else:
+            sale_order_data_list = syscara_manager.get_sale_order_data_by_date(SYNC_DATE)
 
         subend = time.perf_counter()
 
@@ -530,7 +545,10 @@ if __name__ == "__main__":
         print('Starte Abruf von Sale Selektoren Daten...')
 
         # Sale-Order-Selekt. Daten von API abrufen
-        sale_data_list = syscara_manager.get_sale_order_data_by_date(prev_order_selector_timestamp)
+        if not SYNC_DATE:
+            sale_data_list = syscara_manager.get_sale_order_data_by_date(prev_order_selector_timestamp)
+        else:
+            sale_data_list = syscara_manager.get_sale_order_data_by_date(SYNC_DATE)
 
         # Wenn Daten geliefert wurden:
         if sale_data_list:
@@ -595,7 +613,10 @@ if __name__ == "__main__":
         print('Starte Abruf von Sale Rabatt-Daten...')
 
         # Sale-Order-Rabatt Daten von API abrufen
-        sale_order_data_list = syscara_manager.get_sale_order_data_by_date(prev_order_disc_timestamp)
+        if not SYNC_DATE:
+            sale_disc_data_list = syscara_manager.get_sale_order_data_by_date(prev_order_disc_timestamp)
+        else:
+            sale_disc_data_list = syscara_manager.get_sale_order_data_by_date(SYNC_DATE)
 
         # Wenn Rabatt-Daten geliefert wurden, diese behandeln
         if sale_order_data_list:
@@ -671,7 +692,10 @@ if __name__ == "__main__":
         print('Starte Abruf von Work-Order-Daten...')
 
         # Work-Order-Daten von API abrufen
-        work_order_data_list = syscara_manager.get_work_order_data_by_date(prev_work_order_timestamp)
+        if not SYNC_DATE:
+            work_order_data_list = syscara_manager.get_work_order_data_by_date(prev_work_order_timestamp)
+        else:
+            work_order_data_list = syscara_manager.get_work_order_data_by_date(SYNC_DATE)
 
         # Wenn Daten geliefert wurden, diese behandeln
         if work_order_data_list:
@@ -809,7 +833,10 @@ if __name__ == "__main__":
         print('Starte Abruf von Work Ausruestung Daten...')
 
         # Work-Order-Ausruestung Daten von API abrufen
-        work_order_data_list = syscara_manager.get_work_order_data_by_date(prev_work_equip_timestamp)
+        if not SYNC_DATE:
+            work_equip_data_list = syscara_manager.get_work_order_data_by_date(prev_work_equip_timestamp)
+        else:
+            work_equip_data_list = syscara_manager.get_work_order_data_by_date(SYNC_DATE)
 
         if work_order_data_list:
 
@@ -895,7 +922,10 @@ if __name__ == "__main__":
         print('Starte Abruf der Work Rabatt Daten')
 
         # Work-Order-Rabatt Daten von API abrufen
-        work_order_data_list = syscara_manager.get_work_order_data_by_date(prev_work_warr_timestamp)
+        if not SYNC_DATE:
+            work_warr_data_list = syscara_manager.get_work_order_data_by_date(prev_work_warr_timestamp)
+        else:
+            work_warr_data_list = syscara_manager.get_work_order_data_by_date(SYNC_DATE)
 
         # Wenn Daten gefunden wurden, diese behandeln
         if work_order_data_list:
