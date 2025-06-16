@@ -256,7 +256,7 @@ if __name__ == "__main__":
             if final_veh_data:
 
                 # Abpeichern der Daten in CSV
-                conv_data_to_csv(final_veh_data,'import','vehicle_data_import')
+                conv_data_to_csv_0_header(final_veh_data,'import','vehicle_data_import')
 
                 # Abspeichern der Daten in XLSX
                 conv_csv_to_xlsx('import',"vehicle_data_import",'vehicle_data_import')
