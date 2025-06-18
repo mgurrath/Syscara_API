@@ -26,16 +26,18 @@ class Sale:
     def call(self):
 
         # Abrufen, Aufbereiten und Importieren der Sale-Order Daten
-        self.get_sale_orders()
+        foundDataLen = self.get_sale_orders()
 
-        # Abrufen, Aufbereiten und Importieren der Sale-Verkaeufer Daten
-        self.get_sale_seller()
+        # sofern nach Aufbereitung noch Vorgaene vorhanden, diese importieren
+        if foundDataLen > 0 and isinstance(foundDataLen, int):
+            # Abrufen, Aufbereiten und Importieren der Sale-Verkaeufer Daten
+            self.get_sale_seller()
 
-        # Abrufen, Aufbereiten und Importieren der Sale-Selektionen Daten
-        self.get_sale_selectors()
+            # Abrufen, Aufbereiten und Importieren der Sale-Selektionen Daten
+            self.get_sale_selectors()
 
-        # Abrufen, Aufbereiten und Importieren der Sale-Rabatt Daten
-        self.get_sale_disc()
+            # Abrufen, Aufbereiten und Importieren der Sale-Rabatt Daten
+            self.get_sale_disc()
 
 
     def get_sale_orders(self):
@@ -144,8 +146,12 @@ class Sale:
                     )
                     process.communicate()
                     process.wait()
+
+            return len(final_sale_data)
         else:
             print('Sale-Order Daten wurden nicht geliefert.')
+
+        return 0
 
     def get_sale_seller(self):
         # ----------------------------------------------------------------------------------------------------------------

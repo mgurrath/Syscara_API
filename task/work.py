@@ -27,19 +27,17 @@ class Work:
     def call(self):
 
         # Abrufen, Aufbereiten und Importieren der Work_Order Daten
-        substart = time.perf_counter()
-        self.get_work_orders()
+        foundDataLen = self.get_work_orders()
 
-        # Abrufen, Aufbereiten und Importieren der Work-Verkaeufer Daten
-        substart = time.perf_counter()
-        self.get_work_seller()
+        # sofern Work-Vorgaenge vorhanden, diese importieren
+        if foundDataLen > 0 and isinstance(foundDataLen, int):
+            # Abrufen, Aufbereiten und Importieren der Work-Verkaeufer Daten
+            self.get_work_seller()
 
         # Abrufen, Aufbereiten und Importieren der Work Ausruestung Daten
-        substart = time.perf_counter()
         self.get_work_equipment()
 
         # Abrufen, Aufbereiten und Importieren der Work Garantie Daten
-        substart = time.perf_counter()
         self.get_work_warranty()
 
 
@@ -85,8 +83,8 @@ class Work:
 
             conv_data_to_lock_file(work_order_lock_data, 'import', 'syscara_work_orders')
 
-            csv_path = os.path.join(BASE_DIR, 'import', 'Work_Vorgang_Import.csv')
-            if os.path.isfile(csv_path):
+            work_order_path = os.path.join(BASE_DIR, 'import', 'Work_Vorgang_Import.csv')
+            if os.path.isfile(work_order_path):
                 process = subprocess.Popen(
                     [
                         os.path.join(BASE_DIR, 'erpadmin', 'import.bat'),
@@ -107,8 +105,12 @@ class Work:
                 )
                 process.communicate()
                 process.wait()
+
+            return len(work_order_lock_data)
         else:
             print('Work-Order-Daten wurden nicht geliefert')
+
+        return 0
 
     def get_work_seller(self):
         # ----------------------------------------------------------------------------------------------------------------
