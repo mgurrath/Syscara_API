@@ -2,6 +2,7 @@
     "username": "scAPI_bueroplus",
     "password": "afK?Ff_%+wF-YBrFqQ_Q-VW_P%T8?-7=RrVWMxKTB9tYbzMPT/9F3aKdWTNp/hpc",
     "mandant": {
+        "BP_LOOP": "FALSE",
         "BP_SyscaraIdent": "SC",
         "BP_Lagernummer": "1",
         "BP_ArtNrSonstige": "-",

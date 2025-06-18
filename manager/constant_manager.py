@@ -2,7 +2,7 @@ import json
 import os.path
 import sys
 
-from utils.config_checker import is_config_file_present
+from utils.config import is_config_file_present
 
 if getattr(sys, 'frozen', False) and hasattr(sys, '_MEIPASS'):
     exec_dir = os.path.dirname(sys.executable)

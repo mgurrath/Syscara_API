@@ -1,9 +1,11 @@
 import sys
 
+from service.syscara_service import SysCaraService
+
 
 class SysCaraManager:
-    def __init__(self, syscara_service):
-        self.syscara_service = syscara_service
+    def __init__(self):
+        self.syscara_service = SysCaraService()
 
     def get_customer_data_from_orders(self, update_date):
         print(f"Datum: {update_date}")
