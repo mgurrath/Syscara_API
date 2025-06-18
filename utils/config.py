@@ -4,6 +4,7 @@ import sys
 
 from utils.paths import CONFIG_PATH
 
+mandant_idx = 0
 
 def config_is_present(path_list):
     for path in path_list:
@@ -23,12 +24,25 @@ def load_config():
         with open(CONFIG_PATH, 'r') as cfg:
             data = json.load(cfg).get('mandant') or {}
         mandant = data['BP_Mandant']  # will KeyError if missing
+        mandant_size = 0  # Anzahl Mandanten hinterlegt default: 0
+        if '|' in mandant:
+            mandant = str(mandant).split('|')
+
+            mandant_size = len(mandant) # neu vergeben
+
+            if mandant_idx == len(mandant):
+                mandant_idx = 0
+
+            mandant = mandant[mandant_idx]
+
         loop    = data.get('BP_LOOP', False) not in ('FALSE','FALSCH')
         sync    = data.get('SYNC_DATE', None)
         if sync == 'None':
             sync = None
+        store = data.get('store_id', '')
 
-        return { 'mandant': mandant, 'loop': loop, 'sync_date': sync }
+        return { 'mandant': mandant, 'loop': loop, 'sync_date': sync, 'store': store }
+
 
     except KeyError as e:
         print(f"The attribute {e} is missing in {CONFIG_PATH}.")
