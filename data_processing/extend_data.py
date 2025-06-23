@@ -1,11 +1,6 @@
-import csv
-import json
 import os.path
-import sys
 import subprocess
-import time
 import traceback
-from os.path import isfile
 from datetime import date
 import operator as op
 

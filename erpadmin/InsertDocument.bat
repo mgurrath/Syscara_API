@@ -8,6 +8,7 @@ set flag1=%5
 set flag2=%6
 set flag3=%7
 set filename=%8
+set filename=%filename:"=%
 set dirname=%9
 
 ECHO.

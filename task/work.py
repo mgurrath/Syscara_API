@@ -229,7 +229,7 @@ class Work:
             proc_work_equip_data = BuildCoreData_instance.processed_data
 
             # Daten werden aufbereitet
-            extended_data_instance = ExtendData(proc_work_equip_data, EXT['equip'])
+            extended_data_instance = ExtendData(proc_work_equip_data, EXT['equip'], self.MANDANT)
             final_work_equip_data = extended_data_instance.data
 
             # sofern welche vorhanden fuer Import, diese importieren
@@ -325,7 +325,7 @@ class Work:
 
             # Daten werden aufbereitet (Positionen mit Garantie werden gefetched),
             # Liste erstellen nur mit Garantie-Auftraegen
-            extended_data_instance = ExtendData(proc_work_warr_data, EXT['pos'])
+            extended_data_instance = ExtendData(proc_work_warr_data, EXT['pos'], self.MANDANT)
             final_work_warr_data = extended_data_instance.data
 
             conv_data_to_csv(final_work_warr_data, '_work', 'syscara_work_orders_warranty_get_heads')
@@ -346,7 +346,7 @@ class Work:
             proc_work_pos_data = BuildCoreData_instance.processed_data
 
             # Daten werden wieder manipuliert und aufbereitet fuer den Import
-            extended_data_instance = ExtendData(proc_work_pos_data, EXT['pos_id'])
+            extended_data_instance = ExtendData(proc_work_pos_data, EXT['pos_id'], self.MANDANT)
             final_work_pos_data = extended_data_instance.data
 
             # sofern GarantieAuftraege fuer den Import vorhanden, diese importieren
