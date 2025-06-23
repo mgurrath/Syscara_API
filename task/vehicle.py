@@ -8,7 +8,6 @@ import time
 from data_processing.build_core_data import BuildCoreData
 from data_processing.extend_data import ExtendData
 from data_processing.extract_attributes import ExtractAttributes
-from utils.config import load_config
 from utils.convert_2_file import (
     conv_data_to_csv_0_header,
     conv_csv_to_xlsx,
@@ -19,15 +18,11 @@ from utils.helper import is_timestamp_file_present
 from utils.paths import BASE_DIR, EXT, ATTR, TS
 
 
-cfg = load_config()
-
-MANDANT = cfg['mandant']
-SYNC_DATE = cfg['sync_date']
-
-
 class Vehicle:
-    def __init__(self, syscara_manager):
+    def __init__(self, syscara_manager, config):
         self.syscara_manager = syscara_manager
+        self.MANDANT = config['mandant']
+        self.SYNC_DATE = config['sync_date']
 
     def call(self):
 
@@ -65,10 +60,10 @@ class Vehicle:
         print('Starte Abruf von Fahrzeug Daten...')
 
         # API-Abruf von Fahrzeug-Daten
-        if not SYNC_DATE:
+        if not self.SYNC_DATE:
             vehicle_data_list = self.syscara_manager.get_vehicle_data_by_date(prev_vehicle_timestamp)
         else:
-            vehicle_data_list = self.syscara_manager.get_vehicle_data_by_date(SYNC_DATE)
+            vehicle_data_list = self.syscara_manager.get_vehicle_data_by_date(self.SYNC_DATE)
 
         if vehicle_data_list:
             print('Fahrzeug Daten wurden gefunden, starte Aufbereitung und Import...')
@@ -92,7 +87,7 @@ class Vehicle:
                         [
                             os.path.join(BASE_DIR, 'erpadmin', 'import.bat'),
                             BASE_DIR,
-                            MANDANT,
+                            self.MANDANT,
                             'vehicle_data_import',
                             '_syscara_Fahrzeugliste_api.BPL',
                             'Import Syscara Fahrzeuge',
@@ -134,10 +129,10 @@ class Vehicle:
 
         print('Starte Abruf von Fahrzeug-Dokument Daten...')
 
-        if not SYNC_DATE:
+        if not self.SYNC_DATE:
             vehicle_doc_data_list = self.syscara_manager.get_vehicle_doc_data_by_date(prev_veh_doc_timestamp)
         else:
-            vehicle_doc_data_list = self.syscara_manager.get_vehicle_doc_data_by_date(SYNC_DATE)
+            vehicle_doc_data_list = self.syscara_manager.get_vehicle_doc_data_by_date(self.SYNC_DATE)
 
         if vehicle_doc_data_list:
             print('Fahrzeug-Dokument Daten wurden gefunden, starte Aufbereitung und Import...')
@@ -160,7 +155,7 @@ class Vehicle:
                                 [
                                     os.path.join(BASE_DIR, 'erpadmin', 'InsertDocument.bat'),
                                     BASE_DIR,
-                                    MANDANT,
+                                    self.MANDANT,
                                     vehicle_data['vehicle_id'],
                                     'Artikel',
                                     f'/Von:{vehicle_data["vehicle_id"]}',

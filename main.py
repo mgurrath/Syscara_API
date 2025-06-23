@@ -1,57 +1,55 @@
-import json
 import os.path
-import re
-import shutil
-import subprocess
-import sys
-import glob
-import time
-from datetime import datetime
-
 from task.customer import Customer
 from task.sale import Sale
 from task.vehicle import Vehicle
 from task.work import Work
-from utils.paths import TS, ATTR, EXT, CONST_PATH, PATH_LIST, CONFIG_PATH
+from utils.paths import PATH_LIST
 
-from utils.config import config_is_present, load_config
+from utils.config import config_is_present, load_all, pick
 from manager.syscara_manager import SysCaraManager
-from data_processing.extract_attributes import ExtractAttributes
 
 
-cfg = load_config()
+cfg_list, cfg_size = load_all()
 
-BP_LOOP = cfg['loop']
-
-isLoop = True
+idx = int(os.getenv("CONFIG_INDEX", 0)) % cfg_size
 
 if __name__ == "__main__":
-    while isLoop:
-        # auf Loop ueberpruefen
-        if not BP_LOOP:
-            isLoop = False
-
+    while True:
         #Auf Existenz der Config-Files ueberpruefen
         config_is_present(PATH_LIST)
 
         # Initialisierung des SysCaraManager-Objekts zum Abrufen der Daten von der Syscara-API
         syscara_manager = SysCaraManager()
 
+        # Einlesen der Config:
+        config = pick(cfg_list,idx)
+        BP_LOOP = config["loop"]
+
         # Kunden-Task Objekt init. und ausfuehren
-        customer_task = Customer(syscara_manager)
+        customer_task = Customer(syscara_manager, config)
         customer_task.call()
 
         # Fahrzeug-Task Objekt init. und ausfuehren
-        vehicle_task = Vehicle(syscara_manager)
+        vehicle_task = Vehicle(syscara_manager, config)
         vehicle_task.call()
 
         # Sale-Task. Objekt init. und ausfuehren
-        sale_task = Sale(syscara_manager)
+        sale_task = Sale(syscara_manager, config)
         sale_task.call()
 
         # Work-Task Objekt init. und ausfuehren
-        work_task = Work(syscara_manager)
+        work_task = Work(syscara_manager, config)
         work_task.call()
+
+        # Naechsten Mandanten/ Store durchfuehren (wrap-around)
+        idx = (idx + 1) % cfg_size
+        os.environ["CONFIG_INDEX"] = str(idx)
+
+        # sofern alle Mandanten durchlaufen und keine Loop, Programm beenden
+        if not BP_LOOP and idx == 0:
+            break
+
+
 
 
 

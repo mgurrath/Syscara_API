@@ -7,19 +7,16 @@ import time
 from data_processing.build_core_data import BuildCoreData
 from data_processing.extend_data import ExtendData
 from data_processing.extract_attributes import ExtractAttributes
-from utils.config import load_config
 from utils.convert_2_file import conv_data_to_csv_0_header, conv_csv_to_xlsx
 from utils.helper import is_timestamp_file_present
 from utils.paths import TS, ATTR, EXT, BASE_DIR
 
-cfg = load_config()
-
-MANDANT = cfg['mandant']
-SYNC_DATE = cfg['sync_date']
-
 class Customer:
-    def __init__(self, syscara_manager):
+    def __init__(self, syscara_manager, config):
         self.syscara_manager = syscara_manager
+        self.MANDANT = config['mandant']
+        self.SYNC_DATE = config['sync_date']
+        self.STORE = config['store']
 
     def call(self):
 
@@ -45,10 +42,10 @@ class Customer:
 
         print('Starte Abruf von Kunden Daten...')
 
-        if not SYNC_DATE:
-            cust_data_list = self.syscara_manager.get_customer_data_from_orders(prev_customer_timestamp)
+        if not self.SYNC_DATE:
+            cust_data_list = self.syscara_manager.get_customer_data_from_orders(prev_customer_timestamp, self.STORE)
         else:
-            cust_data_list = self.syscara_manager.get_customer_data_from_orders(SYNC_DATE)
+            cust_data_list = self.syscara_manager.get_customer_data_from_orders(self.SYNC_DATE, self.STORE)
 
         if cust_data_list:
             print('Kunden Daten wurden gefunden, starte Aufbereitung und Import...')
@@ -74,7 +71,7 @@ class Customer:
                         [
                             os.path.join(BASE_DIR, 'erpadmin', 'import.bat'),
                             BASE_DIR,
-                            MANDANT,
+                            self.MANDANT,
                             'syscara_customers_data_import',
                             '_syscara_Adressen.BPL',
                             'Import Syscara Adressen',

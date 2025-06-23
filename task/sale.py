@@ -8,20 +8,17 @@ import pandas as pd
 from data_processing.build_core_data import BuildCoreData
 from data_processing.extend_data import ExtendData
 from data_processing.extract_attributes import ExtractAttributes
-from utils.config import load_config
 from utils.convert_2_file import conv_data_to_csv, conv_data_to_csv_0_header
 from utils.helper import is_timestamp_file_present
 from utils.paths import TS, ATTR, EXT, BASE_DIR
 
-cfg = load_config()
-
-MANDANT = cfg['mandant']
-SYNC_DATE = cfg['sync_date']
-
 
 class Sale:
-    def __init__(self, syscara_manager):
+    def __init__(self, syscara_manager, config):
         self.syscara_manager = syscara_manager
+        self.MANDANT = config['mandant']
+        self.SYNC_DATE = config['sync_date']
+        self.STORE = config['store']
 
     def call(self):
 
@@ -58,10 +55,10 @@ class Sale:
 
         print('Starte Abruf von Sale-Order-Daten...')
 
-        if not SYNC_DATE:
-            sale_order_data_list = self.syscara_manager.get_sale_order_data_by_date(prev_order_timestamp)
+        if not self.SYNC_DATE:
+            sale_order_data_list = self.syscara_manager.get_sale_order_data_by_date(prev_order_timestamp, self.STORE)
         else:
-            sale_order_data_list = self.syscara_manager.get_sale_order_data_by_date(SYNC_DATE)
+            sale_order_data_list = self.syscara_manager.get_sale_order_data_by_date(self.SYNC_DATE, self.STORE)
 
         if sale_order_data_list:
             print('Sale-Order-Daten wurden gefunden, starte Aufbereitung und Import...')
@@ -85,7 +82,7 @@ class Sale:
                         [
                             os.path.join(BASE_DIR, 'erpadmin', 'import.bat'),
                             BASE_DIR,
-                            MANDANT,
+                            self.MANDANT,
                             'Sale_Vorgang_Import',
                             '_syscara_API_Vorgang.BPL',
                             'Import von Sales-Order Daten',
@@ -110,7 +107,7 @@ class Sale:
                         [
                             os.path.join(BASE_DIR, 'erpadmin', 'deleteDataFromFile.bat'),
                             BASE_DIR,
-                            MANDANT,
+                            self.MANDANT,
                             'VorgangPosition',
                             str(input_column_index),
                             "BelegNr",
@@ -131,7 +128,7 @@ class Sale:
                         [
                             os.path.join(BASE_DIR, 'erpadmin', 'vorgangPositionAdd.bat'),
                             BASE_DIR,
-                            MANDANT,
+                            self.MANDANT,
                             data['Vog.BelegNr'],
                             data['VPO.Mge'],
                             data['VPo.ArtNr'],
@@ -184,7 +181,7 @@ class Sale:
                     [
                         os.path.join(BASE_DIR, 'erpadmin', 'writeDataFromFile.bat'),
                         BASE_DIR,
-                        MANDANT,
+                        self.MANDANT,
                         'Vorgang',
                         'BelegNr',
                         'syscara_sale_order_sellers.csv',
@@ -221,10 +218,10 @@ class Sale:
 
         print('Starte Abruf von Sale Selektoren Daten...')
 
-        if not SYNC_DATE:
-            sale_data_list = self.syscara_manager.get_sale_order_data_by_date(prev_order_selector_timestamp)
+        if not self.SYNC_DATE:
+            sale_data_list = self.syscara_manager.get_sale_order_data_by_date(prev_order_selector_timestamp, self.STORE)
         else:
-            sale_data_list = self.syscara_manager.get_sale_order_data_by_date(SYNC_DATE)
+            sale_data_list = self.syscara_manager.get_sale_order_data_by_date(self.SYNC_DATE, self.STORE)
 
         if sale_data_list:
             print('Sale Selektoren Daten wurden gefunden, starte Aufbereitung und Import...')
@@ -244,7 +241,7 @@ class Sale:
                     [
                         os.path.join(BASE_DIR, 'erpadmin', 'writeDataFromFile.bat'),
                         BASE_DIR,
-                        MANDANT,
+                        self.MANDANT,
                         'Vorgang',
                         'BelegNr',
                         'syscara_orders_sel.csv',
@@ -281,10 +278,10 @@ class Sale:
 
         print('Starte Abruf von Sale Rabatt-Daten...')
 
-        if not SYNC_DATE:
-            sale_disc_data_list = self.syscara_manager.get_sale_order_data_by_date(prev_order_disc_timestamp)
+        if not self.SYNC_DATE:
+            sale_disc_data_list = self.syscara_manager.get_sale_order_data_by_date(prev_order_disc_timestamp, self.STORE)
         else:
-            sale_disc_data_list = self.syscara_manager.get_sale_order_data_by_date(SYNC_DATE)
+            sale_disc_data_list = self.syscara_manager.get_sale_order_data_by_date(self.SYNC_DATE, self.STORE)
 
         if sale_disc_data_list:
             print('Sale Rabatt Daten wurden gefunden, starte Aufbereitung und Import...')
@@ -306,7 +303,7 @@ class Sale:
                         [
                             os.path.join(BASE_DIR, 'erpadmin', 'vorgangPositionAddFromFile.bat'),
                             BASE_DIR,
-                            MANDANT,
+                            self.MANDANT,
                             'syscara_orders_discount',
                             'import',
                             'Import Syscara Fahrzeug Auftragsbestaetigungen',

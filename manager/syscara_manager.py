@@ -7,12 +7,12 @@ class SysCaraManager:
     def __init__(self):
         self.syscara_service = SysCaraService()
 
-    def get_customer_data_from_orders(self, update_date):
+    def get_customer_data_from_orders(self, update_date, store_id):
         print(f"Datum: {update_date}")
         customer_data_list = []  # Eine Liste, um die Kundeninformationen zu speichern
 
         # Sale Orders nach Datum abrufen
-        sale_orders_data_by_date = self.syscara_service.get_sale_orders_by_date(update_date)
+        sale_orders_data_by_date = self.syscara_service.get_sale_orders_by_date(update_date, store_id)
         if sale_orders_data_by_date:
             for sale_order_id, sale_order_data in sale_orders_data_by_date.items():
                 if sale_order_data and 'customer' in sale_order_data:
@@ -27,7 +27,7 @@ class SysCaraManager:
                             customer_data_list.append(customer_data)  # Kundeninformationen zur Liste hinzuf?gen
 
         # Work Orders nach Datum abrufen
-        work_orders_data_by_date = self.syscara_service.get_work_orders_by_date(update_date)
+        work_orders_data_by_date = self.syscara_service.get_work_orders_by_date(update_date, store_id)
         if work_orders_data_by_date:
             for work_order_id, work_order_data in work_orders_data_by_date.items():
                 if work_order_data and 'customer' in work_order_data:
@@ -42,7 +42,7 @@ class SysCaraManager:
                             customer_data_list.append(customer_data)  # Kundeninformationen zur Liste hinzuf?gen
 
         # Rent Orders nach Datum abrufen
-        rent_orders_data_by_date = self.syscara_service.get_rent_orders_by_date(update_date)
+        rent_orders_data_by_date = self.syscara_service.get_rent_orders_by_date(update_date, store_id)
         if rent_orders_data_by_date:
             for rent_order_id, rent_order_data in rent_orders_data_by_date.items():
                 if rent_order_data and 'customer' in rent_order_data:
@@ -98,16 +98,16 @@ class SysCaraManager:
             print(f"Error at handling vehicle document data by date: {e}")
             sys.exit(1)
 
-    def get_vehicle_doc_file_by_id(self, id):
-        b64_data = self.syscara_service.get_documents_by_id('', '', id)
+    def get_vehicle_doc_file_by_id(self, vehicle_id):
+        b64_data = self.syscara_service.get_documents_by_id('', '', vehicle_id)
         return b64_data
 
 
-    def get_sale_order_data_by_date(self,update_date):
+    def get_sale_order_data_by_date(self,update_date, store_id):
         print(f"Datum: {update_date}")
         try:
             sale_order_data_list = []
-            sale_order_data = self.syscara_service.get_sale_orders_by_date(update_date)
+            sale_order_data = self.syscara_service.get_sale_orders_by_date(update_date, store_id)
 
             if not sale_order_data:
                 raise ValueError("No data available.")
@@ -133,11 +133,11 @@ class SysCaraManager:
             print(f"Error: {e}")
             sys.exit(1)
 
-    def get_work_order_data_by_date(self,update_date):
+    def get_work_order_data_by_date(self,update_date, store_id):
         print(f"Datum: {update_date}")
         try:
             work_order_data_list = []
-            work_order_data = self.syscara_service.get_work_orders_by_date(update_date)
+            work_order_data = self.syscara_service.get_work_orders_by_date(update_date, store_id)
 
             if not work_order_data:
                 raise ValueError("No data available.")

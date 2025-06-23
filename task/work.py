@@ -2,27 +2,23 @@ import os
 import re
 import subprocess
 import sys
-import time
 from datetime import datetime
 import pandas as pd
 
 from data_processing.build_core_data import BuildCoreData
 from data_processing.extend_data import ExtendData
 from data_processing.extract_attributes import ExtractAttributes
-from utils.config import load_config
 from utils.convert_2_file import conv_data_to_lock_file, conv_data_to_csv, conv_data_to_csv_0_header
 from utils.helper import is_timestamp_file_present
 from utils.paths import TS, ATTR, EXT, BASE_DIR
 
-cfg = load_config()
-
-MANDANT = cfg['mandant']
-SYNC_DATE = cfg['sync_date']
-
 
 class Work:
-    def __init__(self, syscara_manager):
+    def __init__(self, syscara_manager, config):
         self.syscara_manager = syscara_manager
+        self.MANDANT = config['mandant']
+        self.SYNC_DATE = config['sync_date']
+        self.STORE = config['store']
 
     def call(self):
 
@@ -64,10 +60,11 @@ class Work:
 
         print('Starte Abruf von Work-Order-Daten...')
 
-        if not SYNC_DATE:
-            work_order_data_list = self.syscara_manager.get_work_order_data_by_date(prev_work_order_timestamp)
+        if not self.SYNC_DATE:
+            work_order_data_list = self.syscara_manager.get_work_order_data_by_date(prev_work_order_timestamp,
+                                                                                    self.STORE)
         else:
-            work_order_data_list = self.syscara_manager.get_work_order_data_by_date(SYNC_DATE)
+            work_order_data_list = self.syscara_manager.get_work_order_data_by_date(self.SYNC_DATE, self.STORE)
 
         if work_order_data_list:
             print('Work-Order-Daten wurden gefunden, starte Aufbereitung und Import...')
@@ -89,7 +86,7 @@ class Work:
                     [
                         os.path.join(BASE_DIR, 'erpadmin', 'import.bat'),
                         BASE_DIR,
-                        MANDANT,
+                        self.MANDANT,
                         'Work_Vorgang_Import',
                         '_syscara_API_WORK_Vorgang.BPL',
                         'Import Syscara Werkstattauftraege',
@@ -161,7 +158,7 @@ class Work:
                     [
                         os.path.join(BASE_DIR, 'erpadmin', 'writeDataFromFile.bat'),
                         BASE_DIR,
-                        MANDANT,
+                        self.MANDANT,
                         'Vorgang',
                         'BelegNr',
                         'syscara_work_order_sellers.csv',
@@ -202,10 +199,11 @@ class Work:
 
         print('Starte Abruf von Work Ausruestung Daten...')
 
-        if not SYNC_DATE:
-            work_equip_data_list = self.syscara_manager.get_work_order_data_by_date(prev_work_equip_timestamp)
+        if not self.SYNC_DATE:
+            work_equip_data_list = self.syscara_manager.get_work_order_data_by_date(prev_work_equip_timestamp,
+                                                                                    self.STORE)
         else:
-            work_equip_data_list = self.syscara_manager.get_work_order_data_by_date(SYNC_DATE)
+            work_equip_data_list = self.syscara_manager.get_work_order_data_by_date(self.SYNC_DATE, self.STORE)
 
         if work_equip_data_list:
             print('Work Ausruestung Daten wurden gefunden, starte Aufbereitung und Import...')
@@ -228,7 +226,7 @@ class Work:
                         [
                             os.path.join(BASE_DIR, 'erpadmin', 'vorgangPositionAddFromFile.bat'),
                             BASE_DIR,
-                            MANDANT,
+                            self.MANDANT,
                             'Vorgang_Position_Import',
                             'import',
                             'Import Syscara Werkstattauftraege Positionen',
@@ -252,7 +250,7 @@ class Work:
                         [
                             os.path.join(BASE_DIR, 'erpadmin', 'writeDataFromFile.bat'),
                             BASE_DIR,
-                            MANDANT,
+                            self.MANDANT,
                             'Vorgang',
                             'BelegNr',
                             'syscara_work_orders.lock',
@@ -293,10 +291,10 @@ class Work:
 
         print('Starte Abruf der Work Rabatt Daten')
 
-        if not SYNC_DATE:
-            work_warr_data_list = self.syscara_manager.get_work_order_data_by_date(prev_work_warr_timestamp)
+        if not self.SYNC_DATE:
+            work_warr_data_list = self.syscara_manager.get_work_order_data_by_date(prev_work_warr_timestamp, self.STORE)
         else:
-            work_warr_data_list = self.syscara_manager.get_work_order_data_by_date(SYNC_DATE)
+            work_warr_data_list = self.syscara_manager.get_work_order_data_by_date(self.SYNC_DATE, self.STORE)
 
         if work_warr_data_list:
             print('Work Rabatt Daten wurden gefunden, starte Aufbereitung und Import...')
@@ -339,7 +337,7 @@ class Work:
                         [
                             os.path.join(BASE_DIR, 'erpadmin', 'import.bat'),
                             BASE_DIR,
-                            MANDANT,
+                            self.MANDANT,
                             'syscara_work_orders_warranty_head_import',
                             '_syscara_API_WORK_Vorgang.BPL',
                             'Import Syscara Werkstattauftraege',
@@ -366,7 +364,7 @@ class Work:
                         [
                             os.path.join(BASE_DIR, 'erpadmin', 'vorgangPositionAddFromFile.bat'),
                             BASE_DIR,
-                            MANDANT,
+                            self.MANDANT,
                             'syscara_work_orders_warranty_positions_import',
                             'import',
                             'Import Syscara Werkstattauftraege Positionen',

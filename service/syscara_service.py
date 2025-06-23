@@ -34,9 +34,9 @@ class SysCaraService:
         except Exception as e:
             print(f"An error occurred: {str(e)}")
 
-    def get_customer_data_by_date(self, date):
+    def get_customer_data_by_date(self, date, store_id):
         date = "2025-06-01"
-        url = f"https://api.syscara.com/crm/customers/?update={date}"
+        url = f"https://api.syscara.com/crm/customers/?update={date}&store={store_id}"
         try:
             response = requests.get(url, auth=self.auth)
             if response.status_code == 200:
@@ -46,9 +46,9 @@ class SysCaraService:
         except Exception as e:
             print(f"An error occurred: {str(e)}")
 
-    def get_sale_orders_by_date(self, date):
+    def get_sale_orders_by_date(self, date, store_id):
         date = "2025-06-01"
-        url = f"https://api.syscara.com/sale/orders/?update={date}"
+        url = f"https://api.syscara.com/sale/orders/?update={date}&store={store_id}"
         try:
             response = requests.get(url, auth=self.auth)
             if response.status_code == 200:
@@ -58,9 +58,9 @@ class SysCaraService:
         except Exception as e:
             print(f"An error occurred: {str(e)}")
 
-    def get_work_orders_by_date(self, date):
+    def get_work_orders_by_date(self, date, store_id):
         date = "2025-06-01"
-        url = f"https://api.syscara.com/work/orders/?update={date}"
+        url = f"https://api.syscara.com/work/orders/?update={date}&store={store_id}"
         try:
             response = requests.get(url, auth=self.auth)
             if response.status_code == 200:
@@ -83,9 +83,9 @@ class SysCaraService:
             print(f"An error occurred: {str(e)}")
 
 
-    def get_rent_orders_by_date(self, date):
+    def get_rent_orders_by_date(self, date, store_id):
         date = "2025-06-01"
-        url = f"https://api.syscara.com/rent/orders/?update={date}"
+        url = f"https://api.syscara.com/rent/orders/?update={date}&store={store_id}"
         try:
             response = requests.get(url, auth=self.auth)
             if response.status_code == 200:

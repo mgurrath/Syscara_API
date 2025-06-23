@@ -4,8 +4,6 @@ import sys
 
 from utils.paths import CONFIG_PATH
 
-mandant_idx = 0
-
 def config_is_present(path_list):
     for path in path_list:
         is_config_file_present(path)
@@ -16,37 +14,45 @@ def is_config_file_present(file_path):
         print(f"Error: Config-File: {file_path} doesnt exist or cannot be found")
         sys.exit(1)
 
-def load_config():
-    try:
-        if not os.path.isfile(CONFIG_PATH):
-            raise FileNotFoundError(CONFIG_PATH)
 
-        with open(CONFIG_PATH, 'r') as cfg:
-            data = json.load(cfg).get('mandant') or {}
-        mandant = data['BP_Mandant']  # will KeyError if missing
-        mandant_size = 0  # Anzahl Mandanten hinterlegt default: 0
-        if '|' in mandant:
-            mandant = str(mandant).split('|')
-
-            mandant_size = len(mandant) # neu vergeben
-
-            if mandant_idx == len(mandant):
-                mandant_idx = 0
-
-            mandant = mandant[mandant_idx]
-
-        loop    = data.get('BP_LOOP', False) not in ('FALSE','FALSCH')
-        sync    = data.get('SYNC_DATE', None)
-        if sync == 'None':
-            sync = None
-        store = data.get('store_id', '')
-
-        return { 'mandant': mandant, 'loop': loop, 'sync_date': sync, 'store': store }
+def _read_raw():
+    with open(CONFIG_PATH, 'r') as f:
+        return json.load(f).get("mandant", {})
 
 
-    except KeyError as e:
-        print(f"The attribute {e} is missing in {CONFIG_PATH}.")
+def load_all():
+
+    data = _read_raw()
+
+    # Config-Attr. mit Sep. einlesen sofern mehrere Mandanten gegeben
+    lists = {
+        "mandant":  data.get("BP_Mandant", "").split("|"),
+        "store":    data.get("store_id", "").split("|"),
+        "loop":     data.get("BP_LOOP", False),
+        "sync":     data.get("SYNC_DATE", None)
+    }
+
+    # Mandant-Store auf 1:1 ueberpruefen
+    if len(lists["mandant"]) != len(lists["store"]):
+        print('Error: Vioaltion found in Relationship 1:1 between Mandanten and Store Id, please correct that.')
         sys.exit(1)
-    except FileNotFoundError:
-        print(f"Config file not found at {CONFIG_PATH}.")
-        sys.exit(1)
+
+    count = len(lists["mandant"])
+
+    return lists, count
+
+def pick(lists, idx):
+
+    mandant =   lists["mandant"][idx]
+    store =     lists["store"][idx]
+    loop =      lists["loop"].upper() not in ('FALSE', 'FALSCH', '')
+    sync =      lists["sync"]
+
+    if sync == "None": sync = None
+    return {
+        "mandant": mandant,
+        "store": store,
+        "loop": loop,
+        "sync_date": sync,
+        "index": idx,
+    }
