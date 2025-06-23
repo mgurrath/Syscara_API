@@ -35,7 +35,6 @@ class SysCaraService:
             print(f"An error occurred: {str(e)}")
 
     def get_customer_data_by_date(self, date, store_id):
-        date = "2025-06-01"
         url = f"https://api.syscara.com/crm/customers/?update={date}&store={store_id}"
         try:
             response = requests.get(url, auth=self.auth)
@@ -47,7 +46,6 @@ class SysCaraService:
             print(f"An error occurred: {str(e)}")
 
     def get_sale_orders_by_date(self, date, store_id):
-        date = "2025-06-01"
         url = f"https://api.syscara.com/sale/orders/?update={date}&store={store_id}"
         try:
             response = requests.get(url, auth=self.auth)
@@ -59,7 +57,6 @@ class SysCaraService:
             print(f"An error occurred: {str(e)}")
 
     def get_work_orders_by_date(self, date, store_id):
-        date = "2025-06-01"
         url = f"https://api.syscara.com/work/orders/?update={date}&store={store_id}"
         try:
             response = requests.get(url, auth=self.auth)
@@ -84,7 +81,6 @@ class SysCaraService:
 
 
     def get_rent_orders_by_date(self, date, store_id):
-        date = "2025-06-01"
         url = f"https://api.syscara.com/rent/orders/?update={date}&store={store_id}"
         try:
             response = requests.get(url, auth=self.auth)
@@ -96,7 +92,6 @@ class SysCaraService:
             print(f"An error occurred: {str(e)}")
 
     def get_vehicles_by_date(self, date):
-        date = "2025-06-01"
         url = f"https://api.syscara.com/sale/vehicles/?update={date}"
         try:
             response = requests.get(url, auth=self.auth)

@@ -64,14 +64,15 @@ class SysCaraManager:
         try:
             vehicle_data_list = []
 
-            vehicle_data_dict = self.syscara_service.get_vehicles_by_date(update_date)
-            if not vehicle_data_dict:
-                raise ValueError("No Data available")
-            for key,value in vehicle_data_dict.items():
-                vehicle_data_list.append(value)
-            return vehicle_data_list
+            vehicle_data = self.syscara_service.get_vehicles_by_date(update_date)
 
-        except ValueError as e:
+            if vehicle_data:
+                for key,value in vehicle_data.items():
+                    vehicle_data_list.append(value)
+
+                return vehicle_data_list
+
+        except Exception as e:
             print(f"Error at handling vehicle data by date: {e}")
             sys.exit(1)
 
@@ -80,21 +81,20 @@ class SysCaraManager:
             vehicle_doc_data_list = []
 
             vehicle_data_from_date = self.get_vehicle_data_by_date(update_date)
-            if not vehicle_data_from_date:
-                raise ValueError("No Data available.")
 
-            for vehicle_data in vehicle_data_from_date:
-                 if 'id' in vehicle_data:
-                    vehicle_id = vehicle_data['id']
+            if vehicle_data_from_date:
+                for vehicle_data in vehicle_data_from_date:
+                     if 'id' in vehicle_data:
+                        vehicle_id = vehicle_data['id']
 
-                    # Dokumentendaten nach ID abrufen
-                    vehicle_doc_data = self.syscara_service.get_documents_by_id(vehicle_id, 'sale/ads', '')
+                        # Dokumentendaten nach ID abrufen
+                        vehicle_doc_data = self.syscara_service.get_documents_by_id(vehicle_id, 'sale/ads', '')
 
-                    if vehicle_doc_data:
-                        vehicle_doc_data_list.append(vehicle_doc_data[0]) # Fahrzeug-Dokument zur Liste hinzuf?gen
+                        if vehicle_doc_data:
+                            vehicle_doc_data_list.append(vehicle_doc_data[0]) # Fahrzeug-Dokument zur Liste hinzuf?gen
 
-            return vehicle_doc_data_list
-        except ValueError as e:
+                return vehicle_doc_data_list
+        except Exception as e:
             print(f"Error at handling vehicle document data by date: {e}")
             sys.exit(1)
 
@@ -109,15 +109,14 @@ class SysCaraManager:
             sale_order_data_list = []
             sale_order_data = self.syscara_service.get_sale_orders_by_date(update_date, store_id)
 
-            if not sale_order_data:
-                raise ValueError("No data available.")
-            for key, value in sale_order_data.items():
-                sale_order_data_list.append(value)
+            if sale_order_data:
+                for key, value in sale_order_data.items():
+                    sale_order_data_list.append(value)
 
             return sale_order_data_list
 
-        except ValueError as e:
-            print(f"Error getting sale order data by date: {e}")
+        except Exception as e:
+            print(f"Error at handling sale order data by date: {e}")
             sys.exit(1)
 
 
@@ -127,9 +126,11 @@ class SysCaraManager:
 
             if seller_data:
                 return seller_data
+            else:
+                return None
 
         except Exception as e:
-            print(f"Error something went wrong at fetching seller data")
+            print(f"Error something went wrong at fetching seller data per Id")
             print(f"Error: {e}")
             sys.exit(1)
 
@@ -139,25 +140,23 @@ class SysCaraManager:
             work_order_data_list = []
             work_order_data = self.syscara_service.get_work_orders_by_date(update_date, store_id)
 
-            if not work_order_data:
-                raise ValueError("No data available.")
-
-            for key, value in work_order_data.items():
-                work_order_data_list.append(value)
+            if work_order_data:
+                for key, value in work_order_data.items():
+                    work_order_data_list.append(value)
 
             return work_order_data_list
-
-        except ValueError as e:
-            print(f"Error getting work order data by date: {e}")
+        except Exception as e:
+            print(f'Error at handling work order data by date: {e}')
             sys.exit(1)
-
 
     def get_work_order_data_by_id(self, uid):
         try:
             work_order_data = self.syscara_service.get_work_orders_by_id(uid)
 
-            return work_order_data
-
-        except ValueError as e:
-            print(f"Error getting work order data by id: {e}")
+            if work_order_data:
+                return work_order_data
+            else:
+                return None
+        except Exception as e:
+            print(f"Error at handlin work order data by id: {e}")
             sys.exit(1)

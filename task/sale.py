@@ -35,6 +35,9 @@ class Sale:
 
             # Abrufen, Aufbereiten und Importieren der Sale-Rabatt Daten
             self.get_sale_disc()
+        else:
+            print(f'Es wurden keine Sale Vorgaenge gefunden, welche behandelt werden muessen, '
+                  f'daher SALE-Block ueberspringen')
 
     def get_sale_orders(self):
         # ----------------------------------------------------------------------------------------------------------------

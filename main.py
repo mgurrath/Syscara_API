@@ -25,6 +25,8 @@ if __name__ == "__main__":
         config = pick(cfg_list,idx)
         BP_LOOP = config["loop"]
 
+        print(config)
+
         # Kunden-Task Objekt init. und ausfuehren
         customer_task = Customer(syscara_manager, config)
         customer_task.call()

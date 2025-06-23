@@ -25,7 +25,7 @@ class Work:
         # Abrufen, Aufbereiten und Importieren der Work_Order Daten
         foundDataLen = self.get_work_orders()
 
-        # sofern Work-Vorgaenge vorhanden, diese importieren
+        # sofern Work-Vorgaenge vorhanden, Work-Verkaeufer Daten abrufen und behandeln
         if foundDataLen > 0 and isinstance(foundDataLen, int):
             # Abrufen, Aufbereiten und Importieren der Work-Verkaeufer Daten
             self.get_work_seller()
@@ -69,18 +69,23 @@ class Work:
         if work_order_data_list:
             print('Work-Order-Daten wurden gefunden, starte Aufbereitung und Import...')
 
+            # Work-Auftraege auf Attr. filtern
             extractor = ExtractAttributes(ATTR['work'])
             extr_work_order_data = extractor.extract_attributes(work_order_data_list)
 
+            # Erste Anpassung der Daten
             BuildCoreData_instance = BuildCoreData(extr_work_order_data, ATTR['work'])
             proc_work_order_data = BuildCoreData_instance.processed_data
 
+            # Aufbereitung der Daten per Config
             extended_data_instance = ExtendData(proc_work_order_data, EXT['work'])
             work_order_lock_data = extended_data_instance.data
 
+            # Aufbereitete Daten als Datei abspeichern fuer spaeteres Behandeln
             conv_data_to_lock_file(work_order_lock_data, 'import', 'syscara_work_orders')
 
             work_order_path = os.path.join(BASE_DIR, 'import', 'Work_Vorgang_Import.csv')
+            # sofern Work-Auftraege bereit fuer Import, diese importieren
             if os.path.isfile(work_order_path):
                 process = subprocess.Popen(
                     [
@@ -136,22 +141,29 @@ class Work:
         if os.path.isfile(work_order_seller_file):
             print('Work-Verkaeufer Daten wurden gefunden, starte Aufbereitung und Import...')
 
+            # Einlesen der Work Verkaeufer Daten
             df = pd.read_csv(work_order_seller_file, sep=";", encoding="latin1")
             work_order_sel_data = df.to_dict(orient='records')
 
             filtered_order_sel_data = []
+            # ueber Verkaeufer Daten iterieren
             for entry in work_order_sel_data:
+                # sofern Verkaeufer noch nicht in Array vorhanden, neuen Tupel erstellen
                 if not any(d['BelegNr'] == entry['Vog.BelegNr'] for d in filtered_order_sel_data):
                     seller_dict = {'BelegNr': entry['Vog.BelegNr']}
+                    # API-Call auf Verkaeufer machen um Daten zu erhalten
                     seller_data = self.syscara_manager.get_seller_data_by_id(entry['User_Id'])
+                    # sofer Daten vorhanen, diese einlesen und in Array abspeichern
                     if seller_data:
                         for value in seller_data.values():
                             seller_dict['Verk'] = value['initials']
                         filtered_order_sel_data.append(seller_dict)
 
+            # Verkaufer Daten aufbereiten fuer Import
             extended_data_instance = ExtendData(filtered_order_sel_data, EXT['seller'])
             final_work_sel_data = extended_data_instance.data
 
+            # sofern welche bereit fuer Import, diese importieren
             if final_work_sel_data:
                 conv_data_to_csv(final_work_sel_data, 'import', 'syscara_work_order_sellers')
                 process = subprocess.Popen(
@@ -208,15 +220,19 @@ class Work:
         if work_equip_data_list:
             print('Work Ausruestung Daten wurden gefunden, starte Aufbereitung und Import...')
 
+            # Work-Ausruestungs Daten werden gefiltert
             extractor = ExtractAttributes(ATTR['equip'])
             extr_work_equip_data = extractor.extract_attributes(work_equip_data_list)
 
+            # Work-Ausruestungs Daten werden angepasst und konkateniert
             BuildCoreData_instance = BuildCoreData(extr_work_equip_data, ATTR['equip'])
             proc_work_equip_data = BuildCoreData_instance.processed_data
 
+            # Daten werden aufbereitet
             extended_data_instance = ExtendData(proc_work_equip_data, EXT['equip'])
             final_work_equip_data = extended_data_instance.data
 
+            # sofern welche vorhanden fuer Import, diese importieren
             if final_work_equip_data:
                 conv_data_to_csv(final_work_equip_data, 'import', 'Vorgang_Position_Import')
 
@@ -299,31 +315,41 @@ class Work:
         if work_warr_data_list:
             print('Work Rabatt Daten wurden gefunden, starte Aufbereitung und Import...')
 
+            # Work-Garantie Attr. extrahieren
             extractor = ExtractAttributes(ATTR['pos'])
             extr_work_warr_data = extractor.extract_attributes(work_warr_data_list)
 
+            # Erste Anpassungen der Daten zb Konkatenierungen
             BuildCoreData_instance = BuildCoreData(extr_work_warr_data, ATTR['pos'])
             proc_work_warr_data = BuildCoreData_instance.processed_data
 
+            # Daten werden aufbereitet (Positionen mit Garantie werden gefetched),
+            # Liste erstellen nur mit Garantie-Auftraegen
             extended_data_instance = ExtendData(proc_work_warr_data, EXT['pos'])
             final_work_warr_data = extended_data_instance.data
 
             conv_data_to_csv(final_work_warr_data, '_work', 'syscara_work_orders_warranty_get_heads')
 
+            # Garantie-Auftraege werden per API mit Auftragsnummer gezielt abgerufen
             work_order_list = []
             for order in final_work_warr_data:
                 order_data = self.syscara_manager.get_work_order_data_by_id(order['VPo.AuftrNr'])
-                work_order_list.append(order_data)
+                if order_data:
+                    work_order_list.append(order_data)
 
+            # Garantie Auftraege werden mit Attr. gefiltert
             extractor = ExtractAttributes(ATTR['pos_id'])
             extr_work_pos_data = extractor.extract_attributes(work_order_list)
 
+            # Daten werden wieder angepasst
             BuildCoreData_instance = BuildCoreData(extr_work_pos_data, ATTR['pos_id'])
             proc_work_pos_data = BuildCoreData_instance.processed_data
 
+            # Daten werden wieder manipuliert und aufbereitet fuer den Import
             extended_data_instance = ExtendData(proc_work_pos_data, EXT['pos_id'])
             final_work_pos_data = extended_data_instance.data
 
+            # sofern GarantieAuftraege fuer den Import vorhanden, diese importieren
             if final_work_pos_data:
                 conv_data_to_csv_0_header(
                     proc_work_pos_data,
