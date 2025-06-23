@@ -6,17 +6,13 @@ import requests
 import json
 from requests.auth import HTTPBasicAuth
 
+from utils.paths import CONFIG_PATH
+
+
 class SysCaraService:
     def __init__(self):
-        if getattr(sys, 'frozen', False):  # If running as EXE
-            base_dir = os.path.dirname(sys.executable)
-        else:
-            base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-
-        config_path = os.path.join(base_dir, 'config', 'config.json')
-
         # Laden der Konfiguration aus der JSON-Datei
-        with open(config_path, 'r') as config_file:
+        with open(CONFIG_PATH, 'r') as config_file:
             config = json.load(config_file)
 
         self.username = config.get("username")

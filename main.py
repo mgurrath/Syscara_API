@@ -1,12 +1,13 @@
+# pyinstaller --onefile --add-data "config:config" --add-data "_work:_work" --add-data "erpadmin:erpadmin" --add-data "layouts:layouts" --add-data "import:import"  --name "Syscara_PIM" main.py
+import glob
 import os.path
-import sys
 
 from auth.authenticator import Authenticator
 from task.customer import Customer
 from task.sale import Sale
 from task.vehicle import Vehicle
 from task.work import Work
-from utils.paths import PATH_LIST
+from utils.paths import PATH_LIST, BASE_DIR
 
 from utils.config import config_is_present, load_all, pick
 from manager.syscara_manager import SysCaraManager
@@ -28,32 +29,40 @@ if __name__ == "__main__":
         TOKEN = config["token"]
         MODULE_KEY = config['module_key']
 
-        # Auf Module-Key einlesen und ueberpruefen
+        # Module_key und Token einlesen um Access zu erlangen
         authenticator = Authenticator(MODULE_KEY)
-        plain_module_key = authenticator.authenticate(TOKEN)
+        module_access = authenticator.authenticate(TOKEN)
 
         # Initialisierung des SysCaraManager-Objekts zum Abrufen der Daten von der Syscara-API
         syscara_manager = SysCaraManager()
 
-        if 'customer' in plain_module_key:
+        if 'customer' in module_access:
             # Kunden-Task Objekt init. und ausfuehren
             customer_task = Customer(syscara_manager, config)
             customer_task.call()
 
-        if 'vehicle' in plain_module_key:
+        if 'vehicle' in module_access:
             # Fahrzeug-Task Objekt init. und ausfuehren
             vehicle_task = Vehicle(syscara_manager, config)
             vehicle_task.call()
 
-        if 'sale' in plain_module_key:
+        if 'sale' in module_access:
             # Sale-Task. Objekt init. und ausfuehren
             sale_task = Sale(syscara_manager, config)
             sale_task.call()
 
-        if 'work' in plain_module_key:
+        if 'work' in module_access:
             # Work-Task Objekt init. und ausfuehren
             work_task = Work(syscara_manager, config)
             work_task.call()
+
+        # Ordner bereinigen
+        files = glob.glob(os.path.join(BASE_DIR, '_work', '*'))
+        for f in files:
+            os.remove(f)
+        files = glob.glob(os.path.join(BASE_DIR, 'import', '*'))
+        for f in files:
+            os.remove(f)
 
         # Naechsten Mandanten/ Store durchfuehren (wrap-around)
         idx = (idx + 1) % cfg_size

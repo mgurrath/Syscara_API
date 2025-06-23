@@ -3,6 +3,7 @@ import os.path
 import sys
 
 from utils.config import is_config_file_present
+from utils.paths import CONFIG_PATH, CONST_PATH
 
 if getattr(sys, 'frozen', False) and hasattr(sys, '_MEIPASS'):
     exec_dir = os.path.dirname(sys.executable)
@@ -15,18 +16,12 @@ class ConstantManager:
 
     def setup_constant_vars(self):
         # Auf Existenz ueberpruefen
-        is_config_file_present(os.path.join(exec_dir, 'config', 'config.json'))
+        is_config_file_present(CONFIG_PATH)
 
-        # Config-Vars einlesen
-        config_file_path = os.path.join(exec_dir, 'config', 'config.json')
-
-        with open(config_file_path, 'r') as config_file:
+        with open(CONFIG_PATH, 'r') as config_file:
             config = json.load(config_file)
 
-        # Constant-Config einlesen zum bearbeiten
-        constants_config_file_path = os.path.join(exec_dir, 'config', 'constants_config.json')
-
-        with open(constants_config_file_path, 'r') as constant_manager_file:
+        with open(CONST_PATH, 'r') as constant_manager_file:
             constants = json.load(constant_manager_file)
 
         # Ueber Config-Mandant-Attr. iterieren und in Constant-config einfuegen
@@ -84,8 +79,6 @@ class ConstantManager:
         _,_,target_attribute = file_path.rpartition('\\')
         target_attribute = target_attribute.split('.')[0]
 
-        isFound = False
-
         #Konstanten einlesen und anwenden
         for const_key, const_value in self.constants.items():
 
@@ -99,7 +92,6 @@ class ConstantManager:
                     for config_attr_key, config_attr_value in attributes.items():
 
                         if const_attr_key == config_attr_key:
-                            isFound = True
                             # Sofern Liste von Constants:
                             if isinstance(const_attr_value, list):
 
@@ -121,10 +113,6 @@ class ConstantManager:
                                                                    .replace('const0', const_attr_value))
 
 
-        if not isFound:
-            print(f"No constants were found for this config file, "
-                  f"maybe {file_path} is wrong or no constants exist for this config file")
-
         return attributes
 
     def insert_extended_data_constants(self, file_path):
@@ -136,14 +124,10 @@ class ConstantManager:
         _, _, target_attribute = file_path.rpartition('\\')
         target_attribute = target_attribute.split('.')[0]
 
-        isFound = False
-
         # Konstanten einlesen und anwenden
         for const_key, const_value in self.constants.items():
             # extended-vehicle-config einlesen
             if const_key == target_attribute:
-                isFound = True
-
                 # constant-attribute iterieren
                 for const_attr_key, const_attr_value in const_value.items():
 
@@ -179,8 +163,5 @@ class ConstantManager:
                                             # ansonsten einfach übertragen
                                             ext_conf_value[conf_attr_key] = const_attr_dict_value
 
-        if not isFound:
-            print(f"No constants were found for this config file, "
-                  f"maybe {file_path} is wrong or no constants exist for this config file")
 
         return ext_conf_data

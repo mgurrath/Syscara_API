@@ -178,6 +178,7 @@ class Vehicle:
                             process.communicate()
                             process.wait()
 
+            # Dokumente lokal loeschen
             files = glob.glob(os.path.join(BASE_DIR, 'files', '*'))
             for f in files:
                 os.remove(f)

@@ -8,11 +8,11 @@ else:
     BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     EXEC_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
-LOG_TS_DIR = os.path.join(BASE_DIR, 'logs', 'timestamps')
-CFG_DIR = os.path.join(EXEC_DIR, 'config')
+LOG_TS_DIR = os.path.join(EXEC_DIR, 'logs', 'timestamps')
+CFG_DIR = os.path.join(BASE_DIR, 'config')
 
-# ——— Constant File ———
-CONFIG_PATH = os.path.join(CFG_DIR, 'config.json')
+# ——— Main Config File ———
+CONFIG_PATH = os.path.join(EXEC_DIR, 'config.json')
 
 # ——— Constant File ———
 CONST_PATH = os.path.join(CFG_DIR,'constants_config.json')
