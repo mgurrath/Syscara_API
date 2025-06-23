@@ -13,26 +13,14 @@ import pandas as pd
 
 from manager.constant_manager import ConstantManager
 from utils.convert_2_file import conv_data_to_csv, conv_data_to_csv_0_header
-
-# Runtime in Editor oder EXE
-if getattr(sys, 'frozen', False) and hasattr(sys, '_MEIPASS'):
-    base_dir = sys._MEIPASS
-    exec_dir = os.path.dirname(sys.executable)
-else:
-    base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-    exec_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-
-constants_config_file_path = os.path.join(exec_dir,'config','constants_config.json')
-
-with open(constants_config_file_path, 'r') as constant_file:
-    config_data = json.load(constant_file)
-    global_config = config_data.get("global")
+from utils.paths import BASE_DIR
 
 
 class ExtendData:
-    def __init__(self, data, file_path):
+    def __init__(self, data, file_path, MANDANT):
         self.data = data
         self.file_path = file_path
+        self.MANDANT = MANDANT
         self.buero_plus_data = {}
         self.partial_processed_data = {}
         self.attributes = self.load_attributes_from_json(self.file_path)
@@ -615,8 +603,8 @@ class ExtendData:
         conv_data_to_csv(self.data, '_work', value['filename'])
 
         # Auf Existenz ueberpruefen
-        if not os.path.isfile(os.path.join(base_dir, '_work', value['filename'] + '.csv')):
-            raise FileNotFoundError(f"Error: {os.path.join(base_dir, '_work', value['filename'] + '.csv')}"
+        if not os.path.isfile(os.path.join(BASE_DIR, '_work', value['filename'] + '.csv')):
+            raise FileNotFoundError(f"Error: {os.path.join(BASE_DIR, '_work', value['filename'] + '.csv')}"
                                     f" couldnt be found or doesnt exist")
 
         # Index fuer Spalten bekommen fuer dblookup operation
@@ -625,7 +613,7 @@ class ExtendData:
 
         # Bat - DBLookup durchfuehren
         process = subprocess.Popen(
-            [os.path.join(base_dir, 'erpadmin', 'dbLookup.bat'), base_dir, global_config['mandant'],
+            [os.path.join(BASE_DIR, 'erpadmin', 'dbLookup.bat'), BASE_DIR, self.MANDANT,
              str(result_column_index), value['table_name'], value['search_index'], str(input_column_index),
              value['buero_table_column'], value['filename'], value['dirname']],
             shell=True, stdout=subprocess.PIPE,stderr=subprocess.PIPE, text=True, encoding="latin1")
@@ -634,7 +622,7 @@ class ExtendData:
         process.wait()
 
         # Von Buero+ manipulierte Liste einlesen
-        df = pd.read_csv(os.path.join(base_dir,'_work', value['filename'] + '.csv'), sep=";", encoding="latin1")
+        df = pd.read_csv(os.path.join(BASE_DIR,'_work', value['filename'] + '.csv'), sep=";", encoding="latin1")
         csv_data = df.to_dict(orient="records")
 
         data_list = []

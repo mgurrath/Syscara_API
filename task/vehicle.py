@@ -74,7 +74,7 @@ class Vehicle:
             BuildCoreData_instance = BuildCoreData(extr_veh_data, ATTR['veh'])
             proc_veh_data = BuildCoreData_instance.processed_data
 
-            extended_data_instance = ExtendData(proc_veh_data, EXT['veh'])
+            extended_data_instance = ExtendData(proc_veh_data, EXT['veh'], self.MANDANT)
             final_veh_data = extended_data_instance.data
 
             if final_veh_data:

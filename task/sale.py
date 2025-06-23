@@ -72,7 +72,7 @@ class Sale:
             BuildCoreData_instance = BuildCoreData(extr_sale_data, ATTR['sale'])
             processed_sale_data = BuildCoreData_instance.processed_data
 
-            extended_data_instance = ExtendData(processed_sale_data, EXT['sale'])
+            extended_data_instance = ExtendData(processed_sale_data, EXT['sale'], self.MANDANT)
             final_sale_data = extended_data_instance.data
 
             if final_sale_data:
@@ -175,7 +175,7 @@ class Sale:
                             seller_dict['Verk'] = value['initials']
                         filtered_order_sel_data.append(seller_dict)
 
-            extended_data_instance = ExtendData(filtered_order_sel_data, EXT['seller'])
+            extended_data_instance = ExtendData(filtered_order_sel_data, EXT['seller'], self.MANDANT)
             final_sale_sel_data = extended_data_instance.data
 
             if final_sale_sel_data:
@@ -235,7 +235,7 @@ class Sale:
             BuildCoreData_instance = BuildCoreData(extr_sale_data, ATTR['sel'])
             proc_order_data = BuildCoreData_instance.processed_data
 
-            extended_data_instance = ExtendData(proc_order_data, EXT['sel'])
+            extended_data_instance = ExtendData(proc_order_data, EXT['sel'], self.MANDANT)
             final_sale_selec_data = extended_data_instance.data
 
             if final_sale_selec_data:
@@ -295,7 +295,7 @@ class Sale:
             BuildCoreData_instance = BuildCoreData(extr_sale_disc_data, ATTR['disc'])
             proc_sale_disc_data = BuildCoreData_instance.processed_data
 
-            extended_data_instance = ExtendData(proc_sale_disc_data, EXT['disc'])
+            extended_data_instance = ExtendData(proc_sale_disc_data, EXT['disc'], self.MANDANT)
             final_sale_disc_data = extended_data_instance.data
 
             if final_sale_disc_data:
