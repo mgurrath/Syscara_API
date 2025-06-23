@@ -137,17 +137,22 @@ class Vehicle:
         if vehicle_doc_data_list:
             print('Fahrzeug-Dokument Daten wurden gefunden, starte Aufbereitung und Import...')
 
+            # Fahrzeugdaten nach Attr. filtern
             extractor = ExtractAttributes(ATTR['veh_doc'])
             extr_veh_doc_data = extractor.extract_attributes(vehicle_doc_data_list)
 
+            # Erste Anpassungen, Concats ..
             BuildCoreData_instance = BuildCoreData(extr_veh_doc_data, ATTR['veh_doc'])
             proc_veh_doc_data = BuildCoreData_instance.processed_data
 
+            # sofern Daten vorhanden, diese behandeln wenn Aenderungszeitraum nach letztem Zeitstempel ist
             for vehicle_data in proc_veh_doc_data:
                 if vehicle_data['date']:
                     doc_date = str(vehicle_data['date']).split('T')[0]
                     if doc_date >= prev_veh_doc_timestamp:
+                        # Dokument von der API abrufen
                         b64_data = self.syscara_manager.get_vehicle_doc_file_by_id(vehicle_data['ID'])
+                        # sofern vorhanden, diese importieren
                         if b64_data:
                             conv_b64_to_image_file(b64_data, vehicle_data['name'], vehicle_data['type'], 'files')
                             filename = vehicle_data['name'] + vehicle_data['type']

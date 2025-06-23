@@ -1,7 +1,4 @@
 {
-  "global":{
-    "mandant": "BP_Mandant"
-  },
   "extend_customer_data": {
     "1": {"value": "BP_CUSTOMER_Status"}
   },
