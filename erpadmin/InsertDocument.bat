@@ -7,9 +7,8 @@ set domain=%4
 set flag1=%5
 set flag2=%6
 set flag3=%7
-set identifier=%8
-set filename=%9
-set dirname=%10
+set filename=%8
+set dirname=%9
 
 ECHO.
 ECHO Import von Datei %doc_id%_%filename% zu %identifier% %doc_id%

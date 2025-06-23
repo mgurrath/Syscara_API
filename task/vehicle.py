@@ -161,7 +161,6 @@ class Vehicle:
                                     f'/Von:{vehicle_data["vehicle_id"]}',
                                     f'/Bis:{vehicle_data["vehicle_id"]}',
                                     '/DELETE',
-                                    'Fahrzeug',
                                     filename,
                                     'files',
                                 ],
