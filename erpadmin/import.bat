@@ -1,5 +1,5 @@
 set work=%1
-set mandant =%2
+set mandant=%2
 set filename=%3
 set layout=%4
 set msg=%5
@@ -14,8 +14,3 @@ ECHO.
 "%work%\erpadmin\ERPAdmin.exe" -Import "%work%\layouts\%layout%" "%work%\import\%filename%.csv" %flag1% %flag2% %flag3% /Mand%mandant%
 
 "%work%\erpadmin\ERPAdmin.exe" -SendAtOnce %msg%
-
-:END
-ECHO.
-ECHO SUCCESSFUL - syscara_get_orders
-ECHO.

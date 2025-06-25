@@ -9,8 +9,8 @@ from data_processing.build_core_data import BuildCoreData
 from data_processing.extend_data import ExtendData
 from data_processing.extract_attributes import ExtractAttributes
 from utils.convert_2_file import conv_data_to_lock_file, conv_data_to_csv, conv_data_to_csv_0_header
-from utils.helper import is_timestamp_file_present
-from utils.paths import TS, ATTR, EXT, BASE_DIR
+from utils.helper import is_ts_present
+from utils.paths import TS, ATTR, EXT, BASE_DIR, EXEC_DIR
 
 
 class Work:
@@ -45,7 +45,7 @@ class Work:
         try:
             now = datetime.now()
 
-            if not is_timestamp_file_present(TS['work']):
+            if not is_ts_present(TS['work']):
                 prev_work_order_timestamp = ''
             else:
                 with open(TS['work'], 'r') as timestamp_file:
@@ -89,8 +89,8 @@ class Work:
             if os.path.isfile(work_order_path):
                 process = subprocess.Popen(
                     [
-                        os.path.join(BASE_DIR, 'erpadmin', 'import.bat'),
-                        BASE_DIR,
+                        os.path.join(EXEC_DIR, 'erpadmin', 'import.bat'),
+                        EXEC_DIR,
                         self.MANDANT,
                         'Work_Vorgang_Import',
                         '_syscara_API_WORK_Vorgang.BPL',
@@ -122,7 +122,7 @@ class Work:
         try:
             now = datetime.now()
 
-            if not is_timestamp_file_present(TS['seller']):
+            if not is_ts_present(TS['seller']):
                 prev_work_sel_timestamp = ''
             else:
                 with open(TS['seller'], 'r') as timestamp_file:
@@ -168,8 +168,8 @@ class Work:
                 conv_data_to_csv(final_work_sel_data, 'import', 'syscara_work_order_sellers')
                 process = subprocess.Popen(
                     [
-                        os.path.join(BASE_DIR, 'erpadmin', 'writeDataFromFile.bat'),
-                        BASE_DIR,
+                        os.path.join(EXEC_DIR, 'erpadmin', 'writeDataFromFile.bat'),
+                        EXEC_DIR,
                         self.MANDANT,
                         'Vorgang',
                         'BelegNr',
@@ -196,7 +196,7 @@ class Work:
         try:
             now = datetime.now()
 
-            if not is_timestamp_file_present(TS['equip']):
+            if not is_ts_present(TS['equip']):
                 prev_work_equip_timestamp = ''
             else:
                 with open(TS['equip'], 'r') as timestamp_file:
@@ -240,8 +240,8 @@ class Work:
                 if os.path.isfile(csv_path):
                     process = subprocess.Popen(
                         [
-                            os.path.join(BASE_DIR, 'erpadmin', 'vorgangPositionAddFromFile.bat'),
-                            BASE_DIR,
+                            os.path.join(EXEC_DIR, 'erpadmin', 'vorgangPositionAddFromFile.bat'),
+                            EXEC_DIR,
                             self.MANDANT,
                             'Vorgang_Position_Import',
                             'import',
@@ -264,8 +264,8 @@ class Work:
                 if os.path.isfile(work_lock_file) and re.search(r'[A-Za-z]', file_content):
                     process = subprocess.Popen(
                         [
-                            os.path.join(BASE_DIR, 'erpadmin', 'writeDataFromFile.bat'),
-                            BASE_DIR,
+                            os.path.join(EXEC_DIR, 'erpadmin', 'writeDataFromFile.bat'),
+                            EXEC_DIR,
                             self.MANDANT,
                             'Vorgang',
                             'BelegNr',
@@ -292,7 +292,7 @@ class Work:
         try:
             now = datetime.now()
 
-            if not is_timestamp_file_present(TS['warr']):
+            if not is_ts_present(TS['warr']):
                 prev_work_warr_timestamp = ''
             else:
                 with open(TS['warr'], 'r') as timestamp_file:
@@ -361,8 +361,8 @@ class Work:
                 if os.path.isfile(csv_path):
                     process = subprocess.Popen(
                         [
-                            os.path.join(BASE_DIR, 'erpadmin', 'import.bat'),
-                            BASE_DIR,
+                            os.path.join(EXEC_DIR, 'erpadmin', 'import.bat'),
+                            EXEC_DIR,
                             self.MANDANT,
                             'syscara_work_orders_warranty_head_import',
                             '_syscara_API_WORK_Vorgang.BPL',
@@ -388,8 +388,8 @@ class Work:
                 if os.path.isfile(csv_pos):
                     process = subprocess.Popen(
                         [
-                            os.path.join(BASE_DIR, 'erpadmin', 'vorgangPositionAddFromFile.bat'),
-                            BASE_DIR,
+                            os.path.join(EXEC_DIR, 'erpadmin', 'vorgangPositionAddFromFile.bat'),
+                            EXEC_DIR,
                             self.MANDANT,
                             'syscara_work_orders_warranty_positions_import',
                             'import',

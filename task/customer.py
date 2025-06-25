@@ -8,8 +8,8 @@ from data_processing.build_core_data import BuildCoreData
 from data_processing.extend_data import ExtendData
 from data_processing.extract_attributes import ExtractAttributes
 from utils.convert_2_file import conv_data_to_csv_0_header, conv_csv_to_xlsx
-from utils.helper import is_timestamp_file_present
-from utils.paths import TS, ATTR, EXT, BASE_DIR
+from utils.helper import is_ts_present
+from utils.paths import TS, ATTR, EXT, BASE_DIR, EXEC_DIR
 
 class Customer:
     def __init__(self, syscara_manager, config):
@@ -29,7 +29,7 @@ class Customer:
         # ----------------------------------------------------------------------------------------------------------------
         try:
             now = datetime.now()
-            if not is_timestamp_file_present(TS['cust']):
+            if not is_ts_present(TS['cust']):
                 prev_customer_timestamp = ''
             else:
                 with open(TS['cust'], 'r') as timestamp_file:
@@ -67,10 +67,11 @@ class Customer:
 
                 csv_path = os.path.join(BASE_DIR, 'import', 'syscara_customers_data_import.csv')
                 if os.path.isfile(csv_path):
+                    print(csv_path)
                     process = subprocess.Popen(
                         [
-                            os.path.join(BASE_DIR, 'erpadmin', 'import.bat'),
-                            BASE_DIR,
+                            os.path.join(EXEC_DIR, 'erpadmin', 'import.bat'),
+                            EXEC_DIR,
                             self.MANDANT,
                             'syscara_customers_data_import',
                             '_syscara_Adressen.BPL',
@@ -85,7 +86,9 @@ class Customer:
                         text=True,
                         encoding="latin1",
                     )
-                    process.communicate()
+                    stdout, stderr = process.communicate()
+                    print(stdout)
                     process.wait()
+
         else:
             print('Kunden Daten wurden nicht geliefert.')

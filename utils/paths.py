@@ -8,7 +8,9 @@ else:
     BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     EXEC_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
+
 LOG_TS_DIR = os.path.join(EXEC_DIR, 'logs', 'timestamps')
+
 CFG_DIR = os.path.join(BASE_DIR, 'config')
 
 # ——— Main Config File ———
@@ -66,4 +68,4 @@ PATH_LIST = [ATTR['cust'], ATTR['veh'], ATTR['veh_doc'],
              EXT['sale'], EXT['seller'], EXT['sel'],
              EXT['disc'], EXT['work'], EXT['equip'],
              EXT['pos'], CONST_PATH,
-             EXT['pos_id']]
+             EXT['pos_id'], CONFIG_PATH]

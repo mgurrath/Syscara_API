@@ -9,8 +9,8 @@ from data_processing.build_core_data import BuildCoreData
 from data_processing.extend_data import ExtendData
 from data_processing.extract_attributes import ExtractAttributes
 from utils.convert_2_file import conv_data_to_csv, conv_data_to_csv_0_header
-from utils.helper import is_timestamp_file_present
-from utils.paths import TS, ATTR, EXT, BASE_DIR
+from utils.helper import is_ts_present
+from utils.paths import TS, ATTR, EXT, BASE_DIR, EXEC_DIR
 
 
 class Sale:
@@ -45,7 +45,7 @@ class Sale:
         # ----------------------------------------------------------------------------------------------------------------
         try:
             now = datetime.now()
-            if not is_timestamp_file_present(TS['sale']):
+            if not is_ts_present(TS['sale']):
                 prev_order_timestamp = ''
             else:
                 with open(TS['sale'], 'r') as timestamp_file:
@@ -83,8 +83,8 @@ class Sale:
                 if os.path.isfile(csv_path):
                     process = subprocess.Popen(
                         [
-                            os.path.join(BASE_DIR, 'erpadmin', 'import.bat'),
-                            BASE_DIR,
+                            os.path.join(EXEC_DIR, 'erpadmin', 'import.bat'),
+                            EXEC_DIR,
                             self.MANDANT,
                             'Sale_Vorgang_Import',
                             '_syscara_API_Vorgang.BPL',
@@ -108,8 +108,8 @@ class Sale:
                 if os.path.isfile(delete_csv):
                     process = subprocess.Popen(
                         [
-                            os.path.join(BASE_DIR, 'erpadmin', 'deleteDataFromFile.bat'),
-                            BASE_DIR,
+                            os.path.join(EXEC_DIR, 'erpadmin', 'deleteDataFromFile.bat'),
+                            EXEC_DIR,
                             self.MANDANT,
                             'VorgangPosition',
                             str(input_column_index),
@@ -129,7 +129,7 @@ class Sale:
                 for data in final_sale_data:
                     process = subprocess.Popen(
                         [
-                            os.path.join(BASE_DIR, 'erpadmin', 'vorgangPositionAdd.bat'),
+                            os.path.join(EXEC_DIR, 'erpadmin', 'vorgangPositionAdd.bat'),
                             BASE_DIR,
                             self.MANDANT,
                             data['Vog.BelegNr'],
@@ -182,8 +182,8 @@ class Sale:
                 conv_data_to_csv(final_sale_sel_data, 'import', 'syscara_sale_order_sellers')
                 process = subprocess.Popen(
                     [
-                        os.path.join(BASE_DIR, 'erpadmin', 'writeDataFromFile.bat'),
-                        BASE_DIR,
+                        os.path.join(EXEC_DIR, 'erpadmin', 'writeDataFromFile.bat'),
+                        EXEC_DIR,
                         self.MANDANT,
                         'Vorgang',
                         'BelegNr',
@@ -208,7 +208,7 @@ class Sale:
         # ----------------------------------------------------------------------------------------------------------------
         try:
             now = datetime.now()
-            if not is_timestamp_file_present(TS['sel']):
+            if not is_ts_present(TS['sel']):
                 prev_order_selector_timestamp = ''
             else:
                 with open(TS['sel'], 'r') as timestamp_file:
@@ -242,8 +242,8 @@ class Sale:
                 conv_data_to_csv(final_sale_selec_data, 'import', 'syscara_orders_sel')
                 process = subprocess.Popen(
                     [
-                        os.path.join(BASE_DIR, 'erpadmin', 'writeDataFromFile.bat'),
-                        BASE_DIR,
+                        os.path.join(EXEC_DIR, 'erpadmin', 'writeDataFromFile.bat'),
+                        EXEC_DIR,
                         self.MANDANT,
                         'Vorgang',
                         'BelegNr',
@@ -268,7 +268,7 @@ class Sale:
         # ----------------------------------------------------------------------------------------------------------------
         try:
             now = datetime.now()
-            if not is_timestamp_file_present(TS['disc']):
+            if not is_ts_present(TS['disc']):
                 prev_order_disc_timestamp = ''
             else:
                 with open(TS['disc'], 'r') as timestamp_file:
@@ -304,8 +304,8 @@ class Sale:
                 if os.path.isfile(csv_discount):
                     process = subprocess.Popen(
                         [
-                            os.path.join(BASE_DIR, 'erpadmin', 'vorgangPositionAddFromFile.bat'),
-                            BASE_DIR,
+                            os.path.join(EXEC_DIR, 'erpadmin', 'vorgangPositionAddFromFile.bat'),
+                            EXEC_DIR,
                             self.MANDANT,
                             'syscara_orders_discount',
                             'import',

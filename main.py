@@ -1,17 +1,24 @@
 # pyinstaller --onefile --add-data "config:config" --add-data "_work:_work" --add-data "erpadmin:erpadmin" --add-data "layouts:layouts" --add-data "import:import"  --name "Syscara_PIM" main.py
 import glob
 import os.path
+import sys
 
 from auth.authenticator import Authenticator
 from task.customer import Customer
 from task.sale import Sale
 from task.vehicle import Vehicle
 from task.work import Work
+from utils.helper import load_ts_structure
 from utils.paths import PATH_LIST, BASE_DIR
 
 from utils.config import config_is_present, load_all, pick
 from manager.syscara_manager import SysCaraManager
 
+# Auf Existenz der Config-Files ueberpruefen
+config_is_present(PATH_LIST)
+
+# Timestamp-Struktur laden sofern nicht vorhanden
+load_ts_structure()
 
 cfg_list, cfg_size = load_all()
 
@@ -19,9 +26,6 @@ idx = int(os.getenv("CONFIG_INDEX", 0)) % cfg_size
 
 if __name__ == "__main__":
     while True:
-        #Auf Existenz der Config-Files ueberpruefen
-        config_is_present(PATH_LIST)
-
 
         # Einlesen der Config:
         config = pick(cfg_list,idx)
@@ -40,6 +44,10 @@ if __name__ == "__main__":
             # Kunden-Task Objekt init. und ausfuehren
             customer_task = Customer(syscara_manager, config)
             customer_task.call()
+
+        with open(os.path.join(BASE_DIR, 'erpadmin', 'ERPAdmin DV.log'), 'r') as f:
+            print(f.read())
+        sys.exit(0)
 
         if 'vehicle' in module_access:
             # Fahrzeug-Task Objekt init. und ausfuehren

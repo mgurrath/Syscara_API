@@ -14,8 +14,8 @@ from utils.convert_2_file import (
     conv_b64_to_image_file,
     conv_data_to_csv,
 )
-from utils.helper import is_timestamp_file_present
-from utils.paths import BASE_DIR, EXT, ATTR, TS
+from utils.helper import is_ts_present
+from utils.paths import BASE_DIR, EXT, ATTR, TS, EXEC_DIR
 
 
 class Vehicle:
@@ -44,7 +44,7 @@ class Vehicle:
         try:
             now = datetime.now()
 
-            if not is_timestamp_file_present(TS['veh']):
+            if not is_ts_present(TS['veh']):
                 prev_vehicle_timestamp = ''
             else:
                 with open(TS['veh'], 'r') as timestamp_file:
@@ -85,8 +85,8 @@ class Vehicle:
                 if os.path.isfile(csv_path):
                     process = subprocess.Popen(
                         [
-                            os.path.join(BASE_DIR, 'erpadmin', 'import.bat'),
-                            BASE_DIR,
+                            os.path.join(EXEC_DIR, 'erpadmin', 'import.bat'),
+                            EXEC_DIR,
                             self.MANDANT,
                             'vehicle_data_import',
                             '_syscara_Fahrzeugliste_api.BPL',
@@ -114,7 +114,7 @@ class Vehicle:
         try:
             now = datetime.now()
 
-            if not is_timestamp_file_present(TS['veh_doc']):
+            if not is_ts_present(TS['veh_doc']):
                 prev_veh_doc_timestamp = ''
             else:
                 with open(TS['veh_doc'], 'r') as timestamp_file:
@@ -158,8 +158,8 @@ class Vehicle:
                             filename = vehicle_data['name'] + vehicle_data['type']
                             process = subprocess.Popen(
                                 [
-                                    os.path.join(BASE_DIR, 'erpadmin', 'InsertDocument.bat'),
-                                    BASE_DIR,
+                                    os.path.join(EXEC_DIR, 'erpadmin', 'InsertDocument.bat'),
+                                    EXEC_DIR,
                                     self.MANDANT,
                                     vehicle_data['vehicle_id'],
                                     'Artikel',

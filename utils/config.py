@@ -11,7 +11,7 @@ def config_is_present(path_list):
 
 def is_config_file_present(file_path):
     if not os.path.exists(file_path):
-        print(f"Error: Config-File: {file_path} doesnt exist or cannot be found")
+        print(f"Error: Config-File: {file_path} doesnt exist or cant be found, please ensure its present")
         sys.exit(1)
 
 
