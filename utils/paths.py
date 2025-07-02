@@ -8,16 +8,28 @@ else:
     BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     EXEC_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
-
+# Project-Structure
 LOG_TS_DIR = os.path.join(EXEC_DIR, 'logs', 'timestamps')
-
 CFG_DIR = os.path.join(BASE_DIR, 'config')
+ERP_DIR = os.path.join(EXEC_DIR, 'erpadmin')
 
 # ——— Main Config File ———
 CONFIG_PATH = os.path.join(EXEC_DIR, 'config.json')
 
 # ——— Constant File ———
 CONST_PATH = os.path.join(CFG_DIR,'constants_config.json')
+
+# ——— ERP-Admin files ———
+ERP = {
+    'dblookup':     os.path.join(ERP_DIR, 'dbLookup.bat'),
+    'delete':       os.path.join(ERP_DIR, 'deleteDataFromFile.bat'),
+    'import':       os.path.join(ERP_DIR, 'import.bat'),
+    'insert':       os.path.join(ERP_DIR, 'InsertDocument.bat'),
+    'posAdd':       os.path.join(ERP_DIR, 'vorgangPositionAdd.bat'),
+    'posAddFile':   os.path.join(ERP_DIR, 'vorgangPositionAddFromFile.bat'),
+    'writeData':    os.path.join(ERP_DIR, 'writeDataFromFile.bat')
+}
+
 
 # ——— Timestamp files ———
 TS = {
@@ -61,11 +73,22 @@ EXT = {
     'pos_id':  os.path.join(CFG_DIR, 'extend_work_order_position_id_data.json'),
 }
 
-PATH_LIST = [ATTR['cust'], ATTR['veh'], ATTR['veh_doc'],
-             ATTR['sale'], ATTR['disc'], ATTR['work'],
-             ATTR['sel'], ATTR['equip'], ATTR['pos'],
-             ATTR['pos_id'], EXT['cust'], EXT['veh'],
-             EXT['sale'], EXT['seller'], EXT['sel'],
-             EXT['disc'], EXT['work'], EXT['equip'],
-             EXT['pos'], CONST_PATH,
-             EXT['pos_id'], CONFIG_PATH]
+PATH_LIST = [
+    ATTR['cust'],    ATTR['veh'],       ATTR['veh_doc'],
+    ATTR['sale'],    ATTR['disc'],      ATTR['work'],
+    ATTR['sel'],     ATTR['equip'],     ATTR['pos'],
+    ATTR['pos_id'],  EXT['cust'],       EXT['veh'],
+    EXT['sale'],     EXT['seller'],     EXT['sel'],
+    EXT['disc'],     EXT['work'],       EXT['equip'],
+    EXT['pos'],      CONST_PATH,
+    EXT['pos_id'],   CONFIG_PATH,
+
+    # ERP batch-scripts
+    ERP['dblookup'],
+    ERP['delete'],
+    ERP['import'],
+    ERP['insert'],
+    ERP['posAdd'],
+    ERP['posAddFile'],
+    ERP['writeData']
+]

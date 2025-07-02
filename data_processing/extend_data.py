@@ -8,7 +8,7 @@ import pandas as pd
 
 from manager.constant_manager import ConstantManager
 from utils.convert_2_file import conv_data_to_csv, conv_data_to_csv_0_header
-from utils.paths import BASE_DIR
+from utils.paths import BASE_DIR, EXEC_DIR
 
 
 class ExtendData:
@@ -606,11 +606,13 @@ class ExtendData:
         result_column_index = list(self.data[0]).index(value['label']) + 1
         input_column_index = list(self.data[0]).index(value['input_column']) + 1
 
+        file_path = value['dirname'] + '\\' + value['filename']
+
         # Bat - DBLookup durchfuehren
         process = subprocess.Popen(
-            [os.path.join(BASE_DIR, 'erpadmin', 'dbLookup.bat'), BASE_DIR, self.MANDANT,
+            [os.path.join(BASE_DIR, 'erpadmin', 'dbLookup.bat'), EXEC_DIR ,BASE_DIR, self.MANDANT,
              str(result_column_index), value['table_name'], value['search_index'], str(input_column_index),
-             value['buero_table_column'], value['filename'], value['dirname']],
+             value['buero_table_column'], file_path],
             shell=True, stdout=subprocess.PIPE,stderr=subprocess.PIPE, text=True, encoding="latin1")
 
         stdout, stderr = process.communicate()

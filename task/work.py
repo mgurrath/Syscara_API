@@ -90,6 +90,7 @@ class Work:
                 process = subprocess.Popen(
                     [
                         os.path.join(EXEC_DIR, 'erpadmin', 'import.bat'),
+                        BASE_DIR,
                         EXEC_DIR,
                         self.MANDANT,
                         'Work_Vorgang_Import',
@@ -241,6 +242,7 @@ class Work:
                     process = subprocess.Popen(
                         [
                             os.path.join(EXEC_DIR, 'erpadmin', 'vorgangPositionAddFromFile.bat'),
+                            BASE_DIR,
                             EXEC_DIR,
                             self.MANDANT,
                             'Vorgang_Position_Import',
@@ -362,6 +364,7 @@ class Work:
                     process = subprocess.Popen(
                         [
                             os.path.join(EXEC_DIR, 'erpadmin', 'import.bat'),
+                            BASE_DIR,
                             EXEC_DIR,
                             self.MANDANT,
                             'syscara_work_orders_warranty_head_import',
@@ -389,6 +392,7 @@ class Work:
                     process = subprocess.Popen(
                         [
                             os.path.join(EXEC_DIR, 'erpadmin', 'vorgangPositionAddFromFile.bat'),
+                            BASE_DIR,
                             EXEC_DIR,
                             self.MANDANT,
                             'syscara_work_orders_warranty_positions_import',

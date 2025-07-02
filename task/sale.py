@@ -84,6 +84,7 @@ class Sale:
                     process = subprocess.Popen(
                         [
                             os.path.join(EXEC_DIR, 'erpadmin', 'import.bat'),
+                            BASE_DIR,
                             EXEC_DIR,
                             self.MANDANT,
                             'Sale_Vorgang_Import',
@@ -109,6 +110,7 @@ class Sale:
                     process = subprocess.Popen(
                         [
                             os.path.join(EXEC_DIR, 'erpadmin', 'deleteDataFromFile.bat'),
+                            BASE_DIR,
                             EXEC_DIR,
                             self.MANDANT,
                             'VorgangPosition',
@@ -130,7 +132,7 @@ class Sale:
                     process = subprocess.Popen(
                         [
                             os.path.join(EXEC_DIR, 'erpadmin', 'vorgangPositionAdd.bat'),
-                            BASE_DIR,
+                            EXEC_DIR,
                             self.MANDANT,
                             data['Vog.BelegNr'],
                             data['VPO.Mge'],
@@ -305,6 +307,7 @@ class Sale:
                     process = subprocess.Popen(
                         [
                             os.path.join(EXEC_DIR, 'erpadmin', 'vorgangPositionAddFromFile.bat'),
+                            BASE_DIR,
                             EXEC_DIR,
                             self.MANDANT,
                             'syscara_orders_discount',

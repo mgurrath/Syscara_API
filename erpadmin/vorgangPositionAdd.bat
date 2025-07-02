@@ -1,4 +1,4 @@
-set work=%1
+set exec_dir=%1
 set mandant=%2
 set artNr=%3
 set menge=%4
@@ -9,9 +9,9 @@ ECHO.
 ECHO VorgangPositionAdd (configurell)
 ECHO.
 
-"%work%\erpadmin\ERPAdmin.exe" -VorgangPositionAdd %artNr% /Menge:%menge% /Von:BelegNr=%belegNr% /Bis:BelegNr=%belegNr% /Mand%mandant%
+"%exec_dir%\erpadmin\ERPAdmin.exe" -VorgangPositionAdd %artNr% /Menge:%menge% /Von:BelegNr=%belegNr% /Bis:BelegNr=%belegNr% /Mand%mandant%
 
-"%work%\erpadmin\ERPAdmin.exe" -SendAtOnce %msg%
+"%exec_dir%\erpadmin\ERPAdmin.exe" -SendAtOnce %msg%
 
 ECHO.
 ECHO Successfull VorgangPositionAdd

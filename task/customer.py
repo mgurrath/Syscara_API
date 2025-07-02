@@ -67,10 +67,10 @@ class Customer:
 
                 csv_path = os.path.join(BASE_DIR, 'import', 'syscara_customers_data_import.csv')
                 if os.path.isfile(csv_path):
-                    print(csv_path)
                     process = subprocess.Popen(
                         [
                             os.path.join(EXEC_DIR, 'erpadmin', 'import.bat'),
+                            BASE_DIR,
                             EXEC_DIR,
                             self.MANDANT,
                             'syscara_customers_data_import',
@@ -87,7 +87,6 @@ class Customer:
                         encoding="latin1",
                     )
                     stdout, stderr = process.communicate()
-                    print(stdout)
                     process.wait()
 
         else:

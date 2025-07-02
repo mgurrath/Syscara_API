@@ -1,4 +1,4 @@
-# pyinstaller --onefile --add-data "config:config" --add-data "_work:_work" --add-data "erpadmin:erpadmin" --add-data "layouts:layouts" --add-data "import:import"  --name "Syscara_PIM" main.py
+# pyinstaller --onefile --add-data "config:config" --add-data "_work:_work" --add-data "layouts:layouts" --add-data "import:import"  --name "Syscara_PIM" main.py
 import glob
 import os.path
 import sys
@@ -9,7 +9,7 @@ from task.sale import Sale
 from task.vehicle import Vehicle
 from task.work import Work
 from utils.helper import load_ts_structure
-from utils.paths import PATH_LIST, BASE_DIR
+from utils.paths import PATH_LIST, BASE_DIR, EXEC_DIR
 
 from utils.config import config_is_present, load_all, pick
 from manager.syscara_manager import SysCaraManager
@@ -45,10 +45,6 @@ if __name__ == "__main__":
             customer_task = Customer(syscara_manager, config)
             customer_task.call()
 
-        with open(os.path.join(BASE_DIR, 'erpadmin', 'ERPAdmin DV.log'), 'r') as f:
-            print(f.read())
-        sys.exit(0)
-
         if 'vehicle' in module_access:
             # Fahrzeug-Task Objekt init. und ausfuehren
             vehicle_task = Vehicle(syscara_manager, config)
@@ -64,6 +60,7 @@ if __name__ == "__main__":
             work_task = Work(syscara_manager, config)
             work_task.call()
 
+
         # Ordner bereinigen
         files = glob.glob(os.path.join(BASE_DIR, '_work', '*'))
         for f in files:
@@ -71,6 +68,8 @@ if __name__ == "__main__":
         files = glob.glob(os.path.join(BASE_DIR, 'import', '*'))
         for f in files:
             os.remove(f)
+        # Cache-Ordner loeschen
+        os.remove(os.path.join(EXEC_DIR, '_History'))
 
         # Naechsten Mandanten/ Store durchfuehren (wrap-around)
         idx = (idx + 1) % cfg_size

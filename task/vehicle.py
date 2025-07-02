@@ -86,6 +86,7 @@ class Vehicle:
                     process = subprocess.Popen(
                         [
                             os.path.join(EXEC_DIR, 'erpadmin', 'import.bat'),
+                            BASE_DIR,
                             EXEC_DIR,
                             self.MANDANT,
                             'vehicle_data_import',
@@ -156,9 +157,11 @@ class Vehicle:
                         if b64_data:
                             conv_b64_to_image_file(b64_data, vehicle_data['name'], vehicle_data['type'], 'files')
                             filename = vehicle_data['name'] + vehicle_data['type']
+                            file_path = f'files\\{filename}'
                             process = subprocess.Popen(
                                 [
                                     os.path.join(EXEC_DIR, 'erpadmin', 'InsertDocument.bat'),
+                                    BASE_DIR,
                                     EXEC_DIR,
                                     self.MANDANT,
                                     vehicle_data['vehicle_id'],
@@ -166,8 +169,7 @@ class Vehicle:
                                     f'/Von:{vehicle_data["vehicle_id"]}',
                                     f'/Bis:{vehicle_data["vehicle_id"]}',
                                     '/DELETE',
-                                    filename,
-                                    'files',
+                                    file_path
                                 ],
                                 shell=True,
                                 stdout=subprocess.PIPE,

@@ -1,16 +1,17 @@
-set work=%1
-set mandant=%2
-set filename=%3
-set layout=%4
-set msg=%5
-set flag1=%6
-set flag2=%7
-set flag3=%8
+set env_dir=%1
+set exec_dir=%2
+set mandant=%3
+set filename=%4
+set layout=%5
+set msg=%6
+set flag1=%7
+set flag2=%8
+set flag3=%9
 
 ECHO.
 ECHO %msg%
 ECHO.
 
-"%work%\erpadmin\ERPAdmin.exe" -Import "%work%\layouts\%layout%" "%work%\import\%filename%.csv" %flag1% %flag2% %flag3% /Mand%mandant%
+"%exec_dir%\erpadmin\ERPAdmin.exe" -Import "%env_dir%\layouts\%layout%" "%env_dir%\import\%filename%.csv" %flag1% %flag2% %flag3% /Mand%mandant%
 
-"%work%\erpadmin\ERPAdmin.exe" -SendAtOnce %msg%
+"%exec_dir%\erpadmin\ERPAdmin.exe" -SendAtOnce %msg%
