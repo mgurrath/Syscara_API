@@ -23,6 +23,8 @@ class Vehicle:
         self.syscara_manager = syscara_manager
         self.MANDANT = config['mandant']
         self.SYNC_DATE = config['sync_date']
+        self.IMPORT_ACTIVE = config['import_active']
+
 
     def call(self):
 
@@ -77,9 +79,14 @@ class Vehicle:
             extended_data_instance = ExtendData(proc_veh_data, EXT['veh'], self.MANDANT)
             final_veh_data = extended_data_instance.data
 
+            print(f'Es werden {len(final_veh_data)} Fahrzeug-Daten importiert.')
+
             if final_veh_data:
                 conv_data_to_csv_0_header(final_veh_data, 'import', 'vehicle_data_import')
                 conv_csv_to_xlsx('import', 'vehicle_data_import', 'vehicle_data_import')
+
+                if not self.IMPORT_ACTIVE:
+                    return
 
                 csv_path = os.path.join(BASE_DIR, 'import', 'vehicle_data_import.csv')
                 if os.path.isfile(csv_path):
@@ -146,6 +153,8 @@ class Vehicle:
             BuildCoreData_instance = BuildCoreData(extr_veh_doc_data, ATTR['veh_doc'])
             proc_veh_doc_data = BuildCoreData_instance.processed_data
 
+            doc_count = 0
+
             # sofern Daten vorhanden, diese behandeln wenn Aenderungszeitraum nach letztem Zeitstempel ist
             for vehicle_data in proc_veh_doc_data:
                 if vehicle_data['date']:
@@ -155,6 +164,11 @@ class Vehicle:
                         b64_data = self.syscara_manager.get_vehicle_doc_file_by_id(vehicle_data['ID'])
                         # sofern vorhanden, diese importieren
                         if b64_data:
+                            doc_count = doc_count + 1
+
+                            if not self.IMPORT_ACTIVE:
+                                break
+
                             conv_b64_to_image_file(b64_data, vehicle_data['name'], vehicle_data['type'], 'files')
                             filename = vehicle_data['name'] + vehicle_data['type']
                             file_path = f'files\\{filename}'
@@ -179,6 +193,9 @@ class Vehicle:
                             )
                             process.communicate()
                             process.wait()
+
+
+            print(f'Es wurden {doc_count} Fahrzeug-Dokumente importiert.')
 
             # Dokumente lokal loeschen
             files = glob.glob(os.path.join(BASE_DIR, 'files', '*'))

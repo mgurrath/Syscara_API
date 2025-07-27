@@ -1,4 +1,4 @@
-# pyinstaller --onefile --add-data "config:config" --add-data "_work:_work" --add-data "layouts:layouts" --add-data "import:import"  --name "Syscara_PIM" main.py
+# pyinstaller --onefile --add-data "config:config" --add-data "_work:_work" --add-data "layouts:layouts" --add-data "import:import" --add-data "files:files"  --name "Syscara" main.py
 import glob
 import os.path
 import sys
@@ -68,8 +68,6 @@ if __name__ == "__main__":
         files = glob.glob(os.path.join(BASE_DIR, 'import', '*'))
         for f in files:
             os.remove(f)
-        # Cache-Ordner loeschen
-        os.remove(os.path.join(EXEC_DIR, '_History'))
 
         # Naechsten Mandanten/ Store durchfuehren (wrap-around)
         idx = (idx + 1) % cfg_size

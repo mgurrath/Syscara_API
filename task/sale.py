@@ -19,6 +19,8 @@ class Sale:
         self.MANDANT = config['mandant']
         self.SYNC_DATE = config['sync_date']
         self.STORE = config['store']
+        self.IMPORT_ACTIVE = config['import_active']
+
 
     def call(self):
 
@@ -75,9 +77,14 @@ class Sale:
             extended_data_instance = ExtendData(processed_sale_data, EXT['sale'], self.MANDANT)
             final_sale_data = extended_data_instance.data
 
+            print(f'Es werden {len(final_sale_data)} SALE Vorgaenge importiert.')
+
             if final_sale_data:
                 conv_data_to_csv(final_sale_data, '_work', 'syscara_orders_head')
                 conv_data_to_csv_0_header(final_sale_data, "import", 'Sale_Vorgang_Import')
+
+                if not self.IMPORT_ACTIVE:
+                    return 1
 
                 csv_path = os.path.join(BASE_DIR, 'import', 'Sale_Vorgang_Import.csv')
                 if os.path.isfile(csv_path):
@@ -180,8 +187,14 @@ class Sale:
             extended_data_instance = ExtendData(filtered_order_sel_data, EXT['seller'], self.MANDANT)
             final_sale_sel_data = extended_data_instance.data
 
+            print(f'Es werden {len(final_sale_sel_data)} SALE Verkaeufer Daten importiert.')
+
             if final_sale_sel_data:
                 conv_data_to_csv(final_sale_sel_data, 'import', 'syscara_sale_order_sellers')
+
+                if not self.IMPORT_ACTIVE:
+                    return
+
                 process = subprocess.Popen(
                     [
                         os.path.join(EXEC_DIR, 'erpadmin', 'writeDataFromFile.bat'),
@@ -240,8 +253,14 @@ class Sale:
             extended_data_instance = ExtendData(proc_order_data, EXT['sel'], self.MANDANT)
             final_sale_selec_data = extended_data_instance.data
 
+            print(f'Es werden {len(final_sale_selec_data)} SALE Selektionen importiert.')
+
             if final_sale_selec_data:
                 conv_data_to_csv(final_sale_selec_data, 'import', 'syscara_orders_sel')
+
+                if not self.IMPORT_ACTIVE:
+                    return
+
                 process = subprocess.Popen(
                     [
                         os.path.join(EXEC_DIR, 'erpadmin', 'writeDataFromFile.bat'),
@@ -300,8 +319,14 @@ class Sale:
             extended_data_instance = ExtendData(proc_sale_disc_data, EXT['disc'], self.MANDANT)
             final_sale_disc_data = extended_data_instance.data
 
+            print(f'Es werden {len(final_sale_disc_data)} SALE Rabatte importiert.')
+
             if final_sale_disc_data:
                 conv_data_to_csv(final_sale_disc_data, "import", "syscara_orders_discount")
+
+                if not self.IMPORT_ACTIVE:
+                    return
+
                 csv_discount = os.path.join(BASE_DIR, 'import', 'syscara_orders_discount.csv')
                 if os.path.isfile(csv_discount):
                     process = subprocess.Popen(

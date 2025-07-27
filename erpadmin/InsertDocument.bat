@@ -1,4 +1,3 @@
-setlocal enabledelayedexpansion
 
 set env_dir=%1
 set exec_dir=%2
@@ -15,8 +14,6 @@ ECHO.
 ECHO Import von Datei %doc_id%_%filename% zu %identifier% %doc_id%
 ECHO.
 
-"%work%\erpadmin\ERPAdmin.exe" -InsertDocument %domain% %doc_id% "%work%\%filepath%" /Mand%mandant%
+"%exec_dir%\erpadmin\ERPAdmin.exe" -InsertDocument %domain% %doc_id% "%env_dir%\%filepath%" /Mand%mandant%
 
-"%work%\erpadmin\ERPAdmin.exe" -DokumentDoublettenCheck %domain% %flag1% %flag2% %flag3% /Mand%mandant%
-
-endlocal
+"%exec_dir%\erpadmin\ERPAdmin.exe" -DokumentDoublettenCheck %domain% %flag1% %flag2% %flag3% /Mand%mandant%

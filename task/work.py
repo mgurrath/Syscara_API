@@ -19,6 +19,8 @@ class Work:
         self.MANDANT = config['mandant']
         self.SYNC_DATE = config['sync_date']
         self.STORE = config['store']
+        self.IMPORT_ACTIVE = config['import_active']
+
 
     def call(self):
 
@@ -85,6 +87,17 @@ class Work:
             conv_data_to_lock_file(work_order_lock_data, 'import', 'syscara_work_orders')
 
             work_order_path = os.path.join(BASE_DIR, 'import', 'Work_Vorgang_Import.csv')
+
+            # Anzahl an WORK Vorgaengen ausgeben
+            if os.path.isfile(work_order_path):
+                df = pd.read_csv(work_order_path, encoding='windows-1252')
+                work_order_count = len(df)
+                print(f'Es werden {work_order_count} WORK Vorgaenge importiert.')
+
+
+            if not self.IMPORT_ACTIVE:
+                return 1
+
             # sofern Work-Auftraege bereit fuer Import, diese importieren
             if os.path.isfile(work_order_path):
                 process = subprocess.Popen(
@@ -120,22 +133,6 @@ class Work:
         # Abruf der WORK Verkaeufer Daten
         # ----------------------------------------------------------------------------------------------------------------
 
-        try:
-            now = datetime.now()
-
-            if not is_ts_present(TS['seller']):
-                prev_work_sel_timestamp = ''
-            else:
-                with open(TS['seller'], 'r') as timestamp_file:
-                    prev_work_sel_timestamp = timestamp_file.read().strip()
-
-            with open(TS['seller'], 'w') as timestamp_file:
-                timestamp_file.write(now.strftime('%Y-%m-%d'))
-
-        except Exception as e:
-            print(f'Error at handling timestamp files: {e}')
-            sys.exit()
-
         print('Einlesen der Work-Verkaeufer Daten..')
 
         work_order_seller_file = os.path.join(BASE_DIR, '_work', 'syscara_work_orders_sellers_ID.csv')
@@ -164,9 +161,15 @@ class Work:
             extended_data_instance = ExtendData(filtered_order_sel_data, EXT['seller'], self.MANDANT)
             final_work_sel_data = extended_data_instance.data
 
+            print(f'Es werden {len(final_work_sel_data)} WORK Verkaeufer Daten importiert.')
+
             # sofern welche bereit fuer Import, diese importieren
             if final_work_sel_data:
                 conv_data_to_csv(final_work_sel_data, 'import', 'syscara_work_order_sellers')
+
+                if not self.IMPORT_ACTIVE:
+                    return
+
                 process = subprocess.Popen(
                     [
                         os.path.join(EXEC_DIR, 'erpadmin', 'writeDataFromFile.bat'),
@@ -233,9 +236,14 @@ class Work:
             extended_data_instance = ExtendData(proc_work_equip_data, EXT['equip'], self.MANDANT)
             final_work_equip_data = extended_data_instance.data
 
+            print(f'Es werden {len(final_work_equip_data)} WORK Ausruestungs-Daten importiert.')
+
             # sofern welche vorhanden fuer Import, diese importieren
             if final_work_equip_data:
                 conv_data_to_csv(final_work_equip_data, 'import', 'Vorgang_Position_Import')
+
+                if not self.IMPORT_ACTIVE:
+                    return
 
                 csv_path = os.path.join(BASE_DIR, 'import', 'Vorgang_Position_Import.csv')
                 if os.path.isfile(csv_path):
@@ -351,6 +359,8 @@ class Work:
             extended_data_instance = ExtendData(proc_work_pos_data, EXT['pos_id'], self.MANDANT)
             final_work_pos_data = extended_data_instance.data
 
+            print(f'Es werden {len(final_work_pos_data)} WORK Garantie Daten importiert.')
+
             # sofern GarantieAuftraege fuer den Import vorhanden, diese importieren
             if final_work_pos_data:
                 conv_data_to_csv_0_header(
@@ -358,6 +368,9 @@ class Work:
                     'import',
                     'syscara_work_orders_warranty_head_import'
                 )
+
+                if not self.IMPORT_ACTIVE:
+                    return
 
                 csv_path = os.path.join(BASE_DIR, 'import', 'syscara_work_orders_warranty_head_import.csv')
                 if os.path.isfile(csv_path):

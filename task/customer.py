@@ -17,6 +17,7 @@ class Customer:
         self.MANDANT = config['mandant']
         self.SYNC_DATE = config['sync_date']
         self.STORE = config['store']
+        self.IMPORT_ACTIVE = config['import_active']
 
     def call(self):
 
@@ -59,11 +60,16 @@ class Customer:
             extended_data_instance = ExtendData(proc_cust_data, EXT['cust'], self.MANDANT)
             final_cust_data = extended_data_instance.data
 
+            print(f'Es werden {len(final_cust_data)} Kundendaten importiert.')
+
             if final_cust_data:
                 # Abspeichern der Kunden-Daten in CSV
                 conv_data_to_csv_0_header(final_cust_data, 'import', 'syscara_customers_data_import')
                 # Abspeichern der Daten in XLSX
                 conv_csv_to_xlsx('import', 'syscara_customers_data_import', 'syscara_customers_data_import')
+
+                if not self.IMPORT_ACTIVE:
+                    return
 
                 csv_path = os.path.join(BASE_DIR, 'import', 'syscara_customers_data_import.csv')
                 if os.path.isfile(csv_path):

@@ -24,6 +24,7 @@ def load_all():
 
     data = _read_raw()
 
+
     # Config-Attr. mit Sep. einlesen sofern mehrere Mandanten gegeben
     lists = {
         "mandant":      data.get("BP_Mandant", "").split("|"),
@@ -31,8 +32,11 @@ def load_all():
         "loop":         data.get("BP_LOOP", False),
         "sync":         data.get("SYNC_DATE", None),
         "token":        data.get("BP_Token", ""),
-        "module_key":   data.get("Module_key", "")
+        "module_key":   data.get("Module_key", ""),
+        "import_active": data.get("Import_active", '')
     }
+
+    print(f'Aktuell: {lists['import_active']}')
 
     # Mandant-Store auf 1:1 ueberpruefen
     if len(lists["mandant"]) != len(lists["store"]):
@@ -51,6 +55,7 @@ def pick(lists, idx):
     sync =      lists["sync"]
     token =     lists['token']
     module_key = lists['module_key']
+    import_active = lists['import_active'].upper() not in ('FALSE', 'FALSCH', '')
 
     if sync == "None": sync = None
     return {
@@ -61,4 +66,5 @@ def pick(lists, idx):
         'token': token,
         'module_key': module_key,
         "index": idx,
+        'import_active': import_active
     }

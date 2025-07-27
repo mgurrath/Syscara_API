@@ -132,6 +132,9 @@ class ExtendData:
                         elif 'date' in value:
                             op_is_present = True
                             self.data[entry_index] = self.conv_date_proc(processed_entry, value)
+                        elif 'convToInt' in value:
+                            op_is_present = True
+                            self.data[entry_index] = self.convToInt_proc(processed_entry, value)
                         elif 'compare_from' in value:
                             op_is_present = True
                             # Spaltenabgleich
@@ -158,6 +161,11 @@ class ExtendData:
             print(f"Error: {e}")
             traceback.print_exc()
 
+
+    def convToInt_proc(self, processed_entry, value):
+        # double zu int convertieren
+        processed_entry[value['label']] = int(float(processed_entry[value['label']]))
+        return processed_entry
 
     def conv_date_proc(self, processed_entry, value):
 
@@ -610,10 +618,21 @@ class ExtendData:
 
         # Bat - DBLookup durchfuehren
         process = subprocess.Popen(
-            [os.path.join(BASE_DIR, 'erpadmin', 'dbLookup.bat'), EXEC_DIR ,BASE_DIR, self.MANDANT,
-             str(result_column_index), value['table_name'], value['search_index'], str(input_column_index),
-             value['buero_table_column'], file_path],
-            shell=True, stdout=subprocess.PIPE,stderr=subprocess.PIPE, text=True, encoding="latin1")
+            [os.path.join(EXEC_DIR, 'erpadmin', 'dbLookup.bat'),
+             EXEC_DIR ,
+             BASE_DIR,
+             self.MANDANT,
+             str(result_column_index),
+             value['table_name'],
+             value['search_index'],
+             str(input_column_index),
+             value['buero_table_column'],
+             file_path],
+            shell=True,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            text=True,
+            encoding="latin1")
 
         stdout, stderr = process.communicate()
         process.wait()

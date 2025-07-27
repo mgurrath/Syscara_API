@@ -6,13 +6,14 @@ import sys
 
 import pandas as pd
 
-from utils.paths import BASE_DIR
+from utils.paths import BASE_DIR, EXEC_DIR
+
 
 def conv_data_to_csv(data, dest_dir,filename):
     df = pd.DataFrame(data)
     # Ordner auf Existenz ueberpruefen, wenn nicht erstellen
-    if not os.path.isdir(os.path.join(BASE_DIR, dest_dir)):
-        os.mkdir(os.path.join(BASE_DIR, dest_dir))
+    dest_dir_path = os.path.join(BASE_DIR, dest_dir)
+    os.makedirs(dest_dir_path, exist_ok=True)
 
     output_file = os.path.join(BASE_DIR, dest_dir, filename + '.csv')
     df.to_csv(output_file, index=False, sep=';', header=True, encoding='latin1')  # encoding='latin1' für ANSI
@@ -20,12 +21,12 @@ def conv_data_to_csv(data, dest_dir,filename):
 
 def conv_data_to_csv_0_header(data, dest_dir, filename):
     df = pd.DataFrame(data)
-    # Ordner auf Existenz ueberpruefen, wenn nicht erstellen
-    if not os.path.isdir(os.path.join(BASE_DIR, dest_dir)):
-        os.mkdir(os.path.join(BASE_DIR, dest_dir))
-    output_file = os.path.join(BASE_DIR, dest_dir, filename + '.csv')
-    df.to_csv(output_file, index=False, sep=';', header=False, encoding='latin1')  # encoding='latin1' für ANSI
 
+    dest_dir_path = os.path.join(BASE_DIR, dest_dir)
+    os.makedirs(dest_dir_path, exist_ok=True)
+
+    output_file = os.path.join(dest_dir_path, filename + '.csv')
+    df.to_csv(output_file, index=False, sep=';', header=False, encoding='latin1')
 
 def conv_csv_to_xlsx(src_dir ,input_filename,output_filename):
     input_file_path = os.path.join(BASE_DIR, src_dir, input_filename + '.csv')
@@ -34,7 +35,9 @@ def conv_csv_to_xlsx(src_dir ,input_filename,output_filename):
         return
 
     df = pd.read_csv(input_file_path, encoding='latin1', sep=';')
-    output_file = os.path.join(BASE_DIR, 'import', output_filename + '.xlsx')
+    if not os.path.isdir(os.path.join(EXEC_DIR, 'imports')):
+        os.mkdir(os.path.join(EXEC_DIR, 'imports'))
+    output_file = os.path.join(EXEC_DIR, 'imports', output_filename + '.xlsx')
     df.to_excel(output_file, index=False)
 
 def conv_b64_to_image_file(b64_data, filename, file_end, dest_dir):
