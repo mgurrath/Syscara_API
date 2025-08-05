@@ -167,7 +167,7 @@ class Vehicle:
                             doc_count = doc_count + 1
 
                             if not self.IMPORT_ACTIVE:
-                                break
+                                continue
 
                             conv_b64_to_image_file(b64_data, vehicle_data['name'], vehicle_data['type'], 'files')
                             filename = vehicle_data['name'] + vehicle_data['type']

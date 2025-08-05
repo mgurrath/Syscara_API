@@ -2,7 +2,7 @@ import json
 import os.path
 import sys
 
-from utils.config import is_config_file_present
+from utils.config import verify_path_exists
 from utils.paths import CONFIG_PATH, CONST_PATH
 
 if getattr(sys, 'frozen', False) and hasattr(sys, '_MEIPASS'):
@@ -15,8 +15,6 @@ class ConstantManager:
             self.constants = self.setup_constant_vars()
 
     def setup_constant_vars(self):
-        # Auf Existenz ueberpruefen
-        is_config_file_present(CONFIG_PATH)
 
         with open(CONFIG_PATH, 'r') as config_file:
             config = json.load(config_file)

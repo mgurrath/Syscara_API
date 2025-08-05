@@ -12,6 +12,6 @@ ECHO.
 ECHO %msg%
 ECHO.
 
-"%exec_dir%\erpadmin\ERPAdmin.exe" -Import "%env_dir%\layouts\%layout%" "%env_dir%\import\%filename%.csv" %flag1% %flag2% %flag3% /Mand%mandant%
+"%exec_dir%\erpadmin\ERPAdmin.exe" -Import "%exec_dir%\erpadmin\layouts\%layout%" "%env_dir%\import\%filename%.csv" %flag1% %flag2% %flag3% /Mand%mandant%
 
 "%exec_dir%\erpadmin\ERPAdmin.exe" -SendAtOnce %msg%

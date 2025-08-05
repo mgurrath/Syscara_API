@@ -12,6 +12,7 @@ else:
 LOG_TS_DIR = os.path.join(EXEC_DIR, 'logs', 'timestamps')
 CFG_DIR = os.path.join(BASE_DIR, 'config')
 ERP_DIR = os.path.join(EXEC_DIR, 'erpadmin')
+LAYOUT_DIR_PATH = os.path.join(ERP_DIR, 'layouts')
 
 # ——— Main Config File ———
 CONFIG_PATH = os.path.join(EXEC_DIR, 'config.json')
@@ -81,7 +82,7 @@ PATH_LIST = [
     EXT['sale'],     EXT['seller'],     EXT['sel'],
     EXT['disc'],     EXT['work'],       EXT['equip'],
     EXT['pos'],      CONST_PATH,
-    EXT['pos_id'],   CONFIG_PATH,
+    EXT['pos_id'],   CONFIG_PATH, LAYOUT_DIR_PATH,
 
     # ERP batch-scripts
     ERP['dblookup'],

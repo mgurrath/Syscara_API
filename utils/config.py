@@ -4,14 +4,14 @@ import sys
 
 from utils.paths import CONFIG_PATH
 
-def config_is_present(path_list):
+def req_paths_are_present(path_list):
     for path in path_list:
-        is_config_file_present(path)
+        verify_path_exists(path)
 
 
-def is_config_file_present(file_path):
+def verify_path_exists(file_path):
     if not os.path.exists(file_path):
-        print(f"Error: Config-File: {file_path} doesnt exist or cant be found, please ensure its present")
+        print(f"Error: Necessary File or Directory: {file_path} doesnt exist or cant be found, please ensure its present")
         sys.exit(1)
 
 
@@ -35,8 +35,6 @@ def load_all():
         "module_key":   data.get("Module_key", ""),
         "import_active": data.get("Import_active", '')
     }
-
-    print(f'Aktuell: {lists['import_active']}')
 
     # Mandant-Store auf 1:1 ueberpruefen
     if len(lists["mandant"]) != len(lists["store"]):
