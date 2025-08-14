@@ -28,16 +28,17 @@ def load_all():
     # Config-Attr. mit Sep. einlesen sofern mehrere Mandanten gegeben
     lists = {
         "mandant":      data.get("BP_Mandant", "").split("|"),
-        "store":        data.get("store_id", "").split("|"),
+        "store_id":        data.get("store_id", "").split("|"),
         "loop":         data.get("BP_LOOP", False),
         "sync":         data.get("SYNC_DATE", None),
         "token":        data.get("BP_Token", ""),
         "module_key":   data.get("Module_key", ""),
-        "import_active": data.get("Import_active", '')
+        "import_active": data.get("Import_active", ''),
+        'intervall':     data.get("Intervall", '')
     }
 
     # Mandant-Store auf 1:1 ueberpruefen
-    if len(lists["mandant"]) != len(lists["store"]):
+    if len(lists["mandant"]) != len(lists["store_id"]):
         print('Error: Vioaltion found in Relationship 1:1 between Mandanten and Store Id, please correct that.')
         sys.exit(1)
 
@@ -48,21 +49,23 @@ def load_all():
 def pick(lists, idx):
 
     mandant =   lists["mandant"][idx]
-    store =     lists["store"][idx]
+    store_id =     lists["store_id"][idx]
     loop =      lists["loop"].upper() not in ('FALSE', 'FALSCH', '')
     sync =      lists["sync"]
     token =     lists['token']
     module_key = lists['module_key']
     import_active = lists['import_active'].upper() not in ('FALSE', 'FALSCH', '')
+    intervall = lists['intervall']
 
     if sync == "None": sync = None
     return {
         "mandant": mandant,
-        "store": store,
+        "store": store_id,
         "loop": loop,
         "sync_date": sync,
         'token': token,
         'module_key': module_key,
         "index": idx,
-        'import_active': import_active
+        'import_active': import_active,
+        'intervall': intervall
     }

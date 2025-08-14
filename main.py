@@ -2,6 +2,7 @@
 import glob
 import os.path
 import sys
+import time
 
 from auth.authenticator import Authenticator
 from task.customer import Customer
@@ -34,6 +35,7 @@ if __name__ == "__main__":
             BP_LOOP = config["loop"]
             TOKEN = config["token"]
             MODULE_KEY = config['module_key']
+            INTERVALL = config['intervall']
 
             # Module_key und Token einlesen um Access zu erlangen
             authenticator = Authenticator(MODULE_KEY)
@@ -74,6 +76,15 @@ if __name__ == "__main__":
             # Naechsten Mandanten/ Store durchfuehren (wrap-around)
             idx = (idx + 1) % cfg_size
             os.environ["CONFIG_INDEX"] = str(idx)
+
+            if INTERVALL:
+                try:
+                    intervall_val = int(INTERVALL)
+                except Exception as e:
+                    print(f'Die Eingabe fuer das Intervall ist ungueltig, bitte passen Sie diese in der Config an')
+                    sys.exit(1)
+
+                time.sleep(intervall_val)
 
             # sofern alle Mandanten durchlaufen und keine Loop, Programm beenden
             if not BP_LOOP and idx == 0:
