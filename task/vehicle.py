@@ -82,13 +82,13 @@ class Vehicle:
             print(f'Es werden {len(final_veh_data)} Fahrzeug-Daten importiert.')
 
             if final_veh_data:
-                conv_data_to_csv_0_header(final_veh_data, 'import', 'vehicle_data_import')
-                conv_csv_to_xlsx('import', 'vehicle_data_import', 'vehicle_data_import')
+                conv_data_to_csv_0_header(final_veh_data, 'import', 'syscara_vehicle_data_import')
+                conv_csv_to_xlsx('import', 'syscara_vehicle_data_import', 'syscara_vehicle_data_import')
 
                 if not self.IMPORT_ACTIVE:
                     return
 
-                csv_path = os.path.join(BASE_DIR, 'import', 'vehicle_data_import.csv')
+                csv_path = os.path.join(BASE_DIR, 'import', 'syscara_vehicle_data_import.csv')
                 if os.path.isfile(csv_path):
                     process = subprocess.Popen(
                         [
@@ -96,7 +96,7 @@ class Vehicle:
                             BASE_DIR,
                             EXEC_DIR,
                             self.MANDANT,
-                            'vehicle_data_import',
+                            'syscara_vehicle_data_import',
                             '_syscara_Fahrzeugliste_api.BPL',
                             'Import Syscara Fahrzeuge',
                             '/NoOKEMail',

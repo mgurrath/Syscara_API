@@ -8,7 +8,7 @@ import pandas as pd
 from data_processing.build_core_data import BuildCoreData
 from data_processing.extend_data import ExtendData
 from data_processing.extract_attributes import ExtractAttributes
-from utils.convert_2_file import conv_data_to_lock_file, conv_data_to_csv, conv_data_to_csv_0_header
+from utils.convert_2_file import conv_data_to_lock_file, conv_data_to_csv, conv_data_to_csv_0_header, conv_csv_to_xlsx
 from utils.helper import is_ts_present
 from utils.paths import TS, ATTR, EXT, BASE_DIR, EXEC_DIR
 
@@ -94,6 +94,8 @@ class Work:
                 work_order_count = len(df)
                 print(f'Es werden {work_order_count} WORK Vorgaenge importiert.')
 
+            # Daten auslagern
+            conv_csv_to_xlsx('import', 'Work_Vorgang_Import', 'Work_Vorgang_Import')
 
             if not self.IMPORT_ACTIVE:
                 return 1
@@ -166,6 +168,8 @@ class Work:
             # sofern welche bereit fuer Import, diese importieren
             if final_work_sel_data:
                 conv_data_to_csv(final_work_sel_data, 'import', 'syscara_work_order_sellers')
+                conv_csv_to_xlsx('import', 'syscara_work_order_sellers',
+                                 'syscara_work_order_sellers')
 
                 if not self.IMPORT_ACTIVE:
                     return
@@ -241,6 +245,8 @@ class Work:
             # sofern welche vorhanden fuer Import, diese importieren
             if final_work_equip_data:
                 conv_data_to_csv(final_work_equip_data, 'import', 'Vorgang_Position_Import')
+                conv_csv_to_xlsx('import', 'Vorgang_Position_Import',
+                                 'Vorgang_Position_Import')
 
                 if not self.IMPORT_ACTIVE:
                     return
@@ -368,6 +374,10 @@ class Work:
                     'import',
                     'syscara_work_orders_warranty_head_import'
                 )
+                conv_csv_to_xlsx('import', 'syscara_work_orders_warranty_positions_import',
+                                 'syscara_work_orders_warranty_positions_import')
+                conv_csv_to_xlsx('import', 'syscara_work_orders_warranty_head_import',
+                                 'syscara_work_orders_warranty_head_import')
 
                 if not self.IMPORT_ACTIVE:
                     return
