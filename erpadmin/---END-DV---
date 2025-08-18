@@ -1,6 +1,6 @@
--SendAtOnce "Import Syscara Adressen" 
-Startzeit: 14.08.2025 14:52:00
-Endzeit:   14.08.2025 14:52:00
-Laufzeit:  0 Sek.
+-Import C:\Users\mg\Documents\PycharmProjects\Erp-Admin\SysCara_API\erpadmin\layouts\_syscara_Adressen.BPL C:\Users\mg\Documents\PycharmProjects\Erp-Admin\SysCara_API\import\syscara_customers_data_import.csv /NoFileNotExistError /NoLockError  /Mand1 
+Startzeit: 18.08.2025 12:38:37
+Endzeit:   18.08.2025 12:38:42
+Laufzeit:  5 Sek.
 
 Status: OK

@@ -31,10 +31,10 @@ def load_all():
         "store_id":        data.get("store_id", "").split("|"),
         "loop":         data.get("BP_LOOP", False),
         "sync":         data.get("SYNC_DATE", None),
-        "token":        data.get("BP_Token", ""),
-        "module_key":   data.get("Module_key", ""),
-        "import_active": data.get("Import_active", ''),
-        'intervall':     data.get("Intervall", '')
+        "token":        data.get("BP_TOKEN", ""),
+        "module_key":   data.get("MODULE_KEY", ""),
+        "import_active": data.get("IMPORT_ACTIVE", ''),
+        'intervall':     data.get("INTERVALL", '')
     }
 
     # Mandant-Store auf 1:1 ueberpruefen

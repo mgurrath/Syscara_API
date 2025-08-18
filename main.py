@@ -77,7 +77,7 @@ if __name__ == "__main__":
             idx = (idx + 1) % cfg_size
             os.environ["CONFIG_INDEX"] = str(idx)
 
-            if INTERVALL:
+            if INTERVALL and BP_LOOP and idx == 0:
                 try:
                     intervall_val = int(INTERVALL)
                 except Exception as e:
