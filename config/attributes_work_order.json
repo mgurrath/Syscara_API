@@ -201,5 +201,12 @@
     },
     "label": "User_Id",
     "key": false
+  },
+  "update_date": {
+    "name": {
+      "date": "update"
+    },
+    "label": "update_date",
+    "key": false
   }
 }

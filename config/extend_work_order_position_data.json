@@ -54,6 +54,6 @@
   "51": { "label": "VPo.RabSz", "replace_from": "INTERN", "replace_to": "100"},
   "52": { "label": "VPo.RabSz", "replace_from": "GARANTIE", "replace_to": "100"},
   "53": { "label": "none", "file": true, "dirname": "import","filename": "syscara_work_orders_warranty_positions_import", "isFirst": true, "header": true},
-  "54": { "label": "VPo.AuftrNr", "duplicate_row": true},
+  "54": { "label": "VPo.AuftrNr", "duplicate_column": true},
   "55": { "label": "VPo.RabSz", "delete": true}
 }

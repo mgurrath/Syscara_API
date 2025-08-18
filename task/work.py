@@ -54,7 +54,7 @@ class Work:
                     prev_work_order_timestamp = timestamp_file.read().strip()
 
             with open(TS['work'], 'w') as timestamp_file:
-                timestamp_file.write(now.strftime('%Y-%m-%d'))
+                timestamp_file.write(str(now))
 
         except Exception as e:
             print(f'Error at handling timestamp files: {e}')
@@ -63,7 +63,8 @@ class Work:
         print('Starte Abruf von Work-Order-Daten...')
 
         if not self.SYNC_DATE:
-            work_order_data_list = self.syscara_manager.get_work_order_data_by_date(prev_work_order_timestamp,
+            shorted_timestamp = prev_work_order_timestamp.split(' ')[0]
+            work_order_data_list = self.syscara_manager.get_work_order_data_by_date(shorted_timestamp,
                                                                                     self.STORE)
         else:
             work_order_data_list = self.syscara_manager.get_work_order_data_by_date(self.SYNC_DATE, self.STORE)
@@ -80,7 +81,8 @@ class Work:
             proc_work_order_data = BuildCoreData_instance.processed_data
 
             # Aufbereitung der Daten per Config
-            extended_data_instance = ExtendData(proc_work_order_data, EXT['work'], self.MANDANT)
+            extended_data_instance = ExtendData(proc_work_order_data, EXT['work'], self.MANDANT,
+                                                prev_work_order_timestamp)
             work_order_lock_data = extended_data_instance.data
 
             # Aufbereitete Daten als Datei abspeichern fuer spaeteres Behandeln

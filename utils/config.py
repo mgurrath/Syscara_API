@@ -34,7 +34,8 @@ def load_all():
         "token":        data.get("BP_TOKEN", ""),
         "module_key":   data.get("MODULE_KEY", ""),
         "import_active": data.get("IMPORT_ACTIVE", ''),
-        'intervall':     data.get("INTERVALL", '')
+        'intervall':     data.get("INTERVALL", ''),
+        'sync_offset':   data.get("SYNC_OFFSET", '')
     }
 
     # Mandant-Store auf 1:1 ueberpruefen
@@ -56,6 +57,7 @@ def pick(lists, idx):
     module_key = lists['module_key']
     import_active = lists['import_active'].upper() not in ('FALSE', 'FALSCH', '')
     intervall = lists['intervall']
+    sync_offset = lists['sync_offset']
 
     if sync == "None": sync = None
     return {
@@ -67,5 +69,6 @@ def pick(lists, idx):
         'module_key': module_key,
         "index": idx,
         'import_active': import_active,
-        'intervall': intervall
+        'intervall': intervall,
+        'sync_offset': sync_offset
     }

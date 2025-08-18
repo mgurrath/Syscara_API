@@ -1,8 +1,11 @@
+import datetime
 import os.path
 import subprocess
+import sys
 import traceback
-from datetime import date
+from datetime import datetime, date, timezone, timedelta
 import operator as op
+from zoneinfo import ZoneInfo
 
 import pandas as pd
 
@@ -12,10 +15,12 @@ from utils.paths import BASE_DIR, EXEC_DIR
 
 
 class ExtendData:
-    def __init__(self, data, file_path, MANDANT):
+    def __init__(self, data, file_path, mandant, prev_timestamp=None, sync_offset=None):
         self.data = data
         self.file_path = file_path
-        self.MANDANT = MANDANT
+        self.MANDANT = mandant
+        self.prev_timestamp = prev_timestamp
+        self.SYNC_OFFSET = sync_offset
         self.buero_plus_data = {}
         self.partial_processed_data = {}
         self.attributes = self.load_attributes_from_json(self.file_path)
@@ -122,10 +127,10 @@ class ExtendData:
                             # Duplikate rausloeschen
                             op_is_present = True
                             seen, del_row = self.del_dupl_proc(processed_entry, seen, del_row)
-                        elif 'duplicate_row' in value:
-                            # Duplikate rausloeschen
+                        elif 'duplicate_column' in value:
+                            # Duplikate rausloeschen auf Basis von Spalte
                             op_is_present = True
-                            seen, del_row = self.del_dupl_row_proc(processed_entry, value, seen, del_row)
+                            seen, del_row = self.del_dupl_column_proc(processed_entry, value, seen, del_row)
                         elif 'skip_config' in value:
                             op_is_present = True
                             skip_configs = self.skip_config_proc(skip_configs, value)
@@ -139,7 +144,14 @@ class ExtendData:
                             op_is_present = True
                             # Spaltenabgleich
                             self.data[entry_index], del_row = self.compare_from_proc(processed_entry, value, del_row)
-                        
+                        elif 'timestamp_filter' in value:
+                            # Rows rausfiltern sofern Daten-Timestamp vor Sync liegt
+                            op_is_present = True
+                            # sofern ts vorhanden
+                            if self.prev_timestamp:
+                                self.data[entry_index], del_row = self.timestamp_filter_proc(processed_entry, value,
+                                                                                             del_row)
+
                     # Datenreihe löschen sofern Bool gesetzt
                     if del_row:
                         del self.data[entry_index]
@@ -160,6 +172,39 @@ class ExtendData:
             print(f"An error has occured at manipulating the data, please check the config: {self.file_path}")
             print(f"Error: {e}")
             traceback.print_exc()
+
+
+    def timestamp_filter_proc(self, processed_entry, value, del_row):
+        # Timestamps einlesen, comparable machen
+        BERLIN = ZoneInfo("Europe/Berlin")
+
+        def parse_iso_assume_tz(s: str, assume_tz=BERLIN) -> datetime:
+            dt = datetime.fromisoformat(s)
+            if dt.tzinfo is None:  # handle old, tz-less strings
+                dt = dt.replace(tzinfo=assume_tz)
+            return dt
+
+        raw_data_ts = processed_entry[value["label"]]
+        raw_sync_ts = self.prev_timestamp
+
+        data_ts = parse_iso_assume_tz(raw_data_ts)  # stays aware (+02), or becomes Berlin-aware
+        sync_ts = parse_iso_assume_tz(raw_sync_ts)
+
+        # Sync-Zeit nach hinten schieben, sofern gewollt
+        if self.SYNC_OFFSET:
+            try:
+                SYNC_OFFSET = timedelta(minutes=int(self.SYNC_OFFSET))
+            except Exception as e:
+                print(f'Error: Input for SYNC_OFFSET is invalid, please insert only valid numbers in the config')
+                sys.exit(1)
+
+            sync_ts = sync_ts - SYNC_OFFSET
+
+
+        if sync_ts > data_ts:
+            del_row = True
+
+        return processed_entry, del_row
 
 
     def convToInt_proc(self, processed_entry, value):
@@ -210,7 +255,7 @@ class ExtendData:
         return filtered_data, del_row
 
 
-    def del_dupl_row_proc(self, processed_entry, value, filtered_data, del_row):
+    def del_dupl_column_proc(self, processed_entry, value, filtered_data, del_row):
         # Spalte einlesen
         key = processed_entry[value['label']]
 

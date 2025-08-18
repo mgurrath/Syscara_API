@@ -18,6 +18,7 @@ class Sale:
         self.syscara_manager = syscara_manager
         self.MANDANT = config['mandant']
         self.SYNC_DATE = config['sync_date']
+        self.SYNC_OFFSET = config['sync_offset']
         self.STORE = config['store']
         self.IMPORT_ACTIVE = config['import_active']
 
@@ -53,7 +54,7 @@ class Sale:
                 with open(TS['sale'], 'r') as timestamp_file:
                     prev_order_timestamp = timestamp_file.read().strip()
             with open(TS['sale'], 'w') as timestamp_file:
-                timestamp_file.write(now.strftime('%Y-%m-%d'))
+                timestamp_file.write(str(now))
         except Exception as e:
             print(f'Error at handling timestamp files: {e}')
             sys.exit()
@@ -61,7 +62,8 @@ class Sale:
         print('Starte Abruf von Sale-Order-Daten...')
 
         if not self.SYNC_DATE:
-            sale_order_data_list = self.syscara_manager.get_sale_order_data_by_date(prev_order_timestamp, self.STORE)
+            shorted_timestamp = prev_order_timestamp.split(' ')[0]
+            sale_order_data_list = self.syscara_manager.get_sale_order_data_by_date(shorted_timestamp, self.STORE)
         else:
             sale_order_data_list = self.syscara_manager.get_sale_order_data_by_date(self.SYNC_DATE, self.STORE)
 
@@ -74,7 +76,8 @@ class Sale:
             BuildCoreData_instance = BuildCoreData(extr_sale_data, ATTR['sale'])
             processed_sale_data = BuildCoreData_instance.processed_data
 
-            extended_data_instance = ExtendData(processed_sale_data, EXT['sale'], self.MANDANT)
+            extended_data_instance = ExtendData(processed_sale_data, EXT['sale'], self.MANDANT, prev_order_timestamp,
+                                                self.SYNC_OFFSET)
             final_sale_data = extended_data_instance.data
 
             print(f'Es werden {len(final_sale_data)} SALE Vorgaenge importiert.')

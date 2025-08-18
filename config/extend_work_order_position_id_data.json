@@ -2,7 +2,7 @@
   "1": { "label": "all", "replace_from": "\t", "replace_to": ";"},
   "2": { "label": "all", "replace_from": "\"", "replace_to": "''"},
   "3": { "label": "all", "replace_from": "None", "replace_to": ""},
-  "4": { "label": "DUMMY_Vog.BelegNr", "duplicate_row": true},
+  "4": { "label": "DUMMY_Vog.BelegNr", "duplicate_column": true},
   "5": {"label": "BelegArtNr","column_index": 5, "value": "%WORK_ORDERS_BelegArtNrGarantie%", "add_column": true},
   "6": { "label": "Vog.Bez", "addString": true, "position": 1 ,"condition": "equal", "value": "STORNIERT - ", "comp_val": "CANCELLATION", "comp_col": "DUMMY_Status"},
   "7": { "label": "DUMMY_Status", "compare_from": "DUMMY_Status", "expect": "OFFER", "found": "DELETE", "notFound": "None", "accurate": true},

@@ -35,5 +35,7 @@
   "25": {"label": "%SALE_ORDERS_EZ%", "replace_from": "null", "replace_to": ""},
   "26": {"label": "%SALE_ORDERS_EZ%", "replace_from": "-", "replace_to": ""},
   "27": {"label": "none", "file": true, "filename": "syscara_orders_sellers_ID", "isFirst": true, "dirname": "_work"},
-  "28": {"label": "User_Id", "delete": true}
+  "28": {"label": "User_Id", "delete": true},
+  "29": {"label": "update_date", "timestamp_filter": true},
+  "30": {"label": "update_date", "delete": true}
 }

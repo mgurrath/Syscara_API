@@ -31,7 +31,7 @@ def conv_data_to_csv_0_header(data, dest_dir, filename):
 def conv_csv_to_xlsx(src_dir ,input_filename,output_filename):
     input_file_path = os.path.join(BASE_DIR, src_dir, input_filename + '.csv')
     if not os.path.isfile(input_file_path):
-        print(f"Error at converting csv into xlsx: File {input_file_path} cant be found or doesnt exist")
+        print(f"Warning: Converting CSV into XLSX: File {input_file_path} cant be found or doesnt exist")
         return
 
     # I/O Paths setzen, init.
