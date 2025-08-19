@@ -7,7 +7,7 @@
     "url": "https://admin.syscara.com/fahrzeuge/list/?q="
   },
   "extend_vehicle_data": {
-    "9": {"value": "BP_Lagernummer"}
+    "10": {"value": "BP_Lagernummer"}
   },
   "attributes_vehicle_doc": {
     "vehicle_id": "VEHICLES_PreArtNr"

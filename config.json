@@ -2,11 +2,11 @@
     "username": "scAPI_bueroplus",
     "password": "afK?Ff_%+wF-YBrFqQ_Q-VW_P%T8?-7=RrVWMxKTB9tYbzMPT/9F3aKdWTNp/hpc",
     "mandant": {
-        "BP_TOKEN": "cl7xdgIOLhha4HTJygfNnnHWBOeKNZgttgkX6rNbdDKI29UPUkMJ3oEK8Mw-HomDT8oGgBZ4",
+        "BP_TOKEN": "FIoUucBJgbK5QeaPCGFZJIYuj3afIn15zd3_zDNlcfnN-aI=",
         "MODULE_KEY": "H@7%rQx!zP2&wL9*K1dM",
         "IMPORT_ACTIVE": "false",
         "BP_LOOP": "false",
-        "SYNC_DATE": "",
+        "SYNC_DATE": "2025-08-10",
         "SYNC_OFFSET": "60",
         "INTERVALL": "10",
         "BP_SyscaraIdent": "SC",
