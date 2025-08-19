@@ -82,8 +82,13 @@ class Vehicle:
             print(f'Es werden {len(final_veh_data)} Fahrzeug-Daten importiert.')
 
             if final_veh_data:
+                # Abspeichern und auslagern der Dateien fuer Import, Einsicht
                 conv_data_to_csv_0_header(final_veh_data, 'import', 'syscara_vehicle_data_import')
-                conv_csv_to_xlsx('import', 'syscara_vehicle_data_import', 'syscara_vehicle_data_import')
+
+                # Auslagern der Daten fuer Einsicht
+                conv_data_to_csv(final_veh_data, 'import', 'syscara_vehicle_data_import_view')
+                conv_csv_to_xlsx('import', 'syscara_vehicle_data_import_view',
+                                 'syscara_vehicle_data_import')
 
                 if not self.IMPORT_ACTIVE:
                     return

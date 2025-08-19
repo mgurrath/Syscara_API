@@ -79,7 +79,7 @@ if __name__ == "__main__":
 
             if INTERVALL and BP_LOOP and idx == 0:
                 try:
-                    intervall_val = int(INTERVALL)
+                    intervall_val = int(INTERVALL) * 60
                 except Exception as e:
                     print(f'Die Eingabe fuer das Intervall ist ungueltig, bitte passen Sie diese in der Config an')
                     sys.exit(1)

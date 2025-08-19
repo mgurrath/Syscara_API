@@ -7,7 +7,7 @@ import time
 from data_processing.build_core_data import BuildCoreData
 from data_processing.extend_data import ExtendData
 from data_processing.extract_attributes import ExtractAttributes
-from utils.convert_2_file import conv_data_to_csv_0_header, conv_csv_to_xlsx
+from utils.convert_2_file import conv_data_to_csv_0_header, conv_csv_to_xlsx, conv_data_to_csv
 from utils.helper import is_ts_present
 from utils.paths import TS, ATTR, EXT, BASE_DIR, EXEC_DIR
 
@@ -65,8 +65,12 @@ class Customer:
             if final_cust_data:
                 # Abspeichern der Kunden-Daten in CSV
                 conv_data_to_csv_0_header(final_cust_data, 'import', 'syscara_customer_data_import')
+
+                # Auslagern der Daten fuer Einsicht
+                conv_data_to_csv(final_cust_data, 'import', 'syscara_customer_data_import_view')
                 # Abspeichern der Daten in XLSX
-                conv_csv_to_xlsx('import', 'syscara_customer_data_import', 'syscara_customer_data_import')
+                conv_csv_to_xlsx('import', 'syscara_customer_data_import_view',
+                                 'syscara_customer_data_import')
 
                 if not self.IMPORT_ACTIVE:
                     return

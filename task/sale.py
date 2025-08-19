@@ -85,7 +85,11 @@ class Sale:
             if final_sale_data:
                 conv_data_to_csv(final_sale_data, '_work', 'syscara_orders_head')
                 conv_data_to_csv_0_header(final_sale_data, "import", 'Sale_Vorgang_Import')
-                conv_csv_to_xlsx('import', 'Sale_Vorgang_Import', 'Sale_Vorgang_Import')
+
+                # Auslagern der Daten fuer Einsicht
+                conv_data_to_csv(final_sale_data, "import", 'Sale_Vorgang_Import_view')
+                conv_csv_to_xlsx('import', 'Sale_Vorgang_Import_view',
+                                 'Sale_Vorgang_Import')
 
                 if not self.IMPORT_ACTIVE:
                     return 1
