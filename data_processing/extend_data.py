@@ -200,7 +200,6 @@ class ExtendData:
 
             sync_ts = sync_ts - SYNC_OFFSET
 
-
         if sync_ts > data_ts:
             del_row = True
 

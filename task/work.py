@@ -81,8 +81,12 @@ class Work:
             proc_work_order_data = BuildCoreData_instance.processed_data
 
             # Aufbereitung der Daten per Config
-            extended_data_instance = ExtendData(proc_work_order_data, EXT['work'], self.MANDANT,
+            if not self.SYNC_DATE:
+                extended_data_instance = ExtendData(proc_work_order_data, EXT['work'], self.MANDANT,
                                                 prev_work_order_timestamp)
+            else:
+                extended_data_instance = ExtendData(proc_work_order_data, EXT['work'], self.MANDANT,
+                                                    self.SYNC_DATE)
             work_order_lock_data = extended_data_instance.data
 
             # Aufbereitete Daten als Datei abspeichern fuer spaeteres Behandeln

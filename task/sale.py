@@ -76,8 +76,13 @@ class Sale:
             BuildCoreData_instance = BuildCoreData(extr_sale_data, ATTR['sale'])
             processed_sale_data = BuildCoreData_instance.processed_data
 
-            extended_data_instance = ExtendData(processed_sale_data, EXT['sale'], self.MANDANT, prev_order_timestamp,
-                                                self.SYNC_OFFSET)
+            if not self.SYNC_DATE:
+                extended_data_instance = ExtendData(processed_sale_data, EXT['sale'], self.MANDANT,
+                                                    prev_order_timestamp,self.SYNC_OFFSET)
+            else:
+                extended_data_instance = ExtendData(processed_sale_data, EXT['sale'], self.MANDANT,
+                                                    self.SYNC_DATE, self.SYNC_OFFSET)
+
             final_sale_data = extended_data_instance.data
 
             print(f'Es werden {len(final_sale_data)} SALE Vorgaenge importiert.')
@@ -149,9 +154,9 @@ class Sale:
                             os.path.join(EXEC_DIR, 'erpadmin', 'vorgangPositionAdd.bat'),
                             EXEC_DIR,
                             self.MANDANT,
-                            data['Vog.BelegNr'],
-                            data['VPO.Mge'],
                             data['VPo.ArtNr'],
+                            data['VPO.Mge'],
+                            data['Vog.BelegNr'],
                             'Import Syscara Fahrzeug Auftragsbestaetigungen',
                         ],
                         shell=True,

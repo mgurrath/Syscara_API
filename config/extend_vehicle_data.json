@@ -4,7 +4,7 @@
   "3": {"label": "all","replace_from": "&#147", "replace_to": ""},
   "4": {"label": "all","replace_from": ";", "replace_to": ","},
   "5": {"label": "all","replace_from": "\t", "replace_to": ";"},
-  "6": {"label": "all","replace_from": "\"", "replace_to": "'"},
+  "6": {"label": "all","replace_from": "\"", "replace_to": "''"},
   "7": {"label": "Listenpreis","replace_from": ".", "replace_to": ","},
   "8": {"label": "Angebotspreis","replace_from": ".", "replace_to": ","},
   "9": {"label": "Basispreis","replace_from": ".", "replace_to": ","},
