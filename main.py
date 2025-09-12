@@ -67,11 +67,11 @@ if __name__ == "__main__":
 
             # Ordner bereinigen
             files = glob.glob(os.path.join(BASE_DIR, '_work', '*'))
-            for f in files:
-                os.remove(f)
+            #for f in files:
+            #    os.remove(f)
             files = glob.glob(os.path.join(BASE_DIR, 'import', '*'))
-            for f in files:
-                os.remove(f)
+            #for f in files:
+            #    os.remove(f)
 
             # Naechsten Mandanten/ Store durchfuehren (wrap-around)
             idx = (idx + 1) % cfg_size

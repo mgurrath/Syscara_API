@@ -184,6 +184,7 @@ class Work:
                 process = subprocess.Popen(
                     [
                         os.path.join(EXEC_DIR, 'erpadmin', 'writeDataFromFile.bat'),
+                        BASE_DIR,
                         EXEC_DIR,
                         self.MANDANT,
                         'Vorgang',
@@ -288,6 +289,7 @@ class Work:
                     process = subprocess.Popen(
                         [
                             os.path.join(EXEC_DIR, 'erpadmin', 'writeDataFromFile.bat'),
+                            BASE_DIR,
                             EXEC_DIR,
                             self.MANDANT,
                             'Vorgang',

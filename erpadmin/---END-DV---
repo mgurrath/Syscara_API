@@ -1,6 +1,6 @@
--CSVKonverter C:\Users\mg\Documents\PycharmProjects\Erp-Admin\SysCara_API\_work\syscara_order_selector.csv DBLookUp 5 Artikel Ref 4 ArtNr /Header /Mand1 
-Startzeit: 19.08.2025 12:09:20
-Endzeit:   19.08.2025 12:09:30
-Laufzeit:  10 Sek.
+-SendAtOnce "Import Syscara Fahrzeug Auftragsbestaetigungen" 
+Startzeit: 12.09.2025 14:21:36
+Endzeit:   12.09.2025 14:21:36
+Laufzeit:  0 Sek.
 
 Status: OK

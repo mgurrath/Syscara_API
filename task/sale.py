@@ -1,7 +1,6 @@
 import os
 import subprocess
 import sys
-import time
 from datetime import datetime
 import pandas as pd
 
@@ -88,7 +87,7 @@ class Sale:
             print(f'Es werden {len(final_sale_data)} SALE Vorgaenge importiert.')
 
             if final_sale_data:
-                conv_data_to_csv(final_sale_data, '_work', 'syscara_orders_head')
+                conv_data_to_csv(final_sale_data, '_work', 'syscara_sale_orders_head')
                 conv_data_to_csv_0_header(final_sale_data, "import", 'Sale_Vorgang_Import')
 
                 # Auslagern der Daten fuer Einsicht
@@ -213,6 +212,7 @@ class Sale:
                 process = subprocess.Popen(
                     [
                         os.path.join(EXEC_DIR, 'erpadmin', 'writeDataFromFile.bat'),
+                        BASE_DIR,
                         EXEC_DIR,
                         self.MANDANT,
                         'Vorgang',
@@ -281,6 +281,7 @@ class Sale:
                 process = subprocess.Popen(
                     [
                         os.path.join(EXEC_DIR, 'erpadmin', 'writeDataFromFile.bat'),
+                        BASE_DIR,
                         EXEC_DIR,
                         self.MANDANT,
                         'Vorgang',
