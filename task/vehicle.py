@@ -15,7 +15,7 @@ from utils.convert_2_file import (
     conv_data_to_csv,
 )
 from utils.helper import is_ts_present
-from utils.paths import BASE_DIR, EXT, ATTR, TS, EXEC_DIR
+from utils.paths import BASE_DIR, EXT, ATTR, TS, EXEC_DIR, ERP
 
 
 class Vehicle:
@@ -97,7 +97,7 @@ class Vehicle:
                 if os.path.isfile(csv_path):
                     process = subprocess.Popen(
                         [
-                            os.path.join(EXEC_DIR, 'erpadmin', 'import.bat'),
+                            ERP['import'],
                             BASE_DIR,
                             EXEC_DIR,
                             self.MANDANT,
@@ -179,7 +179,7 @@ class Vehicle:
                             file_path = f'files\\{filename}'
                             process = subprocess.Popen(
                                 [
-                                    os.path.join(EXEC_DIR, 'erpadmin', 'InsertDocument.bat'),
+                                    ERP['insertDoc'],
                                     BASE_DIR,
                                     EXEC_DIR,
                                     self.MANDANT,

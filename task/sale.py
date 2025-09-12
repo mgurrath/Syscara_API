@@ -9,7 +9,7 @@ from data_processing.extend_data import ExtendData
 from data_processing.extract_attributes import ExtractAttributes
 from utils.convert_2_file import conv_data_to_csv, conv_data_to_csv_0_header, conv_csv_to_xlsx
 from utils.helper import is_ts_present
-from utils.paths import TS, ATTR, EXT, BASE_DIR, EXEC_DIR
+from utils.paths import TS, ATTR, EXT, BASE_DIR, EXEC_DIR, ERP
 
 
 class Sale:
@@ -102,7 +102,7 @@ class Sale:
                 if os.path.isfile(csv_path):
                     process = subprocess.Popen(
                         [
-                            os.path.join(EXEC_DIR, 'erpadmin', 'import.bat'),
+                            ERP['import'],
                             BASE_DIR,
                             EXEC_DIR,
                             self.MANDANT,
@@ -128,7 +128,7 @@ class Sale:
                 if os.path.isfile(delete_csv):
                     process = subprocess.Popen(
                         [
-                            os.path.join(EXEC_DIR, 'erpadmin', 'deleteDataFromFile.bat'),
+                            ERP['delete'],
                             BASE_DIR,
                             EXEC_DIR,
                             self.MANDANT,
@@ -150,7 +150,7 @@ class Sale:
                 for data in final_sale_data:
                     process = subprocess.Popen(
                         [
-                            os.path.join(EXEC_DIR, 'erpadmin', 'vorgangPositionAdd.bat'),
+                            ERP['posAdd'],
                             EXEC_DIR,
                             self.MANDANT,
                             data['VPo.ArtNr'],
@@ -211,7 +211,7 @@ class Sale:
 
                 process = subprocess.Popen(
                     [
-                        os.path.join(EXEC_DIR, 'erpadmin', 'writeDataFromFile.bat'),
+                        ERP['writeData'],
                         BASE_DIR,
                         EXEC_DIR,
                         self.MANDANT,
@@ -280,7 +280,7 @@ class Sale:
 
                 process = subprocess.Popen(
                     [
-                        os.path.join(EXEC_DIR, 'erpadmin', 'writeDataFromFile.bat'),
+                        ERP['writeData'],
                         BASE_DIR,
                         EXEC_DIR,
                         self.MANDANT,
@@ -351,7 +351,7 @@ class Sale:
                 if os.path.isfile(csv_discount):
                     process = subprocess.Popen(
                         [
-                            os.path.join(EXEC_DIR, 'erpadmin', 'vorgangPositionAddFromFile.bat'),
+                            ERP['posAddFile'],
                             BASE_DIR,
                             EXEC_DIR,
                             self.MANDANT,

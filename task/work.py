@@ -10,7 +10,7 @@ from data_processing.extend_data import ExtendData
 from data_processing.extract_attributes import ExtractAttributes
 from utils.convert_2_file import conv_data_to_lock_file, conv_data_to_csv, conv_data_to_csv_0_header, conv_csv_to_xlsx
 from utils.helper import is_ts_present
-from utils.paths import TS, ATTR, EXT, BASE_DIR, EXEC_DIR
+from utils.paths import TS, ATTR, EXT, BASE_DIR, EXEC_DIR, ERP
 
 
 class Work:
@@ -104,6 +104,7 @@ class Work:
             conv_csv_to_xlsx('import', 'Work_Vorgang_Import_view',
                              'Work_Vorgang_Import')
 
+            # Import vermeiden, sofern Config gesetzt
             if not self.IMPORT_ACTIVE:
                 return 1
 
@@ -111,7 +112,7 @@ class Work:
             if os.path.isfile(work_order_path):
                 process = subprocess.Popen(
                     [
-                        os.path.join(EXEC_DIR, 'erpadmin', 'import.bat'),
+                        ERP['import'],
                         BASE_DIR,
                         EXEC_DIR,
                         self.MANDANT,
@@ -183,7 +184,7 @@ class Work:
 
                 process = subprocess.Popen(
                     [
-                        os.path.join(EXEC_DIR, 'erpadmin', 'writeDataFromFile.bat'),
+                        ERP['writeData'],
                         BASE_DIR,
                         EXEC_DIR,
                         self.MANDANT,
@@ -263,7 +264,7 @@ class Work:
                 if os.path.isfile(csv_path):
                     process = subprocess.Popen(
                         [
-                            os.path.join(EXEC_DIR, 'erpadmin', 'vorgangPositionAddFromFile.bat'),
+                            ERP['posAddFile'],
                             BASE_DIR,
                             EXEC_DIR,
                             self.MANDANT,
@@ -288,7 +289,7 @@ class Work:
                 if os.path.isfile(work_lock_file) and re.search(r'[A-Za-z]', file_content):
                     process = subprocess.Popen(
                         [
-                            os.path.join(EXEC_DIR, 'erpadmin', 'writeDataFromFile.bat'),
+                            ERP['writeData'],
                             BASE_DIR,
                             EXEC_DIR,
                             self.MANDANT,
@@ -397,7 +398,7 @@ class Work:
                 if os.path.isfile(csv_path):
                     process = subprocess.Popen(
                         [
-                            os.path.join(EXEC_DIR, 'erpadmin', 'import.bat'),
+                            ERP['import'],
                             BASE_DIR,
                             EXEC_DIR,
                             self.MANDANT,
@@ -425,7 +426,7 @@ class Work:
                 if os.path.isfile(csv_pos):
                     process = subprocess.Popen(
                         [
-                            os.path.join(EXEC_DIR, 'erpadmin', 'vorgangPositionAddFromFile.bat'),
+                            ERP['posAddFile'],
                             BASE_DIR,
                             EXEC_DIR,
                             self.MANDANT,

@@ -25,7 +25,7 @@ ERP = {
     'dblookup':     os.path.join(ERP_DIR, 'dbLookup.bat'),
     'delete':       os.path.join(ERP_DIR, 'deleteDataFromFile.bat'),
     'import':       os.path.join(ERP_DIR, 'import.bat'),
-    'insert':       os.path.join(ERP_DIR, 'InsertDocument.bat'),
+    'insertDoc':       os.path.join(ERP_DIR, 'InsertDocument.bat'),
     'posAdd':       os.path.join(ERP_DIR, 'vorgangPositionAdd.bat'),
     'posAddFile':   os.path.join(ERP_DIR, 'vorgangPositionAddFromFile.bat'),
     'writeData':    os.path.join(ERP_DIR, 'writeDataFromFile.bat')
@@ -88,7 +88,7 @@ PATH_LIST = [
     ERP['dblookup'],
     ERP['delete'],
     ERP['import'],
-    ERP['insert'],
+    ERP['insertDoc'],
     ERP['posAdd'],
     ERP['posAddFile'],
     ERP['writeData']

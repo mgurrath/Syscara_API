@@ -9,7 +9,8 @@ from data_processing.extend_data import ExtendData
 from data_processing.extract_attributes import ExtractAttributes
 from utils.convert_2_file import conv_data_to_csv_0_header, conv_csv_to_xlsx, conv_data_to_csv
 from utils.helper import is_ts_present
-from utils.paths import TS, ATTR, EXT, BASE_DIR, EXEC_DIR
+from utils.paths import TS, ATTR, EXT, BASE_DIR, EXEC_DIR, ERP
+
 
 class Customer:
     def __init__(self, syscara_manager, config):
@@ -79,7 +80,7 @@ class Customer:
                 if os.path.isfile(csv_path):
                     process = subprocess.Popen(
                         [
-                            os.path.join(EXEC_DIR, 'erpadmin', 'import.bat'),
+                            ERP['import'],
                             BASE_DIR,
                             EXEC_DIR,
                             self.MANDANT,
