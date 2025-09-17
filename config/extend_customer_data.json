@@ -42,5 +42,6 @@
   "33": {"label": "«Adr.Re.LandKennz»", "replace_from": "VA", "replace_to": "V"},
   "34": { "label": "«Adr.AdrNr»", "compare_from": "«Adr.AdrNr»", "expect": "", "found": "DELETE", "notFound": "None", "accurate": true},
   "35": { "label": "none", "duplicate": true},
-  "36": { "label": "«Adr.SuchBeg»", "replace_from": "?", "replace_to": ""}
+  "36": { "label": "«Adr.SuchBeg»", "replace_from": "?", "replace_to": ""},
+  "37": { "label": "«Adr.SuchBeg»", "copy": true ,"input_col": "«Adr.Re.Na2»", "comp_col": "«Adr.Re.Asp.Anr[;;;salutation]»", "comp_val": "Firma", "accurate": true}
 }

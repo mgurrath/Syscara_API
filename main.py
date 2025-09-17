@@ -10,7 +10,7 @@ from task.sale import Sale
 from task.vehicle import Vehicle
 from task.work import Work
 from utils.helper import load_ts_structure
-from utils.paths import PATH_LIST, BASE_DIR, EXEC_DIR
+from utils.paths import PATH_LIST, BASE_DIR
 
 from utils.config import req_paths_are_present, load_all, pick
 from manager.syscara_manager import SysCaraManager
@@ -63,7 +63,6 @@ if __name__ == "__main__":
                 # Work-Task Objekt init. und ausfuehren
                 work_task = Work(syscara_manager, config)
                 work_task.call()
-
 
             # Ordner bereinigen
             files = glob.glob(os.path.join(BASE_DIR, '_work', '*'))

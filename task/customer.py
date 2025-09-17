@@ -73,6 +73,7 @@ class Customer:
                 conv_csv_to_xlsx('import', 'syscara_customer_data_import_view',
                                  'syscara_customer_data_import')
 
+                # Flag ueberpruefen, ob Import durchgefuehrt werden soll
                 if not self.IMPORT_ACTIVE:
                     return
 
