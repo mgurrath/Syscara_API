@@ -17,6 +17,7 @@ class Customer:
         self.syscara_manager = syscara_manager
         self.MANDANT = config['mandant']
         self.SYNC_DATE = config['sync_date']
+        self.SYNC_OFFSET = config['sync_offset']
         self.STORE = config['store']
         self.IMPORT_ACTIVE = config['import_active']
 
@@ -37,7 +38,7 @@ class Customer:
                 with open(TS['cust'], 'r') as timestamp_file:
                     prev_customer_timestamp = timestamp_file.read().strip()
             with open(TS['cust'], "w") as timestamp_file:
-                timestamp_file.write(now.strftime('%Y-%m-%d'))
+                timestamp_file.write(str(now))
         except Exception as e:
             print(f'Error at handling timestamp files: {e}')
             sys.exit()
@@ -45,9 +46,11 @@ class Customer:
         print('Starte Abruf von Kunden Daten...')
 
         if not self.SYNC_DATE:
-            cust_data_list = self.syscara_manager.get_customer_data_from_orders(prev_customer_timestamp, self.STORE)
+            cust_data_list = self.syscara_manager.get_customer_data_from_orders(prev_customer_timestamp, self.STORE,
+                                                                                self.SYNC_OFFSET)
         else:
-            cust_data_list = self.syscara_manager.get_customer_data_from_orders(self.SYNC_DATE, self.STORE)
+            cust_data_list = self.syscara_manager.get_customer_data_from_orders(self.SYNC_DATE, self.STORE,
+                                                                                self.SYNC_OFFSET)
 
         if cust_data_list:
             print('Kunden Daten wurden gefunden, starte Aufbereitung und Import...')
