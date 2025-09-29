@@ -24,7 +24,7 @@ class ConstantManager:
 
         # Ueber Config-Mandant-Attr. iterieren und in Constant-config einfuegen
         if not 'mandant' in config:
-            print('Mandant-Attribute is missing in config.json')
+            print('Mandant-Attribute is missing in config.json5')
 
         mand_config = config['mandant']
 

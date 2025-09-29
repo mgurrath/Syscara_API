@@ -2,20 +2,30 @@
     "username": "scAPI_bueroplus",
     "password": "afK?Ff_%+wF-YBrFqQ_Q-VW_P%T8?-7=RrVWMxKTB9tYbzMPT/9F3aKdWTNp/hpc",
     "mandant": {
+        // Modul-Schluessel, also Umpfang des Programms, ob nur Fahrzeuge, oder auch SALE oder WORK
         "MODULE_KEY": "Gn0kvwky3QKbYW8YXInx2kYAVxG7bcR7zInj_bfoJv6owNk=",
+        // Nicht anfassen
         "MASTER_PASSWORD": "H@7%rQx!zP2&wL9*K1dM",
+        // Import-Funktion an/ausschalten im Bezug auf das Importieren der Daten nach Buero-plus
         "IMPORT_ACTIVE": "false",
+        // An/Ausschalten ob Programm Endlos durchlaufen soll?
         "BP_LOOP": "false",
-        "SYNC_DATE": "",
-        "SYNC_OFFSET": "",
+        // Intervall zwischen den Ausfuehrungen , in (min.)
         "INTERVALL": "10",
+        // Synchronisations-Datum setzen fuer wann Daten von der API abgerufen werden sollen
+        "SYNC_DATE": "",
+        // Synchronisation-zeit in Bezug auf Datum/Uhrzeit nach hinten setzen zb vor 1 stunde.. (60) , in (min.)
+        "SYNC_OFFSET": "",
+
+        "STORE_ID": "",
+
+
         "BP_SyscaraIdent": "SC",
         "BP_Lagernummer": "1",
         "BP_ArtNrSonstige": "-",
         "BP_Mandant": "1",
         "BP_MAND_LANDKZ": "DE",
         "BP_MAND_Std_StSz": "1,19",
-        "store_id": "",
         "BP_ORDERS_TextKz1": "WAHR",
         "BP_ORDERS_TextKz2": "WAHR",
         "BP_ORDERS_TextKz3": "WAHR",

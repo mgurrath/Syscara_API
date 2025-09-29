@@ -18,7 +18,7 @@ class Sale:
         self.MANDANT = config['mandant']
         self.SYNC_DATE = config['sync_date']
         self.SYNC_OFFSET = config['sync_offset']
-        self.STORE = config['store']
+        self.STORE = config['store_id']
         self.IMPORT_ACTIVE = config['import_active']
 
 

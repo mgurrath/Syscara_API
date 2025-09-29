@@ -74,12 +74,12 @@ class SysCaraManager:
         return customer_data_list  # Die Liste mit den Kundeninformationen zur?ckgeben
 
 
-    def get_vehicle_data_by_date(self, update_date):
+    def get_vehicle_data_by_date(self, update_date, store_id):
         print(f"Datum: {update_date}")
         try:
             vehicle_data_list = []
 
-            vehicle_data = self.syscara_service.get_vehicles_by_date(update_date)
+            vehicle_data = self.syscara_service.get_vehicles_by_date(update_date, store_id)
 
             if vehicle_data:
                 for key,value in vehicle_data.items():
@@ -91,11 +91,11 @@ class SysCaraManager:
             print(f"Error at handling vehicle data by date: {e}")
             sys.exit(1)
 
-    def get_vehicle_doc_data_by_date(self, update_date):
+    def get_vehicle_doc_data_by_date(self, update_date, store_id):
         try:
             vehicle_doc_data_list = []
 
-            vehicle_data_from_date = self.get_vehicle_data_by_date(update_date)
+            vehicle_data_from_date = self.get_vehicle_data_by_date(update_date, store_id)
 
             if vehicle_data_from_date:
                 for vehicle_data in vehicle_data_from_date:

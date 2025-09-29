@@ -178,8 +178,8 @@ class SysCaraService:
         except Exception as e:
             print(f"An error occurred at fetching rent_order data by date: {str(e)}")
 
-    def get_vehicles_by_date(self, date):
-        url = f"https://api.syscara.com/sale/vehicles/?update={date}"
+    def get_vehicles_by_date(self, date, store_id):
+        url = f"https://api.syscara.com/sale/vehicles/?update={date}&store={store_id}"
         try:
             response = requests.get(url, auth=self.auth)
             if response.status_code == 200:

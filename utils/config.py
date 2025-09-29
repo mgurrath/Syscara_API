@@ -2,6 +2,8 @@ import json
 import os
 import sys
 
+import json5
+
 from utils.paths import CONFIG_PATH
 
 def req_paths_are_present(path_list):
@@ -17,7 +19,7 @@ def verify_path_exists(file_path):
 
 def _read_raw():
     with open(CONFIG_PATH, 'r') as f:
-        return json.load(f).get("mandant", {})
+        return json5.load(f).get("mandant", {})
 
 
 def load_all():
@@ -28,7 +30,7 @@ def load_all():
     # Config-Attr. mit Sep. einlesen sofern mehrere Mandanten gegeben
     lists = {
         "mandant":          data.get("BP_Mandant", "").split("|"),
-        "store_id":         data.get("store_id", "").split("|"),
+        "store_id":         data.get("STORE_ID", "").split("|"),
         "loop":             data.get("BP_LOOP", False),
         "sync":             data.get("SYNC_DATE", None),
         "master_password":  data.get("MASTER_PASSWORD", ""),
@@ -62,7 +64,7 @@ def pick(lists, idx):
     if sync == "None": sync = None
     return {
         "mandant":          mandant,
-        "store":            store_id,
+        "store_id":         store_id,
         "loop":             loop,
         "sync_date":        sync,
         'master_password':  master_password,

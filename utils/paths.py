@@ -15,7 +15,7 @@ ERP_DIR = os.path.join(EXEC_DIR, 'erpadmin')
 LAYOUT_DIR_PATH = os.path.join(ERP_DIR, 'layouts')
 
 # ——— Main Config File ———
-CONFIG_PATH = os.path.join(EXEC_DIR, 'config.json')
+CONFIG_PATH = os.path.join(EXEC_DIR, 'config.json5')
 
 # ——— Constant File ———
 CONST_PATH = os.path.join(CFG_DIR,'constants_config.json')

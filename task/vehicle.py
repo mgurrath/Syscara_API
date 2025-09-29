@@ -22,6 +22,7 @@ class Vehicle:
     def __init__(self, syscara_manager, config):
         self.syscara_manager = syscara_manager
         self.MANDANT = config['mandant']
+        self.STORE = config['store_id']
         self.SYNC_DATE = config['sync_date']
         self.SYNC_OFFSET = config['sync_offset']
         self.IMPORT_ACTIVE = config['import_active']
@@ -65,9 +66,9 @@ class Vehicle:
         # API-Abruf von Fahrzeug-Daten
         if not self.SYNC_DATE:
             shorted_veh_timestamp = prev_vehicle_timestamp.split(' ')[0]
-            vehicle_data_list = self.syscara_manager.get_vehicle_data_by_date(shorted_veh_timestamp)
+            vehicle_data_list = self.syscara_manager.get_vehicle_data_by_date(shorted_veh_timestamp, self.STORE)
         else:
-            vehicle_data_list = self.syscara_manager.get_vehicle_data_by_date(self.SYNC_DATE)
+            vehicle_data_list = self.syscara_manager.get_vehicle_data_by_date(self.SYNC_DATE, self.STORE)
 
         if vehicle_data_list:
             print('Fahrzeug Daten wurden gefunden, starte Aufbereitung und Import...')
@@ -152,9 +153,9 @@ class Vehicle:
         print('Starte Abruf von Fahrzeug-Dokument Daten...')
 
         if not self.SYNC_DATE:
-            vehicle_doc_data_list = self.syscara_manager.get_vehicle_doc_data_by_date(prev_veh_doc_timestamp)
+            vehicle_doc_data_list = self.syscara_manager.get_vehicle_doc_data_by_date(prev_veh_doc_timestamp, self.STORE)
         else:
-            vehicle_doc_data_list = self.syscara_manager.get_vehicle_doc_data_by_date(self.SYNC_DATE)
+            vehicle_doc_data_list = self.syscara_manager.get_vehicle_doc_data_by_date(self.SYNC_DATE, self.STORE)
 
         if vehicle_doc_data_list:
             print('Fahrzeug-Dokument Daten wurden gefunden, starte Aufbereitung und Import...')

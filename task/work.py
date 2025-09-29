@@ -18,7 +18,7 @@ class Work:
         self.syscara_manager = syscara_manager
         self.MANDANT = config['mandant']
         self.SYNC_DATE = config['sync_date']
-        self.STORE = config['store']
+        self.STORE = config['store_id']
         self.IMPORT_ACTIVE = config['import_active']
 
 
