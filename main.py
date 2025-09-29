@@ -33,13 +33,13 @@ if __name__ == "__main__":
             # Einlesen der Config:
             config = pick(cfg_list,idx)
             BP_LOOP = config["loop"]
-            TOKEN = config["token"]
-            MODULE_KEY = config['module_key']
+            MODULE_KEY = config["module_key"]
+            MASTER_PASSWORD = config['master_password']
             INTERVALL = config['intervall']
 
             # Module_key und Token einlesen um Access zu erlangen
-            authenticator = Authenticator(MODULE_KEY)
-            module_access = authenticator.authenticate(TOKEN)
+            authenticator = Authenticator(MASTER_PASSWORD)
+            module_access = authenticator.authenticate(MODULE_KEY)
 
             # Initialisierung des SysCaraManager-Objekts zum Abrufen der Daten von der Syscara-API
             syscara_manager = SysCaraManager()

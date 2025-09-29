@@ -27,15 +27,15 @@ def load_all():
 
     # Config-Attr. mit Sep. einlesen sofern mehrere Mandanten gegeben
     lists = {
-        "mandant":      data.get("BP_Mandant", "").split("|"),
-        "store_id":        data.get("store_id", "").split("|"),
-        "loop":         data.get("BP_LOOP", False),
-        "sync":         data.get("SYNC_DATE", None),
-        "token":        data.get("BP_TOKEN", ""),
-        "module_key":   data.get("MODULE_KEY", ""),
-        "import_active": data.get("IMPORT_ACTIVE", ''),
-        'intervall':     data.get("INTERVALL", ''),
-        'sync_offset':   data.get("SYNC_OFFSET", '')
+        "mandant":          data.get("BP_Mandant", "").split("|"),
+        "store_id":         data.get("store_id", "").split("|"),
+        "loop":             data.get("BP_LOOP", False),
+        "sync":             data.get("SYNC_DATE", None),
+        "master_password":  data.get("MASTER_PASSWORD", ""),
+        "module_key":       data.get("MODULE_KEY", ""),
+        "import_active":    data.get("IMPORT_ACTIVE", ''),
+        'intervall':        data.get("INTERVALL", ''),
+        'sync_offset':      data.get("SYNC_OFFSET", '')
     }
 
     # Mandant-Store auf 1:1 ueberpruefen
@@ -49,26 +49,26 @@ def load_all():
 
 def pick(lists, idx):
 
-    mandant =   lists["mandant"][idx]
-    store_id =     lists["store_id"][idx]
-    loop =      lists["loop"].upper() not in ('FALSE', 'FALSCH', '')
-    sync =      lists["sync"]
-    token =     lists['token']
-    module_key = lists['module_key']
-    import_active = lists['import_active'].upper() not in ('FALSE', 'FALSCH', '')
-    intervall = lists['intervall']
-    sync_offset = lists['sync_offset']
+    mandant =           lists["mandant"][idx]
+    store_id =          lists["store_id"][idx]
+    loop =              lists["loop"].upper() not in ('FALSE', 'FALSCH', '')
+    sync =              lists["sync"]
+    master_password =   lists['master_password']
+    module_key =        lists['module_key']
+    import_active =     lists['import_active'].upper() not in ('FALSE', 'FALSCH', '')
+    intervall =         lists['intervall']
+    sync_offset =       lists['sync_offset']
 
     if sync == "None": sync = None
     return {
-        "mandant": mandant,
-        "store": store_id,
-        "loop": loop,
-        "sync_date": sync,
-        'token': token,
-        'module_key': module_key,
-        "index": idx,
-        'import_active': import_active,
-        'intervall': intervall,
-        'sync_offset': sync_offset
+        "mandant":          mandant,
+        "store":            store_id,
+        "loop":             loop,
+        "sync_date":        sync,
+        'master_password':  master_password,
+        'module_key':       module_key,
+        "index":            idx,
+        'import_active':    import_active,
+        'intervall':        intervall,
+        'sync_offset':      sync_offset
     }
