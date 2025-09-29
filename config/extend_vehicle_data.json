@@ -58,10 +58,13 @@
   "57": {"label": "Suchbegriff","replace_from": "!", "replace_to": "I"},
   "58": {"label": "Suchbegriff","replace_from": "@", "replace_to": "a"},
   "59": {"label": "VIN","compare_from": "VIN", "expect": "", "notFound": "None", "found": "noch nicht vergeben", "accurate": true},
-  "60": {"label": "Bez2","compare_from": "VIN", "expect": "noch nicht vergeben", "notFound": "None", "found": "noch nicht vergeben", "accurate": true, "addValue": true},
+  "60": {"label": "Bez2","compare_from": "VIN", "expect": "noch nicht vergeben", "notFound": "None",
+    "found": "noch nicht vergeben", "accurate": true, "addValue": true},
   "61": {"label": "Fahrzeugart","replace_from": "Caravan null", "replace_to": "Caravan"},
   "62": {"label": "KuBez2","replace_from": "Caravan null", "replace_to": "Caravan"},
   "63": {"label": "Bez2","replace_from": "Caravan null", "replace_to": "Caravan"},
   "64": {"label": "Bez2","replace_from": "|", "replace_to": " "},
-  "65": {"label": "all","replace_from": "null", "replace_to": ""}
+  "65": {"label": "all","replace_from": "null", "replace_to": ""},
+  "66": {"label": "update_date", "timestamp_filter": true},
+  "67": {"label": "update_date", "delete": true}
 }

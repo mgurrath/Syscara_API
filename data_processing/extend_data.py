@@ -37,7 +37,6 @@ class ExtendData:
 
     def extend_data(self):
         try:
-
             # Configs skippen sofern Konstanten TRUE/FALSE gesetzt werden
             skip_configs = 0
 

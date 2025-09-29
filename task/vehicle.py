@@ -23,6 +23,7 @@ class Vehicle:
         self.syscara_manager = syscara_manager
         self.MANDANT = config['mandant']
         self.SYNC_DATE = config['sync_date']
+        self.SYNC_OFFSET = config['sync_offset']
         self.IMPORT_ACTIVE = config['import_active']
 
 
@@ -53,7 +54,7 @@ class Vehicle:
                     prev_vehicle_timestamp = timestamp_file.read().strip()
 
             with open(TS['veh'], 'w') as timestamp_file:
-                timestamp_file.write(now.strftime('%Y-%m-%d'))
+                timestamp_file.write(str(now))
 
         except Exception as e:
             print(f'Error at handling timestamp files: {e}')
@@ -63,7 +64,8 @@ class Vehicle:
 
         # API-Abruf von Fahrzeug-Daten
         if not self.SYNC_DATE:
-            vehicle_data_list = self.syscara_manager.get_vehicle_data_by_date(prev_vehicle_timestamp)
+            shorted_veh_timestamp = prev_vehicle_timestamp.split(' ')[0]
+            vehicle_data_list = self.syscara_manager.get_vehicle_data_by_date(shorted_veh_timestamp)
         else:
             vehicle_data_list = self.syscara_manager.get_vehicle_data_by_date(self.SYNC_DATE)
 
@@ -76,7 +78,14 @@ class Vehicle:
             BuildCoreData_instance = BuildCoreData(extr_veh_data, ATTR['veh'])
             proc_veh_data = BuildCoreData_instance.processed_data
 
-            extended_data_instance = ExtendData(proc_veh_data, EXT['veh'], self.MANDANT)
+            # Fahrzeug-Daten verarbeiten und Aenderungsdatenabgleich abh. der Config mit/ohne festes Sync-Datum
+            if not self.SYNC_DATE:
+                extended_data_instance = ExtendData(proc_veh_data, EXT['veh'], self.MANDANT, prev_vehicle_timestamp,
+                                                    self.SYNC_OFFSET)
+            else:
+                extended_data_instance = ExtendData(proc_veh_data, EXT['veh'], self.MANDANT, self.SYNC_DATE,
+                                                    self.SYNC_OFFSET)
+
             final_veh_data = extended_data_instance.data
 
             print(f'Es werden {len(final_veh_data)} Fahrzeug-Daten importiert.')

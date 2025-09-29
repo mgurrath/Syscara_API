@@ -75,6 +75,7 @@ class Sale:
             BuildCoreData_instance = BuildCoreData(extr_sale_data, ATTR['sale'])
             processed_sale_data = BuildCoreData_instance.processed_data
 
+            # SALE-Vorgangs-Daten verarbeiten und Aenderungsdatenabgleich abh. der Config mit/ohne festes Sync-Datum
             if not self.SYNC_DATE:
                 extended_data_instance = ExtendData(processed_sale_data, EXT['sale'], self.MANDANT,
                                                     prev_order_timestamp,self.SYNC_OFFSET)
