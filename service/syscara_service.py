@@ -2,6 +2,7 @@
 import os
 import sys
 
+import json5
 import requests
 import json
 from requests.auth import HTTPBasicAuth
@@ -13,7 +14,7 @@ class SysCaraService:
     def __init__(self):
         # Laden der Konfiguration aus der JSON-Datei
         with open(CONFIG_PATH, 'r') as config_file:
-            config = json.load(config_file)
+            config = json5.load(config_file)
 
         self.username = config.get("username")
         self.password = config.get("password")

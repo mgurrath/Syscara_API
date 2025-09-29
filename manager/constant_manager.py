@@ -2,6 +2,8 @@ import json
 import os.path
 import sys
 
+import json5
+
 from utils.config import verify_path_exists
 from utils.paths import CONFIG_PATH, CONST_PATH
 
@@ -17,7 +19,7 @@ class ConstantManager:
     def setup_constant_vars(self):
 
         with open(CONFIG_PATH, 'r') as config_file:
-            config = json.load(config_file)
+            config = json5.load(config_file)
 
         with open(CONST_PATH, 'r') as constant_manager_file:
             constants = json.load(constant_manager_file)
