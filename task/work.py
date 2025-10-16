@@ -25,15 +25,15 @@ class Work:
     def call(self):
 
         # Abrufen, Aufbereiten und Importieren der Work_Order Daten
-        #foundDataLen = self.get_work_orders()
+        foundDataLen = self.get_work_orders()
 
         # sofern Work-Vorgaenge vorhanden, Work-Verkaeufer Daten abrufen und behandeln
-        #if foundDataLen > 0 and isinstance(foundDataLen, int):
-        #    # Abrufen, Aufbereiten und Importieren der Work-Verkaeufer Daten
-        #    self.get_work_seller()
+        if foundDataLen > 0 and isinstance(foundDataLen, int):
+            # Abrufen, Aufbereiten und Importieren der Work-Verkaeufer Daten
+            self.get_work_seller()
 
         # Abrufen, Aufbereiten und Importieren der Work Ausruestung Daten
-        #self.get_work_equipment()
+        self.get_work_equipment()
 
         # Abrufen, Aufbereiten und Importieren der Work Garantie Daten
         self.get_work_warranty()
