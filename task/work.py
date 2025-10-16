@@ -96,11 +96,11 @@ class Work:
 
             # Anzahl an WORK Vorgaengen ausgeben
             if os.path.isfile(work_order_path):
-                df = pd.read_csv(work_order_path, encoding='windows-1252')
+                df = pd.read_csv(work_order_path, encoding='windows-1252', sep=';')
                 work_order_count = len(df)
                 print(f'Es werden {work_order_count} WORK Vorgaenge importiert.')
 
-            # Daten auslagern
+            # Daten in Datei auslagern fuer manuelles Ueberpruefen
             conv_csv_to_xlsx('import', 'Work_Vorgang_Import_view',
                              'Work_Vorgang_Import')
 
