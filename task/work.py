@@ -25,15 +25,15 @@ class Work:
     def call(self):
 
         # Abrufen, Aufbereiten und Importieren der Work_Order Daten
-        foundDataLen = self.get_work_orders()
+        #foundDataLen = self.get_work_orders()
 
         # sofern Work-Vorgaenge vorhanden, Work-Verkaeufer Daten abrufen und behandeln
-        if foundDataLen > 0 and isinstance(foundDataLen, int):
-            # Abrufen, Aufbereiten und Importieren der Work-Verkaeufer Daten
-            self.get_work_seller()
+        #if foundDataLen > 0 and isinstance(foundDataLen, int):
+        #    # Abrufen, Aufbereiten und Importieren der Work-Verkaeufer Daten
+        #    self.get_work_seller()
 
         # Abrufen, Aufbereiten und Importieren der Work Ausruestung Daten
-        self.get_work_equipment()
+        #self.get_work_equipment()
 
         # Abrufen, Aufbereiten und Importieren der Work Garantie Daten
         self.get_work_warranty()
@@ -354,96 +354,98 @@ class Work:
             extended_data_instance = ExtendData(proc_work_warr_data, EXT['pos'], self.MANDANT)
             final_work_warr_data = extended_data_instance.data
 
-            conv_data_to_csv(final_work_warr_data, '_work', 'syscara_work_orders_warranty_get_heads')
+            if final_work_warr_data:
 
-            # Garantie-Auftraege werden per API mit Auftragsnummer gezielt abgerufen
-            work_order_list = []
-            for order in final_work_warr_data:
-                order_data = self.syscara_manager.get_work_order_data_by_id(order['VPo.AuftrNr'])
-                if order_data:
-                    work_order_list.append(order_data)
+                conv_data_to_csv(final_work_warr_data, '_work', 'syscara_work_orders_warranty_get_heads')
 
-            # Garantie Auftraege werden mit Attr. gefiltert
-            extractor = ExtractAttributes(ATTR['pos_id'])
-            extr_work_pos_data = extractor.extract_attributes(work_order_list)
+                # Garantie-Auftraege werden per API mit Auftragsnummer gezielt abgerufen
+                work_order_list = []
+                for order in final_work_warr_data:
+                    order_data = self.syscara_manager.get_work_order_data_by_id(order['VPo.AuftrNr'])
+                    if order_data:
+                        work_order_list.append(order_data)
 
-            # Daten werden wieder angepasst
-            BuildCoreData_instance = BuildCoreData(extr_work_pos_data, ATTR['pos_id'])
-            proc_work_pos_data = BuildCoreData_instance.processed_data
+                # Garantie Auftraege werden mit Attr. gefiltert
+                extractor = ExtractAttributes(ATTR['pos_id'])
+                extr_work_pos_data = extractor.extract_attributes(work_order_list)
 
-            # Daten werden wieder manipuliert und aufbereitet fuer den Import
-            extended_data_instance = ExtendData(proc_work_pos_data, EXT['pos_id'], self.MANDANT)
-            final_work_pos_data = extended_data_instance.data
+                # Daten werden wieder angepasst
+                BuildCoreData_instance = BuildCoreData(extr_work_pos_data, ATTR['pos_id'])
+                proc_work_pos_data = BuildCoreData_instance.processed_data
 
-            print(f'Es werden {len(final_work_pos_data)} WORK Garantie Daten importiert.')
+                # Daten werden wieder manipuliert und aufbereitet fuer den Import
+                extended_data_instance = ExtendData(proc_work_pos_data, EXT['pos_id'], self.MANDANT)
+                final_work_pos_data = extended_data_instance.data
 
-            # sofern GarantieAuftraege fuer den Import vorhanden, diese importieren
-            if final_work_pos_data:
-                conv_data_to_csv_0_header(proc_work_pos_data,'import',
-                                          'syscara_work_orders_warranty_head_import')
+                print(f'Es werden {len(final_work_pos_data)} WORK Garantie Daten importiert.')
 
-                # Auslagern der Daten fuer Einsicht
-                conv_csv_to_xlsx('import', 'syscara_work_orders_warranty_positions_import',
-                                 'syscara_work_orders_warranty_positions_import')
-                conv_data_to_csv(proc_work_pos_data, 'import',
-                                          'syscara_work_orders_warranty_head_import_view')
+                # sofern GarantieAuftraege fuer den Import vorhanden, diese importieren
+                if final_work_pos_data:
+                    conv_data_to_csv_0_header(proc_work_pos_data,'import',
+                                              'syscara_work_orders_warranty_head_import')
 
-                conv_csv_to_xlsx('import', 'syscara_work_orders_warranty_head_import_view',
-                                 'syscara_work_orders_warranty_head_import')
+                    # Auslagern der Daten fuer Einsicht
+                    conv_csv_to_xlsx('import', 'syscara_work_orders_warranty_positions_import',
+                                     'syscara_work_orders_warranty_positions_import')
+                    conv_data_to_csv(proc_work_pos_data, 'import',
+                                              'syscara_work_orders_warranty_head_import_view')
 
-                if not self.IMPORT_ACTIVE:
-                    return
+                    conv_csv_to_xlsx('import', 'syscara_work_orders_warranty_head_import_view',
+                                     'syscara_work_orders_warranty_head_import')
 
-                csv_path = os.path.join(BASE_DIR, 'import', 'syscara_work_orders_warranty_head_import.csv')
-                if os.path.isfile(csv_path):
-                    process = subprocess.Popen(
-                        [
-                            ERP['import'],
-                            BASE_DIR,
-                            EXEC_DIR,
-                            self.MANDANT,
-                            'syscara_work_orders_warranty_head_import',
-                            '_syscara_API_WORK_Vorgang.BPL',
-                            'Import Syscara Werkstattauftraege',
-                            '/NoLockError',
-                            '/NoOKEMail',
-                            '',
-                        ],
-                        shell=True,
-                        stdout=subprocess.PIPE,
-                        stderr=subprocess.PIPE,
-                        text=True,
-                        encoding="latin1",
+                    if not self.IMPORT_ACTIVE:
+                        return
+
+                    csv_path = os.path.join(BASE_DIR, 'import', 'syscara_work_orders_warranty_head_import.csv')
+                    if os.path.isfile(csv_path):
+                        process = subprocess.Popen(
+                            [
+                                ERP['import'],
+                                BASE_DIR,
+                                EXEC_DIR,
+                                self.MANDANT,
+                                'syscara_work_orders_warranty_head_import',
+                                '_syscara_API_WORK_Vorgang.BPL',
+                                'Import Syscara Werkstattauftraege',
+                                '/NoLockError',
+                                '/NoOKEMail',
+                                '',
+                            ],
+                            shell=True,
+                            stdout=subprocess.PIPE,
+                            stderr=subprocess.PIPE,
+                            text=True,
+                            encoding="latin1",
+                        )
+                        process.communicate()
+                        process.wait()
+
+                    csv_pos = os.path.join(
+                        BASE_DIR,
+                        'import',
+                        'syscara_work_orders_warranty_positions_import.csv'
                     )
-                    process.communicate()
-                    process.wait()
-
-                csv_pos = os.path.join(
-                    BASE_DIR,
-                    'import',
-                    'syscara_work_orders_warranty_positions_import.csv'
-                )
-                if os.path.isfile(csv_pos):
-                    process = subprocess.Popen(
-                        [
-                            ERP['posAddFile'],
-                            BASE_DIR,
-                            EXEC_DIR,
-                            self.MANDANT,
-                            'syscara_work_orders_warranty_positions_import',
-                            'import',
-                            'Import Syscara Werkstattauftraege Positionen',
-                            '/DeletePos',
-                            '/NoSort',
-                            '/NoLockError',
-                        ],
-                        shell=True,
-                        stdout=subprocess.PIPE,
-                        stderr=subprocess.PIPE,
-                        text=True,
-                        encoding="latin1",
-                    )
-                    process.communicate()
-                    process.wait()
+                    if os.path.isfile(csv_pos):
+                        process = subprocess.Popen(
+                            [
+                                ERP['posAddFile'],
+                                BASE_DIR,
+                                EXEC_DIR,
+                                self.MANDANT,
+                                'syscara_work_orders_warranty_positions_import',
+                                'import',
+                                'Import Syscara Werkstattauftraege Positionen',
+                                '/DeletePos',
+                                '/NoSort',
+                                '/NoLockError',
+                            ],
+                            shell=True,
+                            stdout=subprocess.PIPE,
+                            stderr=subprocess.PIPE,
+                            text=True,
+                            encoding="latin1",
+                        )
+                        process.communicate()
+                        process.wait()
         else:
             print('Work Rabatt Daten wurden nicht geliefert')

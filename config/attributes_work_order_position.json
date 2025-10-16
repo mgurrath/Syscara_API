@@ -89,6 +89,13 @@
     "label": "%WORK_ORDERS_EQUIPMENT_Regulierer%",
     "key": false
   },
+  "department_2": {
+    "name": {
+      "equipment": "category"
+    },
+    "label": "%WORK_ORDERS_EQUIPMENT_Abteilung%",
+    "key": false
+  },
   "text_work": {
     "name": {
       "equipment": {

@@ -145,6 +145,7 @@
     "planed_time": "column_name:WORK_ORDERS_EQUIPMENT_GeplZeit",
     "struckoff_time": "column_name:WORK_ORDERS_EQUIPMENT_GestZeit",
     "regulator": "column_name:WORK_ORDERS_EQUIPMENT_Regulierer",
+    "department_2": "column_name:WORK_ORDERS_EQUIPMENT_Abteilung_2",
     "text_work": "column_name:WORK_ORDERS_EQUIPMENT_TEXTS_WORK",
     "text_quality": "column_name:WORK_ORDERS_EQUIPMENT_TEXTS_QUALITY",
     "text_sales": "column_name:WORK_ORDERS_EQUIPMENT_TEXTS_SALES"
