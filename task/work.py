@@ -92,7 +92,7 @@ class Work:
             # Aufbereitete Daten als Datei abspeichern fuer spaeteres Behandeln
             conv_data_to_lock_file(work_order_lock_data, 'import', 'syscara_work_orders')
 
-            work_order_path = os.path.join(BASE_DIR, 'import', 'Work_Vorgang_Import.csv')
+            work_order_path = os.path.join(BASE_DIR, 'import', 'Vorgang_Import_work.csv')
 
             # Anzahl an WORK Vorgaengen ausgeben
             if os.path.isfile(work_order_path):
@@ -101,8 +101,8 @@ class Work:
                 print(f'Es werden {work_order_count} WORK Vorgaenge importiert.')
 
             # Daten in Datei auslagern fuer manuelles Ueberpruefen
-            conv_csv_to_xlsx('import', 'Work_Vorgang_Import_view',
-                             'Work_Vorgang_Import')
+            conv_csv_to_xlsx('import', 'Vorgang_Import_work_view',
+                             'Vorgang_Import_work')
 
             # Import vermeiden, sofern Config gesetzt
             if not self.IMPORT_ACTIVE:
@@ -116,7 +116,7 @@ class Work:
                         BASE_DIR,
                         EXEC_DIR,
                         self.MANDANT,
-                        'Work_Vorgang_Import',
+                        'Vorgang_Import_work',
                         '_syscara_API_WORK_Vorgang.BPL',
                         'Import Syscara Werkstattauftraege',
                         '/NoLockError',
@@ -175,9 +175,9 @@ class Work:
 
             # sofern welche bereit fuer Import, diese importieren
             if final_work_sel_data:
-                conv_data_to_csv(final_work_sel_data, 'import', 'syscara_work_order_sellers')
-                conv_csv_to_xlsx('import', 'syscara_work_order_sellers',
-                                 'syscara_work_order_sellers')
+                conv_data_to_csv(final_work_sel_data, 'import', 'syscara_order_sellers_work')
+                conv_csv_to_xlsx('import', 'syscara_order_sellers_work',
+                                 'syscara_order_sellers_work')
 
                 if not self.IMPORT_ACTIVE:
                     return
@@ -190,7 +190,7 @@ class Work:
                         self.MANDANT,
                         'Vorgang',
                         'BelegNr',
-                        'syscara_work_order_sellers.csv',
+                        'syscara_order_sellers_work.csv',
                         'import',
                         'Import Syscara WORK Verkaeufer',
                     ],
@@ -331,7 +331,7 @@ class Work:
             print(f'Error at handling timestamp files: {e}')
             sys.exit()
 
-        print('Starte Abruf der Work Rabatt Daten')
+        print('Starte Abruf der Work Garantie Daten')
 
         if not self.SYNC_DATE:
             work_warr_data_list = self.syscara_manager.get_work_order_data_by_date(prev_work_warr_timestamp, self.STORE)
@@ -448,4 +448,4 @@ class Work:
                         process.communicate()
                         process.wait()
         else:
-            print('Work Rabatt Daten wurden nicht geliefert')
+            print('Work Garantie Daten wurden nicht geliefert')

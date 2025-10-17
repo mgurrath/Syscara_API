@@ -89,17 +89,17 @@ class Sale:
 
             if final_sale_data:
                 conv_data_to_csv(final_sale_data, '_work', 'syscara_sale_orders_head')
-                conv_data_to_csv_0_header(final_sale_data, "import", 'Sale_Vorgang_Import')
+                conv_data_to_csv_0_header(final_sale_data, "import", 'Vorgang_Import_sale')
 
                 # Auslagern der Daten fuer Einsicht
-                conv_data_to_csv(final_sale_data, "import", 'Sale_Vorgang_Import_view')
-                conv_csv_to_xlsx('import', 'Sale_Vorgang_Import_view',
-                                 'Sale_Vorgang_Import')
+                conv_data_to_csv(final_sale_data, "import", 'Vorgang_Import_sale_view')
+                conv_csv_to_xlsx('import', 'Vorgang_Import_sale_view',
+                                 'Vorgang_Import_sale')
 
                 if not self.IMPORT_ACTIVE:
                     return 1
 
-                csv_path = os.path.join(BASE_DIR, 'import', 'Sale_Vorgang_Import.csv')
+                csv_path = os.path.join(BASE_DIR, 'import', 'Vorgang_Import_sale.csv')
                 if os.path.isfile(csv_path):
                     process = subprocess.Popen(
                         [
@@ -107,7 +107,7 @@ class Sale:
                             BASE_DIR,
                             EXEC_DIR,
                             self.MANDANT,
-                            'Sale_Vorgang_Import',
+                            'Vorgang_Import_sale',
                             '_syscara_API_Vorgang.BPL',
                             'Import von Sales-Order Daten',
                             '/NoOKEMail',
@@ -203,9 +203,9 @@ class Sale:
             print(f'Es werden {len(final_sale_sel_data)} SALE Verkaeufer Daten importiert.')
 
             if final_sale_sel_data:
-                conv_data_to_csv(final_sale_sel_data, 'import', 'syscara_sale_order_sellers')
-                conv_csv_to_xlsx('import', 'syscara_sale_order_sellers', 
-                                 'syscara_sale_order_sellers')
+                conv_data_to_csv(final_sale_sel_data, 'import', 'syscara_order_sellers_sale')
+                conv_csv_to_xlsx('import', 'syscara_order_sellers_sale',
+                                 'syscara_order_sellers_sale')
                 
                 if not self.IMPORT_ACTIVE:
                     return
@@ -218,7 +218,7 @@ class Sale:
                         self.MANDANT,
                         'Vorgang',
                         'BelegNr',
-                        'syscara_sale_order_sellers.csv',
+                        'syscara_order_sellers_sale.csv',
                         'import',
                         'Import Syscara Vorgaenge Selektionen',
                     ],
