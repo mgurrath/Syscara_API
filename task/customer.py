@@ -68,19 +68,19 @@ class Customer:
 
             if final_cust_data:
                 # Abspeichern der Kunden-Daten in CSV
-                conv_data_to_csv_0_header(final_cust_data, 'import', 'syscara_customer_data_import')
+                conv_data_to_csv_0_header(final_cust_data, 'import', 'syscara_customers_data_import ')
 
                 # Auslagern der Daten fuer Einsicht
-                conv_data_to_csv(final_cust_data, 'import', 'syscara_customer_data_import_view')
+                conv_data_to_csv(final_cust_data, 'import', 'syscara_customers_data_import _view')
                 # Abspeichern der Daten in XLSX
-                conv_csv_to_xlsx('import', 'syscara_customer_data_import_view',
-                                 'syscara_customer_data_import')
+                conv_csv_to_xlsx('import', 'syscara_customers_data_import _view',
+                                 'syscara_customers_data_import ')
 
                 # Flag ueberpruefen, ob Import durchgefuehrt werden soll
                 if not self.IMPORT_ACTIVE:
                     return
 
-                csv_path = os.path.join(BASE_DIR, 'import', 'syscara_customer_data_import.csv')
+                csv_path = os.path.join(BASE_DIR, 'import', 'syscara_customers_data_import .csv')
                 if os.path.isfile(csv_path):
                     process = subprocess.Popen(
                         [
@@ -88,7 +88,7 @@ class Customer:
                             BASE_DIR,
                             EXEC_DIR,
                             self.MANDANT,
-                            'syscara_customer_data_import',
+                            'syscara_customers_data_import ',
                             '_syscara_Adressen.BPL',
                             'Import Syscara Adressen',
                             '/NoFileNotExistError',

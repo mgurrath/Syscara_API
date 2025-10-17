@@ -192,7 +192,7 @@ class Work:
                         'BelegNr',
                         'syscara_work_order_sellers.csv',
                         'import',
-                        'Import Syscara Vorgaenge Selektionen',
+                        'Import Syscara WORK Verkaeufer',
                     ],
                     shell=True,
                     stdout=subprocess.PIPE,
@@ -339,7 +339,7 @@ class Work:
             work_warr_data_list = self.syscara_manager.get_work_order_data_by_date(self.SYNC_DATE, self.STORE)
 
         if work_warr_data_list:
-            print('Work Rabatt Daten wurden gefunden, starte Aufbereitung und Import...')
+            print('Work Garantie Daten wurden gefunden, starte Aufbereitung und Import...')
 
             # Work-Garantie Attr. extrahieren
             extractor = ExtractAttributes(ATTR['pos'])

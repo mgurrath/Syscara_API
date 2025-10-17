@@ -341,14 +341,14 @@ class Sale:
             print(f'Es werden {len(final_sale_disc_data)} SALE Rabatte importiert.')
 
             if final_sale_disc_data:
-                conv_data_to_csv(final_sale_disc_data, "import", "syscara_sale_orders_discount")
-                conv_csv_to_xlsx('import', 'syscara_sale_orders_discount',
-                                 'syscara_sale_orders_discount')
+                conv_data_to_csv(final_sale_disc_data, "import", "Discount_Import")
+                conv_csv_to_xlsx('import', 'Discount_Import',
+                                 'Discount_Import')
 
                 if not self.IMPORT_ACTIVE:
                     return
 
-                csv_discount = os.path.join(BASE_DIR, 'import', 'syscara_sale_orders_discount.csv')
+                csv_discount = os.path.join(BASE_DIR, 'import', 'Discount_Import.csv')
                 if os.path.isfile(csv_discount):
                     process = subprocess.Popen(
                         [
@@ -356,7 +356,7 @@ class Sale:
                             BASE_DIR,
                             EXEC_DIR,
                             self.MANDANT,
-                            'syscara_sale_orders_discount',
+                            'Discount_Import',
                             'import',
                             'Import Syscara Fahrzeug Auftragsbestaetigungen',
                             '/NoSort',
