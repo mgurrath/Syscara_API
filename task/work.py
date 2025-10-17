@@ -89,6 +89,12 @@ class Work:
                                                     self.SYNC_DATE)
             work_order_lock_data = extended_data_instance.data
 
+            conv_csv_to_xlsx('import', 'work_raw0', 'work_raw0')
+
+            conv_csv_to_xlsx('import', 'work_raw1', 'work_raw1')
+
+            conv_csv_to_xlsx('import', 'work_raw2', 'work_raw2')
+
             # Aufbereitete Daten als Datei abspeichern fuer spaeteres Behandeln
             conv_data_to_lock_file(work_order_lock_data, 'import', 'syscara_work_orders')
 

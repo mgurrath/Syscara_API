@@ -272,9 +272,9 @@ class Sale:
             print(f'Es werden {len(final_sale_selec_data)} SALE Selektionen importiert.')
 
             if final_sale_selec_data:
-                conv_data_to_csv(final_sale_selec_data, 'import', 'syscara_sale_orders_sel')
-                conv_csv_to_xlsx('import', 'syscara_sale_orders_sel', 
-                                 'syscara_sale_orders_sel')
+                conv_data_to_csv(final_sale_selec_data, 'import', 'syscara_oders_sel')
+                conv_csv_to_xlsx('import', 'syscara_oders_sel',
+                                 'syscara_oders_sel')
                 
                 if not self.IMPORT_ACTIVE:
                     return
@@ -287,7 +287,7 @@ class Sale:
                         self.MANDANT,
                         'Vorgang',
                         'BelegNr',
-                        'syscara_sale_orders_sel.csv',
+                        'syscara_oders_sel.csv',
                         'import',
                         'Import Syscara Vorgaenge Selektionen',
                     ],

@@ -13,6 +13,8 @@
   "12": { "label": "Vog.AdrNr", "dbLookup": true, "table_name": "Adressen", "search_index": "AdrNr", "input_column": "DUMMY_AdrNr",
           "buero_table_column": "AdrNr", "filename": "syscara_work_order", "dirname": "_work",
           "identifier": "DUMMY_Vog.BelegNr" },
+  "none": {"label": "none", "file": true, "filename": "work_raw0", "isFirst": true, "dirname": "import"},
+
   "13": { "label": "Vog.AdrNr", "replace_from": "nan", "replace_to": "" },
   "14": { "label": "Vog.AdrNr", "compare_from": "Vog.AdrNr", "expect": "", "found": "DELETE", "notFound": "None", "accurate": true },
   "15": { "label": "DUMMY_AdrNr", "delete": true },
@@ -33,6 +35,8 @@
   "30": { "label": "DUMMY_check", "dbLookup": true, "table_name": "Vorgang", "search_index": "BelegNr", "input_column": "Vog.BelegNr",
           "buero_table_column": "%WORK_ORDERS_abrechnen%", "filename": "syscara_work_order", "dirname": "_work",
           "identifier": "Vog.BelegNr" },
+    "none1": {"label": "none", "file": true, "filename": "work_raw1", "isFirst": true, "dirname": "import"},
+
   "31": { "label": "DUMMY_check", "replace_from": "nan", "replace_to": "" },
   "32": { "label": "DUMMY_check", "compare_from": "DUMMY_check", "expect": "", "found": "DELETE", "notFound": "None", "accurate": true },
   "33": { "label": "DUMMY_check", "compare_from": "DUMMY_check", "expect": "Ja", "found": "DELETE", "notFound": "None", "accurate": true },
@@ -45,6 +49,8 @@
   "40": { "label": "%SALE_ORDERS_SEL_ArtNr%", "dbLookup": true, "table_name": "Artikel", "search_index": "Ref", "input_column": "DUMMY",
           "buero_table_column": "ArtNr", "filename": "syscara_work_order", "dirname": "_work",
           "identifier": "Vog.BelegNr" },
+  "none2": {"label": "none", "file": true, "filename": "work_raw2", "isFirst": true, "dirname": "import"},
+
   "41": { "label": "%SALE_ORDERS_SEL_ArtNr%", "replace_from": "nan", "replace_to": "" },
   "42": { "label": "Vog.%WORK_ORDERS_EZDat%", "replace_from": "-", "replace_to": "" },
   "43": { "label": "Vog.%WORK_ORDERS_EZDat%", "replace_from": "null", "replace_to": "" },
