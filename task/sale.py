@@ -169,6 +169,7 @@ class Sale:
                     process.wait()
 
             return len(final_sale_data)
+
         else:
             print('Sale-Order Daten wurden nicht geliefert.')
 
@@ -230,6 +231,10 @@ class Sale:
                 )
                 process.communicate()
                 process.wait()
+
+            else:
+                print('Es sind keine SALE Verkaeufer Daten nach der Manipulation uebrig geblieben, welche importieren'
+                      ' werden sollen')
         else:
             print('Sale Verkaeufer Daten wurden nicht geliefert.')
 
@@ -299,6 +304,10 @@ class Sale:
                 )
                 process.communicate()
                 process.wait()
+
+            else:
+                print('Es sind keine SALE Selektionen nach der Manipulation uebrig geblieben, welche importiert werden'
+                      'sollen')
         else:
             print('Sale Selekt. Daten wurden nicht geliefert.')
 
@@ -371,5 +380,9 @@ class Sale:
                     )
                     process.communicate()
                     process.wait()
+
+            else:
+                print('Es sind keine SALE Rabatt Daten nach der Manipulation uebrig geblieben, welche importiert werden'
+                      'sollen')
         else:
             print('Sale Rabatt Daten wurden nicht geliefert.')

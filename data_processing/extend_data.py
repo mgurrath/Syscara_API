@@ -207,7 +207,11 @@ class ExtendData:
 
     def convToInt_proc(self, processed_entry, value):
         # double zu int convertieren
-        processed_entry[value['label']] = int(float(processed_entry[value['label']]))
+        try:
+            processed_entry[value['label']] = int(float(processed_entry[value['label']]))
+        except (ValueError, TypeError):
+            processed_entry[value['label']] = str(processed_entry[value['label']])
+
         return processed_entry
 
     def conv_date_proc(self, processed_entry, value):

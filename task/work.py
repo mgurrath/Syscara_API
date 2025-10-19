@@ -89,22 +89,19 @@ class Work:
                                                     self.SYNC_DATE)
             work_order_lock_data = extended_data_instance.data
 
-            conv_csv_to_xlsx('import', 'work_raw0', 'work_raw0')
-
-            conv_csv_to_xlsx('import', 'work_raw1', 'work_raw1')
-
-            conv_csv_to_xlsx('import', 'work_raw2', 'work_raw2')
-
-            # Aufbereitete Daten als Datei abspeichern fuer spaeteres Behandeln
-            conv_data_to_lock_file(work_order_lock_data, 'import', 'syscara_work_orders')
+            if work_order_lock_data:
+                # Aufbereitete Daten als Datei abspeichern fuer spaeteres Behandeln (Blockieren von Positionen)
+                conv_data_to_lock_file(work_order_lock_data, 'import', 'syscara_work_orders')
 
             work_order_path = os.path.join(BASE_DIR, 'import', 'Vorgang_Import_work.csv')
 
             # Anzahl an WORK Vorgaengen ausgeben
+            work_order_count = 0
             if os.path.isfile(work_order_path):
                 df = pd.read_csv(work_order_path, encoding='windows-1252', sep=';')
                 work_order_count = len(df)
-                print(f'Es werden {work_order_count} WORK Vorgaenge importiert.')
+
+            print(f'Es werden {work_order_count} WORK Vorgaenge importiert.')
 
             # Daten in Datei auslagern fuer manuelles Ueberpruefen
             conv_csv_to_xlsx('import', 'Vorgang_Import_work_view',
@@ -208,6 +205,10 @@ class Work:
                 )
                 process.communicate()
                 process.wait()
+
+            else:
+                print('Es sind keine WORK Verkaeufer Daten nach der Manipulation uebrig geblieben, welche importiert '
+                      'werden sollen')
         else:
             print('Work Verkaeufer Daten wurden nicht gefunden')
 
@@ -313,6 +314,10 @@ class Work:
                     )
                     process.communicate()
                     process.wait()
+
+            else:
+                print('Es sind keine WORK Ausruestungs Daten nach der Manipulation uebrig geblieben, welche importiert'
+                      'werden sollen')
         else:
             print('Work Ausruestung Daten wurden nicht geliefert')
 
@@ -453,5 +458,9 @@ class Work:
                         )
                         process.communicate()
                         process.wait()
+
+            else:
+                print('Es sind keine WORK Garantie Daten nach der Manipulation uebrig geblieben, welche importiert '
+                      'werden sollen')
         else:
             print('Work Garantie Daten wurden nicht geliefert')
