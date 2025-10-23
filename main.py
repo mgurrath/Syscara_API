@@ -27,7 +27,6 @@ idx = int(os.getenv("CONFIG_INDEX", 0)) % cfg_size
 
 if __name__ == "__main__":
     try:
-
         while True:
 
             # Einlesen der Config:

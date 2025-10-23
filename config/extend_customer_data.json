@@ -1,5 +1,5 @@
 {
-  "1": {"label": "«Adr.Status»", "value": "SysCara", "add_column": true, "column_index": 17},
+  "1": {"label": "«Adr.Status»", "value": "%BP_CUSTOMER_Status%", "add_column": true, "column_index": 17},
   "2": {"label": "«Adr.TextKz1»", "value": "FALSCH","add_column": true, "column_index": 18},
   "3": {"label": "«Adr.TextKz2»", "value": "FALSCH","add_column": true, "column_index": 19},
   "4": {"label": "«Adr.TextKz3»", "value": "FALSCH","add_column": true, "column_index": 20},

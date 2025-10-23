@@ -151,7 +151,7 @@
     "concat": "part0 part1 part2"
   },
   "location": {
-    "name": { "store": "city" },
+    "name": { "store": "name" },
     "label": "Standort",
     "key": false
   },

@@ -87,6 +87,7 @@ class Work:
             else:
                 extended_data_instance = ExtendData(proc_work_order_data, EXT['work'], self.MANDANT,
                                                     self.SYNC_DATE)
+
             work_order_lock_data = extended_data_instance.data
 
             if work_order_lock_data:
@@ -292,28 +293,30 @@ class Work:
                     process.wait()
 
                 work_lock_file = os.path.join(BASE_DIR, 'import', 'syscara_work_orders.lock')
-                file_content = open(work_lock_file, encoding='windows-1252', errors='ignore').read()
-                if os.path.isfile(work_lock_file) and re.search(r'[A-Za-z]', file_content):
-                    process = subprocess.Popen(
-                        [
-                            ERP['writeData'],
-                            BASE_DIR,
-                            EXEC_DIR,
-                            self.MANDANT,
-                            'Vorgang',
-                            'BelegNr',
-                            'syscara_work_orders.lock',
-                            'import',
-                            'Import Syscara Werkstattauftraege Positionen',
-                        ],
-                        shell=True,
-                        stdout=subprocess.PIPE,
-                        stderr=subprocess.PIPE,
-                        text=True,
-                        encoding="latin1",
-                    )
-                    process.communicate()
-                    process.wait()
+                # sofern Positionen zum blocken vorhanden
+                if os.path.exists(work_lock_file):
+                    file_content = open(work_lock_file, encoding='latin-1', errors='ignore').read()
+                    if os.path.isfile(work_lock_file) and re.search(r'[A-Za-z]', file_content):
+                        process = subprocess.Popen(
+                            [
+                                ERP['writeData'],
+                                BASE_DIR,
+                                EXEC_DIR,
+                                self.MANDANT,
+                                'Vorgang',
+                                'BelegNr',
+                                'syscara_work_orders.lock',
+                                'import',
+                                'Import Syscara Werkstattauftraege Positionen',
+                            ],
+                            shell=True,
+                            stdout=subprocess.PIPE,
+                            stderr=subprocess.PIPE,
+                            text=True,
+                            encoding="latin1",
+                        )
+                        process.communicate()
+                        process.wait()
 
             else:
                 print('Es sind keine WORK Ausruestungs Daten nach der Manipulation uebrig geblieben, welche importiert'
@@ -431,12 +434,12 @@ class Work:
                         process.communicate()
                         process.wait()
 
-                    csv_pos = os.path.join(
+                    csv_pos_path = os.path.join(
                         BASE_DIR,
                         'import',
                         'syscara_work_orders_warranty_positions_import.csv'
                     )
-                    if os.path.isfile(csv_pos):
+                    if os.path.isfile(csv_pos_path):
                         process = subprocess.Popen(
                             [
                                 ERP['posAddFile'],
