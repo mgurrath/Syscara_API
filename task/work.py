@@ -102,11 +102,11 @@ class Work:
                 df = pd.read_csv(work_order_path, encoding='latin-1', sep=';')
                 work_order_count = len(df)
 
-            print(f'Es werden {work_order_count} WORK Vorgaenge importiert.')
+                # Daten in Datei auslagern fuer manuelles Ueberpruefen
+                conv_csv_to_xlsx('import', 'Vorgang_Import_work_view',
+                                 'Vorgang_Import_work')
 
-            # Daten in Datei auslagern fuer manuelles Ueberpruefen
-            conv_csv_to_xlsx('import', 'Vorgang_Import_work_view',
-                             'Vorgang_Import_work')
+            print(f'Es werden {work_order_count} WORK Vorgaenge importiert.')
 
             # Import vermeiden, sofern Config gesetzt
             if not self.IMPORT_ACTIVE:

@@ -96,6 +96,10 @@ class Sale:
                 conv_csv_to_xlsx('import', 'Vorgang_Import_sale_view',
                                  'Vorgang_Import_sale')
 
+                # Loeschen der alten Positionen
+                conv_data_to_csv(final_sale_data, 'import', 'delete')
+                conv_csv_to_xlsx('import', 'delete', 'delete')
+
                 if not self.IMPORT_ACTIVE:
                     return 1
 
@@ -123,7 +127,6 @@ class Sale:
                     process.communicate()
                     process.wait()
 
-                conv_data_to_csv(final_sale_data, 'import', 'delete')
                 input_column_index = list(final_sale_data[0]).index("Vog.BelegNr") + 1
                 delete_csv = os.path.join(BASE_DIR, 'import', 'delete.csv')
                 if os.path.isfile(delete_csv):
