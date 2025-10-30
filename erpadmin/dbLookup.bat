@@ -13,4 +13,4 @@ ECHO.
 ECHO Download von Daten aus BueroPlus (DBLookup)
 ECHO.
 
-"%exec_dir%\erpadmin\ERPAdmin.exe" -CSVKonverter "%env_dir%\%filepath%.csv" DBLookUp %result_column% %table_name% %search_index% %input_column% %buero_table_column% /Header /Mand%mandant%
+".\erpadmin\ERPAdmin.exe" -CSVKonverter "%env_dir%\%filepath%.csv" DBLookUp %result_column% %table_name% %search_index% %input_column% %buero_table_column% /Header /Mand%mandant%

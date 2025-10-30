@@ -11,9 +11,9 @@ ECHO.
 ECHO WriteDataFromFile (configurell)
 ECHO.
 
-"%exec_dir%\erpadmin\ERPAdmin.exe" -WriteDataFromFile %table_name% %search_index% /Datei:"%env_dir%\%directory%\%filename%" /Mand%mandant%
+".\erpadmin\ERPAdmin.exe" -WriteDataFromFile %table_name% %search_index% /Datei:"%env_dir%\%directory%\%filename%" /Mand%mandant%
 
-"%exec_dir%\erpadmin\ERPAdmin.exe" -SendAtOnce %msg%
+".\erpadmin\ERPAdmin.exe" -SendAtOnce %msg%
 
 ECHO.
 ECHO Successfull WriteDataFromFile

@@ -98,7 +98,7 @@ class Work:
 
             # Anzahl an WORK Vorgaengen ausgeben
             work_order_count = 0
-            if os.path.isfile(work_order_path):
+            if os.path.exists(work_order_path):
                 df = pd.read_csv(work_order_path, encoding='latin-1', sep=';')
                 work_order_count = len(df)
 

@@ -11,7 +11,7 @@ ECHO.
 ECHO Bestimmte Datensätze aus büro+ löschen
 ECHO.
 
-"%exec_dir%\erpadmin\ERPAdmin.exe" -DeleteDataFromFile %table_name% %input_column% %buero_table_column% /Datei:"%env_dir%\%directory%\%filename%.csv" /Mand%mandant%
+".\erpadmin\ERPAdmin.exe" -DeleteDataFromFile %table_name% %input_column% %buero_table_column% /Datei:"%env_dir%\%directory%\%filename%.csv" /Mand%mandant%
 
 ECHO.
 ECHO Successfull DeleteDataFromFile

@@ -1,4 +1,4 @@
-# pyinstaller --onefile --add-data "config:config" --add-data "_work:_work" --add-data "import:import" --add-data "files:files"  --name "Syscara" main.py
+# pyinstaller --onefile --add-data "config:config" --add-data "_work:_work" --add-data "import:import" --add-data "files:files"  --name "Syscara" --version-file version.txt main.py
 import glob
 import os.path
 import sys

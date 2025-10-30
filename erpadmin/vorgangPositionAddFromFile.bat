@@ -12,9 +12,9 @@ ECHO.
 ECHO VorgangPositionAddFromFile (configurell)
 ECHO.
 
-"%exec_dir%\erpadmin\ERPAdmin.exe" -VorgangPositionAddFromFile  "%env_dir%\%directory%\%filename%.csv" %flag1% %flag2% %flag3% /Mand%mandant%
+".\erpadmin\ERPAdmin.exe" -VorgangPositionAddFromFile  "%env_dir%\%directory%\%filename%.csv" %flag1% %flag2% %flag3% /Mand%mandant%
 
-"%exec_dir%\erpadmin\ERPAdmin.exe" -SendAtOnce %msg%
+".\erpadmin\ERPAdmin.exe" -SendAtOnce %msg%
 
 ECHO.
 ECHO Successfull VorgangPositionAdd
