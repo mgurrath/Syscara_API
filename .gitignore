@@ -46,6 +46,8 @@ dist/
 import/
 _work/
 imports/
+files/
+logs/
 
 **/_History/
 **/_Logfiles/

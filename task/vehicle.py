@@ -8,13 +8,14 @@ import time
 from data_processing.build_core_data import BuildCoreData
 from data_processing.extend_data import ExtendData
 from data_processing.extract_attributes import ExtractAttributes
+from datetime import datetime, date, timezone, timedelta
 from utils.convert_2_file import (
     conv_data_to_csv_0_header,
     conv_csv_to_xlsx,
     conv_b64_to_image_file,
     conv_data_to_csv,
 )
-from utils.helper import is_ts_present
+from utils.helper import is_ts_present, cmp_ts_filter
 from utils.paths import BASE_DIR, EXT, ATTR, TS, EXEC_DIR, ERP
 
 
@@ -31,11 +32,9 @@ class Vehicle:
     def call(self):
 
         # Abrufen, Aufbereiten und Importieren der Fahrzeug Daten
-        substart = time.perf_counter()
-        self.get_vehicles()
+        #self.get_vehicles()
 
         # Abrufen, Aufbereiten und Importieren der Fahrzeug-Dokument Daten
-        substart = time.perf_counter()
         self.get_vehicle_doc()
 
 
@@ -147,7 +146,7 @@ class Vehicle:
                     prev_veh_doc_timestamp = timestamp_file.read().strip()
 
             with open(TS['veh_doc'], 'w') as timestamp_file:
-                timestamp_file.write(now.strftime('%Y-%m-%d'))
+                timestamp_file.write(str(now))
 
         except Exception as e:
             print(f'Error at handling timestamp files: {e}')
@@ -173,12 +172,16 @@ class Vehicle:
 
             doc_count = 0
 
-            # sofern Daten vorhanden, diese behandeln wenn Aenderungszeitraum nach letztem Zeitstempel ist
             for vehicle_data in proc_veh_doc_data:
                 if vehicle_data['date']:
-                    doc_date = str(vehicle_data['date']).split('T')[0]
-                    if doc_date >= prev_veh_doc_timestamp:
-                        # Dokument von der API abrufen
+                    # sofern Daten vorhanden, diese behandeln wenn Aenderungszeitraum nach letztem Zeitstempel ist
+                    if self.SYNC_DATE:
+                        doc_is_older = cmp_ts_filter(self.SYNC_DATE, str(vehicle_data['date']), self.SYNC_OFFSET)
+                    else:
+                        doc_is_older = cmp_ts_filter(prev_veh_doc_timestamp, str(vehicle_data['date']), self.SYNC_OFFSET)
+
+                    if not doc_is_older:
+                        # Dokument per ID von der API abrufen
                         b64_data = self.syscara_manager.get_vehicle_doc_file_by_id(vehicle_data['ID'])
                         # sofern vorhanden, diese importieren
                         if b64_data:

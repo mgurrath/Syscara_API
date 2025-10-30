@@ -201,7 +201,7 @@ class Sale:
                             seller_dict['Verk'] = value['initials']
                         filtered_order_sel_data.append(seller_dict)
 
-            extended_data_instance = ExtendData(filtered_order_sel_data, EXT['seller'], self.MANDANT)
+            extended_data_instance = ExtendData(filtered_order_sel_data, EXT['seller'], self.MANDANT, self.SYNC_OFFSET)
             final_sale_sel_data = extended_data_instance.data
 
             print(f'Es werden {len(final_sale_sel_data)} SALE Verkaeufer Daten importiert.')
@@ -274,7 +274,7 @@ class Sale:
             BuildCoreData_instance = BuildCoreData(extr_sale_data, ATTR['sel'])
             proc_order_data = BuildCoreData_instance.processed_data
 
-            extended_data_instance = ExtendData(proc_order_data, EXT['sel'], self.MANDANT)
+            extended_data_instance = ExtendData(proc_order_data, EXT['sel'], self.MANDANT, self.SYNC_OFFSET)
             final_sale_selec_data = extended_data_instance.data
 
             print(f'Es werden {len(final_sale_selec_data)} SALE Selektionen importiert.')
@@ -347,7 +347,7 @@ class Sale:
             BuildCoreData_instance = BuildCoreData(extr_sale_disc_data, ATTR['disc'])
             proc_sale_disc_data = BuildCoreData_instance.processed_data
 
-            extended_data_instance = ExtendData(proc_sale_disc_data, EXT['disc'], self.MANDANT)
+            extended_data_instance = ExtendData(proc_sale_disc_data, EXT['disc'], self.MANDANT, self.SYNC_OFFSET)
             final_sale_disc_data = extended_data_instance.data
 
             print(f'Es werden {len(final_sale_disc_data)} SALE Rabatte importiert.')

@@ -20,6 +20,7 @@ class Work:
         self.SYNC_DATE = config['sync_date']
         self.STORE = config['store_id']
         self.IMPORT_ACTIVE = config['import_active']
+        self.SYNC_OFFSET = config['sync_offset']
 
 
     def call(self):
@@ -83,10 +84,10 @@ class Work:
             # Aufbereitung der Daten per Config
             if not self.SYNC_DATE:
                 extended_data_instance = ExtendData(proc_work_order_data, EXT['work'], self.MANDANT,
-                                                prev_work_order_timestamp)
+                                                prev_work_order_timestamp, self.SYNC_OFFSET)
             else:
                 extended_data_instance = ExtendData(proc_work_order_data, EXT['work'], self.MANDANT,
-                                                    self.SYNC_DATE)
+                                                    self.SYNC_DATE, self.SYNC_OFFSET)
 
             work_order_lock_data = extended_data_instance.data
 
@@ -172,7 +173,7 @@ class Work:
                         filtered_order_sel_data.append(seller_dict)
 
             # Verkaufer Daten aufbereiten fuer Import
-            extended_data_instance = ExtendData(filtered_order_sel_data, EXT['seller'], self.MANDANT)
+            extended_data_instance = ExtendData(filtered_order_sel_data, EXT['seller'], self.MANDANT, self.SYNC_OFFSET)
             final_work_sel_data = extended_data_instance.data
 
             print(f'Es werden {len(final_work_sel_data)} WORK Verkaeufer Daten importiert.')
@@ -254,7 +255,7 @@ class Work:
             proc_work_equip_data = BuildCoreData_instance.processed_data
 
             # Daten werden aufbereitet
-            extended_data_instance = ExtendData(proc_work_equip_data, EXT['equip'], self.MANDANT)
+            extended_data_instance = ExtendData(proc_work_equip_data, EXT['equip'], self.MANDANT, self.SYNC_OFFSET)
             final_work_equip_data = extended_data_instance.data
 
             print(f'Es werden {len(final_work_equip_data)} WORK Ausruestungs-Daten importiert.')
@@ -365,7 +366,7 @@ class Work:
 
             # Daten werden aufbereitet (Positionen mit Garantie werden gefetched),
             # Liste erstellen nur mit Garantie-Auftraegen
-            extended_data_instance = ExtendData(proc_work_warr_data, EXT['pos'], self.MANDANT)
+            extended_data_instance = ExtendData(proc_work_warr_data, EXT['pos'], self.MANDANT, self.SYNC_OFFSET)
             final_work_warr_data = extended_data_instance.data
 
             if final_work_warr_data:
@@ -388,7 +389,7 @@ class Work:
                 proc_work_pos_data = BuildCoreData_instance.processed_data
 
                 # Daten werden wieder manipuliert und aufbereitet fuer den Import
-                extended_data_instance = ExtendData(proc_work_pos_data, EXT['pos_id'], self.MANDANT)
+                extended_data_instance = ExtendData(proc_work_pos_data, EXT['pos_id'], self.MANDANT, self.SYNC_OFFSET)
                 final_work_pos_data = extended_data_instance.data
 
                 print(f'Es werden {len(final_work_pos_data)} WORK Garantie Daten importiert.')
