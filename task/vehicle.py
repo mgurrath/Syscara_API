@@ -32,7 +32,7 @@ class Vehicle:
     def call(self):
 
         # Abrufen, Aufbereiten und Importieren der Fahrzeug Daten
-        #self.get_vehicles()
+        self.get_vehicles()
 
         # Abrufen, Aufbereiten und Importieren der Fahrzeug-Dokument Daten
         self.get_vehicle_doc()
