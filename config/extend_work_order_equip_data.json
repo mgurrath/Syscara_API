@@ -38,7 +38,7 @@
   "35": { "label": "DUMMY_check", "compare_from": "DUMMY_check", "expect": "Ja", "found": "DELETE", "notFound": "None", "accurate": true},
   "36": { "label": "VPo.EPrBt", "replace_from": ".", "replace_to": ","},
   "37": { "label": "VPo.Mge", "replace_from": ".", "replace_to": ","},
-  "38": { "label": "VPo.ArtNr", "compare_from": "VPo.ArtNr", "expect": "", "found": "-", "notFound": "None", "accurate": true},
+  "38": { "label": "VPo.ArtNr", "compare_from": "VPo.ArtNr", "expect": "", "found": "%BP_ArtNrSonstige%", "notFound": "None", "accurate": true},
   "39": {"label": "VPo.Einh","column_index": 5, "value": "Stk.", "add_column": true },
   "40": { "label": "%WORK_ORDERS_EQUIPMENT_Regulierer%", "replace_from": "CUSTOMER", "replace_to": "KUNDE"},
   "41": { "label": "%WORK_ORDERS_EQUIPMENT_Regulierer%", "replace_from": "WARRANTY", "replace_to": "GARANTIE"},

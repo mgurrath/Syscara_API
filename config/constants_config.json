@@ -120,7 +120,7 @@
     "31": { "label": "WORK_ORDERS_abrechnen"},
     "32": { "label": "WORK_ORDERS_abrechnen"},
     "33": { "buero_table_column": "WORK_ORDERS_abrechnen"},
-    "36": { "label": "WORK_ORDERS_EQUIPMENT_TEXTS_REMARKS"},
+    "38": { "found": "BP_ArtNrSonstige"},
     "40": { "label": "WORK_ORDERS_EQUIPMENT_Regulierer"},
     "41": { "label": "WORK_ORDERS_EQUIPMENT_Regulierer"},
     "42": { "label": "WORK_ORDERS_EQUIPMENT_Status"},
