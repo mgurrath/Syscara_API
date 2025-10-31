@@ -1,6 +1,6 @@
--SendAtOnce "Import Syscara Werkstattauftraege Positionen" 
-Startzeit: 30.10.2025 16:07:26
-Endzeit:   30.10.2025 16:07:26
-Laufzeit:  0 Sek.
+-CSVKonverter C:\Users\mg\Documents\PycharmProjects\Erp-Admin\SysCara_API\_work\syscara_work_orders_warranty_head.csv DBLookUp 12 Artikel Ref 11 ArtNr /Header /Mand1 
+Startzeit: 31.10.2025 15:21:36
+Endzeit:   31.10.2025 15:21:51
+Laufzeit:  15 Sek.
 
 Status: OK

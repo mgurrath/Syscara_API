@@ -1,4 +1,5 @@
 import os
+import re
 import subprocess
 import sys
 from datetime import datetime
@@ -20,12 +21,15 @@ class Sale:
         self.SYNC_OFFSET = config['sync_offset']
         self.STORE = config['store_id']
         self.IMPORT_ACTIVE = config['import_active']
-
+        self.SALE_POS_IMPORT = config['sale_pos_import']
 
     def call(self):
 
         # Abrufen, Aufbereiten und Importieren der Sale-Order Daten
-        foundDataLen = self.get_sale_orders()
+        if not self.SALE_POS_IMPORT:
+            foundDataLen = self.get_sale_orders_merged()
+        else:
+            foundDataLen = 0
 
         # sofern nach Aufbereitung noch Vorgaene vorhanden, diese importieren
         if foundDataLen > 0 and isinstance(foundDataLen, int):
@@ -41,7 +45,8 @@ class Sale:
             print(f'Es wurden keine Sale Vorgaenge gefunden, welche behandelt werden muessen, '
                   f'daher SALE-Block ueberspringen')
 
-    def get_sale_orders(self):
+
+    def get_sale_orders_merged(self):
         # ----------------------------------------------------------------------------------------------------------------
         # Abruf der Sales-Order-Daten
         # ----------------------------------------------------------------------------------------------------------------
@@ -178,6 +183,7 @@ class Sale:
 
         return 0
 
+
     def get_sale_seller(self):
         # ----------------------------------------------------------------------------------------------------------------
         # Abruf der SALE Verkaeufer Daten
@@ -240,6 +246,7 @@ class Sale:
                       ' werden sollen')
         else:
             print('Sale Verkaeufer Daten wurden nicht geliefert.')
+
 
     def get_sale_selectors(self):
         # ----------------------------------------------------------------------------------------------------------------
@@ -313,6 +320,7 @@ class Sale:
                       'sollen')
         else:
             print('Sale Selekt. Daten wurden nicht geliefert.')
+
 
     def get_sale_disc(self):
         # ----------------------------------------------------------------------------------------------------------------
@@ -389,3 +397,117 @@ class Sale:
                       'sollen')
         else:
             print('Sale Rabatt Daten wurden nicht geliefert.')
+
+
+    def get_sale_equipment(self):
+        # ----------------------------------------------------------------------------------------------------------------
+        # Abruf der WORK Order Ausruestung Daten
+        # ----------------------------------------------------------------------------------------------------------------
+
+        try:
+            now = datetime.now()
+
+            if not is_ts_present(TS['sale_equip']):
+                prev_sale_equip_timestamp = ''
+            else:
+                with open(TS['sale_equip'], 'r') as timestamp_file:
+                    prev_sale_equip_timestamp = timestamp_file.read().strip()
+
+            with open(TS['sale_equip'], 'w') as timestamp_file:
+                timestamp_file.write(now.strftime('%Y-%m-%d'))
+
+        except Exception as e:
+            print(f'Error at handling timestamp files: {e}')
+            sys.exit()
+
+        print('Starte Abruf von SALE Ausruestung Daten...')
+
+        if not self.SYNC_DATE:
+            sale_equip_data_list = self.syscara_manager.get_sale_order_data_by_date(prev_sale_equip_timestamp,
+                                                                                    self.STORE)
+        else:
+            sale_equip_data_list = self.syscara_manager.get_sale_order_data_by_date(self.SYNC_DATE, self.STORE)
+
+        if sale_equip_data_list:
+            print('SALE Ausruestung Daten wurden gefunden, starte Aufbereitung und Import...')
+
+            # SALE-Ausruestungs Daten werden gefiltert
+            extractor = ExtractAttributes(ATTR['sale_equip'])
+            extr_sale_equip_data = extractor.extract_attributes(sale_equip_data_list)
+
+            # SALE-Ausruestungs Daten werden angepasst und konkateniert
+            BuildCoreData_instance = BuildCoreData(extr_sale_equip_data, ATTR['sale_equip'])
+            proc_sale_equip_data = BuildCoreData_instance.processed_data
+
+            # Daten werden aufbereitet
+            extended_data_instance = ExtendData(proc_sale_equip_data, EXT['sale_equip'], self.MANDANT, self.SYNC_OFFSET)
+            final_sale_equip_data = extended_data_instance.data
+
+            print(f'Es werden {len(final_sale_equip_data)} SALE Ausruestungs-Daten importiert.')
+
+            # sofern welche vorhanden fuer Import, diese importieren
+            if final_sale_equip_data:
+                conv_data_to_csv(final_sale_equip_data, 'import', 'Vorgang_Position_Import_sale')
+                conv_csv_to_xlsx('import', 'Vorgang_Position_Import_sale',
+                                 'Vorgang_Position_Import_sale')
+
+                if not self.IMPORT_ACTIVE:
+                    return
+
+                csv_path = os.path.join(BASE_DIR, 'import', 'Vorgang_Position_Import_sale.csv')
+                if os.path.isfile(csv_path):
+                    process = subprocess.Popen(
+                        [
+                            ERP['posAddFile'],
+                            BASE_DIR,
+                            EXEC_DIR,
+                            self.MANDANT,
+                            'Vorgang_Position_Import_sale',
+                            'import',
+                            'Import Syscara Werkstattauftraege Positionen',
+                            '/DeletePos',
+                            '/NoSort',
+                            '/NoLockError',
+                        ],
+                        shell=True,
+                        stdout=subprocess.PIPE,
+                        stderr=subprocess.PIPE,
+                        text=True,
+                        encoding="latin1",
+                    )
+                    process.communicate()
+                    process.wait()
+
+                '''
+                sale_lock_file = os.path.join(BASE_DIR, 'import', 'syscara_sale_orders.lock')
+                # sofern Positionen zum blocken vorhanden
+                if os.path.exists(sale_lock_file):
+                    file_content = open(sale_lock_file, encoding='latin-1', errors='ignore').read()
+                    if os.path.isfile(sale_lock_file) and re.search(r'[A-Za-z]', file_content):
+                        process = subprocess.Popen(
+                            [
+                                ERP['writeData'],
+                                BASE_DIR,
+                                EXEC_DIR,
+                                self.MANDANT,
+                                'Vorgang',
+                                'BelegNr',
+                                'syscara_sale_orders.lock',
+                                'import',
+                                'Import Syscara Werkstattauftraege Positionen',
+                            ],
+                            shell=True,
+                            stdout=subprocess.PIPE,
+                            stderr=subprocess.PIPE,
+                            text=True,
+                            encoding="latin1",
+                        )
+                        process.communicate()
+                        process.wait()
+                '''
+
+            else:
+                print('Es sind keine SALE Ausruestungs Daten nach der Manipulation uebrig geblieben, welche importiert'
+                      'werden sollen')
+        else:
+            print('SALE Ausruestung Daten wurden nicht geliefert')

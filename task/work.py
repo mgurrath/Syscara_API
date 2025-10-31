@@ -222,13 +222,13 @@ class Work:
         try:
             now = datetime.now()
 
-            if not is_ts_present(TS['equip']):
+            if not is_ts_present(TS['work_equip']):
                 prev_work_equip_timestamp = ''
             else:
-                with open(TS['equip'], 'r') as timestamp_file:
+                with open(TS['work_equip'], 'r') as timestamp_file:
                     prev_work_equip_timestamp = timestamp_file.read().strip()
 
-            with open(TS['equip'], 'w') as timestamp_file:
+            with open(TS['work_equip'], 'w') as timestamp_file:
                 timestamp_file.write(now.strftime('%Y-%m-%d'))
 
         except Exception as e:
@@ -247,29 +247,29 @@ class Work:
             print('Work Ausruestung Daten wurden gefunden, starte Aufbereitung und Import...')
 
             # Work-Ausruestungs Daten werden gefiltert
-            extractor = ExtractAttributes(ATTR['equip'])
+            extractor = ExtractAttributes(ATTR['work_equip'])
             extr_work_equip_data = extractor.extract_attributes(work_equip_data_list)
 
             # Work-Ausruestungs Daten werden angepasst und konkateniert
-            BuildCoreData_instance = BuildCoreData(extr_work_equip_data, ATTR['equip'])
+            BuildCoreData_instance = BuildCoreData(extr_work_equip_data, ATTR['work_equip'])
             proc_work_equip_data = BuildCoreData_instance.processed_data
 
             # Daten werden aufbereitet
-            extended_data_instance = ExtendData(proc_work_equip_data, EXT['equip'], self.MANDANT, self.SYNC_OFFSET)
+            extended_data_instance = ExtendData(proc_work_equip_data, EXT['work_equip'], self.MANDANT, self.SYNC_OFFSET)
             final_work_equip_data = extended_data_instance.data
 
             print(f'Es werden {len(final_work_equip_data)} WORK Ausruestungs-Daten importiert.')
 
             # sofern welche vorhanden fuer Import, diese importieren
             if final_work_equip_data:
-                conv_data_to_csv(final_work_equip_data, 'import', 'Vorgang_Position_Import')
-                conv_csv_to_xlsx('import', 'Vorgang_Position_Import',
-                                 'Vorgang_Position_Import')
+                conv_data_to_csv(final_work_equip_data, 'import', 'Vorgang_Position_Import_work')
+                conv_csv_to_xlsx('import', 'Vorgang_Position_Import_work',
+                                 'Vorgang_Position_Import_work')
 
                 if not self.IMPORT_ACTIVE:
                     return
 
-                csv_path = os.path.join(BASE_DIR, 'import', 'Vorgang_Position_Import.csv')
+                csv_path = os.path.join(BASE_DIR, 'import', 'Vorgang_Position_Import_work.csv')
                 if os.path.isfile(csv_path):
                     process = subprocess.Popen(
                         [
@@ -277,7 +277,7 @@ class Work:
                             BASE_DIR,
                             EXEC_DIR,
                             self.MANDANT,
-                            'Vorgang_Position_Import',
+                            'Vorgang_Position_Import_work',
                             'import',
                             'Import Syscara Werkstattauftraege Positionen',
                             '/DeletePos',

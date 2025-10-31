@@ -32,12 +32,13 @@ def load_all():
         "mandant":          data.get("BP_Mandant", "").split("|"),
         "store_id":         data.get("STORE_ID", "").split("|"),
         "loop":             data.get("BP_LOOP", False),
-        "sync":             data.get("SYNC_DATE", None),
+        "sync_date":             data.get("SYNC_DATE", None),
         "master_password":  data.get("MASTER_PASSWORD", ""),
         "module_key":       data.get("MODULE_KEY", ""),
         "import_active":    data.get("IMPORT_ACTIVE", ''),
         'intervall':        data.get("INTERVALL", ''),
-        'sync_offset':      data.get("SYNC_OFFSET", '')
+        'sync_offset':      data.get("SYNC_OFFSET", ''),
+        'sale_pos_import': data.get("SALE_POS_IMPORT", False)
     }
 
     # Mandant-Store auf 1:1 ueberpruefen
@@ -54,36 +55,38 @@ def pick(lists, idx):
     mandant =           lists["mandant"][idx]
     store_id =          lists["store_id"][idx]
     loop =              lists["loop"].upper() not in ('FALSE', 'FALSCH', '')
-    sync =              lists["sync"]
+    sync_date =         lists["sync_date"]
     master_password =   lists['master_password']
     module_key =        lists['module_key']
     import_active =     lists['import_active'].upper() not in ('FALSE', 'FALSCH', '')
     intervall =         lists['intervall']
     sync_offset =       lists['sync_offset']
+    sale_pos_import =   lists['sale_pos_import'].upper() not in ('FALSE', 'FALSCH', '')
 
-    if sync == "None": sync = None
+    if sync_date == "None" or sync_date == "none" or sync_date == "" : sync_date = None
     return {
         "mandant":          mandant,
         "store_id":         store_id,
         "loop":             loop,
-        "sync_date":        sync,
+        "sync_date":        sync_date,
         'master_password':  master_password,
         'module_key':       module_key,
         "index":            idx,
         'import_active':    import_active,
         'intervall':        intervall,
-        'sync_offset':      sync_offset
+        'sync_offset':      sync_offset,
+        'sale_pos_import':  sale_pos_import,
     }
 
 
 def create_config_file():
-    template_str = '''// Syscara Version 2.0.0.0
+    template_str = '''// Syscara Version 2.0.0.1
 {
     "username": "scAPI_bueroplus",
     "password": "afK?Ff_%+wF-YBrFqQ_Q-VW_P%T8?-7=RrVWMxKTB9tYbzMPT/9F3aKdWTNp/hpc",
     "mandant": {
         // Modul-Schluessel, also Umpfang des Programms, ob nur Fahrzeuge, oder auch SALE oder WORK
-        "MODULE_KEY": "q7cHj3s-1MH8K94yx_eM0t5PsxcsyBux5u7cjJi6MKNao3ie1chPFnbSrStpasbGr38H5Z8s",
+        "MODULE_KEY": "v0zv2aPMnwBzQmNaWkf_WapbRqDKI0WhVoFpS2q1LsJBchDciaLK_cBkvKkVLeRsyHOjmYfS",
         // Nicht anfassen
         "MASTER_PASSWORD": "H@7%rQx!zP2&wL9*K1dM",
         // Import-Funktion an/ausschalten im Bezug auf das Importieren der Daten nach Buero-plus
@@ -93,11 +96,13 @@ def create_config_file():
         // Intervall zwischen den Ausfuehrungen , in (min.)
         "INTERVALL": "10",
         // Synchronisations-Datum setzen fuer wann Daten von der API abgerufen werden sollen
-        "SYNC_DATE": "2025-10-01",
+        "SYNC_DATE": "2025-09-29",
         // Synchronisation-zeit in Bezug auf Datum/Uhrzeit nach hinten setzen zb vor 1 stunde.. (60) , in (min.)
         "SYNC_OFFSET": "",
         // Daten nur von einem Geschaeft aus der API abrufen
         "STORE_ID": "",
+        // An/Ausschalten ob SALE Vorgaenge gebuendelt oder zusaetzlich durch Positionen importiert werden soll
+        "SALE_POS_IMPORT": "false",
 
         "BP_SyscaraIdent": "SC",
         "BP_Lagernummer": "1",
@@ -168,7 +173,8 @@ def create_config_file():
         "VEHICLES_SEL_Vat": "Sel39"
 
     }
-}'''
+}
+'''
 
     with open(CONFIG_PATH, 'w', encoding='latin-1') as file:
         file.write(template_str)

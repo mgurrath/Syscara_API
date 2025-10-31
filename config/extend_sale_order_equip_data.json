@@ -1,0 +1,8 @@
+{
+  "1": { "label": "all", "replace_from": "\t", "replace_to": ";"},
+  "2": { "label": "all", "replace_from": "\"", "replace_to": "''"},
+  "3": { "label": "all", "replace_from": "None", "replace_to": ""},
+  "4": { "label": "VPo.EPrBt", "replace_from": ".", "replace_to": ","},
+  "5": { "label": "VPo.Mge", "replace_from": ".", "replace_to": ","},
+  "6": { "label": "ArtNr", "compare_from": "ArtNr", "expect": "", "found": "%BP_ArtNrSonstige%", "notFound": "None", "accurate": true}
+}
