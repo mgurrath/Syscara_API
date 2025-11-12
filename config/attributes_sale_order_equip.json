@@ -21,7 +21,7 @@
   },
   "vpo_eprbt": {
     "name": {
-      "equipment": "eprice"
+      "equipment": "price"
     },
     "label": "VPo.EPrBt",
     "key": false

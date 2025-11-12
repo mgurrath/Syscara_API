@@ -1,6 +1,6 @@
--CSVKonverter C:\Users\mg\Documents\PycharmProjects\Erp-Admin\SysCara_API\_work\syscara_work_orders_warranty_head.csv DBLookUp 12 Artikel Ref 11 ArtNr /Header /Mand1 
-Startzeit: 31.10.2025 15:21:36
-Endzeit:   31.10.2025 15:21:51
+-CSVKonverter C:\Users\mg\Documents\PycharmProjects\Erp-Admin\SysCara_API\_work\syscara_order_selector.csv DBLookUp 5 Artikel Ref 4 ArtNr /Header /Mand1 
+Startzeit: 12.11.2025 07:29:25
+Endzeit:   12.11.2025 07:29:40
 Laufzeit:  15 Sek.
 
 Status: OK
