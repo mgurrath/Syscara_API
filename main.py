@@ -20,6 +20,7 @@ if len(sys.argv) == 2:
     if sys.argv[1] == '--init':
         # Config-File generieren
         create_config_file()
+        sys.exit('Created')
 
 # Auf Existenz der Config-Files ueberpruefen
 req_paths_are_present(PATH_LIST)
