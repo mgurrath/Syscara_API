@@ -99,6 +99,32 @@ class SysCaraService:
         except Exception as e:
             print(f"An error occurred at fetching sale_order data by date: {str(e)}")
 
+    def get_sale_orders_by_uid(self, uid):
+        url = f"https://api.syscara.com/sale/orders/?uid={uid}"
+        try:
+            response = requests.get(url, auth=self.auth)
+            if response.status_code == 200:
+                return response.json()
+            elif response.status_code == 404:
+                print("Request failed [404]: The API endpoint was not found or may have changed.")
+
+            elif response.status_code == 500:
+                print("Request failed [500]: The server encountered an internal error. Please try again later.")
+
+            elif response.status_code == 502:
+                print("Request failed [502]: Bad gateway. The server received an invalid response from upstream.")
+
+            elif response.status_code == 503:
+                print("Request failed [503]: Service unavailable. The server is overloaded or down for maintenance.")
+
+            elif response.status_code == 504:
+                print("Request failed [504]: Gateway timeout. The server took too long to respond. "
+                      "Please try again later.")
+            else:
+                print(f"Request failed with unexpected status code: {response.status_code}")
+        except Exception as e:
+            print(f"An error occurred at fetching sale_order data by date: {str(e)}")
+
     def get_work_orders_by_date(self, date, store_id):
         url = f"https://api.syscara.com/work/orders/?update={date}&store={store_id}"
         try:
@@ -261,3 +287,4 @@ class SysCaraService:
                 print(f"Request failed with unexpected status code: {response.status_code}")
         except Exception as e:
             print(f"An error occurred at fetching seller data by id: {str(e)}")
+

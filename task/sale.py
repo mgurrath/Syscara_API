@@ -30,6 +30,9 @@ class Sale:
 
         # sofern nach Aufbereitung noch Vorgaene vorhanden, diese importieren
         if foundDataLen > 0 and isinstance(foundDataLen, int):
+            if self.SALE_POS_IMPORT:
+                self.get_sale_positions()
+
             # Abrufen, Aufbereiten und Importieren der Sale-Verkaeufer Daten
             self.get_sale_seller()
 
@@ -153,25 +156,26 @@ class Sale:
                     process.communicate()
                     process.wait()
 
-                for data in final_sale_data:
-                    process = subprocess.Popen(
-                        [
-                            ERP['posAdd'],
-                            EXEC_DIR,
-                            self.MANDANT,
-                            data['VPo.ArtNr'],
-                            data['VPO.Mge'],
-                            data['Vog.BelegNr'],
-                            'Import Syscara Fahrzeug Auftragsbestaetigungen',
-                        ],
-                        shell=True,
-                        stdout=subprocess.PIPE,
-                        stderr=subprocess.PIPE,
-                        text=True,
-                        encoding="latin1",
-                    )
-                    process.communicate()
-                    process.wait()
+                if not self.SALE_POS_IMPORT:
+                    for data in final_sale_data:
+                        process = subprocess.Popen(
+                            [
+                                ERP['posAdd'],
+                                EXEC_DIR,
+                                self.MANDANT,
+                                data['VPo.ArtNr'],
+                                data['VPO.Mge'],
+                                data['Vog.BelegNr'],
+                                'Import Syscara Fahrzeug Auftragsbestaetigungen',
+                            ],
+                            shell=True,
+                            stdout=subprocess.PIPE,
+                            stderr=subprocess.PIPE,
+                            text=True,
+                            encoding="latin1",
+                        )
+                        process.communicate()
+                        process.wait()
 
             return len(final_sale_data)
 
@@ -191,6 +195,52 @@ class Sale:
         if os.path.isfile(sale_order_pos_file):
             print('Sale Position Daten gefunden')
 
+            # Position-Daten einlesen
+            df = pd.read_csv(sale_order_pos_file, sep=';', encoding='latin1')
+            sale_order_data = df.to_dict(orient='records')
+
+            sale_order_pos_data = []
+            for entry in sale_order_data:
+                if not any(d['Vog.BelegNr'] == entry['Vog.BelegNr'] for d in sale_order_pos_data):
+                    # Order-Daten per UID abrufen
+                    order_data = self.syscara_manager.get_sale_order_data_by_uid(entry['uid'])
+                    # Positionen erstellen
+                    if order_data:
+                        for attr in order_data.values():
+                            for equip_attr in attr['equipment']:
+                                order_pos_dict = {'Vog.BelegNr': entry['Vog.BelegNr']}
+                                order_pos_dict['VPo.ArtNr'] = equip_attr['code']
+                                order_pos_dict['VPo.Bez'] = entry['Vog.Bez']
+                                order_pos_dict['VPo.Mge'] = 1
+                                order_pos_dict['VPo.EPrBt'] = equip_attr['price']
+                                sale_order_pos_data.append(order_pos_dict)
+
+            extended_data_instance = ExtendData(sale_order_pos_data, EXT['sale_pos'], self.MANDANT)
+            final_sale_order_pos_data = extended_data_instance.data
+
+            if final_sale_order_pos_data:
+                for data in final_sale_order_pos_data:
+                    process = subprocess.Popen(
+                        [
+                            ERP['posAdd'],
+                            EXEC_DIR,
+                            self.MANDANT,
+                            data['VPo.ArtNr'],
+                            str(data['VPo.Mge']),
+                            data['Vog.BelegNr'],
+                            'Import Syscara Fahrzeug Auftragsbestaetigungen',
+                        ],
+                        shell=True,
+                        stdout=subprocess.PIPE,
+                        stderr=subprocess.PIPE,
+                        text=True,
+                        encoding="latin1",
+                    )
+                    process.communicate()
+                    process.wait()
+
+
+
     def get_sale_seller(self):
         # ----------------------------------------------------------------------------------------------------------------
         # Abruf der SALE Verkaeufer Daten
@@ -207,14 +257,14 @@ class Sale:
             filtered_order_sel_data = []
             for entry in sale_order_sel_data:
                 if not any(d['BelegNr'] == entry['Vog.BelegNr'] for d in filtered_order_sel_data):
-                    seller_dict = {'BelegNr': entry['Vog.BelegNr']}
                     seller_data = self.syscara_manager.get_seller_data_by_id(entry['User_Id'])
                     if seller_data:
+                        seller_dict = {'BelegNr': entry['Vog.BelegNr']}
                         for value in seller_data.values():
                             seller_dict['Verk'] = value['initials']
                         filtered_order_sel_data.append(seller_dict)
 
-            extended_data_instance = ExtendData(filtered_order_sel_data, EXT['seller'], self.MANDANT, self.SYNC_OFFSET)
+            extended_data_instance = ExtendData(filtered_order_sel_data, EXT['seller'], self.MANDANT)
             final_sale_sel_data = extended_data_instance.data
 
             print(f'Es werden {len(final_sale_sel_data)} SALE Verkaeufer Daten importiert.')
@@ -288,7 +338,7 @@ class Sale:
             BuildCoreData_instance = BuildCoreData(extr_sale_data, ATTR['sel'])
             proc_order_data = BuildCoreData_instance.processed_data
 
-            extended_data_instance = ExtendData(proc_order_data, EXT['sel'], self.MANDANT, self.SYNC_OFFSET)
+            extended_data_instance = ExtendData(proc_order_data, EXT['sel'], self.MANDANT)
             final_sale_selec_data = extended_data_instance.data
 
             print(f'Es werden {len(final_sale_selec_data)} SALE Selektionen importiert.')
@@ -362,7 +412,7 @@ class Sale:
             BuildCoreData_instance = BuildCoreData(extr_sale_disc_data, ATTR['disc'])
             proc_sale_disc_data = BuildCoreData_instance.processed_data
 
-            extended_data_instance = ExtendData(proc_sale_disc_data, EXT['disc'], self.MANDANT, self.SYNC_OFFSET)
+            extended_data_instance = ExtendData(proc_sale_disc_data, EXT['disc'], self.MANDANT)
             final_sale_disc_data = extended_data_instance.data
 
             print(f'Es werden {len(final_sale_disc_data)} SALE Rabatte importiert.')
@@ -447,7 +497,7 @@ class Sale:
             proc_sale_equip_data = BuildCoreData_instance.processed_data
 
             # Daten werden aufbereitet
-            extended_data_instance = ExtendData(proc_sale_equip_data, EXT['sale_equip'], self.MANDANT, self.SYNC_OFFSET)
+            extended_data_instance = ExtendData(proc_sale_equip_data, EXT['sale_equip'], self.MANDANT)
             final_sale_equip_data = extended_data_instance.data
 
             print(f'Es werden {len(final_sale_equip_data)} SALE Ausruestungs-Daten importiert.')
@@ -485,7 +535,7 @@ class Sale:
                     process.communicate()
                     process.wait()
 
-                '''
+
                 sale_lock_file = os.path.join(BASE_DIR, 'import', 'syscara_sale_orders.lock')
                 # sofern Positionen zum blocken vorhanden
                 if os.path.exists(sale_lock_file):
@@ -511,7 +561,7 @@ class Sale:
                         )
                         process.communicate()
                         process.wait()
-                '''
+
 
             else:
                 print('Es sind keine SALE Ausruestungs Daten nach der Manipulation uebrig geblieben, welche importiert'

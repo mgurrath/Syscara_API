@@ -160,5 +160,12 @@
     },
     "label": "update_date",
     "key": false
+  },
+  "uid": {
+    "name": {
+      "identifier": "uid"
+    },
+    "label": "uid",
+    "key": false
   }
 }

@@ -135,6 +135,20 @@ class SysCaraManager:
             sys.exit(1)
 
 
+    def get_sale_order_data_by_uid(self, uid):
+        try:
+            sale_order_data = self.syscara_service.get_sale_orders_by_uid(uid)
+
+            if sale_order_data:
+                return sale_order_data
+            else:
+                return None
+
+        except Exception as e:
+            print(f"Error something went wrong at fetching sale order data by uid")
+            print(f"Error: {e}")
+            sys.exit(1)
+
     def get_seller_data_by_id(self, seller_id):
         try:
             seller_data = self.syscara_service.get_seller_by_id(seller_id)

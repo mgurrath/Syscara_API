@@ -1,6 +1,6 @@
--CSVKonverter C:\Users\mg\Documents\PycharmProjects\Erp-Admin\SysCara_API\_work\syscara_order_selector.csv DBLookUp 5 Artikel Ref 4 ArtNr /Header /Mand1 
-Startzeit: 12.11.2025 07:29:25
-Endzeit:   12.11.2025 07:29:40
-Laufzeit:  15 Sek.
+-DeleteDataFromFile VorgangPosition 1 BelegNr /Datei:C:\Users\mg\Documents\PycharmProjects\Erp-Admin\SysCara_API\import\delete.csv /Mand1 
+Startzeit: 28.11.2025 13:21:43
+Endzeit:   28.11.2025 13:21:49
+Laufzeit:  6 Sek.
 
 Status: OK
