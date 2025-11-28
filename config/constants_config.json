@@ -33,7 +33,8 @@
     "22": {"label": "SALE_ORDERS_SEL_Vat"},
     "23": {"label": "SALE_ORDERS_Type"},
     "24": {"label": "SALE_ORDERS_EZ"},
-    "25": {"label": "SALE_ORDERS_EZ"}
+    "25": {"label": "SALE_ORDERS_EZ"},
+    "29": {"constant": "SALE_POS_IMPORT"}
   },
   "attributes_sale_order_selector": {
     "beleg_nr": ["SALE_ORDERS_BelegArtKuBez", "BP_SyscaraIdent"]

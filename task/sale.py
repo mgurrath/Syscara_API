@@ -26,10 +26,7 @@ class Sale:
     def call(self):
 
         # Abrufen, Aufbereiten und Importieren der Sale-Order Daten
-        if not self.SALE_POS_IMPORT:
-            foundDataLen = self.get_sale_orders_merged()
-        else:
-            foundDataLen = 0
+        foundDataLen = self.get_sale_orders()
 
         # sofern nach Aufbereitung noch Vorgaene vorhanden, diese importieren
         if foundDataLen > 0 and isinstance(foundDataLen, int):
@@ -46,7 +43,7 @@ class Sale:
                   f'daher SALE-Block ueberspringen')
 
 
-    def get_sale_orders_merged(self):
+    def get_sale_orders(self):
         # ----------------------------------------------------------------------------------------------------------------
         # Abruf der Sales-Order-Daten
         # ----------------------------------------------------------------------------------------------------------------
@@ -183,6 +180,16 @@ class Sale:
 
         return 0
 
+
+    def get_sale_positions(self):
+        # ----------------------------------------------------------------------------------------------------------------
+        # Abruf der SALE Position Daten
+        # ----------------------------------------------------------------------------------------------------------------
+        print('Einlesen von Sale Position Daten...')
+
+        sale_order_pos_file = os.path.join(BASE_DIR, '_work', 'syscara_sale_order_positions.csv')
+        if os.path.isfile(sale_order_pos_file):
+            print('Sale Position Daten gefunden')
 
     def get_sale_seller(self):
         # ----------------------------------------------------------------------------------------------------------------
