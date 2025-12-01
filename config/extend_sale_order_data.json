@@ -1,6 +1,5 @@
 {
   "1": { "label": "all", "replace_from": "\t", "replace_to": ";"},
-  "none1": {"label": "none", "file": true, "filename": "sale_raw0", "isFirst": true, "dirname": "import"},
   "2": {"label":  "Status", "compare_from": "Status", "expect": "ORDER", "notFound": "DELETE","found": "None"},
   "3": {"label":  "Vog.AdrNr", "compare_from": "Vog.AdrNr", "expect": "", "notFound": "None","found": "DELETE",
     "accurate": true
@@ -35,7 +34,6 @@
   "24": {"label": "%SALE_ORDERS_Type%", "replace_from": " null", "replace_to": ""},
   "25": {"label": "%SALE_ORDERS_EZ%", "replace_from": "null", "replace_to": ""},
   "26": {"label": "%SALE_ORDERS_EZ%", "replace_from": "-", "replace_to": ""},
-  "none": {"label": "none", "file": true, "filename": "sale_raw1", "isFirst": true, "dirname": "import"},
   "27": {"label": "update_date", "timestamp_filter": true},
   "28": {"label": "update_date", "delete": true},
   "29": {"label": "none", "file": true, "filename": "syscara_orders_sellers_ID", "isFirst": true, "dirname": "_work"},
