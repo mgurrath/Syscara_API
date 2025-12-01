@@ -15,7 +15,7 @@ from utils.paths import PATH_LIST, BASE_DIR
 from utils.config import req_paths_are_present, load_all, pick, create_config_file
 from manager.syscara_manager import SysCaraManager
 
-## EXE mit Flag ausfueheren
+# EXE mit Flag ausfueheren
 if len(sys.argv) == 2:
     if sys.argv[1] == '--init':
         # Config-File generieren
@@ -35,7 +35,6 @@ idx = int(os.getenv("CONFIG_INDEX", 0)) % cfg_size
 if __name__ == "__main__":
     try:
         while True:
-
             # Einlesen der Config:
             config = pick(cfg_list,idx)
             BP_LOOP = config["loop"]
@@ -72,12 +71,12 @@ if __name__ == "__main__":
 
             # Ordner bereinigen
             files = glob.glob(os.path.join(BASE_DIR, '_work', '*'))
-            #for f in files:
-                #os.remove(f)
-
-            files = glob.glob(os.path.join(BASE_DIR, 'import', '*'))
             for f in files:
                 os.remove(f)
+
+            files = glob.glob(os.path.join(BASE_DIR, 'import', '*'))
+            #for f in files:
+                #os.remove(f)
 
             # Naechsten Mandanten/ Store durchfuehren (wrap-around)
             idx = (idx + 1) % cfg_size

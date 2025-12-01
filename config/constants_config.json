@@ -36,6 +36,11 @@
     "26": {"label": "SALE_ORDERS_EZ"},
     "30": {"constant": "SALE_POS_IMPORT"}
   },
+  "extend_sale_order_equip_data": {
+    "6": {"found": "BP_ArtNrSonstige"},
+    "9": {"found": "BP_ArtNrSonstige"},
+    "10": {"found": "BP_ArtNrSonstige"}
+  },
   "attributes_sale_order_selector": {
     "beleg_nr": ["SALE_ORDERS_BelegArtKuBez", "BP_SyscaraIdent"]
   },

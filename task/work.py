@@ -173,7 +173,7 @@ class Work:
                         filtered_order_sel_data.append(seller_dict)
 
             # Verkaufer Daten aufbereiten fuer Import
-            extended_data_instance = ExtendData(filtered_order_sel_data, EXT['seller'], self.MANDANT, self.SYNC_OFFSET)
+            extended_data_instance = ExtendData(filtered_order_sel_data, EXT['seller'], self.MANDANT)
             final_work_sel_data = extended_data_instance.data
 
             print(f'Es werden {len(final_work_sel_data)} WORK Verkaeufer Daten importiert.')
@@ -255,7 +255,7 @@ class Work:
             proc_work_equip_data = BuildCoreData_instance.processed_data
 
             # Daten werden aufbereitet
-            extended_data_instance = ExtendData(proc_work_equip_data, EXT['work_equip'], self.MANDANT, self.SYNC_OFFSET)
+            extended_data_instance = ExtendData(proc_work_equip_data, EXT['work_equip'], self.MANDANT)
             final_work_equip_data = extended_data_instance.data
 
             print(f'Es werden {len(final_work_equip_data)} WORK Ausruestungs-Daten importiert.')
@@ -366,7 +366,7 @@ class Work:
 
             # Daten werden aufbereitet (Positionen mit Garantie werden gefetched),
             # Liste erstellen nur mit Garantie-Auftraegen
-            extended_data_instance = ExtendData(proc_work_warr_data, EXT['pos'], self.MANDANT, self.SYNC_OFFSET)
+            extended_data_instance = ExtendData(proc_work_warr_data, EXT['pos'], self.MANDANT)
             final_work_warr_data = extended_data_instance.data
 
             if final_work_warr_data:
@@ -389,7 +389,7 @@ class Work:
                 proc_work_pos_data = BuildCoreData_instance.processed_data
 
                 # Daten werden wieder manipuliert und aufbereitet fuer den Import
-                extended_data_instance = ExtendData(proc_work_pos_data, EXT['pos_id'], self.MANDANT, self.SYNC_OFFSET)
+                extended_data_instance = ExtendData(proc_work_pos_data, EXT['pos_id'], self.MANDANT)
                 final_work_pos_data = extended_data_instance.data
 
                 print(f'Es werden {len(final_work_pos_data)} WORK Garantie Daten importiert.')

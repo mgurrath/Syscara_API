@@ -31,7 +31,7 @@ class Sale:
         # sofern nach Aufbereitung noch Vorgaene vorhanden, diese importieren
         if foundDataLen > 0 and isinstance(foundDataLen, int):
             if self.SALE_POS_IMPORT:
-                self.get_sale_positions()
+                self.get_sale_equipment()
 
             # Abrufen, Aufbereiten und Importieren der Sale-Verkaeufer Daten
             self.get_sale_seller()
@@ -108,8 +108,8 @@ class Sale:
                 if not self.IMPORT_ACTIVE:
                     return 1
 
-                csv_path = os.path.join(BASE_DIR, 'import', 'Vorgang_Import_sale.csv')
-                if os.path.isfile(csv_path):
+                sale_order_file = os.path.join(BASE_DIR, 'import', 'Vorgang_Import_sale.csv')
+                if os.path.isfile(sale_order_file):
                     process = subprocess.Popen(
                         [
                             ERP['import'],
@@ -157,16 +157,38 @@ class Sale:
                     process.wait()
 
                 if not self.SALE_POS_IMPORT:
-                    for data in final_sale_data:
+
+                    # Datei fuer PosAddFile kompatibel machen
+                    sale_order_file = os.path.join(BASE_DIR, 'import', 'Vorgang_Import_sale_view.csv')
+                    df = pd.read_csv(sale_order_file, sep=';', encoding='latin1')
+                    sale_order_data = df.to_dict(orient='records')
+
+                    # Spalten fuer Import formatieren
+                    allowed = {'Vog.BelegNr', 'VPo.ArtNr', 'VPO.Mge'}
+                    sale_order_data = [
+                        {k: v for k, v in item.items() if k in allowed}
+                        for item in sale_order_data
+                    ]
+                    for entry in sale_order_data:
+                        entry['VPo.Einh'] = 'Stk.'
+                        entry['VPo.Mge'] = entry['VPO.Mge']
+                        del entry['VPO.Mge']
+
+                    conv_data_to_csv(sale_order_data, 'import', 'Vorgang_Import_sale')
+
+                    if os.path.isfile(sale_order_file):
                         process = subprocess.Popen(
                             [
-                                ERP['posAdd'],
+                                ERP['posAddFile'],
+                                BASE_DIR,
                                 EXEC_DIR,
                                 self.MANDANT,
-                                data['VPo.ArtNr'],
-                                data['VPO.Mge'],
-                                data['Vog.BelegNr'],
+                                'Vorgang_Import_sale',
+                                'import',
                                 'Import Syscara Fahrzeug Auftragsbestaetigungen',
+                                '/DeletePos',
+                                '/NoSort',
+                                '/NoLockError',
                             ],
                             shell=True,
                             stdout=subprocess.PIPE,
@@ -185,50 +207,64 @@ class Sale:
         return 0
 
 
-    def get_sale_positions(self):
+    def get_sale_equipment(self):
         # ----------------------------------------------------------------------------------------------------------------
-        # Abruf der SALE Position Daten
+        # Abruf der SALE Ausruestung Position Daten
         # ----------------------------------------------------------------------------------------------------------------
         print('Einlesen von Sale Position Daten...')
 
-        sale_order_pos_file = os.path.join(BASE_DIR, '_work', 'syscara_sale_order_positions.csv')
-        if os.path.isfile(sale_order_pos_file):
+        sale_equip_file = os.path.join(BASE_DIR, '_work', 'syscara_sale_order_positions.csv')
+        if os.path.isfile(sale_equip_file):
             print('Sale Position Daten gefunden')
 
             # Position-Daten einlesen
-            df = pd.read_csv(sale_order_pos_file, sep=';', encoding='latin1')
+            df = pd.read_csv(sale_equip_file, sep=';', encoding='latin1')
             sale_order_data = df.to_dict(orient='records')
 
-            sale_order_pos_data = []
+            sale_equip_data = []
             for entry in sale_order_data:
-                if not any(d['Vog.BelegNr'] == entry['Vog.BelegNr'] for d in sale_order_pos_data):
+                if not any(d['Vog.BelegNr'] == entry['Vog.BelegNr'] for d in sale_equip_data):
                     # Order-Daten per UID abrufen
                     order_data = self.syscara_manager.get_sale_order_data_by_uid(entry['uid'])
                     # Positionen erstellen
                     if order_data:
                         for attr in order_data.values():
                             for equip_attr in attr['equipment']:
-                                order_pos_dict = {'Vog.BelegNr': entry['Vog.BelegNr']}
-                                order_pos_dict['VPo.ArtNr'] = equip_attr['code']
-                                order_pos_dict['VPo.Bez'] = entry['Vog.Bez']
-                                order_pos_dict['VPo.Mge'] = 1
-                                order_pos_dict['VPo.EPrBt'] = equip_attr['price']
-                                sale_order_pos_data.append(order_pos_dict)
+                                sale_pos_dict = {'Vog.BelegNr': entry['Vog.BelegNr']}
+                                sale_pos_dict['VPo.ArtNr'] = equip_attr['code']
+                                sale_pos_dict['VPo.Bez'] = equip_attr['name']
+                                sale_pos_dict['VPo.Mge'] = 1
+                                sale_pos_dict['VPo.EPrBt'] = equip_attr['price']
+                                sale_pos_dict['DUMMY'] = equip_attr['category']
+                                sale_equip_data.append(sale_pos_dict)
 
-            extended_data_instance = ExtendData(sale_order_pos_data, EXT['sale_pos'], self.MANDANT)
-            final_sale_order_pos_data = extended_data_instance.data
+            extended_data_instance = ExtendData(sale_equip_data, EXT['sale_equip'], self.MANDANT)
+            final_sale_equip_data = extended_data_instance.data
 
-            if final_sale_order_pos_data:
-                for data in final_sale_order_pos_data:
+            print(f'Es werden {len(final_sale_equip_data)} SALE Positionen importiert')
+
+            if final_sale_equip_data:
+                conv_data_to_csv(final_sale_equip_data, 'import', 'Vorgang_Position_Import_sale')
+                conv_csv_to_xlsx('import', 'Vorgang_Position_Import_sale',
+                                 'Vorgang_Position_Import_sale')
+
+                if not self.IMPORT_ACTIVE:
+                    return
+
+                sale_equip_pos_path = os.path.join(BASE_DIR, 'import', 'Vorgang_Position_Import_sale.csv')
+                if os.path.isfile(sale_equip_pos_path):
                     process = subprocess.Popen(
                         [
-                            ERP['posAdd'],
+                            ERP['posAddFile'],
+                            BASE_DIR,
                             EXEC_DIR,
                             self.MANDANT,
-                            data['VPo.ArtNr'],
-                            str(data['VPo.Mge']),
-                            data['Vog.BelegNr'],
-                            'Import Syscara Fahrzeug Auftragsbestaetigungen',
+                            'Vorgang_Position_Import_sale',
+                            'import',
+                            'Import Syscara Werkstattauftraege Positionen',
+                            '/DeletePos',
+                            '/NoSort',
+                            '/NoLockError',
                         ],
                         shell=True,
                         stdout=subprocess.PIPE,
@@ -238,7 +274,6 @@ class Sale:
                     )
                     process.communicate()
                     process.wait()
-
 
 
     def get_sale_seller(self):
@@ -456,115 +491,3 @@ class Sale:
             print('Sale Rabatt Daten wurden nicht geliefert.')
 
 
-    def get_sale_equipment(self):
-        # ----------------------------------------------------------------------------------------------------------------
-        # Abruf der WORK Order Ausruestung Daten
-        # ----------------------------------------------------------------------------------------------------------------
-
-        try:
-            now = datetime.now()
-
-            if not is_ts_present(TS['sale_equip']):
-                prev_sale_equip_timestamp = ''
-            else:
-                with open(TS['sale_equip'], 'r') as timestamp_file:
-                    prev_sale_equip_timestamp = timestamp_file.read().strip()
-
-            with open(TS['sale_equip'], 'w') as timestamp_file:
-                timestamp_file.write(now.strftime('%Y-%m-%d'))
-
-        except Exception as e:
-            print(f'Error at handling timestamp files: {e}')
-            sys.exit()
-
-        print('Starte Abruf von SALE Ausruestung Daten...')
-
-        if not self.SYNC_DATE:
-            sale_equip_data_list = self.syscara_manager.get_sale_order_data_by_date(prev_sale_equip_timestamp,
-                                                                                    self.STORE)
-        else:
-            sale_equip_data_list = self.syscara_manager.get_sale_order_data_by_date(self.SYNC_DATE, self.STORE)
-
-        if sale_equip_data_list:
-            print('SALE Ausruestung Daten wurden gefunden, starte Aufbereitung und Import...')
-
-            # SALE-Ausruestungs Daten werden gefiltert
-            extractor = ExtractAttributes(ATTR['sale_equip'])
-            extr_sale_equip_data = extractor.extract_attributes(sale_equip_data_list)
-
-            # SALE-Ausruestungs Daten werden angepasst und konkateniert
-            BuildCoreData_instance = BuildCoreData(extr_sale_equip_data, ATTR['sale_equip'])
-            proc_sale_equip_data = BuildCoreData_instance.processed_data
-
-            # Daten werden aufbereitet
-            extended_data_instance = ExtendData(proc_sale_equip_data, EXT['sale_equip'], self.MANDANT)
-            final_sale_equip_data = extended_data_instance.data
-
-            print(f'Es werden {len(final_sale_equip_data)} SALE Ausruestungs-Daten importiert.')
-
-            # sofern welche vorhanden fuer Import, diese importieren
-            if final_sale_equip_data:
-                conv_data_to_csv(final_sale_equip_data, 'import', 'Vorgang_Position_Import_sale')
-                conv_csv_to_xlsx('import', 'Vorgang_Position_Import_sale',
-                                 'Vorgang_Position_Import_sale')
-
-                if not self.IMPORT_ACTIVE:
-                    return
-
-                csv_path = os.path.join(BASE_DIR, 'import', 'Vorgang_Position_Import_sale.csv')
-                if os.path.isfile(csv_path):
-                    process = subprocess.Popen(
-                        [
-                            ERP['posAddFile'],
-                            BASE_DIR,
-                            EXEC_DIR,
-                            self.MANDANT,
-                            'Vorgang_Position_Import_sale',
-                            'import',
-                            'Import Syscara Werkstattauftraege Positionen',
-                            '/DeletePos',
-                            '/NoSort',
-                            '/NoLockError',
-                        ],
-                        shell=True,
-                        stdout=subprocess.PIPE,
-                        stderr=subprocess.PIPE,
-                        text=True,
-                        encoding="latin1",
-                    )
-                    process.communicate()
-                    process.wait()
-
-
-                sale_lock_file = os.path.join(BASE_DIR, 'import', 'syscara_sale_orders.lock')
-                # sofern Positionen zum blocken vorhanden
-                if os.path.exists(sale_lock_file):
-                    file_content = open(sale_lock_file, encoding='latin-1', errors='ignore').read()
-                    if os.path.isfile(sale_lock_file) and re.search(r'[A-Za-z]', file_content):
-                        process = subprocess.Popen(
-                            [
-                                ERP['writeData'],
-                                BASE_DIR,
-                                EXEC_DIR,
-                                self.MANDANT,
-                                'Vorgang',
-                                'BelegNr',
-                                'syscara_sale_orders.lock',
-                                'import',
-                                'Import Syscara Werkstattauftraege Positionen',
-                            ],
-                            shell=True,
-                            stdout=subprocess.PIPE,
-                            stderr=subprocess.PIPE,
-                            text=True,
-                            encoding="latin1",
-                        )
-                        process.communicate()
-                        process.wait()
-
-
-            else:
-                print('Es sind keine SALE Ausruestungs Daten nach der Manipulation uebrig geblieben, welche importiert'
-                      'werden sollen')
-        else:
-            print('SALE Ausruestung Daten wurden nicht geliefert')

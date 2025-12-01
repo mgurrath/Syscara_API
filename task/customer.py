@@ -61,7 +61,7 @@ class Customer:
             BuildCoreData_instance = BuildCoreData(extr_cust_data, ATTR['cust'])
             proc_cust_data = BuildCoreData_instance.processed_data
 
-            extended_data_instance = ExtendData(proc_cust_data, EXT['cust'], self.MANDANT, self.SYNC_OFFSET)
+            extended_data_instance = ExtendData(proc_cust_data, EXT['cust'], self.MANDANT)
             final_cust_data = extended_data_instance.data
 
             print(f'Es werden {len(final_cust_data)} Kundendaten importiert.')

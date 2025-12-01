@@ -14,13 +14,13 @@
         // Intervall zwischen den Ausfuehrungen , in (min.)
         "INTERVALL": "10",
         // Synchronisations-Datum setzen fuer wann Daten von der API abgerufen werden sollen
-        "SYNC_DATE": "2025-10-29",
+        "SYNC_DATE": "",
         // Synchronisation-zeit in Bezug auf Datum/Uhrzeit nach hinten setzen zb vor 1 stunde.. (60) , in (min.)
         "SYNC_OFFSET": "",
         // Daten nur von einem Geschaeft aus der API abrufen
         "STORE_ID": "",
         // An/Ausschalten ob SALE Vorgaenge gebuendelt oder zusaetzlich durch Positionen importiert werden soll
-        "SALE_POS_IMPORT": "WAHR",
+        "SALE_POS_IMPORT": "FALSCH",
 
         "BP_SyscaraIdent": "SC",
         "BP_Lagernummer": "1",
