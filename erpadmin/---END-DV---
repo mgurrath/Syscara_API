@@ -1,6 +1,6 @@
--SendAtOnce "Import Syscara Fahrzeug Auftragsbestaetigungen" 
-Startzeit: 01.12.2025 13:07:29
-Endzeit:   01.12.2025 13:07:29
-Laufzeit:  0 Sek.
+-SendAtOnce "Import Syscara Adressen" 
+Startzeit: 01.12.2025 13:26:59
+Endzeit:   01.12.2025 13:27:00
+Laufzeit:  1 Sek.
 
 Status: OK
