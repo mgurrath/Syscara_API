@@ -4,17 +4,17 @@
     "password": "afK?Ff_%+wF-YBrFqQ_Q-VW_P%T8?-7=RrVWMxKTB9tYbzMPT/9F3aKdWTNp/hpc",
     "mandant": {
         // Modul-Schluessel, also Umpfang des Programms, ob nur Fahrzeuge, oder auch SALE oder WORK
-        "MODULE_KEY": "LSTyOsAn7FfmrVPF4ErszTLqkbzi-pd-fRVBrgwcbYWREipZLP85Cq-H5mEUMPMNnltAchV2",
+        "MODULE_KEY": "OYIJj6Ki-txiA2WcEmK0a8H1QK0gVZ7yTQxvjuHGo4u7LSMz",
         // Nicht anfassen
         "MASTER_PASSWORD": "H@7%rQx!zP2&wL9*K1dM",
         // Import-Funktion an/ausschalten im Bezug auf das Importieren der Daten nach Buero-plus
-        "IMPORT_ACTIVE": "false",
+        "IMPORT_ACTIVE": "true",
         // An/Ausschalten ob Programm Endlos durchlaufen soll?
         "BP_LOOP": "false",
         // Intervall zwischen den Ausfuehrungen , in (min.)
         "INTERVALL": "10",
         // Synchronisations-Datum setzen fuer wann Daten von der API abgerufen werden sollen (YYYY-MM-DD)
-        "SYNC_DATE": "",
+        "SYNC_DATE": "2025-12-01",
         // Synchronisation-zeit in Bezug auf Datum/Uhrzeit nach hinten setzen zb vor 1 stunde.. (60) , in (min.)
         "SYNC_OFFSET": "",
         // Daten nur von einem Geschaeft aus der API abrufen
