@@ -90,7 +90,7 @@ def create_config_file():
         // Nicht anfassen
         "MASTER_PASSWORD": "H@7%rQx!zP2&wL9*K1dM",
         // Import-Funktion an/ausschalten im Bezug auf das Importieren der Daten nach Buero-plus
-        "IMPORT_ACTIVE": "true",
+        "IMPORT_ACTIVE": "false",
         // An/Ausschalten ob Programm Endlos durchlaufen soll?
         "BP_LOOP": "false",
         // Intervall zwischen den Ausfuehrungen , in (min.)
