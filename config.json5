@@ -4,7 +4,7 @@
     "password": "afK?Ff_%+wF-YBrFqQ_Q-VW_P%T8?-7=RrVWMxKTB9tYbzMPT/9F3aKdWTNp/hpc",
     "mandant": {
         // Modul-Schluessel, also Umpfang des Programms, ob nur Fahrzeuge, oder auch SALE oder WORK
-        "MODULE_KEY": "OYIJj6Ki-txiA2WcEmK0a8H1QK0gVZ7yTQxvjuHGo4u7LSMz",
+        "MODULE_KEY": "LSTyOsAn7FfmrVPF4ErszTLqkbzi-pd-fRVBrgwcbYWREipZLP85Cq-H5mEUMPMNnltAchV2",
         // Nicht anfassen
         "MASTER_PASSWORD": "H@7%rQx!zP2&wL9*K1dM",
         // Import-Funktion an/ausschalten im Bezug auf das Importieren der Daten nach Buero-plus
@@ -20,7 +20,7 @@
         // Daten nur von einem Geschaeft aus der API abrufen
         "STORE_ID": "",
         // An/Ausschalten ob SALE Vorgaenge gebuendelt oder zusaetzlich durch Positionen importiert werden soll
-        "SALE_POS_IMPORT": "WAHR",
+        "SALE_POS_IMPORT": "FALSCH",
 
         "BP_SyscaraIdent": "SC",
         "BP_Lagernummer": "1",

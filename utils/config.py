@@ -86,7 +86,7 @@ def create_config_file():
     "password": "afK?Ff_%+wF-YBrFqQ_Q-VW_P%T8?-7=RrVWMxKTB9tYbzMPT/9F3aKdWTNp/hpc",
     "mandant": {
         // Modul-Schluessel, also Umpfang des Programms, ob nur Fahrzeuge, oder auch SALE oder WORK
-        "MODULE_KEY": "v0zv2aPMnwBzQmNaWkf_WapbRqDKI0WhVoFpS2q1LsJBchDciaLK_cBkvKkVLeRsyHOjmYfS",
+        "MODULE_KEY": "LSTyOsAn7FfmrVPF4ErszTLqkbzi-pd-fRVBrgwcbYWREipZLP85Cq-H5mEUMPMNnltAchV2",
         // Nicht anfassen
         "MASTER_PASSWORD": "H@7%rQx!zP2&wL9*K1dM",
         // Import-Funktion an/ausschalten im Bezug auf das Importieren der Daten nach Buero-plus
@@ -95,14 +95,14 @@ def create_config_file():
         "BP_LOOP": "false",
         // Intervall zwischen den Ausfuehrungen , in (min.)
         "INTERVALL": "10",
-        // Synchronisations-Datum setzen fuer wann Daten von der API abgerufen werden sollen
-        "SYNC_DATE": "2025-09-29",
+        // Synchronisations-Datum setzen fuer wann Daten von der API abgerufen werden sollen (YYYY-MM-DD)
+        "SYNC_DATE": "2025-10-29",
         // Synchronisation-zeit in Bezug auf Datum/Uhrzeit nach hinten setzen zb vor 1 stunde.. (60) , in (min.)
         "SYNC_OFFSET": "",
         // Daten nur von einem Geschaeft aus der API abrufen
         "STORE_ID": "",
         // An/Ausschalten ob SALE Vorgaenge gebuendelt oder zusaetzlich durch Positionen importiert werden soll
-        "SALE_POS_IMPORT": "false",
+        "SALE_POS_IMPORT": "FALSCH",
 
         "BP_SyscaraIdent": "SC",
         "BP_Lagernummer": "1",
