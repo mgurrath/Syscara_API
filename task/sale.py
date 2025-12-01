@@ -156,48 +156,47 @@ class Sale:
                     process.communicate()
                     process.wait()
 
-                if not self.SALE_POS_IMPORT:
+                # Sale Vorgang Positionen importieren mittels PosAddFile
+                # Datei fuer PosAddFile kompatibel machen
+                sale_order_file = os.path.join(BASE_DIR, 'import', 'Vorgang_Import_sale_view.csv')
+                df = pd.read_csv(sale_order_file, sep=';', encoding='latin1')
+                sale_order_data = df.to_dict(orient='records')
 
-                    # Datei fuer PosAddFile kompatibel machen
-                    sale_order_file = os.path.join(BASE_DIR, 'import', 'Vorgang_Import_sale_view.csv')
-                    df = pd.read_csv(sale_order_file, sep=';', encoding='latin1')
-                    sale_order_data = df.to_dict(orient='records')
+                # Spalten fuer Import formatieren
+                allowed = {'Vog.BelegNr', 'VPo.ArtNr', 'VPO.Mge'}
+                sale_order_data = [
+                    {k: v for k, v in item.items() if k in allowed}
+                    for item in sale_order_data
+                ]
+                for entry in sale_order_data:
+                    entry['VPo.Einh'] = 'Stk.'
+                    entry['VPo.Mge'] = entry['VPO.Mge']
+                    del entry['VPO.Mge']
 
-                    # Spalten fuer Import formatieren
-                    allowed = {'Vog.BelegNr', 'VPo.ArtNr', 'VPO.Mge'}
-                    sale_order_data = [
-                        {k: v for k, v in item.items() if k in allowed}
-                        for item in sale_order_data
-                    ]
-                    for entry in sale_order_data:
-                        entry['VPo.Einh'] = 'Stk.'
-                        entry['VPo.Mge'] = entry['VPO.Mge']
-                        del entry['VPO.Mge']
+                conv_data_to_csv(sale_order_data, 'import', 'Vorgang_Import_sale')
 
-                    conv_data_to_csv(sale_order_data, 'import', 'Vorgang_Import_sale')
-
-                    if os.path.isfile(sale_order_file):
-                        process = subprocess.Popen(
-                            [
-                                ERP['posAddFile'],
-                                BASE_DIR,
-                                EXEC_DIR,
-                                self.MANDANT,
-                                'Vorgang_Import_sale',
-                                'import',
-                                'Import Syscara Fahrzeug Auftragsbestaetigungen',
-                                '/DeletePos',
-                                '/NoSort',
-                                '/NoLockError',
-                            ],
-                            shell=True,
-                            stdout=subprocess.PIPE,
-                            stderr=subprocess.PIPE,
-                            text=True,
-                            encoding="latin1",
-                        )
-                        process.communicate()
-                        process.wait()
+                if os.path.isfile(sale_order_file):
+                    process = subprocess.Popen(
+                        [
+                            ERP['posAddFile'],
+                            BASE_DIR,
+                            EXEC_DIR,
+                            self.MANDANT,
+                            'Vorgang_Import_sale',
+                            'import',
+                            'Import Syscara Fahrzeug Auftragsbestaetigungen',
+                            '/DeletePos',
+                            '/NoSort',
+                            '/NoLockError',
+                        ],
+                        shell=True,
+                        stdout=subprocess.PIPE,
+                        stderr=subprocess.PIPE,
+                        text=True,
+                        encoding="latin1",
+                    )
+                    process.communicate()
+                    process.wait()
 
             return len(final_sale_data)
 
@@ -262,9 +261,9 @@ class Sale:
                             'Vorgang_Position_Import_sale',
                             'import',
                             'Import Syscara Werkstattauftraege Positionen',
-                            '/DeletePos',
                             '/NoSort',
                             '/NoLockError',
+                            '',
                         ],
                         shell=True,
                         stdout=subprocess.PIPE,

@@ -101,7 +101,29 @@ class Customer:
                         text=True,
                         encoding="latin1",
                     )
-                    stdout, stderr = process.communicate()
+                    process.communicate()
+                    process.wait()
+
+                    process = subprocess.Popen(
+                        [
+                            ERP['import'],
+                            BASE_DIR,
+                            EXEC_DIR,
+                            self.MANDANT,
+                            'syscara_customers_data_import',
+                            '_syscara_Adressen_NEU.BPL',
+                            'Import Syscara Adressen',
+                            '/NoFileNotExistError',
+                            '/NoLockError',
+                            '',
+                        ],
+                        shell=True,
+                        stdout=subprocess.PIPE,
+                        stderr=subprocess.PIPE,
+                        text=True,
+                        encoding="latin1",
+                    )
+                    process.communicate()
                     process.wait()
             else:
                 print('Es sind keine Kundendaten nach der Manipulation uebrig geblieben, welche importiert werden '

@@ -155,7 +155,8 @@ class Vehicle:
         print('Starte Abruf von Fahrzeug-Dokument Daten...')
 
         if not self.SYNC_DATE:
-            vehicle_doc_data_list = self.syscara_manager.get_vehicle_doc_data_by_date(prev_veh_doc_timestamp, self.STORE)
+            shorted_veh_doc_ts = prev_veh_doc_timestamp.split(' ')[0]
+            vehicle_doc_data_list = self.syscara_manager.get_vehicle_doc_data_by_date(shorted_veh_doc_ts, self.STORE)
         else:
             vehicle_doc_data_list = self.syscara_manager.get_vehicle_doc_data_by_date(self.SYNC_DATE, self.STORE)
 

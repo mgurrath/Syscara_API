@@ -1,6 +1,6 @@
--CSVKonverter C:\Users\mg\Documents\PycharmProjects\Erp-Admin\SysCara_API\_work\syscara_sale_orders_head.csv DBLookUp 1 Vorgang BelegNr 2 GebuchtKz /Header /Mand1 
-Startzeit: 01.12.2025 11:16:20
-Endzeit:   01.12.2025 11:16:25
-Laufzeit:  5 Sek.
+-SendAtOnce "Import Syscara Fahrzeug Auftragsbestaetigungen" 
+Startzeit: 01.12.2025 13:07:29
+Endzeit:   01.12.2025 13:07:29
+Laufzeit:  0 Sek.
 
 Status: OK
