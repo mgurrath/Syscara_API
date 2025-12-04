@@ -88,6 +88,8 @@ class Vehicle:
 
             final_veh_data = extended_data_instance.data
 
+            print(final_veh_data)
+
             print(f'Es werden {len(final_veh_data)} Fahrzeug-Daten importiert.')
 
             if final_veh_data:

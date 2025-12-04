@@ -68,5 +68,6 @@
   "66": {"label": "Bez2","replace_from": "|", "replace_to": " "},
   "67": {"label": "all","replace_from": "null", "replace_to": ""},
   "68": {"label": "update_date", "timestamp_filter": true},
-  "69": {"label": "update_date", "delete": true}
+  "69": {"label": "update_date", "delete": true},
+  "70": {"label": "all","replace_from": "None", "replace_to": ""}
 }
