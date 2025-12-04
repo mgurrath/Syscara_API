@@ -101,7 +101,7 @@ class Work:
             work_order_count = 0
             if os.path.exists(work_order_path):
                 df = pd.read_csv(work_order_path, encoding='latin-1', sep=';')
-                work_order_count = len(df)
+                work_order_count = len(df) + 1
 
                 # Daten in Datei auslagern fuer manuelles Ueberpruefen
                 conv_csv_to_xlsx('import', 'Vorgang_Import_work_view',
