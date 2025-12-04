@@ -4,7 +4,7 @@
     "password": "afK?Ff_%+wF-YBrFqQ_Q-VW_P%T8?-7=RrVWMxKTB9tYbzMPT/9F3aKdWTNp/hpc",
     "mandant": {
         // Modul-Schluessel, also Umpfang des Programms, ob nur Fahrzeuge, oder auch SALE oder WORK
-        "MODULE_KEY": "OYIJj6Ki-txiA2WcEmK0a8H1QK0gVZ7yTQxvjuHGo4u7LSMz",
+        "MODULE_KEY": "WrctRsi5ZVWGVpm0ClF0sbQ_-CTDBZyrq3OhkexWvAk=",
         // Nicht anfassen
         "MASTER_PASSWORD": "H@7%rQx!zP2&wL9*K1dM",
         // Import-Funktion an/ausschalten im Bezug auf das Importieren der Daten nach Buero-plus
@@ -48,7 +48,7 @@
         "SALE_ORDERS_EZ": "Vog.Sel19",
         "SALE_ORDERS_Type": "Vog.Sel14",
         "SALE_ORDERS_ModelYear": "Vog.Sel18",
-        "SALE_ORDERS_VIN": "Vog.Sel16",A
+        "SALE_ORDERS_VIN": "Vog.Sel16",
         "SALE_ORDERS_Model": "Vog.Sel13",
         "SALE_ORDERS_Producer": "Vog.Sel12",
         "SALE_ORDERS_KM": "Vog.Sel29",
@@ -70,6 +70,7 @@
         "WORK_ORDERS_BelegArtKuBezGarantie": "GA",
         "WORK_ORDERS_abrechnen": "Sel26",
         "WORK_ORDERS_EZDat": "Sel19",
+        "WORK_ORDERS_LicensePlate": "Vog.Sel100",
 
         "WORK_ORDERS_EQUIPMENT_Regulierer": "VPo.Sel5",
         "WORK_ORDERS_EQUIPMENT_Abteilung": "VPo.Sel4",

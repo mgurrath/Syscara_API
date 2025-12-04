@@ -195,6 +195,13 @@
     "label": "DUMMY_check",
     "key": false
   },
+  "license_plate": {
+    "name": {
+      "identifier": "license_plate"
+    },
+    "label": "%WORK_ORDERS_LicensePlate%",
+    "key": false
+  },
   "user_id": {
     "name": {
       "user": "order"

@@ -65,7 +65,8 @@
     "24": { "value": "1BP_MAND_LANDKZBP_MAND_LANDKZ"}
   },
   "attributes_work_order": {
-    "vog_ez_dat": "column_name:SALE_ORDERS_EZ"
+    "vog_ez_dat": "column_name:SALE_ORDERS_EZ",
+    "license_plate": "column_name:WORK_ORDERS_LicensePlate"
   },
   "extend_work_order_data": {
     "8":  { "value": "WORK_ORDERS_BelegArtKuBezInternAdrNr" },
@@ -95,7 +96,8 @@
     "73": { "label": "SALE_ORDERS_ModelYear" },
     "74": { "label": "SALE_ORDERS_EZ" },
     "75": { "label": "SALE_ORDERS_KM" },
-    "77": { "label": "WORK_ORDERS_abrechnen", "compare_from": "WORK_ORDERS_abrechnen" }
+    "77": { "label": "WORK_ORDERS_LicensePlate" },
+    "78": { "label": "WORK_ORDERS_abrechnen", "compare_from": "WORK_ORDERS_abrechnen" }
   },
   "attributes_work_order_equip": {
     "status": "column_name:WORK_ORDERS_EQUIPMENT_Status",

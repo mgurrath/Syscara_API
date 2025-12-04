@@ -86,7 +86,7 @@ def create_config_file():
     "password": "afK?Ff_%+wF-YBrFqQ_Q-VW_P%T8?-7=RrVWMxKTB9tYbzMPT/9F3aKdWTNp/hpc",
     "mandant": {
         // Modul-Schluessel, also Umpfang des Programms, ob nur Fahrzeuge, oder auch SALE oder WORK
-        "MODULE_KEY": "LSTyOsAn7FfmrVPF4ErszTLqkbzi-pd-fRVBrgwcbYWREipZLP85Cq-H5mEUMPMNnltAchV2",
+        "MODULE_KEY": "Oh3ajkf1Fl2d1nRvxOLTNninsinzQ4dwpkBfeL6gdjiul3-OHhZUOfXADINJTqWUFppv4Upd",
         // Nicht anfassen
         "MASTER_PASSWORD": "H@7%rQx!zP2&wL9*K1dM",
         // Import-Funktion an/ausschalten im Bezug auf das Importieren der Daten nach Buero-plus
@@ -96,7 +96,7 @@ def create_config_file():
         // Intervall zwischen den Ausfuehrungen , in (min.)
         "INTERVALL": "10",
         // Synchronisations-Datum setzen fuer wann Daten von der API abgerufen werden sollen (YYYY-MM-DD)
-        "SYNC_DATE": "",
+        "SYNC_DATE": "2025-12-01",
         // Synchronisation-zeit in Bezug auf Datum/Uhrzeit nach hinten setzen zb vor 1 stunde.. (60) , in (min.)
         "SYNC_OFFSET": "",
         // Daten nur von einem Geschaeft aus der API abrufen
@@ -130,7 +130,7 @@ def create_config_file():
         "SALE_ORDERS_EZ": "Vog.Sel19",
         "SALE_ORDERS_Type": "Vog.Sel14",
         "SALE_ORDERS_ModelYear": "Vog.Sel18",
-        "SALE_ORDERS_VIN": "Vog.Sel16",
+        "SALE_ORDERS_VIN": "Vog.Sel16",A
         "SALE_ORDERS_Model": "Vog.Sel13",
         "SALE_ORDERS_Producer": "Vog.Sel12",
         "SALE_ORDERS_KM": "Vog.Sel29",
@@ -152,7 +152,8 @@ def create_config_file():
         "WORK_ORDERS_BelegArtKuBezGarantie": "GA",
         "WORK_ORDERS_abrechnen": "Sel26",
         "WORK_ORDERS_EZDat": "Sel19",
-
+        "WORK_ORDERS_LicensePlate": "Vog.Sel2",
+        
         "WORK_ORDERS_EQUIPMENT_Regulierer": "VPo.Sel5",
         "WORK_ORDERS_EQUIPMENT_Abteilung": "VPo.Sel4",
         "WORK_ORDERS_EQUIPMENT_LagerPos": "VPo.Sel6",

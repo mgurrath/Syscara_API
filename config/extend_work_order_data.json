@@ -81,6 +81,7 @@
   "74": { "label": "%SALE_ORDERS_EZ%", "delete": true },
   "75": { "label": "%SALE_ORDERS_KM%", "delete": true },
   "76": { "label": "DUMMY_check", "delete": true },
-  "77": { "label": "%WORK_ORDERS_abrechnen%", "compare_from": "%WORK_ORDERS_abrechnen%", "expect": "FALSCH", "found": "DELETE", "notFound": "None", "accurate": true },
-  "78": { "label": "Vog.BelegNr", "rename_to": "BelegNr" }
+  "77": { "label": "%WORK_ORDERS_LicensePlate%", "delete": true },
+  "78": { "label": "%WORK_ORDERS_abrechnen%", "compare_from": "%WORK_ORDERS_abrechnen%", "expect": "FALSCH", "found": "DELETE", "notFound": "None", "accurate": true },
+  "79": { "label": "Vog.BelegNr", "rename_to": "BelegNr" }
 }
