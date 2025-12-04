@@ -95,7 +95,8 @@ if __name__ == "__main__":
             if not BP_LOOP and idx == 0:
                 break
 
-    except PermissionError:
+    except PermissionError as e:
+        print(e)
         print(f'Sie haben eine Datei geoeffnet, welche das Programm versucht zu behandeln, '
               f'bitte schliessen Sie alle betroffenen Dateien, bevor Sie das Programm erneut starten.')
         sys.exit(1)

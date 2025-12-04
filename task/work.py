@@ -101,13 +101,13 @@ class Work:
             work_order_count = 0
             if os.path.exists(work_order_path):
                 df = pd.read_csv(work_order_path, encoding='latin-1', sep=';')
-                work_order_count = len(df) + 1
+                work_order_count = len(df)
 
                 # Daten in Datei auslagern fuer manuelles Ueberpruefen
                 conv_csv_to_xlsx('import', 'Vorgang_Import_work_view',
                                  'Vorgang_Import_work')
 
-            print(f'Es werden {work_order_count} WORK Vorgaenge importiert.')
+            print(f'Es werden {work_order_count} WORK Vorgaenge importiert. (ggf. + 1)')
 
             # Import vermeiden, sofern Config gesetzt
             if not self.IMPORT_ACTIVE:
