@@ -122,7 +122,7 @@ class Work:
                         EXEC_DIR,
                         self.MANDANT,
                         'Vorgang_Import_work',
-                        '_syscara_API_WORK_Vorgang.BPL',
+                        '_syscara_API_WORK_Vorgang_2_0.BPL',
                         'Import Syscara Werkstattauftraege',
                         '/NoLockError',
                         '/NoOKEMail',
