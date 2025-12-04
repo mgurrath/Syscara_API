@@ -117,7 +117,7 @@ class Sale:
                             EXEC_DIR,
                             self.MANDANT,
                             'Vorgang_Import_sale',
-                            '_syscara_API_Vorgang.BPL',
+                            '_syscara_API_Vorgang_2_0.BPL',
                             'Import von Sales-Order Daten',
                             '/NoOKEMail',
                             '',

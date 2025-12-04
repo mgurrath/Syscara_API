@@ -111,7 +111,7 @@ class Vehicle:
                             EXEC_DIR,
                             self.MANDANT,
                             'syscara_api_import',
-                            '_syscara_Fahrzeugliste_api.BPL',
+                            '_syscara_Fahrzeugliste_api_2_0.BPL',
                             'Import Syscara Fahrzeuge',
                             '/NoOKEMail',
                             '/NoLockError',
