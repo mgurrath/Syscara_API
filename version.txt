@@ -1,8 +1,8 @@
 # UTF-8
 VSVersionInfo(
   ffi=FixedFileInfo(
-    filevers=(2, 0, 0, 1),
-    prodvers=(2, 0, 0, 1),
+    filevers=(2, 0, 0, 2),
+    prodvers=(2, 0, 0, 2),
     mask=0x3f,
     flags=0x0,
     OS=0x4,
@@ -17,12 +17,12 @@ VSVersionInfo(
         '040904B0',
         [StringStruct('CompanyName', 'MW Computer'),
         StringStruct('FileDescription', 'Sycara Progamm'),
-        StringStruct('FileVersion', '2.0.0.1'),
+        StringStruct('FileVersion', '2.0.0.2'),
         StringStruct('InternalName', 'Syscara'),
         StringStruct('LegalCopyright', '(c) MW Computer 2025'),
         StringStruct('OriginalFilename', 'Syscara.exe'),
         StringStruct('ProductName', 'Syscara'),
-        StringStruct('ProductVersion', '2.0.0.1')])
+        StringStruct('ProductVersion', '2.0.0.2')])
       ]),
     VarFileInfo([VarStruct('Translation', [1033, 1200])])
   ]
