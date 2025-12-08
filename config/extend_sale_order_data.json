@@ -36,9 +36,10 @@
   "26": {"label": "%SALE_ORDERS_EZ%", "replace_from": "-", "replace_to": ""},
   "27": {"label": "update_date", "timestamp_filter": true},
   "28": {"label": "update_date", "delete": true},
-  "29": {"label": "none", "file": true, "filename": "syscara_orders_sellers_ID", "isFirst": true, "dirname": "_work"},
-  "30": { "label": "none", "skip_config": 1, "expect": "FALSCH", "constant": "%SALE_POS_IMPORT%"},
-  "31": {"label": "none", "file": true, "filename": "syscara_sale_order_positions", "isFirst": true, "dirname": "_work"},
-  "32": {"label": "User_Id", "delete": true},
-  "33": {"label": "uid", "delete": true }
+  "29": {"label": "all","replace_from": "None", "replace_to": ""},
+  "30": {"label": "none", "file": true, "filename": "syscara_orders_sellers_ID", "isFirst": true, "dirname": "_work"},
+  "31": { "label": "none", "skip_config": 1, "expect": "FALSCH", "constant": "%SALE_POS_IMPORT%"},
+  "32": {"label": "none", "file": true, "filename": "syscara_sale_order_positions", "isFirst": true, "dirname": "_work"},
+  "33": {"label": "User_Id", "delete": true},
+  "34": {"label": "uid", "delete": true }
 }

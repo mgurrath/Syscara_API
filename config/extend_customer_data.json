@@ -46,5 +46,6 @@
   "37": { "label": "«Adr.SuchBeg»", "replace_from": "|", "replace_to": " "},
   "38": { "label": "«Adr.SuchBeg»", "replace_from": "#", "replace_to": " "},
   "39": { "label": "«Adr.SuchBeg»", "replace_from": "!", "replace_to": " "},
-  "40": { "label": "«Adr.SuchBeg»", "copy": true ,"input_col": "«Adr.Re.Na2»", "comp_col": "«Adr.Re.Asp.Anr[;;;salutation]»", "comp_val": "Firma", "accurate": true}
+  "40": { "label": "«Adr.SuchBeg»", "copy": true ,"input_col": "«Adr.Re.Na2»", "comp_col": "«Adr.Re.Asp.Anr[;;;salutation]»", "comp_val": "Firma", "accurate": true},
+  "41": {"label": "all","replace_from": "None", "replace_to": ""}
 }

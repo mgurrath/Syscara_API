@@ -33,5 +33,6 @@
   "32": { "label": "Compare1", "delete": true},
   "33": { "label": "Compare2", "delete": true},
   "34": { "label": "BP_MAND_LANDKZ", "delete": true},
-  "35": { "label": "customer.country", "delete": true}
+  "35": { "label": "customer.country", "delete": true},
+  "36": {"label": "all","replace_from": "None", "replace_to": ""}
 }

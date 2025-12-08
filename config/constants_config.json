@@ -34,7 +34,7 @@
     "24": {"label": "SALE_ORDERS_Type"},
     "25": {"label": "SALE_ORDERS_EZ"},
     "26": {"label": "SALE_ORDERS_EZ"},
-    "30": {"constant": "SALE_POS_IMPORT"}
+    "31": {"constant": "SALE_POS_IMPORT"}
   },
   "extend_sale_order_equip_data": {
     "6": {"found": "BP_ArtNrSonstige"},
@@ -87,17 +87,17 @@
     "40": { "label": "Vog.SALE_ORDERS_SEL_ArtNr" },
     "41": { "label": "Vog.WORK_ORDERS_EZDat" },
     "42": { "label": "Vog.WORK_ORDERS_EZDat" },
-    "64": { "label": "Vog.SALE_ORDERS_SEL_ArtNr" },
-    "68": { "label": "SALE_ORDERS_NumberPlate" },
-    "69": { "label": "SALE_ORDERS_Producer" },
-    "70": { "label": "SALE_ORDERS_Model" },
-    "71": { "label": "SALE_ORDERS_Type" },
-    "72": { "label": "SALE_ORDERS_VIN" },
-    "73": { "label": "SALE_ORDERS_ModelYear" },
-    "74": { "label": "SALE_ORDERS_EZ" },
-    "75": { "label": "SALE_ORDERS_KM" },
-    "77": { "label": "WORK_ORDERS_LicensePlate" },
-    "78": { "label": "WORK_ORDERS_abrechnen", "compare_from": "WORK_ORDERS_abrechnen" }
+    "65": { "label": "Vog.SALE_ORDERS_SEL_ArtNr" },
+    "69": { "label": "SALE_ORDERS_NumberPlate" },
+    "70": { "label": "SALE_ORDERS_Producer" },
+    "71": { "label": "SALE_ORDERS_Model" },
+    "72": { "label": "SALE_ORDERS_Type" },
+    "73": { "label": "SALE_ORDERS_VIN" },
+    "74": { "label": "SALE_ORDERS_ModelYear" },
+    "75": { "label": "SALE_ORDERS_EZ" },
+    "76": { "label": "SALE_ORDERS_KM" },
+    "78": { "label": "WORK_ORDERS_LicensePlate" },
+    "79": { "label": "WORK_ORDERS_abrechnen", "compare_from": "WORK_ORDERS_abrechnen" }
   },
   "attributes_work_order_equip": {
     "status": "column_name:WORK_ORDERS_EQUIPMENT_Status",

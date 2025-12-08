@@ -3,5 +3,6 @@
   "2": {"label":  "Verk", "compare_from": "Verk", "expect": "", "notFound": "None","found": "DELETE",
     "accurate": true
   },
-  "3": { "label": "BelegNr", "duplicate_column": true}
+  "3": { "label": "BelegNr", "duplicate_column": true},
+  "4": {"label": "all","replace_from": "None", "replace_to": ""}
 }
