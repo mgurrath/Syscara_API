@@ -1,10 +1,10 @@
-// Syscara Version 2.0.0.1
+// Syscara Version 2.0.0.2
 {
     "username": "scAPI_bueroplus",
     "password": "afK?Ff_%+wF-YBrFqQ_Q-VW_P%T8?-7=RrVWMxKTB9tYbzMPT/9F3aKdWTNp/hpc",
     "mandant": {
         // Modul-Schluessel, also Umpfang des Programms, ob nur Fahrzeuge, oder auch SALE oder WORK
-        "MODULE_KEY": "6FKiHRNATCSqjKK0G7z8dtNphJkk0EW5_QNxk6LJBNhxbdMu",
+        "MODULE_KEY": "qKJWpkzJa9H5cyD9mnBVkoy1Wyon4zA4vbZseiPeQOHxUemdg-KPpy6TjyHHY6oAxprvGYik",
         // Nicht anfassen
         "MASTER_PASSWORD": "H@7%rQx!zP2&wL9*K1dM",
         // Import-Funktion an/ausschalten im Bezug auf das Importieren der Daten nach Buero-plus
@@ -70,7 +70,7 @@
         "WORK_ORDERS_BelegArtKuBezGarantie": "GA",
         "WORK_ORDERS_abrechnen": "Sel26",
         "WORK_ORDERS_EZDat": "Sel19",
-        "WORK_ORDERS_LicensePlate": "Vog.Sel100",
+        "WORK_ORDERS_LicensePlate": "Vog.Sel2",
 
         "WORK_ORDERS_EQUIPMENT_Regulierer": "VPo.Sel5",
         "WORK_ORDERS_EQUIPMENT_Abteilung": "VPo.Sel4",

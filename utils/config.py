@@ -80,13 +80,13 @@ def pick(lists, idx):
 
 
 def create_config_file():
-    template_str = '''// Syscara Version 2.0.0.1
+    template_str = '''// Syscara Version 2.0.0.2
 {
     "username": "scAPI_bueroplus",
     "password": "afK?Ff_%+wF-YBrFqQ_Q-VW_P%T8?-7=RrVWMxKTB9tYbzMPT/9F3aKdWTNp/hpc",
     "mandant": {
         // Modul-Schluessel, also Umpfang des Programms, ob nur Fahrzeuge, oder auch SALE oder WORK
-        "MODULE_KEY": "Oh3ajkf1Fl2d1nRvxOLTNninsinzQ4dwpkBfeL6gdjiul3-OHhZUOfXADINJTqWUFppv4Upd",
+        "MODULE_KEY": "qKJWpkzJa9H5cyD9mnBVkoy1Wyon4zA4vbZseiPeQOHxUemdg-KPpy6TjyHHY6oAxprvGYik",
         // Nicht anfassen
         "MASTER_PASSWORD": "H@7%rQx!zP2&wL9*K1dM",
         // Import-Funktion an/ausschalten im Bezug auf das Importieren der Daten nach Buero-plus
