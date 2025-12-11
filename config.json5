@@ -18,7 +18,7 @@
         // Synchronisation-zeit in Bezug auf Datum/Uhrzeit nach hinten setzen zb vor 1 stunde.. (60) , in (min.)
         "SYNC_OFFSET": "",
         // Daten nur von einem Geschaeft aus der API abrufen
-        "STORE_ID": "430",
+        "STORE_ID": "",
         // Sollen alle Addressen, trotz Standort importiert werden? (true/false)
         "FULL_ADDRESS_SYNC": "false",
         // Sollen alle Fahrzeuge, trotz Standort importiert werden? (true/false)
