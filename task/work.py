@@ -396,13 +396,13 @@ class Work:
 
                 # sofern GarantieAuftraege fuer den Import vorhanden, diese importieren
                 if final_work_pos_data:
-                    conv_data_to_csv_0_header(proc_work_pos_data,'import',
+                    conv_data_to_csv_0_header(final_work_pos_data,'import',
                                               'syscara_work_orders_warranty_head_import')
 
                     # Auslagern der Daten fuer Einsicht
                     conv_csv_to_xlsx('import', 'syscara_work_orders_warranty_positions_import',
                                      'syscara_work_orders_warranty_positions_import')
-                    conv_data_to_csv(proc_work_pos_data, 'import',
+                    conv_data_to_csv(final_work_pos_data, 'import',
                                               'syscara_work_orders_warranty_head_import_view')
 
                     conv_csv_to_xlsx('import', 'syscara_work_orders_warranty_head_import_view',
