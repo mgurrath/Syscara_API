@@ -106,7 +106,7 @@ class Sale:
                 conv_csv_to_xlsx('import', 'delete', 'delete')
 
                 if not self.IMPORT_ACTIVE:
-                    return 1
+                    return len(final_sale_data)
 
                 sale_order_file = os.path.join(BASE_DIR, 'import', 'Vorgang_Import_sale.csv')
                 if os.path.isfile(sale_order_file):

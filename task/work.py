@@ -100,18 +100,18 @@ class Work:
             # Anzahl an WORK Vorgaengen ausgeben
             work_order_count = 0
             if os.path.exists(work_order_path):
-                df = pd.read_csv(work_order_path, encoding='latin-1', sep=';')
+                df = pd.read_csv(work_order_path, encoding='latin-1', sep=';', header=None)
                 work_order_count = len(df)
 
                 # Daten in Datei auslagern fuer manuelles Ueberpruefen
                 conv_csv_to_xlsx('import', 'Vorgang_Import_work_view',
                                  'Vorgang_Import_work')
 
-            print(f'Es werden {work_order_count} WORK Vorgaenge importiert. (ggf. + 1)')
+            print(f'Es werden {work_order_count} WORK Vorgaenge importiert.')
 
             # Import vermeiden, sofern Config gesetzt
             if not self.IMPORT_ACTIVE:
-                return 1
+                return work_order_count
 
             # sofern Work-Auftraege bereit fuer Import, diese importieren
             if os.path.isfile(work_order_path):
@@ -137,7 +137,7 @@ class Work:
                 process.communicate()
                 process.wait()
 
-            return len(work_order_lock_data)
+            return work_order_count
         else:
             print('Work-Order-Daten wurden nicht geliefert')
 
