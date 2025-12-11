@@ -33,11 +33,11 @@ class Work:
             # Abrufen, Aufbereiten und Importieren der Work-Verkaeufer Daten
             self.get_work_seller()
 
-        # Abrufen, Aufbereiten und Importieren der Work Ausruestung Daten
-        self.get_work_equipment()
+            # Abrufen, Aufbereiten und Importieren der Work Ausruestung Daten
+            self.get_work_equipment()
 
-        # Abrufen, Aufbereiten und Importieren der Work Garantie Daten
-        self.get_work_warranty()
+            # Abrufen, Aufbereiten und Importieren der Work Garantie Daten
+            self.get_work_warranty()
 
 
     def get_work_orders(self):
