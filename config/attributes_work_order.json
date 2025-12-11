@@ -116,11 +116,12 @@
     "label": "DUMMY_Category",
     "key": false
   },
-  "vog_sel2": {
-    "name": "None",
-    "label": "Vog.Sel2",
-    "key": false,
-    "plain_input": ""
+  "license_plate": {
+    "name": {
+      "identifier": "license_plate"
+    },
+    "label": "%WORK_ORDERS_LicensePlate%",
+    "key": false
   },
   "vog_sel12": {
     "name": {
@@ -193,13 +194,6 @@
       }
     },
     "label": "DUMMY_check",
-    "key": false
-  },
-  "license_plate": {
-    "name": {
-      "identifier": "license_plate"
-    },
-    "label": "%WORK_ORDERS_LicensePlate%",
     "key": false
   },
   "user_id": {
