@@ -18,6 +18,15 @@ def conv_data_to_csv(data, dest_dir,filename):
     output_file = os.path.join(BASE_DIR, dest_dir, filename + '.csv')
     df.to_csv(output_file, index=False, sep=';', header=True, encoding='latin1')  # encoding='latin1' für ANSI
 
+def conv_data_to_csv_log(data, dest_dir,filename):
+    df = pd.DataFrame(data)
+    # Ordner auf Existenz ueberpruefen, wenn nicht erstellen
+    dest_dir_path = os.path.join(EXEC_DIR, dest_dir)
+    os.makedirs(dest_dir_path, exist_ok=True)
+
+    output_file = os.path.join(EXEC_DIR, dest_dir, filename + '.csv')
+    df.to_csv(output_file, index=False, sep=';', header=True, encoding='latin1')  # encoding='latin1' für ANSI
+
 
 def conv_data_to_csv_0_header(data, dest_dir, filename):
     df = pd.DataFrame(data)

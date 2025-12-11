@@ -10,7 +10,7 @@ from zoneinfo import ZoneInfo
 import pandas as pd
 
 from manager.constant_manager import ConstantManager
-from utils.convert_2_file import conv_data_to_csv, conv_data_to_csv_0_header
+from utils.convert_2_file import conv_data_to_csv, conv_data_to_csv_0_header, conv_data_to_csv_log
 from utils.paths import BASE_DIR, EXEC_DIR
 
 
@@ -401,7 +401,10 @@ class ExtendData:
                 if not value['header']:
                     conv_data_to_csv_0_header(data, value['dirname'], value['filename'])
                 elif value['header']:
-                    conv_data_to_csv(data, value['dirname'], value['filename'])
+                    if value.get('test'):
+                        conv_data_to_csv_log(data, value['dirname'], value['filename'])
+                    else:
+                        conv_data_to_csv(data, value['dirname'], value['filename'])
             else:
                 conv_data_to_csv(data, value['dirname'], value['filename'])
             value['isFirst'] = False
