@@ -420,7 +420,7 @@ class Work:
                                 EXEC_DIR,
                                 self.MANDANT,
                                 'syscara_work_orders_warranty_head_import',
-                                '_syscara_API_WORK_Vorgang.BPL',
+                                '_syscara_API_WORK_Vorgang_2_0.BPL',
                                 'Import Syscara Werkstattauftraege',
                                 '/NoLockError',
                                 '/NoOKEMail',
