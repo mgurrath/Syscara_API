@@ -18,7 +18,7 @@ class Work:
         self.syscara_manager = syscara_manager
         self.MANDANT = config['mandant']
         self.SYNC_DATE = config['sync_date']
-        self.STORE = config['store_id']
+        self.STORE_ID = config['store_id']
         self.IMPORT_ACTIVE = config['import_active']
         self.SYNC_OFFSET = config['sync_offset']
 
@@ -66,9 +66,9 @@ class Work:
         if not self.SYNC_DATE:
             shorted_timestamp = prev_work_order_timestamp.split(' ')[0]
             work_order_data_list = self.syscara_manager.get_work_order_data_by_date(shorted_timestamp,
-                                                                                    self.STORE)
+                                                                                    self.STORE_ID)
         else:
-            work_order_data_list = self.syscara_manager.get_work_order_data_by_date(self.SYNC_DATE, self.STORE)
+            work_order_data_list = self.syscara_manager.get_work_order_data_by_date(self.SYNC_DATE, self.STORE_ID)
 
         if work_order_data_list:
             print('Work-Order-Daten wurden gefunden, starte Aufbereitung und Import...')
@@ -239,9 +239,9 @@ class Work:
 
         if not self.SYNC_DATE:
             work_equip_data_list = self.syscara_manager.get_work_order_data_by_date(prev_work_equip_timestamp,
-                                                                                    self.STORE)
+                                                                                    self.STORE_ID)
         else:
-            work_equip_data_list = self.syscara_manager.get_work_order_data_by_date(self.SYNC_DATE, self.STORE)
+            work_equip_data_list = self.syscara_manager.get_work_order_data_by_date(self.SYNC_DATE, self.STORE_ID)
 
         if work_equip_data_list:
             print('Work Ausruestung Daten wurden gefunden, starte Aufbereitung und Import...')
@@ -349,9 +349,9 @@ class Work:
         print('Starte Abruf der Work Garantie Daten')
 
         if not self.SYNC_DATE:
-            work_warr_data_list = self.syscara_manager.get_work_order_data_by_date(prev_work_warr_timestamp, self.STORE)
+            work_warr_data_list = self.syscara_manager.get_work_order_data_by_date(prev_work_warr_timestamp, self.STORE_ID)
         else:
-            work_warr_data_list = self.syscara_manager.get_work_order_data_by_date(self.SYNC_DATE, self.STORE)
+            work_warr_data_list = self.syscara_manager.get_work_order_data_by_date(self.SYNC_DATE, self.STORE_ID)
 
         if work_warr_data_list:
             print('Work Garantie Daten wurden gefunden, starte Aufbereitung und Import...')

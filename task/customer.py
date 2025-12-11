@@ -18,8 +18,9 @@ class Customer:
         self.MANDANT = config['mandant']
         self.SYNC_DATE = config['sync_date']
         self.SYNC_OFFSET = config['sync_offset']
-        self.STORE = config['store_id']
+        self.STORE_ID = config['store_id']
         self.IMPORT_ACTIVE = config['import_active']
+        self.FULL_ADDRESS_SYNC = config['full_address_sync']
 
     def call(self):
 
@@ -46,11 +47,20 @@ class Customer:
         print('Starte Abruf von Kunden Daten...')
 
         if not self.SYNC_DATE:
-            cust_data_list = self.syscara_manager.get_customer_data_from_orders(prev_customer_timestamp, self.STORE,
+            if self.FULL_ADDRESS_SYNC:
+                cust_data_list = self.syscara_manager.get_customer_data_from_orders(prev_customer_timestamp, '',
+                                                                                    self.SYNC_OFFSET)
+            else:
+                cust_data_list = self.syscara_manager.get_customer_data_from_orders(prev_customer_timestamp, self.STORE_ID,
                                                                                 self.SYNC_OFFSET)
         else:
-            cust_data_list = self.syscara_manager.get_customer_data_from_orders(self.SYNC_DATE, self.STORE,
-                                                                                self.SYNC_OFFSET)
+            if self.FULL_ADDRESS_SYNC:
+                cust_data_list = self.syscara_manager.get_customer_data_from_orders(self.SYNC_DATE, '',
+                                                                                    self.SYNC_OFFSET)
+            else:
+                cust_data_list = self.syscara_manager.get_customer_data_from_orders(self.SYNC_DATE, self.STORE_ID,
+                                                                                    self.SYNC_OFFSET)
+
 
         if cust_data_list:
             print('Kunden Daten wurden gefunden, starte Aufbereitung und Import...')

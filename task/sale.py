@@ -19,7 +19,7 @@ class Sale:
         self.MANDANT = config['mandant']
         self.SYNC_DATE = config['sync_date']
         self.SYNC_OFFSET = config['sync_offset']
-        self.STORE = config['store_id']
+        self.STORE_ID = config['store_id']
         self.IMPORT_ACTIVE = config['import_active']
         self.SALE_POS_IMPORT = config['sale_pos_import']
 
@@ -67,9 +67,9 @@ class Sale:
 
         if not self.SYNC_DATE:
             shorted_timestamp = prev_order_timestamp.split(' ')[0]
-            sale_order_data_list = self.syscara_manager.get_sale_order_data_by_date(shorted_timestamp, self.STORE)
+            sale_order_data_list = self.syscara_manager.get_sale_order_data_by_date(shorted_timestamp, self.STORE_ID)
         else:
-            sale_order_data_list = self.syscara_manager.get_sale_order_data_by_date(self.SYNC_DATE, self.STORE)
+            sale_order_data_list = self.syscara_manager.get_sale_order_data_by_date(self.SYNC_DATE, self.STORE_ID)
 
         if sale_order_data_list:
             print('Sale-Order-Daten wurden gefunden, starte Aufbereitung und Import...')
@@ -359,9 +359,9 @@ class Sale:
         print('Starte Abruf von Sale Selektoren Daten...')
 
         if not self.SYNC_DATE:
-            sale_data_list = self.syscara_manager.get_sale_order_data_by_date(prev_order_selector_timestamp, self.STORE)
+            sale_data_list = self.syscara_manager.get_sale_order_data_by_date(prev_order_selector_timestamp, self.STORE_ID)
         else:
-            sale_data_list = self.syscara_manager.get_sale_order_data_by_date(self.SYNC_DATE, self.STORE)
+            sale_data_list = self.syscara_manager.get_sale_order_data_by_date(self.SYNC_DATE, self.STORE_ID)
 
         if sale_data_list:
             print('Sale Selektoren Daten wurden gefunden, starte Aufbereitung und Import...')
@@ -433,9 +433,9 @@ class Sale:
         print('Starte Abruf von Sale Rabatt-Daten...')
 
         if not self.SYNC_DATE:
-            sale_disc_data_list = self.syscara_manager.get_sale_order_data_by_date(prev_order_disc_timestamp, self.STORE)
+            sale_disc_data_list = self.syscara_manager.get_sale_order_data_by_date(prev_order_disc_timestamp, self.STORE_ID)
         else:
-            sale_disc_data_list = self.syscara_manager.get_sale_order_data_by_date(self.SYNC_DATE, self.STORE)
+            sale_disc_data_list = self.syscara_manager.get_sale_order_data_by_date(self.SYNC_DATE, self.STORE_ID)
 
         if sale_disc_data_list:
             print('Sale Rabatt Daten wurden gefunden, starte Aufbereitung und Import...')

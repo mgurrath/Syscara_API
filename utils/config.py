@@ -26,19 +26,20 @@ def load_all():
 
     data = _read_raw()
 
-
     # Config-Attr. mit Sep. einlesen sofern mehrere Mandanten gegeben
     lists = {
-        "mandant":          data.get("BP_Mandant", "").split("|"),
-        "store_id":         data.get("STORE_ID", "").split("|"),
-        "loop":             data.get("BP_LOOP", False),
-        "sync_date":             data.get("SYNC_DATE", None),
-        "master_password":  data.get("MASTER_PASSWORD", ""),
-        "module_key":       data.get("MODULE_KEY", ""),
-        "import_active":    data.get("IMPORT_ACTIVE", ''),
-        'intervall':        data.get("INTERVALL", ''),
-        'sync_offset':      data.get("SYNC_OFFSET", ''),
-        'sale_pos_import': data.get("SALE_POS_IMPORT", False)
+        "mandant":                  data.get("BP_Mandant", "").split("|"),
+        "store_id":                 data.get("STORE_ID", "").split("|"),
+        "loop":                     data.get("BP_LOOP", False),
+        "sync_date":                data.get("SYNC_DATE", None),
+        "master_password":          data.get("MASTER_PASSWORD", ""),
+        "module_key":               data.get("MODULE_KEY", ""),
+        "import_active":            data.get("IMPORT_ACTIVE", ''),
+        'intervall':                data.get("INTERVALL", ''),
+        'sync_offset':              data.get("SYNC_OFFSET", ''),
+        'sale_pos_import':          data.get("SALE_POS_IMPORT", False),
+        "full_address_sync":        data.get("FULL_ADDRESS_SYNC", ''),
+        "full_vehicle_sync":        data.get("FULL_VEHICLE_SYNC", '')
     }
 
     # Mandant-Store auf 1:1 ueberpruefen
@@ -52,16 +53,19 @@ def load_all():
 
 def pick(lists, idx):
 
-    mandant =           lists["mandant"][idx]
-    store_id =          lists["store_id"][idx]
-    loop =              lists["loop"].upper() not in ('FALSE', 'FALSCH', '')
-    sync_date =         lists["sync_date"]
-    master_password =   lists['master_password']
-    module_key =        lists['module_key']
-    import_active =     lists['import_active'].upper() not in ('FALSE', 'FALSCH', '')
-    intervall =         lists['intervall']
-    sync_offset =       lists['sync_offset']
-    sale_pos_import =   lists['sale_pos_import'].upper() not in ('FALSE', 'FALSCH', '')
+    mandant =               lists["mandant"][idx]
+    store_id =              lists["store_id"][idx]
+    loop =                  lists["loop"].upper() not in ('FALSE', 'FALSCH', '')
+    sync_date =             lists["sync_date"]
+    master_password =       lists['master_password']
+    module_key =            lists['module_key']
+    import_active =         lists['import_active'].upper() not in ('FALSE', 'FALSCH', '')
+    intervall =             lists['intervall']
+    sync_offset =           lists['sync_offset']
+    sale_pos_import =       lists['sale_pos_import'].upper() not in ('FALSE', 'FALSCH', '')
+    full_address_sync =     lists['full_address_sync'].upper() not in ('FALSE', 'FALSCH', '')
+    full_vehicle_sync =     lists['full_vehicle_sync'].upper() not in ('FALSE', 'FALSCH', '')
+
 
     if sync_date == "None" or sync_date == "none" or sync_date == "" : sync_date = None
     return {
@@ -76,6 +80,8 @@ def pick(lists, idx):
         'intervall':        intervall,
         'sync_offset':      sync_offset,
         'sale_pos_import':  sale_pos_import,
+        'full_address_sync':      full_address_sync,
+        'full_vehicle_sync':      full_vehicle_sync
     }
 
 
@@ -96,12 +102,16 @@ def create_config_file():
         // Intervall zwischen den Ausfuehrungen , in (min.)
         "INTERVALL": "10",
         // Synchronisations-Datum setzen fuer wann Daten von der API abgerufen werden sollen (YYYY-MM-DD)
-        "SYNC_DATE": "2025-12-01",
+        "SYNC_DATE": "2025-01-01",
         // Synchronisation-zeit in Bezug auf Datum/Uhrzeit nach hinten setzen zb vor 1 stunde.. (60) , in (min.)
         "SYNC_OFFSET": "",
         // Daten nur von einem Geschaeft aus der API abrufen
-        "STORE_ID": "",
-        // An/Ausschalten ob SALE Vorgaenge gebuendelt oder zusaetzlich durch Positionen importiert werden soll
+        "STORE_ID": "430",
+        // Sollen alle Addressen, trotz Standort importiert werden? (true/false)
+        "FULL_ADDRESS_SYNC": "false",
+        // Sollen alle Fahrzeuge, trotz Standort importiert werden? (true/false)
+        "FULL_VEHICLE_SYNC": "false",
+        // An/Ausschalten (WAHR/FALSCH) ob SALE Vorgaenge gebuendelt oder zusaetzlich durch Positionen importiert werden soll
         "SALE_POS_IMPORT": "FALSCH",
 
         "BP_SyscaraIdent": "SC",
@@ -130,7 +140,7 @@ def create_config_file():
         "SALE_ORDERS_EZ": "Vog.Sel19",
         "SALE_ORDERS_Type": "Vog.Sel14",
         "SALE_ORDERS_ModelYear": "Vog.Sel18",
-        "SALE_ORDERS_VIN": "Vog.Sel16",A
+        "SALE_ORDERS_VIN": "Vog.Sel16",
         "SALE_ORDERS_Model": "Vog.Sel13",
         "SALE_ORDERS_Producer": "Vog.Sel12",
         "SALE_ORDERS_KM": "Vog.Sel29",
@@ -153,7 +163,7 @@ def create_config_file():
         "WORK_ORDERS_abrechnen": "Sel26",
         "WORK_ORDERS_EZDat": "Sel19",
         "WORK_ORDERS_LicensePlate": "Vog.Sel2",
-        
+
         "WORK_ORDERS_EQUIPMENT_Regulierer": "VPo.Sel5",
         "WORK_ORDERS_EQUIPMENT_Abteilung": "VPo.Sel4",
         "WORK_ORDERS_EQUIPMENT_LagerPos": "VPo.Sel6",
