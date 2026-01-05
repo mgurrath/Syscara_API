@@ -86,7 +86,7 @@ def pick(lists, idx):
 
 
 def create_config_file():
-    template_str = '''// Syscara Version 2.0.0.2
+    template_str = '''// Syscara Version 2.0.0.3
 {
     "username": "scAPI_bueroplus",
     "password": "afK?Ff_%+wF-YBrFqQ_Q-VW_P%T8?-7=RrVWMxKTB9tYbzMPT/9F3aKdWTNp/hpc",

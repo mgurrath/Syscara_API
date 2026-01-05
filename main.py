@@ -3,6 +3,7 @@ import glob
 import os.path
 import sys
 import time
+import shutil
 
 from auth.authenticator import Authenticator
 from task.customer import Customer
@@ -10,7 +11,7 @@ from task.sale import Sale
 from task.vehicle import Vehicle
 from task.work import Work
 from utils.helper import load_ts_structure
-from utils.paths import PATH_LIST, BASE_DIR
+from utils.paths import PATH_LIST, BASE_DIR, EXEC_DIR
 
 from utils.config import req_paths_are_present, load_all, pick, create_config_file
 from manager.syscara_manager import SysCaraManager
@@ -41,42 +42,67 @@ if __name__ == "__main__":
             MODULE_KEY = config["module_key"]
             MASTER_PASSWORD = config['master_password']
             INTERVALL = config['intervall']
+            IMPORT_ACTIVE = config['import_active']
 
             # Module_key und Token einlesen um Access zu erlangen
             authenticator = Authenticator(MASTER_PASSWORD)
-            module_access = authenticator.authenticate(MODULE_KEY)
+            module_access = authenticator.authenticate(MODULE_KEY).lower()
 
             # Initialisierung des SysCaraManager-Objekts zum Abrufen der Daten von der Syscara-API
             syscara_manager = SysCaraManager()
 
-            if 'customer' in module_access:
-                # Kunden-Task Objekt init. und ausfuehren
-                customer_task = Customer(syscara_manager, config)
-                customer_task.call()
+            # Module-String in einzelne Module aufteilen und Tasks ausfuehren
+            module_tasks = {
+                'customer': Customer,
+                'vehicle': Vehicle,
+                'sale': Sale,
+                'work': Work
+            }
 
-            if 'vehicle' in module_access:
-                # Fahrzeug-Task Objekt init. und ausfuehren
-                vehicle_task = Vehicle(syscara_manager, config)
-                vehicle_task.call()
+            # Module_access am Underscore trennen
+            available_modules = module_access.split('_')
 
-            if 'sale' in module_access:
-                # Sale-Task. Objekt init. und ausfuehren
-                sale_task = Sale(syscara_manager, config)
-                sale_task.call()
-
-            if 'work' in module_access:
-                # Work-Task Objekt init. und ausfuehren
-                work_task = Work(syscara_manager, config)
-                work_task.call()
+            for _, module in enumerate(available_modules):
+                if module in module_tasks:
+                    try:
+                        task = module_tasks[module](syscara_manager, config)
+                        task.call()
+                    except Exception as e:
+                        import traceback
+                        traceback.print_exc()
 
             # Ordner bereinigen
-            files = glob.glob(os.path.join(BASE_DIR, '_work', '*'))
-            for f in files:
-                os.remove(f)
 
-            files = glob.glob(os.path.join(BASE_DIR, 'import', '*'))
-            for f in files:
-                os.remove(f)
+            # _work Verzeichnis bereinigen
+            work_dir = os.path.join(BASE_DIR, '_work')
+            if os.path.exists(work_dir):
+                files = glob.glob(os.path.join(work_dir, '*'))
+                for f in files:
+                    try:
+                        os.remove(f)
+                    except Exception as e:
+                        print(f"WARNING: Could not remove {f}: {e}")
+
+            # import Verzeichnis bereinigen
+            import_dir = os.path.join(BASE_DIR, 'import')
+            if os.path.exists(import_dir):
+                files = glob.glob(os.path.join(import_dir, '*'))
+                for f in files:
+                    try:
+                        os.remove(f)
+                    except Exception as e:
+                        print(f"WARNING: Could not remove {f}: {e}")
+
+            # XLSX-Dateien bereinigen, sofern Import active ist
+            if IMPORT_ACTIVE:
+                imports_dir = os.path.join(EXEC_DIR, "imports")
+
+                if os.path.exists(imports_dir):
+                    try:
+                        shutil.rmtree(imports_dir)
+                    except Exception as e:
+                        print(f"WARNING: Could not remove {imports_dir}: {e}")
+
 
             # Naechsten Mandanten/ Store durchfuehren (wrap-around)
             idx = (idx + 1) % cfg_size
