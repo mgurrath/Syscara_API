@@ -53,32 +53,17 @@ class VehicleSync:
         if vehicle_data_list:
             print('Fahrzeug Daten wurden gefunden, starte Aufbereitung und Import...')
 
-            extractor = ExtractAttributes(ATTR['veh'])
-            extr_veh_data = extractor.extract_attributes(vehicle_data_list)
-
-            BuildCoreData_instance = BuildCoreData(extr_veh_data, ATTR['veh'])
-            proc_veh_data = BuildCoreData_instance.processed_data
-
-            # Fahrzeug-Daten verarbeiten und Aenderungsdatenabgleich abh. der Config mit/ohne festes Sync-Datum
-            if not self.SYNC_DATE:
-                extended_data_instance = ExtendData(proc_veh_data, EXT['veh'], self.MANDANT, prev_vehicle_timestamp,
-                                                    self.SYNC_OFFSET)
-            else:
-                extended_data_instance = ExtendData(proc_veh_data, EXT['veh'], self.MANDANT, self.SYNC_DATE,
-                                                    self.SYNC_OFFSET)
-
-            final_veh_data = extended_data_instance.data
+            # Fahrzeug-Daten verarbeiten
+            final_veh_data = self._process_pipeline(vehicle_data_list, extract_data=True, build_data=True,
+                                                    extend_data=True, attributes_file_path=ATTR['veh'],
+                                                    operator_file_path=EXT['veh'], prev_timestamp=vehicle_ts,
+                                                    sync_offset=self.SYNC_OFFSET)
 
             print(f'Es werden {len(final_veh_data)} Fahrzeug-Daten importiert.')
 
             if final_veh_data:
-                # Abspeichern und auslagern der Dateien fuer Import, Einsicht
-                conv_data_to_csv_0_header(final_veh_data, 'import', 'syscara_api_import')
-
-                # Auslagern der Daten fuer Einsicht
-                conv_data_to_csv(final_veh_data, 'import', 'syscara_api_import_view')
-                conv_csv_to_xlsx('import', 'syscara_api_import_view',
-                                 'syscara_api_import')
+                # In Datei abspeichern
+                self._conv_to_csv_file(final_veh_data, True, 'syscara_fahrzeuge_import')
 
                 if not self.IMPORT_ACTIVE:
                     return
@@ -207,12 +192,37 @@ class VehicleSync:
         else:
             print('Fahrzeug-Dokument Daten wurden nicht geliefert.')
 
+    @staticmethod
+    def _conv_to_csv_file(data: list[dict[str, Any]], debug: bool, file_name: str) -> None:
+        # Abspeichern der Daten in CSV
+        conv_data_to_csv_0_header(data, 'import', file_name)
 
-    def _fetch_data(self, vehicles_ts: str, method_name: str, full_sync: bool) -> list[dict[str, Any]]:
+        if debug:
+            # Auslagern der Daten fuer Debug
+            conv_data_to_csv(data, 'import', file_name + '_view')
+            # Abspeichern der Daten in XLSX
+            conv_csv_to_xlsx('import', file_name + '_view', file_name)
+
+    def _fetch_data(self, vehicles_ts: str, method_name: str, full_sync=None) -> list[dict[str, Any]]:
         if full_sync:
             return getattr(self.syscara_manager, method_name)(vehicles_ts, '')
         else:
             return getattr(self.syscara_manager, method_name)(vehicles_ts, self.STORE_ID)
+
+    def _process_pipeline(self, data, extract_data=None, build_data=None, extend_data=None,
+                          attributes_file_path=None, operator_file_path=None, prev_timestamp=None, sync_offset=None):
+        # Relevante Attribute extrahieren
+        if extract_data:
+            data = ExtractAttributes(attributes_file_path).extract_attributes(data)
+        # Datenstruktur bilden
+        if build_data:
+            data = BuildCoreData(data, attributes_file_path).processed_data
+        # Daten manipulieren
+        if extend_data:
+                data = ExtendData(data, operator_file_path, self.MANDANT, prev_timestamp=prev_timestamp,
+                              sync_offset=sync_offset).processed_data
+
+        return data
 
     @staticmethod
     def _read_ts(ts_path: str) -> str | None:

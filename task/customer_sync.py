@@ -106,7 +106,7 @@ class CustomerSync:
 
 
     @staticmethod
-    def _conv_to_csv_file(data: Sequence, debug: bool, file_name: str) -> None:
+    def _conv_to_csv_file(data: list[dict[str, Any]], debug: bool, file_name: str) -> None:
         # Abspeichern der Daten in CSV
         conv_data_to_csv_0_header(data, 'import', file_name)
 
@@ -117,16 +117,15 @@ class CustomerSync:
             conv_csv_to_xlsx('import', file_name + '_view', file_name)
 
 
-    def _proccess_data(self, data, attributes_file, operator_file)-> list[dict[str, Any]]:
-        extractor = ExtractAttributes(attributes_file)
-        extr_cust_data = extractor.extract_attributes(data)
+    def _proccess_data(self, data, attributes_file_path, operator_file_path)-> list[dict[str, Any]]:
+        # Relevante Attribute extrahieren
+        extr_cust_data = ExtractAttributes(attributes_file_path).extract_attributes(data)
+        # Datenstruktur bilden
+        proc_cust_data = BuildCoreData(extr_cust_data, attributes_file_path).processed_data
+        # Daten manipulieren
+        proc_cust_data =  ExtendData(proc_cust_data, operator_file_path, self.MANDANT).processed_data
 
-        BuildCoreData_instance = BuildCoreData(extr_cust_data, attributes_file)
-        proc_cust_data = BuildCoreData_instance.processed_data
-
-        extended_data_instance = ExtendData(proc_cust_data, operator_file, self.MANDANT)
-        return extended_data_instance.data
-
+        return proc_cust_data
 
     def _fetch_customer_data(self, customer_ts: str) -> list[dict[str, Any]]:
         if self.FULL_ADDRESS_SYNC:

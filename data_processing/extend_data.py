@@ -16,7 +16,7 @@ from utils.paths import BASE_DIR, EXEC_DIR
 
 class ExtendData:
     def __init__(self, data, file_path, mandant, prev_timestamp=None, sync_offset=None):
-        self.data = data
+        self.processed_data = data
         self.file_path = file_path
         self.MANDANT = mandant
         self.prev_timestamp = prev_timestamp
@@ -52,76 +52,76 @@ class ExtendData:
                 seen = [] # Liste zum Speichern von Unikaten -> anderes rausloeschen
 
                 # Iterieren ueber den aktuellen Datensatz reversed
-                for entry_index in reversed(range(len(self.data))):
+                for entry_index in reversed(range(len(self.processed_data))):
                     inner_loop_active = True
                     del_row = False # Bool zum möglichen Löschen von Reihen
-                    processed_entry = self.data[entry_index] # Reference auf originale Datenreihe zum bearbeiten
+                    processed_entry = self.processed_data[entry_index] # Reference auf originale Datenreihe zum bearbeiten
 
                     if value['label'] == 'all':
                         if 'replace_from' in value and 'replace_to' in value:
                             op_is_present = True
                             # In allen Spalten, Zeichen austauschen
-                            self.data[entry_index] = self.replace_all_proc(processed_entry, value)
+                            self.processed_data[entry_index] = self.replace_all_proc(processed_entry, value)
                     else:
                         # Alle anderen Operationen (Single-Spalte)
                         if 'add_column' in value:
                             op_is_present = True
-                            self.data[entry_index] = self.addColumn_proc(processed_entry, value)
+                            self.processed_data[entry_index] = self.addColumn_proc(processed_entry, value)
 
                         elif 'replace_from' in value and 'replace_to' in value:
                             op_is_present = True
                             # Zeichen in Zellenfeld austauschen
-                            self.data[entry_index] = self.replace_proc(processed_entry, value)
+                            self.processed_data[entry_index] = self.replace_proc(processed_entry, value)
                         elif 'rename_to' in value:
                             # Spaltenname ändern
                             op_is_present = True
-                            self.data[entry_index] = self.rename_proc(processed_entry, value)
+                            self.processed_data[entry_index] = self.rename_proc(processed_entry, value)
                         elif 'delete' in value:
                             # Spalte löschen
                             op_is_present = True
-                            self.data[entry_index] = self.del_proc(processed_entry, value)
+                            self.processed_data[entry_index] = self.del_proc(processed_entry, value)
                         elif 'setValue' in value:
                             op_is_present = True
-                            self.data[entry_index] = self.setValue_proc(processed_entry, value, entry_index)
+                            self.processed_data[entry_index] = self.setValue_proc(processed_entry, value, entry_index)
                         elif 'cutRight' in value:
                             op_is_present = True
                             # Werte nach rechts abschneiden , nach Position oder Char.
-                            self.data[entry_index] = self.cutRight_proc(processed_entry, value)
+                            self.processed_data[entry_index] = self.cutRight_proc(processed_entry, value)
                         elif 'cutLeft' in value:
                             op_is_present = True
                             # Werte nach Links abschneiden , nach Position oder Char.
-                            self.data[entry_index] = self.cutLeft_proc(processed_entry, value)
+                            self.processed_data[entry_index] = self.cutLeft_proc(processed_entry, value)
                         elif 'dbLookup' in value:
                             op_is_present = True
                             # DB-Lookup Operation mittels ERP-Admin ausfuehren
-                            self.data[entry_index] = self.dbLookup_proc(processed_entry, value)
+                            self.processed_data[entry_index] = self.dbLookup_proc(processed_entry, value)
 
                         elif 'file' in value:
                             op_is_present = True
                             # Zwischendatensatz abspeichern
-                            value = self.file_proc(self.data, value)
+                            value = self.file_proc(self.processed_data, value)
 
                         elif 'calc' in value:
                             op_is_present = True
                             # Mapping der Rechen-Operator von String auf act. Function
-                            self.data[entry_index] = self.calc_proc(processed_entry, value)
+                            self.processed_data[entry_index] = self.calc_proc(processed_entry, value)
                         elif 'copy' in value:
                             # Werte aus einer Spalte in andere kopieren , evtl. mit vergleichswert verknuepft
                             op_is_present = True
-                            self.data[entry_index] = self.copy_proc(processed_entry, value)
+                            self.processed_data[entry_index] = self.copy_proc(processed_entry, value)
 
                         elif 'concat' in value:
                             op_is_present = True
                             # Alten wert aus Ziel-Spalte löschen
-                            self.data[entry_index] = self.concat_proc(processed_entry, value)
+                            self.processed_data[entry_index] = self.concat_proc(processed_entry, value)
                         elif 'addString' in value:
                             # Substring in Spaltenwert an optionaler Position einfuegen
                             op_is_present = True
-                            self.data[entry_index] = self.addString_proc(processed_entry, value)
+                            self.processed_data[entry_index] = self.addString_proc(processed_entry, value)
                         elif 'copyMid' in value:
                             # Substring aus einer Spalte in eine andere kopieren
                             op_is_present = True
-                            self.data[entry_index] = self.copyMid_proc(processed_entry, value)
+                            self.processed_data[entry_index] = self.copyMid_proc(processed_entry, value)
                         elif 'duplicate' in value:
                             # Duplikate rausloeschen
                             op_is_present = True
@@ -135,25 +135,25 @@ class ExtendData:
                             skip_configs = self.skip_config_proc(skip_configs, value)
                         elif 'date' in value:
                             op_is_present = True
-                            self.data[entry_index] = self.conv_date_proc(processed_entry, value)
+                            self.processed_data[entry_index] = self.conv_date_proc(processed_entry, value)
                         elif 'convToInt' in value:
                             op_is_present = True
-                            self.data[entry_index] = self.convToInt_proc(processed_entry, value)
+                            self.processed_data[entry_index] = self.convToInt_proc(processed_entry, value)
                         elif 'compare_from' in value:
                             op_is_present = True
                             # Spaltenabgleich
-                            self.data[entry_index], del_row = self.compare_from_proc(processed_entry, value, del_row)
+                            self.processed_data[entry_index], del_row = self.compare_from_proc(processed_entry, value, del_row)
                         elif 'timestamp_filter' in value:
                             # Rows rausfiltern sofern Daten-Timestamp vor Sync liegt
                             op_is_present = True
                             # sofern ts vorhanden
                             if self.prev_timestamp:
-                                self.data[entry_index], del_row = self.timestamp_filter_proc(processed_entry, value,
-                                                                                             del_row)
+                                self.processed_data[entry_index], del_row = self.timestamp_filter_proc(processed_entry, value,
+                                                                                                       del_row)
 
                     # Datenreihe löschen sofern Bool gesetzt
                     if del_row:
-                        del self.data[entry_index]
+                        del self.processed_data[entry_index]
 
                 if not op_is_present and inner_loop_active:
                     raise KeyError("Main-Processor")
@@ -640,7 +640,7 @@ class ExtendData:
         # Ergebnis-Spalte generieren sofern nicht vorhanden - mittels Kopie
         modified_data = []
         isPresent = False
-        for entry in self.data:
+        for entry in self.processed_data:
             entry_copy = entry.copy()
             if entry.get(value['label'], None) is None:
                 entry_copy[value['label']] = ""
@@ -650,10 +650,10 @@ class ExtendData:
                 break
 
         if not isPresent:
-            self.data = modified_data
+            self.processed_data = modified_data
 
         # CSV erstellen um ERP-Admin DBLookup in bat durchzufuehren
-        conv_data_to_csv(self.data, '_work', value['filename'])
+        conv_data_to_csv(self.processed_data, '_work', value['filename'])
 
         # Auf Existenz ueberpruefen
         if not os.path.isfile(os.path.join(BASE_DIR, '_work', value['filename'] + '.csv')):
@@ -661,8 +661,8 @@ class ExtendData:
                                     f" couldnt be found or doesnt exist")
 
         # Index fuer Spalten bekommen fuer dblookup operation
-        result_column_index = list(self.data[0]).index(value['label']) + 1
-        input_column_index = list(self.data[0]).index(value['input_column']) + 1
+        result_column_index = list(self.processed_data[0]).index(value['label']) + 1
+        input_column_index = list(self.processed_data[0]).index(value['input_column']) + 1
 
         file_path = value['dirname'] + '\\' + value['filename']
 
@@ -725,4 +725,4 @@ class ExtendData:
         return processed_entry, del_row
 
     def __str__(self):
-        return str(self.data)
+        return str(self.processed_data)

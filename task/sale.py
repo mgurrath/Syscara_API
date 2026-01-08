@@ -88,7 +88,7 @@ class Sale:
                 extended_data_instance = ExtendData(processed_sale_data, EXT['sale'], self.MANDANT,
                                                     self.SYNC_DATE, self.SYNC_OFFSET)
 
-            final_sale_data = extended_data_instance.data
+            final_sale_data = extended_data_instance.processed_data
 
             print(f'Es werden {len(final_sale_data)} SALE Vorgaenge importiert.')
 
@@ -238,7 +238,7 @@ class Sale:
                                 sale_equip_data.append(sale_pos_dict)
 
             extended_data_instance = ExtendData(sale_equip_data, EXT['sale_equip'], self.MANDANT)
-            final_sale_equip_data = extended_data_instance.data
+            final_sale_equip_data = extended_data_instance.processed_data
 
             print(f'Es werden {len(final_sale_equip_data)} SALE Positionen importiert')
 
@@ -299,7 +299,7 @@ class Sale:
                         filtered_order_sel_data.append(seller_dict)
 
             extended_data_instance = ExtendData(filtered_order_sel_data, EXT['seller'], self.MANDANT)
-            final_sale_sel_data = extended_data_instance.data
+            final_sale_sel_data = extended_data_instance.processed_data
 
             print(f'Es werden {len(final_sale_sel_data)} SALE Verkaeufer Daten importiert.')
 
@@ -373,7 +373,7 @@ class Sale:
             proc_order_data = BuildCoreData_instance.processed_data
 
             extended_data_instance = ExtendData(proc_order_data, EXT['sel'], self.MANDANT)
-            final_sale_selec_data = extended_data_instance.data
+            final_sale_selec_data = extended_data_instance.processed_data
 
             print(f'Es werden {len(final_sale_selec_data)} SALE Selektionen importiert.')
 
@@ -447,7 +447,7 @@ class Sale:
             proc_sale_disc_data = BuildCoreData_instance.processed_data
 
             extended_data_instance = ExtendData(proc_sale_disc_data, EXT['disc'], self.MANDANT)
-            final_sale_disc_data = extended_data_instance.data
+            final_sale_disc_data = extended_data_instance.processed_data
 
             print(f'Es werden {len(final_sale_disc_data)} SALE Rabatte importiert.')
 
