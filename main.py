@@ -64,12 +64,8 @@ if __name__ == "__main__":
 
             for _, module in enumerate(available_modules):
                 if module in module_tasks:
-                    try:
-                        task = module_tasks[module](syscara_manager, config)
-                        task.call()
-                    except Exception as e:
-                        import traceback
-                        traceback.print_exc()
+                    task = module_tasks[module](syscara_manager, config)
+                    task.call()
 
             # _work Verzeichnis bereinigen
             work_dir = os.path.join(BASE_DIR, '_work')
