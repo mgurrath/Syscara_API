@@ -4,6 +4,7 @@ import os
 import subprocess
 import sys
 import time
+from typing import Any
 
 from data_processing.build_core_data import BuildCoreData
 from data_processing.extend_data import ExtendData
@@ -19,7 +20,7 @@ from utils.helper import is_ts_present, cmp_ts_filter
 from utils.paths import BASE_DIR, EXT, ATTR, TS, EXEC_DIR, ERP
 
 
-class Vehicle:
+class VehicleSync:
     def __init__(self, syscara_manager, config):
         self.syscara_manager = syscara_manager
         self.MANDANT = config['mandant']
@@ -39,41 +40,15 @@ class Vehicle:
 
 
     def get_vehicles(self):
-        # ----------------------------------------------------------------------------------------------------------------
-        # Abruf der Fahrzeugdaten
-        # ----------------------------------------------------------------------------------------------------------------
-
-        # Fahrzeug-Timestamp einlesen und überschreiben
-        try:
-            now = datetime.now()
-
-            if not is_ts_present(TS['veh']):
-                prev_vehicle_timestamp = ''
-            else:
-                with open(TS['veh'], 'r') as timestamp_file:
-                    prev_vehicle_timestamp = timestamp_file.read().strip()
-
-            with open(TS['veh'], 'w') as timestamp_file:
-                timestamp_file.write(str(now))
-
-        except Exception as e:
-            print(f'Error at handling timestamp files: {e}')
-            sys.exit()
+        # Zeitstempel einlesen, (SYNC_DATE) wird priorisiert.
+        vehicle_ts = self.SYNC_DATE or self._read_ts(TS['veh']) or ""
 
         print('Starte Abruf von Fahrzeug Daten...')
 
         # API-Abruf von Fahrzeug-Daten
-        if not self.SYNC_DATE:
-            shorted_veh_timestamp = prev_vehicle_timestamp.split(' ')[0]
-            if self.FULL_VEHICLE_SYNC:
-                vehicle_data_list = self.syscara_manager.get_vehicle_data_by_date(shorted_veh_timestamp, '')
-            else:
-                vehicle_data_list = self.syscara_manager.get_vehicle_data_by_date(shorted_veh_timestamp, self.STORE_ID)
-        else:
-            if self.FULL_VEHICLE_SYNC:
-                vehicle_data_list = self.syscara_manager.get_vehicle_data_by_date(self.SYNC_DATE, '')
-            else:
-                vehicle_data_list = self.syscara_manager.get_vehicle_data_by_date(self.SYNC_DATE, self.STORE_ID)
+        short_veh_ts = vehicle_ts.split(' ')[0] # Da API-Abruf nur mit Datum=YYYY-MM-DD erfolt
+        vehicle_data_list = self._fetch_data(short_veh_ts, 'get_vehicle_data_by_date',
+                                             self.FULL_VEHICLE_SYNC)
 
         if vehicle_data_list:
             print('Fahrzeug Daten wurden gefunden, starte Aufbereitung und Import...')
@@ -231,3 +206,28 @@ class Vehicle:
                 os.remove(f)
         else:
             print('Fahrzeug-Dokument Daten wurden nicht geliefert.')
+
+
+    def _fetch_data(self, vehicles_ts: str, method_name: str, full_sync: bool) -> list[dict[str, Any]]:
+        if full_sync:
+            return getattr(self.syscara_manager, method_name)(vehicles_ts, '')
+        else:
+            return getattr(self.syscara_manager, method_name)(vehicles_ts, self.STORE_ID)
+
+    @staticmethod
+    def _read_ts(ts_path: str) -> str | None:
+        try:
+            if is_ts_present(ts_path):
+                with open(ts_path, 'r') as timestamp_file:
+                    return timestamp_file.read().strip()
+            else:
+                return None
+        except Exception as e:
+            print(f'Error at handling timestamp files: {e}')
+            sys.exit(1)
+
+    @staticmethod
+    def _update_ts(ts_path: str) -> None:
+        now = datetime.now()
+        with open(ts_path, "w") as timestamp_file:
+            timestamp_file.write(str(now))

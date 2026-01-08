@@ -6,9 +6,9 @@ import time
 import shutil
 
 from auth.authenticator import Authenticator
-from task.customer import Customer
+from task.customer_sync import CustomerSync
 from task.sale import Sale
-from task.vehicle import Vehicle
+from task.vehicle_sync import VehicleSync
 from task.work import Work
 from utils.helper import load_ts_structure
 from utils.paths import PATH_LIST, BASE_DIR, EXEC_DIR
@@ -53,8 +53,8 @@ if __name__ == "__main__":
 
             # Module-String in einzelne Module aufteilen und Tasks ausfuehren
             module_tasks = {
-                'customer': Customer,
-                'vehicle': Vehicle,
+                'customer': CustomerSync,
+                'vehicle': VehicleSync,
                 'sale': Sale,
                 'work': Work
             }
