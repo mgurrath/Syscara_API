@@ -15,6 +15,7 @@ class SysCaraManager:
 
         # Sale Orders nach Datum abrufen
         sale_orders_data_by_date = self.syscara_service.get_sale_orders_by_date(shorted_timestamp, store_id)
+        print(len(sale_orders_data_by_date))
         if sale_orders_data_by_date:
             for sale_order_id, sale_order_data in sale_orders_data_by_date.items():
                 if sale_order_data and 'customer' in sale_order_data:

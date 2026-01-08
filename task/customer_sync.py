@@ -38,6 +38,8 @@ class CustomerSync:
         # API fuer Adress-Daten
         cust_data_list = self._fetch_customer_data(customer_ts)
 
+        len(cust_data_list)
+        sys.exit(1)
         if cust_data_list:
             print('Kunden Daten wurden gefunden, starte Aufbereitung und Import...')
 
