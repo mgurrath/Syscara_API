@@ -22,7 +22,7 @@ class ConstantManager:
             config = json5.load(config_file)
 
         with open(CONST_PATH, 'r') as constant_manager_file:
-            constants = json.load(constant_manager_file)
+            constants = json5.load(constant_manager_file)
 
         # Ueber Config-Mandant-Attr. iterieren und in Constant-config einfuegen
         if not 'mandant' in config:
@@ -73,7 +73,7 @@ class ConstantManager:
     def insert_attributes_constants(self,file_path):
 
         with open(file_path, 'r') as file:
-            attributes = json.load(file)
+            attributes = json5.load(file)
 
         #Dynamisch Path extrahieren um Konstanten auszuwählen
         _,_,target_attribute = file_path.rpartition('\\')
@@ -118,7 +118,7 @@ class ConstantManager:
     def insert_extended_data_constants(self, file_path):
 
         with open(file_path, 'r') as file:
-            ext_conf_data = json.load(file)
+            ext_conf_data = json5.load(file)
 
         # Dynamisch Path extrahieren um Konstanten auszuwählen
         _, _, target_attribute = file_path.rpartition('\\')

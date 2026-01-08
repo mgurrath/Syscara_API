@@ -64,12 +64,8 @@ if __name__ == "__main__":
 
             for _, module in enumerate(available_modules):
                 if module in module_tasks:
-                    try:
-                        task = module_tasks[module](syscara_manager, config)
-                        task.call()
-                    except Exception as e:
-                        import traceback
-                        traceback.print_exc()
+                    task = module_tasks[module](syscara_manager, config)
+                    task.call()
 
             # _work Verzeichnis bereinigen
             work_dir = os.path.join(BASE_DIR, '_work')
@@ -120,7 +116,6 @@ if __name__ == "__main__":
                 break
 
     except PermissionError as e:
-        print(e)
         print(f'Sie haben eine Datei geoeffnet, welche das Programm versucht zu behandeln, '
               f'bitte schliessen Sie alle betroffenen Dateien, bevor Sie das Programm erneut starten.')
         sys.exit(1)

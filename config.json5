@@ -4,11 +4,11 @@
     "password": "afK?Ff_%+wF-YBrFqQ_Q-VW_P%T8?-7=RrVWMxKTB9tYbzMPT/9F3aKdWTNp/hpc",
     "mandant": {
         // Modul-Schluessel, also Umpfang des Programms, ob nur Fahrzeuge, oder auch SALE oder WORK
-        "MODULE_KEY": "NMt9cioIPmz6a6ex7AtoEzpGHJ9sy7x0zScApDxuE9PaANSQt-OPnlQmUVcjYBvGDU-pvqxg",
+        "MODULE_KEY": "GHRW1zs58zCu6P52dktNAb4etGb3UOPqAu3Yy4z9HdMeYu3XqoR2Z-uqg9WX1rFGORf3Jfjr",
         // Nicht anfassen
         "MASTER_PASSWORD": "H@7%rQx!zP2&wL9*K1dM",
         // Import-Funktion an/ausschalten im Bezug auf das Importieren der Daten nach Buero-plus
-        "IMPORT_ACTIVE": "false",
+        "IMPORT_ACTIVE": "true",
         // An/Ausschalten ob Programm Endlos durchlaufen soll?
         "BP_LOOP": "false",
         // Intervall zwischen den Ausfuehrungen , in (min.)

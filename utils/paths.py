@@ -18,7 +18,7 @@ LAYOUT_DIR_PATH = os.path.join(ERP_DIR, 'layouts')
 CONFIG_PATH = os.path.join(EXEC_DIR, 'config.json5')
 
 # ——— Constant File ———
-CONST_PATH = os.path.join(CFG_DIR,'constants_config.json')
+CONST_PATH = os.path.join(CFG_DIR,'constants_config.json5')
 
 # ——— ERP-Admin files ———
 ERP = {
@@ -48,31 +48,31 @@ TS = {
 
 # ——— Attribute JSONs ———
 ATTR = {
-    'cust':     os.path.join(CFG_DIR, 'attributes_customer.json'),
-    'veh':      os.path.join(CFG_DIR, 'attributes_vehicle.json'),
-    'veh_doc':  os.path.join(CFG_DIR, 'attributes_vehicle_doc.json'),
-    'sale':     os.path.join(CFG_DIR, 'attributes_sale_order.json'),
-    'sel':      os.path.join(CFG_DIR, 'attributes_sale_order_selector.json'),
-    'disc':     os.path.join(CFG_DIR, 'attributes_sale_order_disc.json'),
-    'work':     os.path.join(CFG_DIR, 'attributes_work_order.json'),
-    'work_equip':    os.path.join(CFG_DIR, 'attributes_work_order_equip.json'),
-    'pos':      os.path.join(CFG_DIR, 'attributes_work_order_position.json'),
-    'pos_id':   os.path.join(CFG_DIR, 'attributes_work_order_position_id.json'),
+    'cust':     os.path.join(CFG_DIR, 'attributes_customer.json5'),
+    'veh':      os.path.join(CFG_DIR, 'attributes_vehicle.json5'),
+    'veh_doc':  os.path.join(CFG_DIR, 'attributes_vehicle_doc.json5'),
+    'sale':     os.path.join(CFG_DIR, 'attributes_sale_order.json5'),
+    'sel':      os.path.join(CFG_DIR, 'attributes_sale_order_selector.json5'),
+    'disc':     os.path.join(CFG_DIR, 'attributes_sale_order_disc.json5'),
+    'work':     os.path.join(CFG_DIR, 'attributes_work_order.json5'),
+    'work_equip':    os.path.join(CFG_DIR, 'attributes_work_order_equip.json5'),
+    'pos':      os.path.join(CFG_DIR, 'attributes_work_order_position.json5'),
+    'pos_id':   os.path.join(CFG_DIR, 'attributes_work_order_position_id.json5'),
 }
 
 # ——— “Extend” JSONs ———
 EXT = {
-    'cust':    os.path.join(CFG_DIR, 'extend_customer_data.json'),
-    'veh':     os.path.join(CFG_DIR, 'extend_vehicle_data.json'),
-    'seller':  os.path.join(CFG_DIR, 'extend_order_seller_data.json'),
-    'sale':    os.path.join(CFG_DIR, 'extend_sale_order_data.json'),
-    'sel':     os.path.join(CFG_DIR, 'extend_sale_order_selector_data.json'),
-    'sale_equip': os.path.join(CFG_DIR, 'extend_sale_order_equip_data.json'),
-    'disc':    os.path.join(CFG_DIR, 'extend_sale_order_disc_data.json'),
-    'work':    os.path.join(CFG_DIR, 'extend_work_order_data.json'),
-    'work_equip': os.path.join(CFG_DIR, 'extend_work_order_equip_data.json'),
-    'pos':     os.path.join(CFG_DIR, 'extend_work_order_position_data.json'),
-    'pos_id':  os.path.join(CFG_DIR, 'extend_work_order_position_id_data.json'),
+    'cust':    os.path.join(CFG_DIR, 'extend_customer_data.json5'),
+    'veh':     os.path.join(CFG_DIR, 'extend_vehicle_data.json5'),
+    'seller':  os.path.join(CFG_DIR, 'extend_order_seller_data.json5'),
+    'sale':    os.path.join(CFG_DIR, 'extend_sale_order_data.json5'),
+    'sel':     os.path.join(CFG_DIR, 'extend_sale_order_selector_data.json5'),
+    'sale_equip': os.path.join(CFG_DIR, 'extend_sale_order_equip_data.json5'),
+    'disc':    os.path.join(CFG_DIR, 'extend_sale_order_disc_data.json5'),
+    'work':    os.path.join(CFG_DIR, 'extend_work_order_data.json5'),
+    'work_equip': os.path.join(CFG_DIR, 'extend_work_order_equip_data.json5'),
+    'pos':     os.path.join(CFG_DIR, 'extend_work_order_position_data.json5'),
+    'pos_id':  os.path.join(CFG_DIR, 'extend_work_order_position_id_data.json5'),
 }
 
 PATH_LIST = [
