@@ -8,5 +8,6 @@
   "7": { "label": "none", "duplicate": true},
   "8": {"label": "VPo.Einh", "value": "Stk.", "add_column": true },
   "9": { "label": "VPo.ArtNr", "compare_from": "VPo.ArtNr", "expect": " - ", "found": "%BP_ArtNrSonstige%", "notFound": "None", "accurate": true},
-  "10": { "label": "VPo.ArtNr", "compare_from": "VPo.ArtNr", "expect": "", "found": "%BP_ArtNrSonstige%", "notFound": "None", "accurate": true}
+  "10": { "label": "VPo.ArtNr", "compare_from": "VPo.ArtNr", "expect": "", "found": "%BP_ArtNrSonstige%", "notFound": "None", "accurate": true},
+  "11": { "label": "VPo.Bez", "replace_from": "\r\n", "replace_to": " "}
 }
