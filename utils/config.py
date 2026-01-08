@@ -92,7 +92,7 @@ def create_config_file():
     "password": "afK?Ff_%+wF-YBrFqQ_Q-VW_P%T8?-7=RrVWMxKTB9tYbzMPT/9F3aKdWTNp/hpc",
     "mandant": {
         // Modul-Schluessel, also Umpfang des Programms, ob nur Fahrzeuge, oder auch SALE oder WORK
-        "MODULE_KEY": "qKJWpkzJa9H5cyD9mnBVkoy1Wyon4zA4vbZseiPeQOHxUemdg-KPpy6TjyHHY6oAxprvGYik",
+        "MODULE_KEY": "i81pXYynN5Sv8pDbBtSSN87al40-fNbZoZWUjuaORPs9IeHKnacaSgt7YFJHQhKSCSuo3Vsq",
         // Nicht anfassen
         "MASTER_PASSWORD": "H@7%rQx!zP2&wL9*K1dM",
         // Import-Funktion an/ausschalten im Bezug auf das Importieren der Daten nach Buero-plus

@@ -53,7 +53,8 @@
   "50": { "label": "VPo.RabSz", "copy": true ,"input_col": "%WORK_ORDERS_EQUIPMENT_Regulierer%", "comp_col": "%WORK_ORDERS_EQUIPMENT_Regulierer%", "comp_val": "GARANTIE", "accurate": true},
   "51": { "label": "VPo.RabSz", "replace_from": "INTERN", "replace_to": "100"},
   "52": { "label": "VPo.RabSz", "replace_from": "GARANTIE", "replace_to": "100"},
-  "53": { "label": "none", "file": true, "dirname": "import","filename": "syscara_work_orders_warranty_positions_import", "isFirst": true, "header": true},
-  "54": { "label": "VPo.AuftrNr", "duplicate_column": true},
-  "55": { "label": "VPo.RabSz", "delete": true}
+  "53": { "label": "VPo.Bez", "replace_from": "\r\n", "replace_to": " "},
+  "54": { "label": "none", "file": true, "dirname": "import","filename": "syscara_work_orders_warranty_positions_import", "isFirst": true, "header": true},
+  "55": { "label": "VPo.AuftrNr", "duplicate_column": true},
+  "56": { "label": "VPo.RabSz", "delete": true}
 }

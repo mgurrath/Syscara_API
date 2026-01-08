@@ -71,8 +71,6 @@ if __name__ == "__main__":
                         import traceback
                         traceback.print_exc()
 
-            # Ordner bereinigen
-
             # _work Verzeichnis bereinigen
             work_dir = os.path.join(BASE_DIR, '_work')
             if os.path.exists(work_dir):
@@ -94,7 +92,7 @@ if __name__ == "__main__":
                         print(f"WARNING: Could not remove {f}: {e}")
 
             # XLSX-Dateien bereinigen, sofern Import active ist
-            if IMPORT_ACTIVE:
+            '''if IMPORT_ACTIVE:
                 imports_dir = os.path.join(EXEC_DIR, "imports")
 
                 if os.path.exists(imports_dir):
@@ -102,7 +100,7 @@ if __name__ == "__main__":
                         shutil.rmtree(imports_dir)
                     except Exception as e:
                         print(f"WARNING: Could not remove {imports_dir}: {e}")
-
+            '''
 
             # Naechsten Mandanten/ Store durchfuehren (wrap-around)
             idx = (idx + 1) % cfg_size
