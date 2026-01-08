@@ -52,5 +52,4 @@
   "31": { "label": "none", "file": true, "filename": "syscara_sale_order_positions", "isFirst": true, "dirname": "_work" },
   "32": { "label": "User_Id", "delete": true },
   "33": { "label": "uid", "delete": true },
-  "34": { "label": "VPo.Bez", "replace_from": "\r\n", "replace_to": " " }
 }
