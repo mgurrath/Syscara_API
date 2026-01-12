@@ -16,7 +16,7 @@ from utils.convert_2_file import (
     conv_b64_to_image_file,
     conv_data_to_csv,
 )
-from utils.erp_job_error import ERPJobExecutionError
+from utils.erp_job_error import ERPJobExecutionError, ERPJobError
 from utils.erp_job_spec import ERPJobSpec
 from utils.helper import is_ts_present, cmp_ts_filter
 from utils.paths import BASE_DIR, EXT, ATTR, TS, EXEC_DIR, ERP
@@ -77,10 +77,20 @@ class VehicleSync:
                 if not self.IMPORT_ACTIVE:
                     return
 
-                # Fahrzeuge mittels ERP nach B+ importieren
-                self._run_erp_export(job_type='import', import_name='syscara_fahrzeuge_import',
-                                     bpl='_syscara_Fahrzeugliste_api_2_0.BPL',job_name='Import Syscara Fahrzeuge',
-                                     flag1='/NoFileNotExistError',flag2='/NoLockError',)
+                try:
+                    # Fahrzeuge mittels ERP nach B+ importieren
+                    self._run_erp_export(job_type='import', import_file='syscara_fahrzeuge_import',
+                                         bpl='_syscara_Fahrzeugliste_api_2_0.BPL',job_name='Import Syscara Fahrzeuge',
+                                         flag1='/NoOKEMail',flag2='/NoLockError')
+                except ERPJobError as e:
+                    print(str(e))
+                    # Optional: show extra details for debugging
+                    if e.cmd:
+                        print("CMD:", e.cmd)
+                    if e.stdout:
+                        print("STDOUT:", e.stdout)
+                    if e.stderr:
+                        print("STDERR:", e.stderr)
 
             else:
                 print('Es sind keine Fahrzeug Daten nach der Manipulation uebrig geblieben, welche importiert werden'
@@ -130,53 +140,30 @@ class VehicleSync:
 
                 doc_count = doc_count + 1
 
+                # Abbrechen sofern Import deaktiviert ist.
                 if not self.IMPORT_ACTIVE:
                     continue
 
+                # In Datei konvertieren
+                conv_b64_to_image_file(b64_data, vehicle_data['name'], vehicle_data['type'], 'files')
 
-
-                if not doc_is_older:
-                    # Dokument per ID von der API abrufen
-                    b64_data = self.syscara_manager.get_vehicle_doc_file_by_id(vehicle_data['ID'])
-                    # sofern vorhanden, diese importieren
-                    if b64_data:
-                        doc_count = doc_count + 1
-
-                        # Abbrechen sofern Import deaktiviert
-                        if not self.IMPORT_ACTIVE:
-                            continue
-
-                        # In Datei konvertieren
-                        conv_b64_to_image_file(b64_data, vehicle_data['name'], vehicle_data['type'], 'files')
-
-                        # Dateipfad verketten (dynamisch)
-                        filename = vehicle_data['name'] + vehicle_data['type']
-                        file_path = f'files\\{filename}'
-                        # Dokumente mittels ERP nach B+ importieren
-
-
-
-                        process = subprocess.Popen(
-                            [
-                                ERP['insertDoc'],
-                                BASE_DIR,
-                                EXEC_DIR,
-                                self.MANDANT,
-                                vehicle_data['vehicle_id'],
-                                'Artikel',
-                                f'/Von:{vehicle_data["vehicle_id"]}',
-                                f'/Bis:{vehicle_data["vehicle_id"]}',
-                                '/DELETE',
-                                file_path
-                            ],
-                            shell=True,
-                            stdout=subprocess.PIPE,
-                            stderr=subprocess.PIPE,
-                            text=True,
-                            encoding="latin1",
-                        )
-                        process.communicate()
-                        process.wait()
+                # Dateipfad verketten (dynamisch)
+                filename = vehicle_data['name'] + vehicle_data['type']
+                file_path = f'files\\{filename}'
+                # Dokumente mittels ERP nach B+ importieren
+                try:
+                    self._run_erp_export(job_type='insertDoc', job_name='Fahrzeug-Dokumente importieren.',
+                                         import_file=file_path, vehicle_id=vehicle_data.get('vehicle_id'),
+                                         domain='Artikel')
+                except ERPJobError as e:
+                    print(str(e))
+                    # Optional: show extra details for debugging
+                    if e.cmd:
+                        print("CMD:", e.cmd)
+                    if e.stdout:
+                        print("STDOUT:", e.stdout)
+                    if e.stderr:
+                        print("STDERR:", e.stderr)
 
 
             print(f'Es wurden {doc_count} Fahrzeug-Dokumente importiert.')
@@ -184,15 +171,19 @@ class VehicleSync:
             # Dokumente lokal loeschen
             files = glob.glob(os.path.join(BASE_DIR, 'files', '*'))
             for f in files:
-                os.remove(f)
+                try:
+                    os.remove(f)
+                except Exception as e:
+                    print(f"WARNING: Could not remove {f}: {e}")
         else:
             print('Fahrzeug-Dokument Daten wurden nicht geliefert.')
 
-    def _run_erp_export(self, job_type: str, job_name: str, import_file: str, bpl: str, flag1='', flag2='',
-                        flag3='') -> tuple[int | Any, str, str]:
+
+    def _run_erp_export(self, job_type: str, job_name: str, import_file: str, bpl: str = None, flag1='', flag2='',
+                        flag3='', vehicle_id=None, domain=None) -> tuple[int | Any, str, str]:
 
         cmd = ERPJobSpec(job_type=job_type, mandant=self.MANDANT, import_file=import_file, bpl=bpl, job_name=job_name,
-                         flag1=flag1, flag2=flag2, flag3=flag3).cmd
+                         flag1=flag1, flag2=flag2, flag3=flag3, vehicle_id=vehicle_id, domain=domain).cmd
 
         try:
             p = subprocess.Popen(
@@ -214,7 +205,7 @@ class VehicleSync:
         if p.returncode != 0:
             raise ERPJobExecutionError(
                 message="ERP import job failed",
-                job_name="import",
+                job_name=job_name,
                 cmd=cmd,
                 returncode=p.returncode,
                 stdout=out,
