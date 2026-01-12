@@ -168,7 +168,10 @@ class VehicleSync:
 
             print(f'Es wurden {doc_count} Fahrzeug-Dokumente importiert.')
 
-            # Dokumente lokal loeschen
+            # Zeitstempel updaten
+            self._update_ts(TS['veh_doc'])
+
+            # Dokumente bereinigen
             files = glob.glob(os.path.join(BASE_DIR, 'files', '*'))
             for f in files:
                 try:

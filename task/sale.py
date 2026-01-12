@@ -3,6 +3,8 @@ import re
 import subprocess
 import sys
 from datetime import datetime
+from typing import Any
+
 import pandas as pd
 
 from data_processing.build_core_data import BuildCoreData
@@ -47,52 +49,31 @@ class Sale:
 
 
     def get_sale_orders(self):
-        # ----------------------------------------------------------------------------------------------------------------
-        # Abruf der Sales-Order-Daten
-        # ----------------------------------------------------------------------------------------------------------------
-        try:
-            now = datetime.now()
-            if not is_ts_present(TS['sale']):
-                prev_order_timestamp = ''
-            else:
-                with open(TS['sale'], 'r') as timestamp_file:
-                    prev_order_timestamp = timestamp_file.read().strip()
-            with open(TS['sale'], 'w') as timestamp_file:
-                timestamp_file.write(str(now))
-        except Exception as e:
-            print(f'Error at handling timestamp files: {e}')
-            sys.exit()
+        # Zeitstempel einlesen, (SYNC_DATE) wird priorisiert
+        sale_order_ts = self.SYNC_DATE or self._read_ts(TS['sale']) or ""
 
         print('Starte Abruf von Sale-Order-Daten...')
 
-        if not self.SYNC_DATE:
-            shorted_timestamp = prev_order_timestamp.split(' ')[0]
-            sale_order_data_list = self.syscara_manager.get_sale_order_data_by_date(shorted_timestamp, self.STORE_ID)
-        else:
-            sale_order_data_list = self.syscara_manager.get_sale_order_data_by_date(self.SYNC_DATE, self.STORE_ID)
+        # API-Abruf von Sale Vorgaengen
+        short_sale_order_ts = sale_order_ts.split(' ')[0] # Da API-Abruf nur mit Datum=YYYY-MM-DD erfolt
+        sale_order_data_list = self._fetch_data('get_sale_order_data_by_date', [short_sale_order_ts,
+                                                                                self.STORE_ID])
 
         if sale_order_data_list:
             print('Sale-Order-Daten wurden gefunden, starte Aufbereitung und Import...')
 
-            extractor = ExtractAttributes(ATTR['sale'])
-            extr_sale_data = extractor.extract_attributes(sale_order_data_list)
-
-            BuildCoreData_instance = BuildCoreData(extr_sale_data, ATTR['sale'])
-            processed_sale_data = BuildCoreData_instance.processed_data
-
-            # SALE-Vorgangs-Daten verarbeiten und Aenderungsdatenabgleich abh. der Config mit/ohne festes Sync-Datum
-            if not self.SYNC_DATE:
-                extended_data_instance = ExtendData(processed_sale_data, EXT['sale'], self.MANDANT,
-                                                    prev_order_timestamp,self.SYNC_OFFSET)
-            else:
-                extended_data_instance = ExtendData(processed_sale_data, EXT['sale'], self.MANDANT,
-                                                    self.SYNC_DATE, self.SYNC_OFFSET)
-
-            final_sale_data = extended_data_instance.processed_data
+            # Sale Vorgaenge verarbeiten
+            final_sale_data = self._process_pipeline(sale_order_data_list, extract_data=True, build_data=True,
+                                                     extend_data=True, attributes_file_path=ATTR['sale'],
+                                                     operator_file_path=EXT['sale'], prev_timestamp=sale_order_ts,
+                                                     sync_offset=self.SYNC_OFFSET)
 
             print(f'Es werden {len(final_sale_data)} SALE Vorgaenge importiert.')
 
             if final_sale_data:
+                # In Datei abspeichern
+                self._conv_to_csv_file(final_sale_data, True, )
+
                 conv_data_to_csv(final_sale_data, '_work', 'syscara_sale_orders_head')
                 conv_data_to_csv_0_header(final_sale_data, "import", 'Vorgang_Import_sale')
 
@@ -489,4 +470,89 @@ class Sale:
         else:
             print('Sale Rabatt Daten wurden nicht geliefert.')
 
+
+    def _run_erp_export(self, job_type: str, job_name: str, import_file: str, bpl: str = None, flag1='', flag2='',
+                        flag3='', vehicle_id=None, domain=None) -> tuple[int | Any, str, str]:
+
+        cmd = ERPJobSpec(job_type=job_type, mandant=self.MANDANT, import_file=import_file, bpl=bpl, job_name=job_name,
+                         flag1=flag1, flag2=flag2, flag3=flag3, vehicle_id=vehicle_id, domain=domain).cmd
+
+        try:
+            p = subprocess.Popen(
+                cmd,
+                shell=True,
+                stdout=subprocess.PIPE,
+                stderr=subprocess.PIPE,
+                text=True,
+                encoding="latin1",
+            )
+            out, err = p.communicate()
+        except Exception as e:
+            raise ERPJobExecutionError(
+                message="Failed to start ERP import job",
+                job_name=job_name,
+                cmd=cmd,
+            ) from e
+
+        if p.returncode != 0:
+            raise ERPJobExecutionError(
+                message="ERP import job failed",
+                job_name=job_name,
+                cmd=cmd,
+                returncode=p.returncode,
+                stdout=out,
+                stderr=err,
+            )
+
+        return p.returncode, out, err
+
+
+
+    @staticmethod
+    def _conv_to_csv_file(data: list[dict[str, Any]], debug: bool, file_name: str) -> None:
+        # Abspeichern der Daten in CSV
+        conv_data_to_csv_0_header(data, 'import', file_name)
+
+        if debug:
+            # Auslagern der Daten fuer Debug
+            conv_data_to_csv(data, 'import', file_name + '_view')
+            # Abspeichern der Daten in XLSX
+            conv_csv_to_xlsx('import', file_name + '_view', file_name)
+
+    def _fetch_data(self, method_name: str, args: list[str | Any]) -> list[dict[str, Any]]:
+            return getattr(self.syscara_manager, method_name)(*args)
+
+
+    def _process_pipeline(self, data, extract_data=None, build_data=None, extend_data=None,
+                          attributes_file_path=None, operator_file_path=None, prev_timestamp=None, sync_offset=None):
+        # Relevante Attribute extrahieren
+        if extract_data:
+            data = ExtractAttributes(attributes_file_path).extract_attributes(data)
+        # Datenstruktur bilden
+        if build_data:
+            data = BuildCoreData(data, attributes_file_path).processed_data
+        # Daten manipulieren
+        if extend_data:
+                data = ExtendData(data, operator_file_path, self.MANDANT, prev_timestamp=prev_timestamp,
+                              sync_offset=sync_offset).processed_data
+
+        return data
+
+    @staticmethod
+    def _read_ts(ts_path: str) -> str | None:
+        try:
+            if is_ts_present(ts_path):
+                with open(ts_path, 'r') as timestamp_file:
+                    return timestamp_file.read().strip()
+            else:
+                return None
+        except Exception as e:
+            print(f'Error at handling timestamp files: {e}')
+            sys.exit(1)
+
+    @staticmethod
+    def _update_ts(ts_path: str) -> None:
+        now = datetime.now()
+        with open(ts_path, "w") as timestamp_file:
+            timestamp_file.write(str(now))
 
