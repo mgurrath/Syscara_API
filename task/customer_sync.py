@@ -1,17 +1,16 @@
 from datetime import datetime
-import os
 import sys
 import subprocess
-import time
-from typing import Sequence, Any
+from typing import Any
 
 from data_processing.build_core_data import BuildCoreData
 from data_processing.extend_data import ExtendData
 from data_processing.extract_attributes import ExtractAttributes
+from utils.erp_job_error import ERPJobExecutionError, ERPJobError
 from utils.convert_2_file import conv_data_to_csv_0_header, conv_csv_to_xlsx, conv_data_to_csv
 from utils.erp_job_spec import ERPJobSpec
 from utils.helper import is_ts_present
-from utils.paths import TS, ATTR, EXT, BASE_DIR, EXEC_DIR, ERP
+from utils.paths import TS, ATTR, EXT
 
 
 class CustomerSync:
@@ -62,7 +61,19 @@ class CustomerSync:
 
                 # Adressen mittels ERPAdmin nach B+ importieren
                 for bpl_name, job_title in jobs:
-                    self._run_erp_export(import_file='syscara_customers_data_import', bpl=bpl_name, job_name=job_title)
+                    try:
+                        self._run_erp_export(job_type='import', job_name=job_title,
+                                             import_file='syscara_customers_data_import', bpl=bpl_name,
+                                             flag1='/NoFileNotExistError', flag2='/NoLockError')
+                    except ERPJobError as e:
+                        print(str(e))
+                        # Optional: show extra details for debugging
+                        if e.cmd:
+                            print("CMD:", e.cmd)
+                        if e.stdout:
+                            print("STDOUT:", e.stdout)
+                        if e.stderr:
+                            print("STDERR:", e.stderr)
             else:
                 print('Es sind keine Kundendaten nach der Manipulation uebrig geblieben, welche importiert werden '
                       'sollen')
@@ -73,41 +84,40 @@ class CustomerSync:
         self._update_ts(TS['cust'])
 
 
-    def _run_erp_export(self, import_file: str, bpl: str, job_name: str, ) -> None:
-        cmd = ERPJobSpec(erp_job='import', mandant=self.MANDANT, import_file=import_file, bpl=bpl, job_name=job_name,
-                         flag1='/NoFileNotExistError', flag2='/NoLockError').cmd
+    def _run_erp_export(self, job_type:str, job_name: str, import_file: str, bpl: str, flag1='', flag2='',
+                        flag3='') -> tuple[int | Any, str, str]:
 
+        cmd = ERPJobSpec(job_type=job_type, mandant=self.MANDANT, import_file=import_file, bpl=bpl, job_name=job_name,
+                         flag1=flag1, flag2=flag2, flag3=flag3).cmd
 
-        cmd = [
-            ERP['import'],
-            BASE_DIR,
-            EXEC_DIR,
-            self.MANDANT,
-            import_file,
-            bpl,
-            job_name,
-            '/NoFileNotExistError',
-            '/NoLockError',
-            '',
-        ]
+        try:
+            p = subprocess.Popen(
+                cmd,
+                shell=True,
+                stdout=subprocess.PIPE,
+                stderr=subprocess.PIPE,
+                text=True,
+                encoding="latin1",
+            )
+            out, err = p.communicate()
+        except Exception as e:
+            raise ERPJobExecutionError(
+                message="Failed to start ERP import job",
+                job_name=job_name,
+                cmd=cmd,
+            ) from e
 
-        process = subprocess.Popen(
-            cmd,
-            shell=True,
-            stdout=subprocess.PIPE,
-            stderr=subprocess.PIPE,
-            text=True,
-            encoding="latin1",
-        )
+        if p.returncode != 0:
+            raise ERPJobExecutionError(
+                message="ERP import job failed",
+                job_name="import",
+                cmd=cmd,
+                returncode=p.returncode,
+                stdout=out,
+                stderr=err,
+            )
 
-        out, err = process.communicate()
-
-        if process.returncode != 0:
-            print(f"ERP Import fehlgeschlagen (BPL={bpl}) ReturnCode={process.returncode}")
-            if out:
-                print(out)
-            if err:
-                print(err)
+        return p.returncode, out, err
 
 
     @staticmethod

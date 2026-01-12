@@ -16,6 +16,8 @@ from utils.convert_2_file import (
     conv_b64_to_image_file,
     conv_data_to_csv,
 )
+from utils.erp_job_error import ERPJobExecutionError
+from utils.erp_job_spec import ERPJobSpec
 from utils.helper import is_ts_present, cmp_ts_filter
 from utils.paths import BASE_DIR, EXT, ATTR, TS, EXEC_DIR, ERP
 
@@ -71,11 +73,14 @@ class VehicleSync:
                 # In Datei abspeichern
                 self._conv_to_csv_file(final_veh_data, True, 'syscara_fahrzeuge_import')
 
+                # Abbrechen, sofern Import deaktiviert.
                 if not self.IMPORT_ACTIVE:
                     return
 
-                self._run_erp_export(erp_command='import',import_name='syscara_fahrzeuge_import', bpl='_syscara_Fahrzeugliste_api_2_0.BPL',
-                                     job_name='Import Syscara Fahrzeuge')
+                # Fahrzeuge mittels ERP nach B+ importieren
+                self._run_erp_export(job_type='import', import_name='syscara_fahrzeuge_import',
+                                     bpl='_syscara_Fahrzeugliste_api_2_0.BPL',job_name='Import Syscara Fahrzeuge',
+                                     flag1='/NoFileNotExistError',flag2='/NoLockError',)
 
             else:
                 print('Es sind keine Fahrzeug Daten nach der Manipulation uebrig geblieben, welche importiert werden'
@@ -85,6 +90,7 @@ class VehicleSync:
 
         # Zeitstempel updaten
         self._update_ts(TS['veh'])
+
 
     def get_vehicle_doc(self):
         # Zeitstempel einlesen
@@ -142,8 +148,14 @@ class VehicleSync:
 
                         # In Datei konvertieren
                         conv_b64_to_image_file(b64_data, vehicle_data['name'], vehicle_data['type'], 'files')
+
+                        # Dateipfad verketten (dynamisch)
                         filename = vehicle_data['name'] + vehicle_data['type']
                         file_path = f'files\\{filename}'
+                        # Dokumente mittels ERP nach B+ importieren
+
+
+
                         process = subprocess.Popen(
                             [
                                 ERP['insertDoc'],
@@ -176,38 +188,40 @@ class VehicleSync:
         else:
             print('Fahrzeug-Dokument Daten wurden nicht geliefert.')
 
+    def _run_erp_export(self, job_type: str, job_name: str, import_file: str, bpl: str, flag1='', flag2='',
+                        flag3='') -> tuple[int | Any, str, str]:
 
-    def _run_erp_export(self,erp_command:str,  import_name: str, bpl: str, job_name: str, ) -> None:
-        cmd = [
-            ERP[erp_command],
-            BASE_DIR,
-            EXEC_DIR,
-            self.MANDANT,
-            import_name,
-            bpl,
-            job_name,
-            '/NoFileNotExistError',
-            '/NoLockError',
-            '',
-        ]
+        cmd = ERPJobSpec(job_type=job_type, mandant=self.MANDANT, import_file=import_file, bpl=bpl, job_name=job_name,
+                         flag1=flag1, flag2=flag2, flag3=flag3).cmd
 
-        process = subprocess.Popen(
-            cmd,
-            shell=True,
-            stdout=subprocess.PIPE,
-            stderr=subprocess.PIPE,
-            text=True,
-            encoding="latin1",
-        )
+        try:
+            p = subprocess.Popen(
+                cmd,
+                shell=True,
+                stdout=subprocess.PIPE,
+                stderr=subprocess.PIPE,
+                text=True,
+                encoding="latin1",
+            )
+            out, err = p.communicate()
+        except Exception as e:
+            raise ERPJobExecutionError(
+                message="Failed to start ERP import job",
+                job_name=job_name,
+                cmd=cmd,
+            ) from e
 
-        out, err = process.communicate()
+        if p.returncode != 0:
+            raise ERPJobExecutionError(
+                message="ERP import job failed",
+                job_name="import",
+                cmd=cmd,
+                returncode=p.returncode,
+                stdout=out,
+                stderr=err,
+            )
 
-        if process.returncode != 0:
-            print(f"ERP Import fehlgeschlagen (BPL={bpl}) ReturnCode={process.returncode}")
-            if out:
-                print(out)
-            if err:
-                print(err)
+        return p.returncode, out, err
 
 
 
