@@ -1,4 +1,3 @@
-
 set env_dir=%1
 set exec_dir=%2
 set mandant=%3

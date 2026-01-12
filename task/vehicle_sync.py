@@ -47,8 +47,14 @@ class VehicleSync:
 
         # API-Abruf von Fahrzeug-Daten
         short_veh_ts = vehicle_ts.split(' ')[0] # Da API-Abruf nur mit Datum=YYYY-MM-DD erfolt
-        vehicle_data_list = self._fetch_data(short_veh_ts, 'get_vehicle_data_by_date',
-                                             self.FULL_VEHICLE_SYNC)
+        if self.FULL_VEHICLE_SYNC: # Fahrzeuge von allen Standorten abrufen?
+            vehicle_data_list = self._fetch_data('get_vehicle_data_by_date',
+                                                 [short_veh_ts, ''])
+        else:
+            vehicle_data_list = self._fetch_data('get_vehicle_data_by_date',
+                                                 [short_veh_ts, self.STORE_ID])
+
+
 
         if vehicle_data_list:
             print('Fahrzeug Daten wurden gefunden, starte Aufbereitung und Import...')
@@ -68,119 +74,95 @@ class VehicleSync:
                 if not self.IMPORT_ACTIVE:
                     return
 
-                csv_path = os.path.join(BASE_DIR, 'import', 'syscara_api_import.csv')
-                if os.path.isfile(csv_path):
-                    process = subprocess.Popen(
-                        [
-                            ERP['import'],
-                            BASE_DIR,
-                            EXEC_DIR,
-                            self.MANDANT,
-                            'syscara_api_import',
-                            '_syscara_Fahrzeugliste_api_2_0.BPL',
-                            'Import Syscara Fahrzeuge',
-                            '/NoOKEMail',
-                            '/NoLockError',
-                            '',
-                        ],
-                        shell=True,
-                        stdout=subprocess.PIPE,
-                        stderr=subprocess.PIPE,
-                        text=True,
-                        encoding="latin1",
-                    )
-                    process.communicate()
-                    process.wait()
+                self._run_erp_export(erp_command='import',import_name='syscara_fahrzeuge_import', bpl='_syscara_Fahrzeugliste_api_2_0.BPL',
+                                     job_name='Import Syscara Fahrzeuge')
+
             else:
                 print('Es sind keine Fahrzeug Daten nach der Manipulation uebrig geblieben, welche importiert werden'
                       'sollen')
         else:
             print('Fahrzeug Daten wurden nicht geliefert.')
 
+        # Zeitstempel updaten
+        self._update_ts(TS['veh'])
+
     def get_vehicle_doc(self):
-        # ----------------------------------------------------------------------------------------------------------------
-        # Abruf der Fahrzeug-Dokument-Dateien
-        # ----------------------------------------------------------------------------------------------------------------
+        # Zeitstempel einlesen
 
-        try:
-            now = datetime.now()
-
-            if not is_ts_present(TS['veh_doc']):
-                prev_veh_doc_timestamp = ''
-            else:
-                with open(TS['veh_doc'], 'r') as timestamp_file:
-                    prev_veh_doc_timestamp = timestamp_file.read().strip()
-
-            with open(TS['veh_doc'], 'w') as timestamp_file:
-                timestamp_file.write(str(now))
-
-        except Exception as e:
-            print(f'Error at handling timestamp files: {e}')
-            sys.exit()
+        veh_doc_ts = self.SYNC_DATE or self._read_ts(TS['veh_doc']) or ""
 
         print('Starte Abruf von Fahrzeug-Dokument Daten...')
 
-        if not self.SYNC_DATE:
-            shorted_veh_doc_ts = prev_veh_doc_timestamp.split(' ')[0]
-            vehicle_doc_data_list = self.syscara_manager.get_vehicle_doc_data_by_date(shorted_veh_doc_ts, self.STORE_ID)
-        else:
-            vehicle_doc_data_list = self.syscara_manager.get_vehicle_doc_data_by_date(self.SYNC_DATE, self.STORE_ID)
+        # API-Abruf von Fahrzeug-Dokument-Daten
+        shorted_veh_doc_ts = veh_doc_ts.split(' ')[0] # Wegen API-Abruf - Datum:YYYY-MM-DD
+        vehicle_doc_data_list = self._fetch_data('get_vehicle_doc_data_by_date',
+                                                 [shorted_veh_doc_ts, ''])
 
         if vehicle_doc_data_list:
             print('Fahrzeug-Dokument Daten wurden gefunden, starte Aufbereitung und Import...')
 
-            # Fahrzeugdaten nach Attr. filtern
-            extractor = ExtractAttributes(ATTR['veh_doc'])
-            extr_veh_doc_data = extractor.extract_attributes(vehicle_doc_data_list)
-
-            # Erste Anpassungen, Concats ..
-            BuildCoreData_instance = BuildCoreData(extr_veh_doc_data, ATTR['veh_doc'])
-            proc_veh_doc_data = BuildCoreData_instance.processed_data
+            proc_veh_doc_data  = self._process_pipeline(vehicle_doc_data_list, extract_data=True, build_data=True,
+                                   attributes_file_path=ATTR['veh_doc'],)
 
             doc_count = 0
 
             for vehicle_data in proc_veh_doc_data:
-                if vehicle_data['date']:
-                    # sofern Daten vorhanden, diese behandeln wenn Aenderungszeitraum nach letztem Zeitstempel ist
-                    if self.SYNC_DATE:
-                        doc_is_older = cmp_ts_filter(self.SYNC_DATE, str(vehicle_data['date']), self.SYNC_OFFSET)
-                    else:
-                        doc_is_older = cmp_ts_filter(prev_veh_doc_timestamp, str(vehicle_data['date']), self.SYNC_OFFSET)
+                if not vehicle_data.get('date'):
+                    continue
 
-                    if not doc_is_older:
-                        # Dokument per ID von der API abrufen
-                        b64_data = self.syscara_manager.get_vehicle_doc_file_by_id(vehicle_data['ID'])
-                        # sofern vorhanden, diese importieren
-                        if b64_data:
-                            doc_count = doc_count + 1
+                # sofern Daten vorhanden, diese behandeln wenn Aenderungszeitraum nach letztem Zeitstempel ist
+                doc_is_older = cmp_ts_filter(veh_doc_ts, str(vehicle_data.get('date')), self.SYNC_OFFSET)
 
-                            if not self.IMPORT_ACTIVE:
-                                continue
+                if doc_is_older:
+                    continue
 
-                            conv_b64_to_image_file(b64_data, vehicle_data['name'], vehicle_data['type'], 'files')
-                            filename = vehicle_data['name'] + vehicle_data['type']
-                            file_path = f'files\\{filename}'
-                            process = subprocess.Popen(
-                                [
-                                    ERP['insertDoc'],
-                                    BASE_DIR,
-                                    EXEC_DIR,
-                                    self.MANDANT,
-                                    vehicle_data['vehicle_id'],
-                                    'Artikel',
-                                    f'/Von:{vehicle_data["vehicle_id"]}',
-                                    f'/Bis:{vehicle_data["vehicle_id"]}',
-                                    '/DELETE',
-                                    file_path
-                                ],
-                                shell=True,
-                                stdout=subprocess.PIPE,
-                                stderr=subprocess.PIPE,
-                                text=True,
-                                encoding="latin1",
-                            )
-                            process.communicate()
-                            process.wait()
+                # Dokument per ID von der API abrufen
+                b64_data = self._fetch_data('get_vehicle_doc_file_by_id', [vehicle_data.get('ID')])
+
+                if not b64_data:
+                    continue
+
+                doc_count = doc_count + 1
+
+                if not self.IMPORT_ACTIVE:
+                    continue
+
+
+
+                if not doc_is_older:
+                    # Dokument per ID von der API abrufen
+                    b64_data = self.syscara_manager.get_vehicle_doc_file_by_id(vehicle_data['ID'])
+                    # sofern vorhanden, diese importieren
+                    if b64_data:
+                        doc_count = doc_count + 1
+
+                        if not self.IMPORT_ACTIVE:
+                            continue
+
+                        conv_b64_to_image_file(b64_data, vehicle_data['name'], vehicle_data['type'], 'files')
+                        filename = vehicle_data['name'] + vehicle_data['type']
+                        file_path = f'files\\{filename}'
+                        process = subprocess.Popen(
+                            [
+                                ERP['insertDoc'],
+                                BASE_DIR,
+                                EXEC_DIR,
+                                self.MANDANT,
+                                vehicle_data['vehicle_id'],
+                                'Artikel',
+                                f'/Von:{vehicle_data["vehicle_id"]}',
+                                f'/Bis:{vehicle_data["vehicle_id"]}',
+                                '/DELETE',
+                                file_path
+                            ],
+                            shell=True,
+                            stdout=subprocess.PIPE,
+                            stderr=subprocess.PIPE,
+                            text=True,
+                            encoding="latin1",
+                        )
+                        process.communicate()
+                        process.wait()
 
 
             print(f'Es wurden {doc_count} Fahrzeug-Dokumente importiert.')
@@ -191,6 +173,41 @@ class VehicleSync:
                 os.remove(f)
         else:
             print('Fahrzeug-Dokument Daten wurden nicht geliefert.')
+
+
+    def _run_erp_export(self,erp_command:str,  import_name: str, bpl: str, job_name: str, ) -> None:
+        cmd = [
+            ERP[erp_command],
+            BASE_DIR,
+            EXEC_DIR,
+            self.MANDANT,
+            import_name,
+            bpl,
+            job_name,
+            '/NoFileNotExistError',
+            '/NoLockError',
+            '',
+        ]
+
+        process = subprocess.Popen(
+            cmd,
+            shell=True,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            text=True,
+            encoding="latin1",
+        )
+
+        out, err = process.communicate()
+
+        if process.returncode != 0:
+            print(f"ERP Import fehlgeschlagen (BPL={bpl}) ReturnCode={process.returncode}")
+            if out:
+                print(out)
+            if err:
+                print(err)
+
+
 
     @staticmethod
     def _conv_to_csv_file(data: list[dict[str, Any]], debug: bool, file_name: str) -> None:
@@ -203,11 +220,9 @@ class VehicleSync:
             # Abspeichern der Daten in XLSX
             conv_csv_to_xlsx('import', file_name + '_view', file_name)
 
-    def _fetch_data(self, vehicles_ts: str, method_name: str, full_sync=None) -> list[dict[str, Any]]:
-        if full_sync:
-            return getattr(self.syscara_manager, method_name)(vehicles_ts, '')
-        else:
-            return getattr(self.syscara_manager, method_name)(vehicles_ts, self.STORE_ID)
+    def _fetch_data(self, method_name: str, args: list[str | Any]) -> list[dict[str, Any]]:
+            return getattr(self.syscara_manager, method_name)(*args)
+
 
     def _process_pipeline(self, data, extract_data=None, build_data=None, extend_data=None,
                           attributes_file_path=None, operator_file_path=None, prev_timestamp=None, sync_offset=None):

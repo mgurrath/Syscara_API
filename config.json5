@@ -14,7 +14,7 @@
         // Intervall zwischen den Ausfuehrungen , in (min.)
         "INTERVALL": "10",
         // Synchronisations-Datum setzen fuer wann Daten von der API abgerufen werden sollen (YYYY-MM-DD)
-        "SYNC_DATE": "2025-01-08",
+        "SYNC_DATE": "2026-01-08",
         // Synchronisation-zeit in Bezug auf Datum/Uhrzeit nach hinten setzen zb vor 1 stunde.. (60) , in (min.)
         "SYNC_OFFSET": "",
         // Daten nur von einem Geschaeft aus der API abrufen
