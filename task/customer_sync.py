@@ -9,6 +9,7 @@ from data_processing.build_core_data import BuildCoreData
 from data_processing.extend_data import ExtendData
 from data_processing.extract_attributes import ExtractAttributes
 from utils.convert_2_file import conv_data_to_csv_0_header, conv_csv_to_xlsx, conv_data_to_csv
+from utils.erp_job_spec import ERPJobSpec
 from utils.helper import is_ts_present
 from utils.paths import TS, ATTR, EXT, BASE_DIR, EXEC_DIR, ERP
 
@@ -61,7 +62,7 @@ class CustomerSync:
 
                 # Adressen mittels ERPAdmin nach B+ importieren
                 for bpl_name, job_title in jobs:
-                    self._run_erp_export(import_name='syscara_customers_data_import', bpl=bpl_name, job_name=job_title)
+                    self._run_erp_export(import_file='syscara_customers_data_import', bpl=bpl_name, job_name=job_title)
             else:
                 print('Es sind keine Kundendaten nach der Manipulation uebrig geblieben, welche importiert werden '
                       'sollen')
@@ -72,13 +73,17 @@ class CustomerSync:
         self._update_ts(TS['cust'])
 
 
-    def _run_erp_export(self, import_name: str, bpl: str, job_name: str, ) -> None:
+    def _run_erp_export(self, import_file: str, bpl: str, job_name: str, ) -> None:
+        cmd = ERPJobSpec(erp_job='import', mandant=self.MANDANT, import_file=import_file, bpl=bpl, job_name=job_name,
+                         flag1='/NoFileNotExistError', flag2='/NoLockError').cmd
+
+
         cmd = [
             ERP['import'],
             BASE_DIR,
             EXEC_DIR,
             self.MANDANT,
-            import_name,
+            import_file,
             bpl,
             job_name,
             '/NoFileNotExistError',

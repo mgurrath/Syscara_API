@@ -178,7 +178,13 @@ class ExtendData:
         BERLIN = ZoneInfo("Europe/Berlin")
 
         def parse_iso_assume_tz(s: str, assume_tz=BERLIN) -> datetime:
-            dt = datetime.fromisoformat(s)
+            try:
+                dt = datetime.fromisoformat(s)
+            except ValueError:
+                print(f'Warning: An invalid timestamp was submitted, will be replaced with Today.')
+                now = datetime.now()
+                dt = datetime.fromisoformat(now.strftime('%Y-%m-%d'))
+
             if dt.tzinfo is None:  # handle old, tz-less strings
                 dt = dt.replace(tzinfo=assume_tz)
             return dt

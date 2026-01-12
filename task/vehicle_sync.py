@@ -136,9 +136,11 @@ class VehicleSync:
                     if b64_data:
                         doc_count = doc_count + 1
 
+                        # Abbrechen sofern Import deaktiviert
                         if not self.IMPORT_ACTIVE:
                             continue
 
+                        # In Datei konvertieren
                         conv_b64_to_image_file(b64_data, vehicle_data['name'], vehicle_data['type'], 'files')
                         filename = vehicle_data['name'] + vehicle_data['type']
                         file_path = f'files\\{filename}'
