@@ -216,12 +216,14 @@ class SaleSync:
 
     def get_sale_selectors(self):
         # Zeitstempel einlesen
-        sale_selector_ts = self.SYNC_DATE or self._read_ts(TS['sel']) or ""
+        sale_sel_ts = self.SYNC_DATE or self._read_ts(TS['sel']) or ""
 
         print('Starte Abruf von Sale Selektoren Daten...')
 
         # Sale Vorgaenge von API abrufen
-        sale_data_list = self._fetch_data('get_sale_order_data_by_date',[sale_selector_ts, self.STORE_ID])
+        short_sale_sel_ts = sale_sel_ts.split(' ')[0] # Da API-Abruf nur mit Date: YYYY-MM-DD erfolgt
+        sale_data_list = self._fetch_data('get_sale_order_data_by_date',
+                                          [short_sale_sel_ts, self.STORE_ID])
 
         if sale_data_list:
             print('Sale Selektoren Daten wurden gefunden, starte Aufbereitung und Import...')
@@ -273,8 +275,9 @@ class SaleSync:
         print('Starte Abruf von Sale Rabatt-Daten...')
 
         # Sale Vorgaenge von API abrufen
+        short_sale_disc_ts = sale_disc_ts.split(' ')[0] # Da API-Abruf nur mit Date: YYYY-MM-DD erfolgt
         sale_disc_data_list = self._fetch_data('get_sale_order_data_by_date',
-                                               [sale_disc_ts, self.STORE_ID])
+                                               [short_sale_disc_ts, self.STORE_ID])
 
         if sale_disc_data_list:
             print('Sale Rabatt Daten wurden gefunden, starte Aufbereitung und Import...')
