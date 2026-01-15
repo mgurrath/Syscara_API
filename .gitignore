@@ -49,6 +49,7 @@ imports/
 files/
 logs/
 erpadmin/*.txt
+erpadmin/*.log
 
 **/_History/
 **/_Logfiles/
