@@ -84,7 +84,8 @@ class Work:
                 try:
                     # Work Vorgaenge mittels ERP nach B+ importieren
                     self._run_erp_export(job_type='import', job_name='Import Syscara Werkstattauftraege',
-                                         import_file='Vorgang_Import_work', bpl='_syscara_API_WORK_Vorgang_2_0.BPL')
+                                         import_file='Vorgang_Import_work', bpl='_syscara_API_WORK_Vorgang_2_0.BPL',
+                                         flags=['/NoLockError','/NoOKEMail'])
                 except ERPJobError as e:
                     print(str(e))
                     # Optional: show extra details for debugging
@@ -255,18 +256,21 @@ class Work:
                         work_order_list.append(order_data)
 
                 # Garantie Auftraege werden verarbeitet
-                final_work_warr_pos_data = self._process_pipeline(work_order_list, extract_data=True,
-                                                                  build_data=True, extend_data=True,
-                                                                  attributes_file_path=ATTR['pos_id'],
-                                                                  operator_file_path=EXT['pos_id'])
+                proc_work_warr_pos_data = self._process_pipeline(work_order_list, extract_data=True,
+                                                                  build_data=True, attributes_file_path=ATTR['pos_id'])
 
+                # Garantie Auftraege checken ob Sie importiert werden duerfen
+                final_work_warr_pos_data = self._process_pipeline(work_order_list, extract_data=True,
+                                                                 build_data=True, extend_data=True,
+                                                                 attributes_file_path=ATTR['pos_id'],
+                                                                 operator_file_path=EXT['pos_id'])
 
                 print(f'Es werden {len(final_work_warr_pos_data)} WORK Garantie Daten importiert.')
 
                 # sofern GarantieAuftraege fuer den Import vorhanden, diese importieren
                 if final_work_warr_pos_data:
                     # In Datei abspeichern
-                    self._conv_to_csv_file(final_work_warr_data, False, True, 'import',
+                    self._conv_to_csv_file(proc_work_warr_pos_data, False, True, 'import',
                                            'syscara_work_orders_warranty_head_import')
 
                     # Garantie Positionen fuer DEBUG ebenfalls auf temp. Datei auslagern
