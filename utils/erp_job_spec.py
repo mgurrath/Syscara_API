@@ -58,7 +58,7 @@ def build_delete(mandant: str, p: dict[str, Any]) -> list[str]:
     ]
 
 
-def build_vorgang_pos_add_file(mandant: str, p: dict[str, Any]) -> list[str]:
+def build_pos_add_file(mandant: str, p: dict[str, Any]) -> list[str]:
     _require(p, 'import_name', 'job_name')
     flags = [f for f in p.get('flags', []) if f]
     return [
@@ -91,7 +91,8 @@ BUILDERS: dict[str, Callable[[str, dict[str, Any]], list[str]]] = {
     "import": build_import,
     "insertDoc": build_insert_doc,
     "delete": build_delete,
-    "posAddFile": build_vorgang_pos_add_file
+    "posAddFile": build_pos_add_file,
+    "writeData": build_write_data_from_file
 }
 
 

@@ -216,58 +216,48 @@ class Sale:
 
     def get_sale_selectors(self):
         # Zeitstempel einlesen
-        selector_ts = self.SYNC_DATE or self._read_ts(TS['sel']) or ""
+        sale_selector_ts = self.SYNC_DATE or self._read_ts(TS['sel']) or ""
 
         print('Starte Abruf von Sale Selektoren Daten...')
 
-        sale_data_list = self._fetch_data('get_sale_order_data_by_date',[selector_ts, self.STORE_ID])
+        # Sale Vorgaenge von API abrufen
+        sale_data_list = self._fetch_data('get_sale_order_data_by_date',[sale_selector_ts, self.STORE_ID])
 
         if sale_data_list:
             print('Sale Selektoren Daten wurden gefunden, starte Aufbereitung und Import...')
 
+            # Vorgaenge in Selektionen verarbeiten
             final_sale_sel_data = self._process_pipeline(sale_data_list, extract_data=True, build_data=True,
                                                          extend_data=True, attributes_file_path=ATTR['sel'],
-                                                         operator_file_path=EXT['sel'], )
+                                                         operator_file_path=EXT['sel'])
 
-            extractor = ExtractAttributes(ATTR['sel'])
-            extr_sale_data = extractor.extract_attributes(sale_data_list)
+            print(f'Es werden {len(final_sale_sel_data)} SALE Selektionen importiert.')
 
-            BuildCoreData_instance = BuildCoreData(extr_sale_data, ATTR['sel'])
-            proc_order_data = BuildCoreData_instance.processed_data
+            if final_sale_sel_data:
+                # In Datei abspeichern
+                self._conv_to_csv_file(final_sale_sel_data, True, True, 'import',
+                                       'syscara_orders_sel')
 
-            extended_data_instance = ExtendData(proc_order_data, EXT['sel'], self.MANDANT)
-            final_sale_selec_data = extended_data_instance.processed_data
+                # Zeitstempel aktualisieren
+                self._update_ts(TS['sel'])
 
-            print(f'Es werden {len(final_sale_selec_data)} SALE Selektionen importiert.')
-
-            if final_sale_selec_data:
-                conv_data_to_csv(final_sale_selec_data, 'import', 'syscara_oders_sel')
-                conv_csv_to_xlsx('import', 'syscara_oders_sel',
-                                 'syscara_oders_sel')
-                
+                # Abbrechen sofern Import deaktiviert
                 if not self.IMPORT_ACTIVE:
                     return
 
-                process = subprocess.Popen(
-                    [
-                        ERP['writeData'],
-                        BASE_DIR,
-                        EXEC_DIR,
-                        self.MANDANT,
-                        'Vorgang',
-                        'BelegNr',
-                        'syscara_oders_sel.csv',
-                        'import',
-                        'Import Syscara Vorgaenge Selektionen',
-                    ],
-                    shell=True,
-                    stdout=subprocess.PIPE,
-                    stderr=subprocess.PIPE,
-                    text=True,
-                    encoding="latin1",
-                )
-                process.communicate()
-                process.wait()
+                try:
+                    self._run_erp_export(job_type='writeData', job_name='Import Syscara Vorgang Selektionen',
+                                         table_name='Vorgang', search_index='BelegNr',
+                                         file_name='syscara_orders_sel.csv')
+                except ERPJobError as e:
+                    print(str(e))
+                    # Optional: show extra details for debugging
+                    if e.cmd:
+                        print("CMD:", e.cmd)
+                    if e.stdout:
+                        print("STDOUT:", e.stdout)
+                    if e.stderr:
+                        print("STDERR:", e.stderr)
 
             else:
                 print('Es sind keine SALE Selektionen nach der Manipulation uebrig geblieben, welche importiert werden'
@@ -277,74 +267,51 @@ class Sale:
 
 
     def get_sale_disc(self):
-        # ----------------------------------------------------------------------------------------------------------------
-        # Abruf der Sale Order Rabatt Daten
-        # ----------------------------------------------------------------------------------------------------------------
-        try:
-            now = datetime.now()
-            if not is_ts_present(TS['disc']):
-                prev_order_disc_timestamp = ''
-            else:
-                with open(TS['disc'], 'r') as timestamp_file:
-                    prev_order_disc_timestamp = timestamp_file.read().strip()
-            with open(TS['disc'], 'w') as timestamp_file:
-                timestamp_file.write(now.strftime('%Y-%m-%d'))
-        except Exception as e:
-            print(f'Error at handling timestamp files: {e}')
-            sys.exit()
+        # Zeitstempel einlesen
+        sale_disc_ts = self.SYNC_DATE or self._read_ts(TS['disc']) or ""
 
         print('Starte Abruf von Sale Rabatt-Daten...')
 
-        if not self.SYNC_DATE:
-            sale_disc_data_list = self.syscara_manager.get_sale_order_data_by_date(prev_order_disc_timestamp, self.STORE_ID)
-        else:
-            sale_disc_data_list = self.syscara_manager.get_sale_order_data_by_date(self.SYNC_DATE, self.STORE_ID)
+        # Sale Vorgaenge von API abrufen
+        sale_disc_data_list = self._fetch_data('get_sale_order_data_by_date',
+                                               [sale_disc_ts, self.STORE_ID])
 
         if sale_disc_data_list:
             print('Sale Rabatt Daten wurden gefunden, starte Aufbereitung und Import...')
 
-            extractor = ExtractAttributes(ATTR['disc'])
-            extr_sale_disc_data = extractor.extract_attributes(sale_disc_data_list)
-
-            BuildCoreData_instance = BuildCoreData(extr_sale_disc_data, ATTR['disc'])
-            proc_sale_disc_data = BuildCoreData_instance.processed_data
-
-            extended_data_instance = ExtendData(proc_sale_disc_data, EXT['disc'], self.MANDANT)
-            final_sale_disc_data = extended_data_instance.processed_data
+            # Sale Vorgaenge in Rabatt Daten verarbeiten
+            final_sale_disc_data = self._process_pipeline(sale_disc_data_list, extract_data=True,
+                                                          build_data=True, extend_data=True,
+                                                          attributes_file_path=ATTR['disc'],
+                                                          operator_file_path=EXT['disc'])
 
             print(f'Es werden {len(final_sale_disc_data)} SALE Rabatte importiert.')
 
             if final_sale_disc_data:
-                conv_data_to_csv(final_sale_disc_data, "import", "Discount_Import")
-                conv_csv_to_xlsx('import', 'Discount_Import',
-                                 'Discount_Import')
+                # In Datei abspeichern
+                self._conv_to_csv_file(final_sale_disc_data, True, True, 'import',
+                                       'Discount_Import')
 
+                # Zeitstempel updaten
+                self._update_ts(TS['disc'])
+
+                # Abbrechen sofern Import deaktiviert ist
                 if not self.IMPORT_ACTIVE:
                     return
 
-                csv_discount = os.path.join(BASE_DIR, 'import', 'Discount_Import.csv')
-                if os.path.isfile(csv_discount):
-                    process = subprocess.Popen(
-                        [
-                            ERP['posAddFile'],
-                            BASE_DIR,
-                            EXEC_DIR,
-                            self.MANDANT,
-                            'Discount_Import',
-                            'import',
-                            'Import Syscara Fahrzeug Auftragsbestaetigungen',
-                            '/NoSort',
-                            '',
-                            '',
-                        ],
-                        shell=True,
-                        stdout=subprocess.PIPE,
-                        stderr=subprocess.PIPE,
-                        text=True,
-                        encoding="latin1",
-                    )
-                    process.communicate()
-                    process.wait()
+                try:
+                    # Sale Rabatt Daten mittels ERP nach B+ importieren
+                    self._run_erp_export(job_type='posAddFile', job_name='Import Syscara Verkauf Rabatt Daten',
+                                         import_name='Discount_Import', flags=['/NoSort'])
+                except ERPJobError as e:
+                    print(str(e))
+                    # Optional: show extra details for debugging
+                    if e.cmd:
+                        print("CMD:", e.cmd)
+                    if e.stdout:
+                        print("STDOUT:", e.stdout)
+                    if e.stderr:
+                        print("STDERR:", e.stderr)
 
             else:
                 print('Es sind keine SALE Rabatt Daten nach der Manipulation uebrig geblieben, welche importiert werden'
