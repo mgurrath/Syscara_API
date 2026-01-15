@@ -17,7 +17,7 @@ from utils.helper import is_ts_present
 from utils.paths import TS, ATTR, EXT, BASE_DIR, EXEC_DIR, ERP
 
 
-class Sale:
+class SaleSync:
     def __init__(self, syscara_manager, config):
         self.syscara_manager = syscara_manager
         self.MANDANT = config['mandant']
@@ -91,13 +91,13 @@ class Sale:
                                          flags=['/NoOKEMail'])
 
                     # Sale Vorgang Positionen importieren mittels PosAddFile
-                    self._build_posaddfile_import_file('Vorgang_Import_sale_view',
+                    self._build_pos_add_file_from_sale_import('Vorgang_Import_sale_view',
                                                        'Vorgang_Import_sale')
 
                     # Sale Positionen mittels ERP nach B+ importieren
                     self._run_erp_export(job_type='posAddFile',
                                          job_name='Import Syscara Fahrzeug Auftragsbestaetigungen (1)',
-                                         import_name='Vorgang_Import_sale',
+                                         import_file='Vorgang_Import_sale',
                                          flags=['/DeletePos', '/NoSort','/NoLockError',])
                 except ERPJobError as e:
                     print(str(e))
@@ -148,7 +148,7 @@ class Sale:
                     # Sale Positionen mittels ERP nach B+ importieren
                     self._run_erp_export(job_type='posAddFile',
                                          job_name='Import Syscara Fahrzeug Auftragsbestaetigungen (2)',
-                                         import_name="Vorgang_Position_Import_sale",
+                                         import_file="Vorgang_Position_Import_sale",
                                          flags=['/NoSort','/NoLockError'])
                 except ERPJobError as e:
                     print(str(e))
@@ -175,7 +175,7 @@ class Sale:
             sale_order_sel_data = df.to_dict(orient='records')
 
             # Sale Verkaeufer Daten extrahieren
-            filtered_order_sel_data = self._build_sale_seller_data(sale_order_sel_data)
+            filtered_order_sel_data = self._extract_sale_seller_data(sale_order_sel_data)
 
             # Sale Verkaeufer Daten verarbeiten
             final_sale_sel_data = self._process_pipeline(filtered_order_sel_data, extend_data=True,
@@ -302,7 +302,7 @@ class Sale:
                 try:
                     # Sale Rabatt Daten mittels ERP nach B+ importieren
                     self._run_erp_export(job_type='posAddFile', job_name='Import Syscara Verkauf Rabatt Daten',
-                                         import_name='Discount_Import', flags=['/NoSort'])
+                                         import_file='Discount_Import', flags=['/NoSort'])
                 except ERPJobError as e:
                     print(str(e))
                     # Optional: show extra details for debugging
@@ -320,7 +320,7 @@ class Sale:
             print('Sale Rabatt Daten wurden nicht geliefert.')
 
 
-    def _build_sale_seller_data(self, data):
+    def _extract_sale_seller_data(self, data):
         filtered_order_sel_data = []
         for entry in data:
             if not any(d['BelegNr'] == entry['Vog.BelegNr'] for d in filtered_order_sel_data):
@@ -358,7 +358,7 @@ class Sale:
         return sale_position_data
 
 
-    def _build_posaddfile_import_file(self, input_file: str, output_file: str) -> None:
+    def _build_pos_add_file_from_sale_import(self, input_file: str, output_file: str) -> None:
         # Datei fuer PosAddFile kompatibel machen
         file = os.path.join(BASE_DIR, 'import', input_file + '.csv')
         df = pd.read_csv(file, sep=';', encoding='latin1')
@@ -375,7 +375,7 @@ class Sale:
             entry['VPo.Mge'] = entry['VPO.Mge']
             del entry['VPO.Mge']
 
-        conv_data_to_csv(data, 'import', 'Vorgang_Import_sale')
+        conv_data_to_csv(data, 'import', output_file)
 
 
     def _run_erp_export(self, job_type: str, job_name: str, **payload) -> tuple[int | Any, str, str]:

@@ -59,14 +59,14 @@ def build_delete(mandant: str, p: dict[str, Any]) -> list[str]:
 
 
 def build_pos_add_file(mandant: str, p: dict[str, Any]) -> list[str]:
-    _require(p, 'import_name', 'job_name')
+    _require(p, 'import_file', 'job_name')
     flags = [f for f in p.get('flags', []) if f]
     return [
         ERP['posAddFile'],
         BASE_DIR,
         EXEC_DIR,
         mandant,
-        p['import_name'],
+        p['import_file'],
         'import',
         p['job_name'],
         *flags

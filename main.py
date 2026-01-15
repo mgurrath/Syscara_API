@@ -7,7 +7,7 @@ import shutil
 
 from auth.authenticator import Authenticator
 from task.customer_sync import CustomerSync
-from task.sale import Sale
+from task.sale_sync import SaleSync
 from task.vehicle_sync import VehicleSync
 from task.work import Work
 from utils.helper import load_ts_structure
@@ -55,7 +55,7 @@ if __name__ == "__main__":
             module_tasks = {
                 'customer': CustomerSync,
                 'vehicle': VehicleSync,
-                'sale': Sale,
+                'sale': SaleSync,
                 'work': Work
             }
 
