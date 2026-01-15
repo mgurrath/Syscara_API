@@ -46,7 +46,8 @@ class CustomerSync:
 
             if final_cust_data:
                 # In Datei abspeichen
-                self._conv_to_csv_file(final_cust_data, True, 'syscara_customers_data_import')
+                self._conv_to_csv_file(final_cust_data, False, True, 'import',
+                                       'syscara_customers_data_import')
 
                 print(f'Es werden {len(final_cust_data)} Kundendaten importiert.')
 
@@ -119,17 +120,19 @@ class CustomerSync:
 
         return p.returncode, out, err
 
-
     @staticmethod
-    def _conv_to_csv_file(data: list[dict[str, Any]], debug: bool, file_name: str) -> None:
+    def _conv_to_csv_file(data: list[dict[str, Any]], header: bool, debug: bool, dest_dir: str, file_name: str) -> None:
         # Abspeichern der Daten in CSV
-        conv_data_to_csv_0_header(data, 'import', file_name)
+        if not header:
+            conv_data_to_csv_0_header(data, dest_dir, file_name)
+        else:
+            conv_data_to_csv(data, dest_dir, file_name)
 
         if debug:
             # Auslagern der Daten fuer Debug
-            conv_data_to_csv(data, 'import', file_name + '_view')
+            conv_data_to_csv(data, dest_dir, file_name + '_view')
             # Abspeichern der Daten in XLSX
-            conv_csv_to_xlsx('import', file_name + '_view', file_name)
+            conv_csv_to_xlsx(dest_dir, file_name + '_view', file_name)
 
 
     def _proccess_data(self, data, attributes_file_path, operator_file_path)-> list[dict[str, Any]]:

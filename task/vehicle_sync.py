@@ -71,7 +71,8 @@ class VehicleSync:
 
             if final_veh_data:
                 # In Datei abspeichern
-                self._conv_to_csv_file(final_veh_data, True, 'syscara_fahrzeuge_import')
+                self._conv_to_csv_file(final_veh_data, False ,True, 'import',
+                                       'syscara_fahrzeuge_import')
 
                 # Abbrechen, sofern Import deaktiviert.
                 if not self.IMPORT_ACTIVE:
@@ -217,18 +218,20 @@ class VehicleSync:
 
         return p.returncode, out, err
 
-
-
     @staticmethod
-    def _conv_to_csv_file(data: list[dict[str, Any]], debug: bool, file_name: str) -> None:
+    def _conv_to_csv_file(data: list[dict[str, Any]], header: bool, debug: bool, dest_dir: str, file_name: str) -> None:
         # Abspeichern der Daten in CSV
-        conv_data_to_csv_0_header(data, 'import', file_name)
+        if not header:
+            conv_data_to_csv_0_header(data, dest_dir, file_name)
+        else:
+            conv_data_to_csv(data, dest_dir, file_name)
 
         if debug:
             # Auslagern der Daten fuer Debug
-            conv_data_to_csv(data, 'import', file_name + '_view')
+            conv_data_to_csv(data, dest_dir, file_name + '_view')
             # Abspeichern der Daten in XLSX
-            conv_csv_to_xlsx('import', file_name + '_view', file_name)
+            conv_csv_to_xlsx(dest_dir, file_name + '_view', file_name)
+
 
     def _fetch_data(self, method_name: str, args: list[str | Any]) -> list[dict[str, Any]]:
             return getattr(self.syscara_manager, method_name)(*args)

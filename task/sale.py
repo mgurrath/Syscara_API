@@ -11,6 +11,8 @@ from data_processing.build_core_data import BuildCoreData
 from data_processing.extend_data import ExtendData
 from data_processing.extract_attributes import ExtractAttributes
 from utils.convert_2_file import conv_data_to_csv, conv_data_to_csv_0_header, conv_csv_to_xlsx
+from utils.erp_job_error import ERPJobExecutionError
+from utils.erp_job_spec import ERPJobSpec
 from utils.helper import is_ts_present
 from utils.paths import TS, ATTR, EXT, BASE_DIR, EXEC_DIR, ERP
 
@@ -72,112 +74,91 @@ class Sale:
 
             if final_sale_data:
                 # In Datei abspeichern
-                self._conv_to_csv_file(final_sale_data, True, )
-
-                conv_data_to_csv(final_sale_data, '_work', 'syscara_sale_orders_head')
-                conv_data_to_csv_0_header(final_sale_data, "import", 'Vorgang_Import_sale')
-
-                # Auslagern der Daten fuer Einsicht
-                conv_data_to_csv(final_sale_data, "import", 'Vorgang_Import_sale_view')
-                conv_csv_to_xlsx('import', 'Vorgang_Import_sale_view',
-                                 'Vorgang_Import_sale')
+                self._conv_to_csv_file(final_sale_data, False, True, 'import',
+                                       'Vorgang_Import_sale')
 
                 # Loeschen der alten Positionen
-                conv_data_to_csv(final_sale_data, 'import', 'delete')
-                conv_csv_to_xlsx('import', 'delete', 'delete')
+                self._conv_to_csv_file(final_sale_data, True, True, 'import', 'delete')
 
+                # Abbrechen sofer Import deaktiviert.
                 if not self.IMPORT_ACTIVE:
                     return len(final_sale_data)
 
-                sale_order_file = os.path.join(BASE_DIR, 'import', 'Vorgang_Import_sale.csv')
-                if os.path.isfile(sale_order_file):
-                    process = subprocess.Popen(
-                        [
-                            ERP['import'],
-                            BASE_DIR,
-                            EXEC_DIR,
-                            self.MANDANT,
-                            'Vorgang_Import_sale',
-                            '_syscara_API_Vorgang_2_0.BPL',
-                            'Import von Sales-Order Daten',
-                            '/NoOKEMail',
-                            '',
-                            '',
-                        ],
-                        shell=True,
-                        stdout=subprocess.PIPE,
-                        stderr=subprocess.PIPE,
-                        text=True,
-                        encoding="latin1",
-                    )
-                    process.communicate()
-                    process.wait()
+                try:
+                    # Sale Vorgaenge mittels ERP nach B+ importieren
+                    self._run_erp_export(job_type='import', job_name='Import von Sale Vorgaengn',
+                                         import_file='Vorgang_Import_sale', bpl='_syscara_API_Vorgang_2_0.BPL',
+                                         flag1='/NoOKEMail')
 
-                input_column_index = list(final_sale_data[0]).index("Vog.BelegNr") + 1
-                delete_csv = os.path.join(BASE_DIR, 'import', 'delete.csv')
-                if os.path.isfile(delete_csv):
-                    process = subprocess.Popen(
-                        [
-                            ERP['delete'],
-                            BASE_DIR,
-                            EXEC_DIR,
-                            self.MANDANT,
-                            'VorgangPosition',
-                            str(input_column_index),
-                            "BelegNr",
-                            "delete",
-                            "import",
-                        ],
-                        shell=True,
-                        stdout=subprocess.PIPE,
-                        stderr=subprocess.PIPE,
-                        text=True,
-                        encoding="latin1",
-                    )
-                    process.communicate()
-                    process.wait()
 
-                # Sale Vorgang Positionen importieren mittels PosAddFile
-                # Datei fuer PosAddFile kompatibel machen
-                sale_order_file = os.path.join(BASE_DIR, 'import', 'Vorgang_Import_sale_view.csv')
-                df = pd.read_csv(sale_order_file, sep=';', encoding='latin1')
-                sale_order_data = df.to_dict(orient='records')
+                    # Loeschen der alten Positionen mittels ERP aus B+
+                    input_column_index = list(final_sale_data[0]).index("Vog.BelegNr") + 1 # Spaltenindex zum Loeschen ermitteln
+                    self._run_erp_export()
 
-                # Spalten fuer Import formatieren
-                allowed = {'Vog.BelegNr', 'VPo.ArtNr', 'VPO.Mge'}
-                sale_order_data = [
-                    {k: v for k, v in item.items() if k in allowed}
-                    for item in sale_order_data
-                ]
-                for entry in sale_order_data:
-                    entry['VPo.Einh'] = 'Stk.'
-                    entry['VPo.Mge'] = entry['VPO.Mge']
-                    del entry['VPO.Mge']
+                    delete_csv = os.path.join(BASE_DIR, 'import', 'delete.csv')
+                    if os.path.isfile(delete_csv):
+                        process = subprocess.Popen(
+                            [
+                                ERP['delete'],
+                                BASE_DIR,
+                                EXEC_DIR,
+                                self.MANDANT,
+                                'VorgangPosition',
+                                str(input_column_index),
+                                "BelegNr",
+                                "delete",
+                                "import",
+                            ],
+                            shell=True,
+                            stdout=subprocess.PIPE,
+                            stderr=subprocess.PIPE,
+                            text=True,
+                            encoding="latin1",
+                        )
+                        process.communicate()
+                        process.wait()
 
-                conv_data_to_csv(sale_order_data, 'import', 'Vorgang_Import_sale')
+                    # Sale Vorgang Positionen importieren mittels PosAddFile
+                    # Datei fuer PosAddFile kompatibel machen
+                    sale_order_file = os.path.join(BASE_DIR, 'import', 'Vorgang_Import_sale_view.csv')
+                    df = pd.read_csv(sale_order_file, sep=';', encoding='latin1')
+                    sale_order_data = df.to_dict(orient='records')
 
-                if os.path.isfile(sale_order_file):
-                    process = subprocess.Popen(
-                        [
-                            ERP['posAddFile'],
-                            BASE_DIR,
-                            EXEC_DIR,
-                            self.MANDANT,
-                            'Vorgang_Import_sale',
-                            'import',
-                            'Import Syscara Fahrzeug Auftragsbestaetigungen',
-                            '/DeletePos',
-                            '/NoSort',
-                            '/NoLockError',
-                        ],
-                        shell=True,
-                        stdout=subprocess.PIPE,
-                        stderr=subprocess.PIPE,
-                        text=True,
-                        encoding="latin1",
-                    )
-                    process.communicate()
-                    process.wait()
+                    # Spalten fuer Import formatieren
+                    allowed = {'Vog.BelegNr', 'VPo.ArtNr', 'VPO.Mge'}
+                    sale_order_data = [
+                        {k: v for k, v in item.items() if k in allowed}
+                        for item in sale_order_data
+                    ]
+                    for entry in sale_order_data:
+                        entry['VPo.Einh'] = 'Stk.'
+                        entry['VPo.Mge'] = entry['VPO.Mge']
+                        del entry['VPO.Mge']
+
+                    conv_data_to_csv(sale_order_data, 'import', 'Vorgang_Import_sale')
+
+                    if os.path.isfile(sale_order_file):
+                        process = subprocess.Popen(
+                            [
+                                ERP['posAddFile'],
+                                BASE_DIR,
+                                EXEC_DIR,
+                                self.MANDANT,
+                                'Vorgang_Import_sale',
+                                'import',
+                                'Import Syscara Fahrzeug Auftragsbestaetigungen',
+                                '/DeletePos',
+                                '/NoSort',
+                                '/NoLockError',
+                            ],
+                            shell=True,
+                            stdout=subprocess.PIPE,
+                            stderr=subprocess.PIPE,
+                            text=True,
+                            encoding="latin1",
+                        )
+                        process.communicate()
+                        process.wait()
 
             return len(final_sale_data)
 
@@ -472,10 +453,11 @@ class Sale:
 
 
     def _run_erp_export(self, job_type: str, job_name: str, import_file: str, bpl: str = None, flag1='', flag2='',
-                        flag3='', vehicle_id=None, domain=None) -> tuple[int | Any, str, str]:
+                        flag3='', input_column=None, bplus_table_col=None) -> tuple[int | Any, str, str]:
 
         cmd = ERPJobSpec(job_type=job_type, mandant=self.MANDANT, import_file=import_file, bpl=bpl, job_name=job_name,
-                         flag1=flag1, flag2=flag2, flag3=flag3, vehicle_id=vehicle_id, domain=domain).cmd
+                         flag1=flag1, flag2=flag2, flag3=flag3, input_column=input_column,
+                         bplus_table_col=bplus_table_col).cmd
 
         try:
             p = subprocess.Popen(
@@ -509,15 +491,19 @@ class Sale:
 
 
     @staticmethod
-    def _conv_to_csv_file(data: list[dict[str, Any]], debug: bool, file_name: str) -> None:
+    def _conv_to_csv_file(data: list[dict[str, Any]], header: bool, debug: bool, dest_dir: str,file_name: str) -> None:
         # Abspeichern der Daten in CSV
-        conv_data_to_csv_0_header(data, 'import', file_name)
+        if not header:
+            conv_data_to_csv_0_header(data, dest_dir, file_name)
+        else:
+            conv_data_to_csv(data, dest_dir, file_name)
 
         if debug:
             # Auslagern der Daten fuer Debug
-            conv_data_to_csv(data, 'import', file_name + '_view')
+            conv_data_to_csv(data, dest_dir, file_name + '_view')
             # Abspeichern der Daten in XLSX
-            conv_csv_to_xlsx('import', file_name + '_view', file_name)
+            conv_csv_to_xlsx(src_dir=dest_dir, input_filename=file_name + '_view', output_filename=file_name)
+
 
     def _fetch_data(self, method_name: str, args: list[str | Any]) -> list[dict[str, Any]]:
             return getattr(self.syscara_manager, method_name)(*args)
@@ -538,6 +524,7 @@ class Sale:
 
         return data
 
+
     @staticmethod
     def _read_ts(ts_path: str) -> str | None:
         try:
@@ -549,6 +536,7 @@ class Sale:
         except Exception as e:
             print(f'Error at handling timestamp files: {e}')
             sys.exit(1)
+
 
     @staticmethod
     def _update_ts(ts_path: str) -> None:

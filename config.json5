@@ -19,7 +19,7 @@
         "SYNC_OFFSET": "",
         // Daten nur von einem Geschaeft aus der API abrufen
         "STORE_ID": "",
-        // Sollen alle Addressen, trotz Standort importiert werden? (true/false)
+        // Sollen alle Addressen, trotz Standort importiert wegenererden? (true/false)
         "FULL_ADDRESS_SYNC": "false",
         // Sollen alle Fahrzeuge, trotz Standort importiert werden? (true/false)
         "FULL_VEHICLE_SYNC": "false",
