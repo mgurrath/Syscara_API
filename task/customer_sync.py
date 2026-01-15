@@ -61,11 +61,11 @@ class CustomerSync:
                 ]
 
                 # Adressen mittels ERPAdmin nach B+ importieren
-                for bpl_name, job_title in jobs:
+                for bpl_name, job_name in jobs:
                     try:
-                        self._run_erp_export(job_type='import', job_name=job_title,
+                        self._run_erp_export(job_type='import', job_name=job_name,
                                              import_file='syscara_customers_data_import', bpl=bpl_name,
-                                             flag1='/NoFileNotExistError', flag2='/NoLockError')
+                                             flags=['/NoFileNotExistError', '/NoLockError'])
                     except ERPJobError as e:
                         print(str(e))
                         # Optional: show extra details for debugging
@@ -85,11 +85,11 @@ class CustomerSync:
         self._update_ts(TS['cust'])
 
 
-    def _run_erp_export(self, job_type:str, job_name: str, import_file: str, bpl: str, flag1='', flag2='',
-                        flag3='') -> tuple[int | Any, str, str]:
+    def _run_erp_export(self, job_type: str, job_name: str, **payload) -> tuple[int | Any, str, str]:
 
-        cmd = ERPJobSpec(job_type=job_type, mandant=self.MANDANT, import_file=import_file, bpl=bpl, job_name=job_name,
-                         flag1=flag1, flag2=flag2, flag3=flag3).cmd
+        payload.setdefault("job_name", job_name)
+
+        cmd = ERPJobSpec(job_type=job_type, mandant=self.MANDANT, payload=payload).build_cmd_args()
 
         try:
             p = subprocess.Popen(
@@ -111,7 +111,7 @@ class CustomerSync:
         if p.returncode != 0:
             raise ERPJobExecutionError(
                 message="ERP import job failed",
-                job_name="import",
+                job_name=job_name,
                 cmd=cmd,
                 returncode=p.returncode,
                 stdout=out,
@@ -119,6 +119,7 @@ class CustomerSync:
             )
 
         return p.returncode, out, err
+
 
     @staticmethod
     def _conv_to_csv_file(data: list[dict[str, Any]], header: bool, debug: bool, dest_dir: str, file_name: str) -> None:

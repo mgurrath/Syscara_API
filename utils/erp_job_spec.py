@@ -1,12 +1,15 @@
+from dataclasses import dataclass
 from typing import Any, Callable
 
 from utils.erp_job_error import ERPJobConfigError
 from utils.paths import ERP, BASE_DIR, EXEC_DIR
 
+
 def _require(payload: dict[str, Any], *keys) -> None:
     missing = [k for k in keys if payload.get(k) in (None, "")]
     if missing:
         raise ERPJobConfigError(f"Missing required fields: {', '.join(missing)}")
+
 
 def build_import(mandant: str, p: dict[str, Any]) -> list[str]:
     _require(p, "import_file", "bpl", "job_name")
@@ -19,28 +22,30 @@ def build_import(mandant: str, p: dict[str, Any]) -> list[str]:
         p["import_file"],
         p["bpl"],
         p["job_name"],
-        p["flag1"],
         *flags
-   ]
+    ]
+
 
 def build_insert_doc(mandant: str, p: dict[str, Any]) -> list[str]:
     _require(p, "vehicle_id", "domain", "import_file")
+    vid = str(p["vehicle_id"])
     return [
         ERP['insertDoc'],
         BASE_DIR,
         EXEC_DIR,
         mandant,
-        p["vehicle_id"],
+        vid,
         p["domain"],
-        f'/Von:{p["vehicle_id"]}',
-        f'/Bis:{p["vehicle_id"]}',
+        f'/Von:{vid}',
+        f'/Bis:{vid}',
         "/DELETE",
         p["import_file"]
     ]
 
+
 def build_delete(mandant: str, p: dict[str, Any]) -> list[str]:
     _require(p, "db", "input_column", "bplus_table_col", "import_file")
-    return  [
+    return [
         ERP['delete'],
         BASE_DIR,
         EXEC_DIR,
@@ -52,13 +57,16 @@ def build_delete(mandant: str, p: dict[str, Any]) -> list[str]:
         "import",
     ]
 
+
 BUILDERS: dict[str, Callable[[str, dict[str, Any]], list[str]]] = {
     "import": build_import,
     "insertDoc": build_insert_doc,
     "delete": build_delete,
 }
 
+
 # Simple-Factory-Class for ERP Jobs
+@dataclass
 class ERPJobSpec:
     job_type: str
     mandant: str
@@ -71,6 +79,3 @@ class ERPJobSpec:
             raise ERPJobConfigError(f"Unknown job_type: {self.job_type}")
         cmd = builder(self.mandant, self.payload)
         return [str(x) for x in cmd]
-
-
-

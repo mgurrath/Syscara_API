@@ -82,7 +82,7 @@ class VehicleSync:
                     # Fahrzeuge mittels ERP nach B+ importieren
                     self._run_erp_export(job_type='import', import_file='syscara_fahrzeuge_import',
                                          bpl='_syscara_Fahrzeugliste_api_2_0.BPL',job_name='Import Syscara Fahrzeuge',
-                                         flag1='/NoOKEMail',flag2='/NoLockError')
+                                         flags=['/NoOKEMail','/NoLockError'])
                 except ERPJobError as e:
                     print(str(e))
                     # Optional: show extra details for debugging
@@ -182,12 +182,11 @@ class VehicleSync:
         else:
             print('Fahrzeug-Dokument Daten wurden nicht geliefert.')
 
+    def _run_erp_export(self, job_type: str, job_name: str, **payload) -> tuple[int | Any, str, str]:
 
-    def _run_erp_export(self, job_type: str, job_name: str, import_file: str, bpl: str = None, flag1='', flag2='',
-                        flag3='', vehicle_id=None, domain=None) -> tuple[int | Any, str, str]:
+        payload.setdefault("job_name", job_name)
 
-        cmd = ERPJobSpec(job_type=job_type, mandant=self.MANDANT, import_file=import_file, bpl=bpl, job_name=job_name,
-                         flag1=flag1, flag2=flag2, flag3=flag3, vehicle_id=vehicle_id, domain=domain).cmd
+        cmd = ERPJobSpec(job_type=job_type, mandant=self.MANDANT, payload=payload).build_cmd_args()
 
         try:
             p = subprocess.Popen(
@@ -247,8 +246,8 @@ class VehicleSync:
             data = BuildCoreData(data, attributes_file_path).processed_data
         # Daten manipulieren
         if extend_data:
-                data = ExtendData(data, operator_file_path, self.MANDANT, prev_timestamp=prev_timestamp,
-                              sync_offset=sync_offset).processed_data
+            data = ExtendData(data, operator_file_path, self.MANDANT, prev_timestamp=prev_timestamp,
+                          sync_offset=sync_offset).processed_data
 
         return data
 
