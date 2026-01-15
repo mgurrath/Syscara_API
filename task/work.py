@@ -255,10 +255,6 @@ class Work:
                     if order_data:
                         work_order_list.append(order_data)
 
-                # Garantie Auftraege werden verarbeitet
-                proc_work_warr_pos_data = self._process_pipeline(work_order_list, extract_data=True,
-                                                                  build_data=True, attributes_file_path=ATTR['pos_id'])
-
                 # Garantie Auftraege checken ob Sie importiert werden duerfen
                 final_work_warr_pos_data = self._process_pipeline(work_order_list, extract_data=True,
                                                                  build_data=True, extend_data=True,
@@ -270,7 +266,7 @@ class Work:
                 # sofern GarantieAuftraege fuer den Import vorhanden, diese importieren
                 if final_work_warr_pos_data:
                     # In Datei abspeichern
-                    self._conv_to_csv_file(proc_work_warr_pos_data, False, True, 'import',
+                    self._conv_to_csv_file(final_work_warr_pos_data, False, True, 'import',
                                            'syscara_work_orders_warranty_head_import')
 
                     # Garantie Positionen fuer DEBUG ebenfalls auf temp. Datei auslagern
