@@ -74,6 +74,9 @@ class VehicleSync:
                 self._conv_to_csv_file(final_veh_data, False ,True, 'import',
                                        'syscara_fahrzeuge_import')
 
+                # Zeitstempel updaten
+                self._update_ts(TS['veh'])
+
                 # Abbrechen, sofern Import deaktiviert.
                 if not self.IMPORT_ACTIVE:
                     return
@@ -99,8 +102,6 @@ class VehicleSync:
         else:
             print('Fahrzeug Daten wurden nicht geliefert.')
 
-        # Zeitstempel updaten
-        self._update_ts(TS['veh'])
 
 
     def get_vehicle_doc(self):
@@ -232,7 +233,7 @@ class VehicleSync:
             conv_csv_to_xlsx(dest_dir, file_name + '_view', file_name)
 
 
-    def _fetch_data(self, method_name: str, args: list[str | Any]) -> list[dict[str, Any]]:
+    def _fetch_data(self, method_name: str, args: list[str | Any]):
             return getattr(self.syscara_manager, method_name)(*args)
 
 
@@ -263,8 +264,8 @@ class VehicleSync:
             print(f'Error at handling timestamp files: {e}')
             sys.exit(1)
 
-    @staticmethod
-    def _update_ts(ts_path: str) -> None:
-        now = datetime.now()
-        with open(ts_path, "w") as timestamp_file:
-            timestamp_file.write(str(now))
+    def _update_ts(self, ts_path: str) -> None:
+        if not self.SYNC_DATE:
+            now = datetime.now()
+            with open(ts_path, "w") as timestamp_file:
+                timestamp_file.write(str(now))

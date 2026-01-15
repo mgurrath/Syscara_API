@@ -51,6 +51,9 @@ class CustomerSync:
 
                 print(f'Es werden {len(final_cust_data)} Kundendaten importiert.')
 
+                # Zeitstempel updaten
+                self._update_ts(TS['cust'])
+
                 # Flag ueberpruefen, ob Import durchgefuehrt werden soll
                 if not self.IMPORT_ACTIVE:
                     return
@@ -80,9 +83,6 @@ class CustomerSync:
                       'sollen')
         else:
             print('Kunden Daten wurden nicht geliefert.')
-
-        # Zeitstempel updaten
-        self._update_ts(TS['cust'])
 
 
     def _run_erp_export(self, job_type: str, job_name: str, **payload) -> tuple[int | Any, str, str]:
@@ -165,9 +165,8 @@ class CustomerSync:
             print(f'Error at handling timestamp files: {e}')
             sys.exit(1)
 
-
-    @staticmethod
-    def _update_ts(ts_path: str) -> None:
-        now = datetime.now()
-        with open(ts_path, "w") as timestamp_file:
-            timestamp_file.write(str(now))
+    def _update_ts(self, ts_path: str) -> None:
+        if not self.SYNC_DATE:
+            now = datetime.now()
+            with open(ts_path, "w") as timestamp_file:
+                timestamp_file.write(str(now))

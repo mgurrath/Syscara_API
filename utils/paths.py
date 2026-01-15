@@ -38,7 +38,6 @@ TS = {
     'veh':     os.path.join(LOG_TS_DIR, 'vehicle_timestamp.txt'),
     'veh_doc': os.path.join(LOG_TS_DIR, 'vehicle_doc_timestamp.txt'),
     'sale':    os.path.join(LOG_TS_DIR, 'sale_order_timestamp.txt'),
-    'seller':  os.path.join(LOG_TS_DIR, 'order_seller_timestamp.txt'),
     'sel':     os.path.join(LOG_TS_DIR, 'sale_order_selector_timestamp.txt'),
     'disc':    os.path.join(LOG_TS_DIR, 'sale_order_disc_timestamp.txt'),
     'work':    os.path.join(LOG_TS_DIR, 'work_order_timestamp.txt'),
