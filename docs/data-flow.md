@@ -6,14 +6,14 @@ This document describes how data flows through the SysCara API integration syste
 
 ```
 ┌──────────────────┐     ┌──────────────────┐     ┌──────────────────┐
-│   SysCara CRM    │────▶│  SysCaraService  │────▶│  SysCaraManager  │
-│   (Cloud API)    │     │  (HTTP Client)   │     │  (Orchestrator)  │
+│   SysCara CRM    │────▶│   SyscaraClient  │────▶│  SysCaraService  │
+│   (Cloud API)    │     │  (HTTP Client)   │     │ (Business Logic) │
 └──────────────────┘     └──────────────────┘     └──────────────────┘
                                                           │
                                                           ▼
 ┌──────────────────┐     ┌──────────────────┐     ┌──────────────────┐
-│  BueroPlus ERP   │◀────│   Task Module    │◀────│  Raw API Data    │
-│  (Final Import)  │     │  (Sync Logic)    │     │  (JSON Dicts)    │
+│  BueroPlus ERP   │◀────│   Task Module    │◀────│ SysCaraManager  │
+│  (Final Import)  │     │  (Sync Logic)    │     │  (Orchestrator)  │
 └──────────────────┘     └──────────────────┘     └──────────────────┘
                                 │
                                 ▼
@@ -32,11 +32,11 @@ This document describes how data flows through the SysCara API integration syste
 
 ## Detailed Flow by Component
 
-### 1. Data Fetching (Service Layer)
+### 1. HTTP Communication (Client Layer)
 
-**Location**: `service/syscara_service.py`
+**Location**: `client/syscara_client.py`
 
-The service layer makes HTTP requests to the SysCara REST API:
+The client layer makes raw HTTP requests to the SysCara REST API:
 
 ```python
 # Example: Fetching sale orders
@@ -50,38 +50,73 @@ response = requests.get(url, auth=HTTPBasicAuth(username, password))
 - `get_work_orders_by_date()` - Fetch work orders by date
 - `get_vehicles_by_date()` - Fetch vehicles by date
 - `get_documents_by_id()` - Fetch vehicle documents
+- `get_rent_orders_by_date()` - Fetch rent orders by date
+- `get_seller_by_id()` - Fetch seller/user data
 
 **Error Handling**: All methods handle common HTTP status codes (404, 500, 502, 503, 504)
 
-### 2. Data Orchestration (Manager Layer)
+**Responsibilities**:
+- HTTP Basic Authentication
+- Making HTTP requests
+- Parsing HTTP responses
+- No business logic
 
-**Location**: `manager/syscara_manager.py`
+### 2. Business Logic (Service Layer)
 
-The manager layer orchestrates complex data retrieval:
+**Location**: `service/syscara_service.py`
+
+The service layer implements business logic and coordinates data retrieval:
 
 ```python
 # Example: Getting customers from multiple order types
 def get_customer_data_from_orders(self, update_date, store_id, sync_offset):
-    # 1. Fetch from sale orders
-    sale_orders = self.syscara_service.get_sale_orders_by_date(...)
+    # 1. Use client to fetch from sale orders
+    sale_orders = self.syscara_client.get_sale_orders_by_date(...)
 
-    # 2. Fetch from work orders
-    work_orders = self.syscara_service.get_work_orders_by_date(...)
+    # 2. Use client to fetch from work orders
+    work_orders = self.syscara_client.get_work_orders_by_date(...)
 
-    # 3. Fetch from rent orders
-    rent_orders = self.syscara_service.get_rent_orders_by_date(...)
+    # 3. Use client to fetch from rent orders
+    rent_orders = self.syscara_client.get_rent_orders_by_date(...)
 
     # 4. Extract unique customer IDs and fetch full customer data
-    # 5. Apply timestamp filtering
+    # 5. Apply timestamp filtering (business rule)
+    # 6. Combine and process data
     return customer_data_list
 ```
 
-**Key Features**:
+**Key Responsibilities**:
 - Combines data from multiple sources
-- Applies timestamp filtering to avoid duplicates
+- Applies timestamp filtering (business rule)
 - Handles nested data extraction (e.g., customers from orders)
+- Coordinates data retrieval workflows
+- Processes data according to business requirements
 
-### 3. Task Orchestration (Task Layer)
+### 3. Orchestration (Manager Layer)
+
+**Location**: `manager/syscara_manager.py`
+
+The manager layer provides orchestration and delegation:
+
+```python
+# Example: Manager delegates to service layer
+def get_customer_data_from_orders(self, update_date, store_id, sync_offset):
+    # Simply delegate to service layer
+    return self.syscara_service.get_customer_data_from_orders(
+        update_date, store_id, sync_offset
+    )
+```
+
+**Key Responsibilities**:
+- Delegates to Service layer for business logic
+- Provides clean interface to Task layer
+- Handles cross-cutting concerns (coordination, logging)
+- Orchestrates service calls if needed
+
+**Note**: The manager layer is intentionally simple and focuses on delegation,
+not business logic implementation.
+
+### 4. Task Orchestration (Task Layer)
 
 **Location**: `task/customer_sync.py`, `task/vehicle_sync.py`, etc.
 

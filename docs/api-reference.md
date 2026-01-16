@@ -1,5 +1,38 @@
 # API Reference
 
+## Architecture Layers
+
+The SysCara API integration system uses a three-layer architecture for API communication:
+
+### 1. Client Layer (`client/`)
+- **File**: `client/syscara_client.py`
+- **Purpose**: HTTP client for making raw API calls
+- **Responsibilities**:
+  - HTTP Basic Authentication
+  - Making GET requests to SysCara API endpoints
+  - Handling HTTP status codes and errors
+  - Returning raw JSON responses
+- **No business logic** - pure HTTP communication
+
+### 2. Service Layer (`service/`)
+- **File**: `service/syscara_service.py`
+- **Purpose**: Business logic and data operations
+- **Responsibilities**:
+  - Combining data from multiple sources
+  - Applying business rules (timestamp filtering, etc.)
+  - Coordinating data retrieval workflows
+  - Processing data according to business requirements
+- **Uses**: Client layer for HTTP operations
+
+### 3. Manager Layer (`manager/`)
+- **File**: `manager/syscara_manager.py`
+- **Purpose**: Orchestration and delegation
+- **Responsibilities**:
+  - Delegates to Service layer
+  - Provides clean interface to Task layer
+  - Handles cross-cutting concerns
+- **Uses**: Service layer for business logic
+
 ## SysCara REST API
 
 The SysCara API integration system communicates with the SysCara cloud-based CRM system via a REST API.
@@ -63,7 +96,7 @@ GET /crm/customers/?customer_id={customer_id}
 }
 ```
 
-**Implementation**: `service/syscara_service.py:get_customer_data_by_id()`
+**Implementation**: `client/syscara_client.py:get_customer_data_by_id()`
 
 #### Get Customers by Date
 

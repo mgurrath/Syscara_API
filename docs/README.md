@@ -95,12 +95,21 @@ This documentation covers the SysCara API integration system that synchronizes d
 ┌─────────────────────────────────────────────────────────────────┐
 │                     Manager Layer                               │
 │               (manager/syscara_manager.py)                      │
+│              - Orchestration & Delegation                       │
 └─────────────────────────────────────────────────────────────────┘
                               │
                               ▼
 ┌─────────────────────────────────────────────────────────────────┐
 │                     Service Layer                               │
 │               (service/syscara_service.py)                      │
+│              - Business Logic & Data Operations                 │
+└─────────────────────────────────────────────────────────────────┘
+                              │
+                              ▼
+┌─────────────────────────────────────────────────────────────────┐
+│                     Client Layer                                │
+│                (client/syscara_client.py)                       │
+│              - HTTP Client (Repository Pattern)                 │
 └─────────────────────────────────────────────────────────────────┘
                               │
                               ▼
@@ -117,6 +126,7 @@ This documentation covers the SysCara API integration system that synchronizes d
 ```
 SysCara_API/
 ├── auth/                 # Authentication module
+├── client/               # HTTP client layer (repository pattern)
 ├── config/               # Configuration files
 ├── data_processing/      # Data pipeline (extract, build, extend)
 ├── docs/                 # Documentation (this directory)
@@ -125,8 +135,8 @@ SysCara_API/
 ├── _work/                # Temporary files
 ├── logs/                 # Application logs
 │   └── timestamps/       # Sync timestamp tracking
-├── manager/              # Manager layer
-├── service/              # API service layer
+├── manager/              # Manager layer (orchestration)
+├── service/              # Service layer (business logic)
 ├── task/                 # Sync task modules
 ├── utils/                # Utility functions
 └── main.py               # Application entry point
@@ -139,8 +149,9 @@ SysCara_API/
 | `main.py` | Application entry point |
 | `config.json5` | Main configuration |
 | `auth/authenticator.py` | Token decryption |
-| `service/syscara_service.py` | API client |
-| `manager/syscara_manager.py` | Data orchestration |
+| `client/syscara_client.py` | HTTP client (API calls) |
+| `service/syscara_service.py` | Business logic layer |
+| `manager/syscara_manager.py` | Orchestration layer |
 | `task/*_sync.py` | Sync task implementations |
 | `utils/convert_2_file.py` | CSV/XLSX conversion |
 
