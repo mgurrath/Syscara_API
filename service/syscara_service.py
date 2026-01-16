@@ -1,4 +1,11 @@
 # syscara_connector
+"""
+SysCara API Service module for interacting with the SysCara REST API.
+
+This module provides methods for fetching various types of data from the
+SysCara cloud-based CRM system including customers, sale orders, work orders,
+vehicles, and documents.
+"""
 import os
 import sys
 
@@ -11,7 +18,21 @@ from utils.paths import CONFIG_PATH
 
 
 class SysCaraService:
+    """
+    Service class for making HTTP requests to the SysCara API.
+
+    This class handles authentication and provides methods to fetch data
+    from various SysCara API endpoints. All methods use HTTP Basic Auth
+    and handle common HTTP error codes.
+    """
+
     def __init__(self):
+        """
+        Initialize the SysCara Service by loading credentials from config.
+
+        Reads the username and password from the config file and sets up
+        HTTP Basic Authentication for all API requests.
+        """
         # Laden der Konfiguration aus der JSON-Datei
         with open(CONFIG_PATH, 'r') as config_file:
             config = json5.load(config_file)
@@ -21,6 +42,17 @@ class SysCaraService:
         self.auth = HTTPBasicAuth(self.username, self.password)
 
     def get_customer_data_by_id(self, customer_id):
+        """
+        Fetch customer data by their unique customer ID.
+
+        Args:
+            customer_id: The unique customer identifier
+
+        Returns:
+            dict or None: Customer data dictionary, or None if request fails
+
+        Prints error messages for common HTTP status codes (404, 500, 502, 503, 504)
+        """
         url = f"https://api.syscara.com/crm/customers/?customer_id={customer_id}"
         try:
             response = requests.get(url, auth=self.auth)

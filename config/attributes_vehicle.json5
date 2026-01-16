@@ -1,3 +1,16 @@
+// Vehicle Attributes Configuration
+// This file defines how vehicle data is mapped from SysCara API responses
+// to BueroPlus ERP database fields.
+//
+// Field Structure:
+// - "name": API field path (can use nested dict notation like {"model": "producer"})
+// - "label": Target BueroPlus ERP field name
+// - "key": Whether this field is used as a unique identifier
+// - "concat": Template for combining multiple fields
+//
+// Nested paths:
+// - Use {"section": "field"} for nested properties (e.g., {"model": "producer"})
+// - Use arrays for multiple fields to be concatenated
 {
   "artNr": {
     "name": "id",
@@ -69,7 +82,7 @@
     ],
     "label": "KuBez2",
     "key": false,
-    "concat": "part0 part1 \\\\ part2"
+    "concat": "part0 part1 \\ part2"
   },
   "desc2": {
     "name": [

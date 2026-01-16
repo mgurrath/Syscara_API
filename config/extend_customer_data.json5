@@ -1,14 +1,29 @@
+// Customer Data Extension Configuration
+// This file defines data transformation operations to apply to customer data
+// after initial attribute extraction.
+//
+// Operations (executed in order):
+// - add_column: Add a new column with a static or computed value
+// - date: Convert field to date format
+// - rename_to: Rename a column to a new name
+// - replace_from/replace_to: Find and replace substring in field values
+// - compare_from/expect/found/notFound: Conditional value based on comparison
+// - duplicate: Mark record for removal if duplicate detected
+// - copy: Copy value from one column to another based on condition
+//
+// Constant placeholders (e.g., %BP_CUSTOMER_Status%) are substituted
+// with values from constants_config.json5 before processing.
 {
-  "1": {"label": "«Adr.Status»", "value": "%BP_CUSTOMER_Status%", "add_column": true, "column_index": 17},
-  "2": {"label": "«Adr.TextKz1»", "value": "FALSCH","add_column": true, "column_index": 18},
-  "3": {"label": "«Adr.TextKz2»", "value": "FALSCH","add_column": true, "column_index": 19},
-  "4": {"label": "«Adr.TextKz3»", "value": "FALSCH","add_column": true, "column_index": 20},
-  "5": {"label": "«Adr.TextKz4»", "value": "FALSCH","add_column": true, "column_index": 21},
-  "6": {"label": "«Adr.TextKz5»", "value": "FALSCH","add_column": true, "column_index": 22},
-  "7": {"label": "«Adr.ZahlBed»", "value": "sofort ohne Abzug","add_column": true, "column_index": 23},
-  "8": {"label": "«Adr.NettoTg»", "value": "7","add_column": true, "column_index": 24},
-  "9": {"label": "«Adr.RabKz»", "value": "WAHR","add_column": true, "column_index": 23},
-  "10": {"label": "«Adr.IklStKz»", "value": "WAHR","add_column": true, "column_index": 24},
+  "1": {"label": "Adr.Status", "value": "%BP_CUSTOMER_Status%", "add_column": true, "column_index": 17},
+  "2": {"label": "Adr.TextKz1", "value": "FALSCH","add_column": true, "column_index": 18},
+  "3": {"label": "Adr.TextKz2", "value": "FALSCH","add_column": true, "column_index": 19},
+  "4": {"label": "Adr.TextKz3", "value": "FALSCH","add_column": true, "column_index": 20},
+  "5": {"label": "Adr.TextKz4", "value": "FALSCH","add_column": true, "column_index": 21},
+  "6": {"label": "Adr.TextKz5", "value": "FALSCH","add_column": true, "column_index": 22},
+  "7": {"label": "Adr.ZahlBed", "value": "sofort ohne Abzug","add_column": true, "column_index": 23},
+  "8": {"label": "Adr.NettoTg", "value": "7","add_column": true, "column_index": 24},
+  "9": {"label": "Adr.RabKz", "value": "WAHR","add_column": true, "column_index": 23},
+  "10": {"label": "Adr.IklStKz", "value": "WAHR","add_column": true, "column_index": 24},
   "12": {
     "label": "Geburtsdatum",
     "date": true
@@ -19,33 +34,39 @@
   },
   "14": {
     "label": "AusweisNr",
-    "rename_to": "«Adr.Sel25[;;;Ausweisnummer]»"
+    "rename_to": "Adr.Sel25[;;;Ausweisnummer]"
   },
-  "15": {"label": "«Adr.Re.LandKennz»", "replace_from": "DE", "replace_to": "D"},
-  "16": {"label": "«Adr.Re.LandKennz»", "replace_from": "SE", "replace_to": "S"},
-  "17": {"label": "«Adr.Re.LandKennz»", "replace_from": "FR", "replace_to": "F"},
-  "18": {"label": "«Adr.Re.LandKennz»", "replace_from": "BE", "replace_to": "B"},
-  "19": {"label": "«Adr.Re.LandKennz»", "replace_from": "EE", "replace_to": "EST"},
-  "20": {"label": "«Adr.Re.LandKennz»", "replace_from": "FO", "replace_to": "FR"},
-  "21": {"label": "«Adr.Re.LandKennz»", "replace_from": "FI", "replace_to": "FIN"},
-  "22": {"label": "«Adr.Re.LandKennz»", "replace_from": "GE", "replace_to": "GEO"},
-  "23": {"label": "«Adr.Re.LandKennz»", "replace_from": "IE", "replace_to": "IRL"},
-  "24": {"label": "«Adr.Re.LandKennz»", "replace_from": "IT", "replace_to": "I"},
-  "25": {"label": "«Adr.Re.LandKennz»", "replace_from": "LI", "replace_to": "FL"},
-  "26": {"label": "«Adr.Re.LandKennz»", "replace_from": "LU", "replace_to": "L"},
-  "27": {"label": "«Adr.Re.LandKennz»", "replace_from": "AN", "replace_to": "NA"},
-  "28": {"label": "«Adr.Re.LandKennz»", "replace_from": "NO", "replace_to": "N"},
-  "29": {"label": "«Adr.Re.LandKennz»", "replace_from": "AT", "replace_to": "A"},
-  "30": {"label": "«Adr.Re.LandKennz»", "replace_from": "SM", "replace_to": "RSM"},
-  "31": {"label": "«Adr.Re.LandKennz»", "replace_from": "ES", "replace_to": "E"},
-  "32": {"label": "«Adr.Re.LandKennz»", "replace_from": "HU", "replace_to": "H"},
-  "33": {"label": "«Adr.Re.LandKennz»", "replace_from": "VA", "replace_to": "V"},
-  "34": { "label": "«Adr.AdrNr»", "compare_from": "«Adr.AdrNr»", "expect": "", "found": "DELETE", "notFound": "None", "accurate": true},
+  // Country code mappings (ISO 2-letter to BueroPlus format)
+  "15": {"label": "Adr.Re.LandKennz", "replace_from": "DE", "replace_to": "D"},
+  "16": {"label": "Adr.Re.LandKennz", "replace_from": "SE", "replace_to": "S"},
+  "17": {"label": "Adr.Re.LandKennz", "replace_from": "FR", "replace_to": "F"},
+  "18": {"label": "Adr.Re.LandKennz", "replace_from": "BE", "replace_to": "B"},
+  "19": {"label": "Adr.Re.LandKennz", "replace_from": "EE", "replace_to": "EST"},
+  "20": {"label": "Adr.Re.LandKennz", "replace_from": "FO", "replace_to": "FR"},
+  "21": {"label": "Adr.Re.LandKennz", "replace_from": "FI", "replace_to": "FIN"},
+  "22": {"label": "Adr.Re.LandKennz", "replace_from": "GE", "replace_to": "GEO"},
+  "23": {"label": "Adr.Re.LandKennz", "replace_from": "IE", "replace_to": "IRL"},
+  "24": {"label": "Adr.Re.LandKennz", "replace_from": "IT", "replace_to": "I"},
+  "25": {"label": "Adr.Re.LandKennz", "replace_from": "LI", "replace_to": "FL"},
+  "26": {"label": "Adr.Re.LandKennz", "replace_from": "LU", "replace_to": "L"},
+  "27": {"label": "Adr.Re.LandKennz", "replace_from": "AN", "replace_to": "NA"},
+  "28": {"label": "Adr.Re.LandKennz", "replace_from": "NO", "replace_to": "N"},
+  "29": {"label": "Adr.Re.LandKennz", "replace_from": "AT", "replace_to": "A"},
+  "30": {"label": "Adr.Re.LandKennz", "replace_from": "SM", "replace_to": "RSM"},
+  "31": {"label": "Adr.Re.LandKennz", "replace_from": "ES", "replace_to": "E"},
+  "32": {"label": "Adr.Re.LandKennz", "replace_from": "HU", "replace_to": "H"},
+  "33": {"label": "Adr.Re.LandKennz", "replace_from": "VA", "replace_to": "V"},
+  // Delete records with empty address number
+  "34": { "label": "Adr.AdrNr", "compare_from": "Adr.AdrNr", "expect": "", "found": "DELETE", "notFound": "None", "accurate": true},
+  // Remove duplicate customer records
   "35": { "label": "none", "duplicate": true},
-  "36": { "label": "«Adr.SuchBeg»", "replace_from": "?", "replace_to": " "},
-  "37": { "label": "«Adr.SuchBeg»", "replace_from": "|", "replace_to": " "},
-  "38": { "label": "«Adr.SuchBeg»", "replace_from": "#", "replace_to": " "},
-  "39": { "label": "«Adr.SuchBeg»", "replace_from": "!", "replace_to": " "},
-  "40": { "label": "«Adr.SuchBeg»", "copy": true ,"input_col": "«Adr.Re.Na2»", "comp_col": "«Adr.Re.Asp.Anr[;;;salutation]»", "comp_val": "Firma", "accurate": true},
+  // Remove special characters from search term
+  "36": { "label": "Adr.SuchBeg", "replace_from": "?", "replace_to": " "},
+  "37": { "label": "Adr.SuchBeg", "replace_from": "|", "replace_to": " "},
+  "38": { "label": "Adr.SuchBeg", "replace_from": "#", "replace_to": " "},
+  "39": { "label": "Adr.SuchBeg", "replace_from": "!", "replace_to": " "},
+  // Copy company name if salutation is "Firma"
+  "40": { "label": "none", "copy": true ,"input_col": "Adr.Re.Na2", "comp_col": "Adr.Re.Asp.Anr[;;;salutation]", "comp_val": "Firma", "accurate": true},
+  // Replace "None" strings with empty values
   "41": {"label": "all","replace_from": "None", "replace_to": ""}
 }

@@ -1,3 +1,10 @@
+"""
+Sale order synchronization task module.
+
+This module handles the synchronization of sale order data from the SysCara API
+to the BueroPlus ERP system. It includes support for sale orders, equipment,
+sellers, selectors, and discounts.
+"""
 import os
 import re
 import subprocess
@@ -18,7 +25,30 @@ from utils.paths import TS, ATTR, EXT, BASE_DIR, EXEC_DIR, ERP
 
 
 class SaleSync:
+    """
+    Orchestrates the sale order data synchronization process.
+
+    This class fetches sale order data from SysCara API, processes it through
+    the data pipeline, and imports it into the BueroPlus ERP system.
+
+    Attributes:
+        syscara_manager: Manager for SysCara API calls
+        MANDANT: ERP tenant number
+        SYNC_DATE: Specific date to sync from (overrides timestamps)
+        SYNC_OFFSET: Time offset in minutes for sync timestamp
+        STORE_ID: Store ID to filter sales by
+        IMPORT_ACTIVE: Whether to actually import to ERP
+        SALE_POS_IMPORT: Whether to import sale position details
+    """
+
     def __init__(self, syscara_manager, config):
+        """
+        Initialize the SaleSync processor.
+
+        Args:
+            syscara_manager: Manager for SysCara API calls
+            config: Configuration dictionary with sync settings
+        """
         self.syscara_manager = syscara_manager
         self.MANDANT = config['mandant']
         self.SYNC_DATE = config['sync_date']
@@ -28,7 +58,16 @@ class SaleSync:
         self.SALE_POS_IMPORT = config['sale_pos_import']
 
     def call(self):
+        """
+        Execute the sale order synchronization process.
 
+        This is the main entry point that coordinates:
+        1. Sale orders
+        2. Sale equipment (if SALE_POS_IMPORT is enabled)
+        3. Sale sellers
+        4. Sale selectors
+        5. Sale discounts
+        """
         # Abrufen, Aufbereiten und Importieren der Sale-Order Daten
         foundDataLen = self.get_sale_orders()
 
@@ -49,8 +88,13 @@ class SaleSync:
             print(f'Es wurden keine Sale Vorgaenge gefunden, welche behandelt werden muessen, '
                   f'daher SALE-Block ueberspringen')
 
-
     def get_sale_orders(self):
+        """
+        Fetch, process, and import sale order data.
+
+        Returns:
+            int: Number of sale orders processed, or 0 if none found
+        """
         # Zeitstempel einlesen, (SYNC_DATE) wird priorisiert
         sale_order_ts = self.SYNC_DATE or self._read_ts(TS['sale']) or ""
 
@@ -118,6 +162,11 @@ class SaleSync:
 
 
     def get_sale_equipment(self):
+        """
+        Fetch and import sale equipment/position data.
+
+        Reads intermediate position data file, processes it, and imports to ERP.
+        """
         print('Einlesen von Sale Positionen ...')
 
         sale_equip_file = os.path.join(BASE_DIR, '_work', 'syscara_sale_order_positions.csv')
@@ -147,7 +196,7 @@ class SaleSync:
                 try:
                     # Sale Positionen mittels ERP nach B+ importieren
                     self._run_erp_export(job_type='posAddFile',
-                                         job_name='Import Syscara Fahrzeug Auftragsbestaetigungen (2)',
+                                         job_name='Import Syscura Fahrzeug Auftragsbestaetigungen (2)',
                                          import_file="Vorgang_Position_Import_sale",
                                          flags=['/NoSort','/NoLockError'])
                 except ERPJobError as e:
@@ -165,6 +214,11 @@ class SaleSync:
 
 
     def get_sale_seller(self):
+        """
+        Fetch and import sale seller/user data.
+
+        Reads intermediate seller data file, processes it, and updates ERP.
+        """
         print('Einlesen von Sale Verkaeufer Daten...')
 
         sale_seller_id_file = os.path.join(BASE_DIR, '_work', 'syscara_orders_sellers_ID.csv')
@@ -215,6 +269,11 @@ class SaleSync:
 
 
     def get_sale_selectors(self):
+        """
+        Fetch and import sale selector data.
+
+        Selectors are used to categorize/filter sale orders in the ERP system.
+        """
         # Zeitstempel einlesen
         sale_sel_ts = self.SYNC_DATE or self._read_ts(TS['sel']) or ""
 
@@ -269,6 +328,11 @@ class SaleSync:
 
 
     def get_sale_disc(self):
+        """
+        Fetch and import sale discount data.
+
+        Processes discount information associated with sale orders.
+        """
         # Zeitstempel einlesen
         sale_disc_ts = self.SYNC_DATE or self._read_ts(TS['disc']) or ""
 
@@ -324,6 +388,15 @@ class SaleSync:
 
 
     def _extract_sale_seller_data(self, data):
+        """
+        Extract unique seller data from sale order records.
+
+        Args:
+            data: List of sale order dictionaries with seller information
+
+        Returns:
+            list: Unique seller data records with document number and initials
+        """
         filtered_order_sel_data = []
         for entry in data:
             if not any(d['BelegNr'] == entry['Vog.BelegNr'] for d in filtered_order_sel_data):
@@ -337,6 +410,15 @@ class SaleSync:
         return filtered_order_sel_data
 
     def _build_sale_position_data(self, data):
+        """
+        Build sale position records from sale order data.
+
+        Args:
+            data: List of sale order dictionaries
+
+        Returns:
+            list: Sale position records with article numbers, prices, etc.
+        """
         sale_position_data = []
         for entry in data:
             if not any(d['Vog.BelegNr'] == entry['Vog.BelegNr'] for d in sale_position_data):
@@ -357,11 +439,17 @@ class SaleSync:
                                          'DUMMY': equip_attr['category']}
                         sale_position_data.append(sale_pos_dict)
 
-
         return sale_position_data
 
 
     def _build_pos_add_file_from_sale_import(self, input_file: str, output_file: str) -> None:
+        """
+        Build a posAddFile-compatible CSV from sale import data.
+
+        Args:
+            input_file: Input CSV filename (without extension)
+            output_file: Output CSV filename (without extension)
+        """
         # Datei fuer PosAddFile kompatibel machen
         file = os.path.join(BASE_DIR, 'import', input_file + '.csv')
         df = pd.read_csv(file, sep=';', encoding='latin1')
@@ -382,7 +470,20 @@ class SaleSync:
 
 
     def _run_erp_export(self, job_type: str, job_name: str, **payload) -> tuple[int | Any, str, str]:
+        """
+        Execute an ERP-Admin batch script for importing data.
 
+        Args:
+            job_type: Type of ERP job (e.g., 'import', 'posAddFile')
+            job_name: Display name for the job
+            **payload: Additional parameters for the ERP job
+
+        Returns:
+            tuple: (returncode, stdout, stderr)
+
+        Raises:
+            ERPJobExecutionError: If the ERP job fails to start or execute
+        """
         payload.setdefault("job_name", job_name)
 
         cmd = ERPJobSpec(job_type=job_type, mandant=self.MANDANT, payload=payload).build_cmd_args()
@@ -420,6 +521,16 @@ class SaleSync:
 
     @staticmethod
     def _conv_to_csv_file(data: list[dict[str, Any]], header: bool, debug: bool, dest_dir: str,file_name: str) -> None:
+        """
+        Convert data to CSV file format.
+
+        Args:
+            data: List of dictionaries to convert
+            header: Whether to include header row in CSV
+            debug: Whether to create debug files (XLSX view)
+            dest_dir: Destination directory name
+            file_name: Output filename without extension
+        """
         # Abspeichern der Daten in CSV
         if not header:
             conv_data_to_csv_0_header(data, dest_dir, file_name)
@@ -434,11 +545,37 @@ class SaleSync:
 
 
     def _fetch_data(self, method_name: str, args: list[str | Any]):
-            return getattr(self.syscara_manager, method_name)(*args)
+        """
+        Fetch data from SysCara API using the specified manager method.
+
+        Args:
+            method_name: Name of the method to call on syscara_manager
+            args: Arguments to pass to the method
+
+        Returns:
+            The result of the API call
+        """
+        return getattr(self.syscara_manager, method_name)(*args)
 
 
     def _process_pipeline(self, data, extract_data=None, build_data=None, extend_data=None,
                           attributes_file_path=None, operator_file_path=None, prev_timestamp=None, sync_offset=None):
+        """
+        Process data through the extraction, building, and extension pipeline.
+
+        Args:
+            data: Raw data to process
+            extract_data: Whether to extract attributes
+            build_data: Whether to build core data structure
+            extend_data: Whether to apply data transformations
+            attributes_file_path: Path to attributes configuration
+            operator_file_path: Path to extend data configuration
+            prev_timestamp: Previous sync timestamp for filtering
+            sync_offset: Time offset in minutes for sync
+
+        Returns:
+            list: Processed data ready for import
+        """
         # Relevante Attribute extrahieren
         if extract_data:
             data = ExtractAttributes(attributes_file_path).extract_attributes(data)
@@ -455,6 +592,18 @@ class SaleSync:
 
     @staticmethod
     def _read_ts(ts_path: str) -> str | None:
+        """
+        Read timestamp from file.
+
+        Args:
+            ts_path: Path to the timestamp file
+
+        Returns:
+            str or None: Timestamp string, or None if file doesn't exist
+
+        Exits:
+            If an error occurs reading the file
+        """
         try:
             if is_ts_present(ts_path):
                 with open(ts_path, 'r') as timestamp_file:
@@ -467,8 +616,15 @@ class SaleSync:
 
 
     def _update_ts(self, ts_path: str) -> None:
+        """
+        Update timestamp file with current datetime.
+
+        Only updates if SYNC_DATE is not set (manual sync mode).
+
+        Args:
+            ts_path: Path to the timestamp file to update
+        """
         if not self.SYNC_DATE:
             now = datetime.now()
             with open(ts_path, "w") as timestamp_file:
                 timestamp_file.write(str(now))
-

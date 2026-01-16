@@ -1,3 +1,10 @@
+"""
+Work order synchronization task module.
+
+This module handles the synchronization of work order data from the SysCara API
+to the BueroPlus ERP system. It includes support for work orders, equipment,
+sellers, and warranty data.
+"""
 import os
 import re
 import subprocess
@@ -18,7 +25,29 @@ from utils.paths import TS, ATTR, EXT, BASE_DIR, EXEC_DIR, ERP
 
 
 class Work:
+    """
+    Orchestrates the work order data synchronization process.
+
+    This class fetches work order data from SysCara API, processes it through
+    the data pipeline, and imports it into the BueroPlus ERP system.
+
+    Attributes:
+        syscara_manager: Manager for SysCara API calls
+        MANDANT: ERP tenant number
+        SYNC_DATE: Specific date to sync from (overrides timestamps)
+        STORE_ID: Store ID to filter work orders by
+        IMPORT_ACTIVE: Whether to actually import to ERP
+        SYNC_OFFSET: Time offset in minutes for sync timestamp
+    """
+
     def __init__(self, syscara_manager, config):
+        """
+        Initialize the Work processor.
+
+        Args:
+            syscara_manager: Manager for SysCara API calls
+            config: Configuration dictionary with sync settings
+        """
         self.syscara_manager = syscara_manager
         self.MANDANT = config['mandant']
         self.SYNC_DATE = config['sync_date']
@@ -28,7 +57,15 @@ class Work:
 
 
     def call(self):
+        """
+        Execute the work order synchronization process.
 
+        This is the main entry point that coordinates:
+        1. Work orders
+        2. Work sellers
+        3. Work equipment
+        4. Work warranties
+        """
         # Abrufen, Aufbereiten und Importieren der Work_Order Daten
         foundDataLen = self.get_work_orders()
 
@@ -45,6 +82,12 @@ class Work:
 
 
     def get_work_orders(self):
+        """
+        Fetch, process, and import work order data.
+
+        Returns:
+            int: Number of work orders processed, or 0 if none found
+        """
         # Zeitstempel einlesen
         work_order_ts = self.SYNC_DATE or self._read_ts(TS['work']) or ""
 
@@ -83,7 +126,7 @@ class Work:
             if work_order_count > 0:
                 try:
                     # Work Vorgaenge mittels ERP nach B+ importieren
-                    self._run_erp_export(job_type='import', job_name='Import Syscara Werkstattauftraege',
+                    self._run_erp_export(job_type='import', job_name='Import Syscura Werkstattauftraege',
                                          import_file='Vorgang_Import_work', bpl='_syscara_API_WORK_Vorgang_2_0.BPL',
                                          flags=['/NoLockError','/NoOKEMail'])
                 except ERPJobError as e:
@@ -104,7 +147,11 @@ class Work:
 
 
     def get_work_seller(self):
+        """
+        Fetch and import work order seller/user data.
 
+        Reads intermediate seller data file, processes it, and updates ERP.
+        """
         print('Einlesen der Work-Verkaeufer Daten..')
 
         work_order_seller_file = os.path.join(BASE_DIR, '_work', 'syscara_work_orders_sellers_ID.csv')
@@ -136,7 +183,7 @@ class Work:
 
                 try:
                     # Work Verkaeufer Daten mittels ERP nach B+ importieren
-                    self._run_erp_export(job_type='writeData', job_name='Import Syscara WORK Verkaeufer',
+                    self._run_erp_export(job_type='writeData', job_name='Import Syscura WORK Verkaeufer',
                                          table_name='Vorgang', search_index='BelegNr',
                                          file_name='syscara_order_sellers_work.csv')
                 except ERPJobError as e:
@@ -156,6 +203,12 @@ class Work:
 
 
     def get_work_equipment(self):
+        """
+        Fetch and import work order equipment/position data.
+
+        Processes equipment and position data from work orders, including
+        support for blocking work orders.
+        """
         # Zeitstempel einlesen
         work_pos_ts = self.SYNC_DATE or self._read_ts(TS['work_equip']) or ""
 
@@ -192,7 +245,7 @@ class Work:
 
                 try:
                     # Work Positionen mittels ERP nach B+ importieren
-                    self._run_erp_export(job_type='posAddFile', job_name='Import Syscara Werkstattauftraege Positionen',
+                    self._run_erp_export(job_type='posAddFile', job_name='Import Syscura Werkstattauftraege Positionen',
                                          import_file='Vorgang_Position_Import_work',
                                          flags=['/DeletePos','/NoSort','/NoLockError'])
 
@@ -202,7 +255,7 @@ class Work:
                         file_content = open(work_lock_file_path, encoding='latin-1', errors='ignore').read()
                         if os.path.isfile(work_lock_file_path) and re.search(r'[A-Za-z]', file_content):
                             self._run_erp_export(job_type='writeData',
-                                                 job_name='Import Syscara Werkstattauftraege Positionen (zum blockieren)',
+                                                 job_name='Import Syscura Werkstattauftraege Positionen (zum blockieren)',
                                                  table_name='Vorgang', search_index='BelegNr',
                                                  file_name='syscara_work_orders.lock')
                 except ERPJobError as e:
@@ -222,6 +275,15 @@ class Work:
 
 
     def get_work_warranty(self):
+        """
+        Fetch and import work order warranty data.
+
+        This method:
+        1. Fetches work orders and filters for warranty positions
+        2. Fetches full work order data for each warranty order
+        3. Processes and imports warranty data
+        4. Imports warranty positions separately
+        """
         # Zeitstempel einlesen
         work_warr_ts = self.SYNC_DATE or self._read_ts(TS['warr']) or ""
 
@@ -283,7 +345,7 @@ class Work:
                     try:
                         # Work Garantie Vorgaenge mittels ERP nach B+ importieren
                         self._run_erp_export(job_type='import',
-                                             job_name='Import Syscara Werkstattauftraege - Garantie Daten',
+                                             job_name='Import Syscura Werkstattauftraege - Garantie Daten',
                                              bpl='_syscara_API_WORK_Vorgang_2_0.BPL',
                                              import_file='syscara_work_orders_warranty_head_import',
                                              flags=['/NoLockError','/NoOKEMail'])
@@ -294,7 +356,7 @@ class Work:
                                                     'syscara_work_orders_warranty_positions_import.csv')
                         if os.path.isfile(csv_pos_path):
                             self._run_erp_export(job_type='posAddFile',
-                                                 job_name='Import Syscara Werkstattauftraege - Garantie Positionen',
+                                                 job_name='Import Syscura Werkstattauftraege - Garantie Positionen',
                                                  import_file='syscara_work_orders_warranty_positions_import',
                                                  flags=['/DeletePos','/NoSort','/NoLockError'])
                     except ERPJobError as e:
@@ -315,6 +377,15 @@ class Work:
 
 
     def _extract_work_seller_data(self, data):
+        """
+        Extract unique seller data from work order records.
+
+        Args:
+            data: List of work order dictionaries with seller information
+
+        Returns:
+            list: Unique seller data records with document number and initials
+        """
         filtered_order_seller_data = []
         # ueber Verkaeufer Daten iterieren
         for entry in data:
@@ -333,6 +404,15 @@ class Work:
 
 
     def _get_work_order_len(self, file_name: str):
+        """
+        Count the number of work orders in the import file.
+
+        Args:
+            file_name: Name of the CSV file (without extension or path)
+
+        Returns:
+            int: Number of work orders found
+        """
         # Anzahl an WORK Vorgaengen ausgeben
         work_order_path = os.path.join(BASE_DIR, 'import', file_name + '.csv')
         work_order_count = 0
@@ -345,7 +425,20 @@ class Work:
         return work_order_count
 
     def _run_erp_export(self, job_type: str, job_name: str, **payload) -> tuple[int | Any, str, str]:
+        """
+        Execute an ERP-Admin batch script for importing data.
 
+        Args:
+            job_type: Type of ERP job (e.g., 'import', 'posAddFile', 'writeData')
+            job_name: Display name for the job
+            **payload: Additional parameters for the ERP job
+
+        Returns:
+            tuple: (returncode, stdout, stderr)
+
+        Raises:
+            ERPJobExecutionError: If the ERP job fails to start or execute
+        """
         payload.setdefault("job_name", job_name)
 
         cmd = ERPJobSpec(job_type=job_type, mandant=self.MANDANT, payload=payload).build_cmd_args()
@@ -383,6 +476,16 @@ class Work:
 
     @staticmethod
     def _conv_to_csv_file(data: list[dict[str, Any]], header: bool, debug: bool, dest_dir: str,file_name: str) -> None:
+        """
+        Convert data to CSV file format.
+
+        Args:
+            data: List of dictionaries to convert
+            header: Whether to include header row in CSV
+            debug: Whether to create debug files (XLSX view)
+            dest_dir: Destination directory name
+            file_name: Output filename without extension
+        """
         # Abspeichern der Daten in CSV
         if not header:
             conv_data_to_csv_0_header(data, dest_dir, file_name)
@@ -397,11 +500,37 @@ class Work:
 
 
     def _fetch_data(self, method_name: str, args: list[str | Any]):
-            return getattr(self.syscara_manager, method_name)(*args)
+        """
+        Fetch data from SysCara API using the specified manager method.
+
+        Args:
+            method_name: Name of the method to call on syscara_manager
+            args: Arguments to pass to the method
+
+        Returns:
+            The result of the API call
+        """
+        return getattr(self.syscara_manager, method_name)(*args)
 
 
     def _process_pipeline(self, data, extract_data=None, build_data=None, extend_data=None,
                           attributes_file_path=None, operator_file_path=None, prev_timestamp=None, sync_offset=None):
+        """
+        Process data through the extraction, building, and extension pipeline.
+
+        Args:
+            data: Raw data to process
+            extract_data: Whether to extract attributes
+            build_data: Whether to build core data structure
+            extend_data: Whether to apply data transformations
+            attributes_file_path: Path to attributes configuration
+            operator_file_path: Path to extend data configuration
+            prev_timestamp: Previous sync timestamp for filtering
+            sync_offset: Time offset in minutes for sync
+
+        Returns:
+            list: Processed data ready for import
+        """
         # Relevante Attribute extrahieren
         if extract_data:
             data = ExtractAttributes(attributes_file_path).extract_attributes(data)
@@ -418,6 +547,18 @@ class Work:
 
     @staticmethod
     def _read_ts(ts_path: str) -> str | None:
+        """
+        Read timestamp from file.
+
+        Args:
+            ts_path: Path to the timestamp file
+
+        Returns:
+            str or None: Timestamp string, or None if file doesn't exist
+
+        Exits:
+            If an error occurs reading the file
+        """
         try:
             if is_ts_present(ts_path):
                 with open(ts_path, 'r') as timestamp_file:
@@ -430,6 +571,14 @@ class Work:
 
 
     def _update_ts(self, ts_path: str) -> None:
+        """
+        Update timestamp file with current datetime.
+
+        Only updates if SYNC_DATE is not set (manual sync mode).
+
+        Args:
+            ts_path: Path to the timestamp file to update
+        """
         if not self.SYNC_DATE:
             now = datetime.now()
             with open(ts_path, "w") as timestamp_file:

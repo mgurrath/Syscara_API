@@ -1,3 +1,14 @@
+// Customer Attributes Configuration
+// This file defines how customer data is mapped from SysCara API responses
+// to BueroPlus ERP database fields.
+//
+// Field Structure:
+// - "name": API field path (can be nested using dot notation or array for multiple fields)
+// - "label": Target BueroPlus field name (using special notation like "Adr.AdrNr")
+// - "key": Whether this field is used as a unique identifier
+// - "concat": Template for combining multiple fields (part0, part1, etc. refer to array indices)
+// - "shift_data": If true, preserves original value when column is renamed
+// - "subName": Original column name before shift_data operation
 {
     "id": {
         "name": "id",
@@ -6,82 +17,82 @@
     },
     "number": {
         "name": "number",
-        "label": "«Adr.AdrNr»",
+        "label": "Adr.AdrNr",
         "key": true
     },
     "search_term": {
         "name": ["last_name", "first_name"],
-        "label": "«Adr.SuchBeg»",
+        "label": "Adr.SuchBeg",
         "key": false,
         "concat": "part0, part1"
     },
     "salutation_0": {
         "name": "salutation",
-        "label": "«Adr.Re.Asp.Anr[;;;salutation]»",
+        "label": "Adr.Re.Asp.Anr[;;;salutation]",
         "key": false
     },
     "last_name": {
         "name": "last_name",
-        "label": "«Adr.Re.Asp.NNa»",
+        "label": "Adr.Re.Asp.NNa",
         "key": false
     },
     "first_name": {
         "name": "first_name",
-        "label": "«Adr.Re.Asp.VNa»",
+        "label": "Adr.Re.Asp.VNa",
         "key": false
     },
     "full_name": {
         "name": ["first_name", "last_name"],
-        "label": "«Adr.Re.Na2»",
+        "label": "Adr.Re.Na2",
         "key": false,
         "concat": "part0 part1"
     },
     "add_Na3": {
-        "name": "«Adr.Re.Na3»",
-        "subName": "«Adr.Re.Na2»",
+        "name": "Adr.Re.Na3",
+        "subName": "Adr.Re.Na2",
         "label": "Firmenname",
         "key": false,
         "shift_data": true
     },
     "street_houseNumber": {
         "name": ["street", "house_number"],
-        "label": "«Adr.Re.Str»",
+        "label": "Adr.Re.Str",
         "key": false,
         "concat": "part0 part1"
     },
     "zipcode": {
         "name": "zipcode",
-        "label": "«Adr.Re.PLZ»",
+        "label": "Adr.Re.PLZ",
         "key": false
     },
     "city": {
         "name": "city",
-        "label": "«Adr.Re.Ort»",
+        "label": "Adr.Re.Ort",
         "key": false
     },
     "country": {
         "name": "country",
-        "label": "«Adr.Re.LandKennz»",
+        "label": "Adr.Re.LandKennz",
         "key": false
     },
     "email": {
         "name": "email",
-        "label": "«Adr.Re.EMail1»",
+        "label": "Adr.Re.EMail1",
         "key": false
     },
     "telephone": {
         "name": "telephone",
-        "label": "«Adr.Re.Tel»",
+        "label": "Adr.Re.Tel",
         "key": false
     },
     "mobile": {
         "name": "mobile",
-        "label": "«Adr.Re.Asp.MTel»",
+        "label": "Adr.Re.Asp.MTel",
         "key": false
     },
     "fax": {
         "name": "fax",
-        "label": "«Adr.Re.Fax»",
+        "label": "Adr.Re.Fax",
         "key": false
     },
     "company_name": {
@@ -101,7 +112,7 @@
     },
     "salutation_1": {
         "name": "salutation",
-        "label": "«Adr.Re.Na1»",
+        "label": "Adr.Re.Na1",
         "key": false
     },
     "id_number": {
@@ -111,7 +122,7 @@
     },
     "vat_number": {
         "name": "vat_number",
-        "label": "«Adr.UStId»",
+        "label": "Adr.UStId",
         "key": false
     }
 }

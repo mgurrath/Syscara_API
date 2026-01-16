@@ -1,3 +1,10 @@
+"""
+Path configuration module.
+
+This module defines all file paths and directory locations used throughout
+the application, including configuration files, ERP-Admin batch scripts,
+timestamp files, and log directories.
+"""
 import os
 import sys
 
@@ -14,13 +21,13 @@ CFG_DIR = os.path.join(BASE_DIR, 'config')
 ERP_DIR = os.path.join(EXEC_DIR, 'erpadmin')
 LAYOUT_DIR_PATH = os.path.join(ERP_DIR, 'layouts')
 
-# ——— Main Config File ———
+# ï¿½ï¿½ï¿½ Main Config File ï¿½ï¿½ï¿½
 CONFIG_PATH = os.path.join(EXEC_DIR, 'config.json5')
 
-# ——— Constant File ———
+# ï¿½ï¿½ï¿½ Constant File ï¿½ï¿½ï¿½
 CONST_PATH = os.path.join(CFG_DIR,'constants_config.json5')
 
-# ——— ERP-Admin files ———
+# ï¿½ï¿½ï¿½ ERP-Admin files ï¿½ï¿½ï¿½
 ERP = {
     'dblookup':     os.path.join(ERP_DIR, 'dbLookup.bat'),
     'delete':       os.path.join(ERP_DIR, 'deleteDataFromFile.bat'),
@@ -32,7 +39,7 @@ ERP = {
 }
 
 
-# ——— Timestamp files ———
+# ï¿½ï¿½ï¿½ Timestamp files ï¿½ï¿½ï¿½
 TS = {
     'cust':    os.path.join(LOG_TS_DIR, 'customer_timestamp.txt'),
     'veh':     os.path.join(LOG_TS_DIR, 'vehicle_timestamp.txt'),
@@ -45,7 +52,7 @@ TS = {
     'warr':    os.path.join(LOG_TS_DIR, 'work_order_warr_timestamp.txt'),
 }
 
-# ——— Attribute JSONs ———
+# ï¿½ï¿½ï¿½ Attribute JSONs ï¿½ï¿½ï¿½
 ATTR = {
     'cust':     os.path.join(CFG_DIR, 'attributes_customer.json5'),
     'veh':      os.path.join(CFG_DIR, 'attributes_vehicle.json5'),
@@ -59,7 +66,7 @@ ATTR = {
     'pos_id':   os.path.join(CFG_DIR, 'attributes_work_order_position_id.json5'),
 }
 
-# ——— “Extend” JSONs ———
+# ï¿½ï¿½ï¿½ ï¿½Extendï¿½ JSONs ï¿½ï¿½ï¿½
 EXT = {
     'cust':    os.path.join(CFG_DIR, 'extend_customer_data.json5'),
     'veh':     os.path.join(CFG_DIR, 'extend_vehicle_data.json5'),

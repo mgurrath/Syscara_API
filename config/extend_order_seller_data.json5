@@ -1,8 +1,29 @@
+// Order Seller Data Extension Configuration
+// This file defines data transformation operations for seller/user data
+// extracted from sale and work orders.
+//
+// Operations:
+// - replace_from/replace_to: Find and replace substrings
+// - compare_from/expect/found/notFound: Conditional deletion based on comparison
+// - duplicate_column: Mark rows with duplicate values in this column for removal
+//
+// This config ensures:
+// 1. Tab characters are converted to semicolons
+// 2. Orders without seller data are removed
+// 3. Duplicate orders by document number are removed
+// 4. "None" strings are replaced with empty values
 {
+  // Convert tab characters to semicolons for CSV compatibility
   "1": { "label": "all", "replace_from": "\t", "replace_to": ";"},
+
+  // Delete records where seller field is empty
   "2": {"label":  "Verk", "compare_from": "Verk", "expect": "", "notFound": "None","found": "DELETE",
     "accurate": true
   },
+
+  // Remove duplicate order records by document number
   "3": { "label": "BelegNr", "duplicate_column": true},
+
+  // Replace "None" strings with empty values
   "4": {"label": "all","replace_from": "None", "replace_to": ""}
 }

@@ -1,3 +1,17 @@
+// Work Order Data Extension Configuration
+// This file transforms work order data for import into BueroPlus ERP.
+//
+// Key operations:
+// 1-4. Character cleanup and timestamp filtering
+// 5-10. Status-based filtering and customer number validation with ERP lookup
+// 11-14. Customer address number lookup via ERP database
+// 16-29. Document number formatting with prefix based on order category
+// 28-40. Billing flag (abrechnen) lookup and validation
+// 33-36. Article type code assignment based on category
+// 37-48. Reference article lookup and date/vehicle cleanup
+// 43-47. Status/category translation (ORDER->BESTELLUNG, SERVICE->WERKSTATT, etc.)
+// 49-80. Generate seller ID file, convert address to int, filter final records
+// 81-111. Create import files and cleanup temporary columns
 {
   "1":  { "label": "all", "replace_from": "\t", "replace_to": ";" },
   "2":  { "label": "all", "replace_from": "\"", "replace_to": "''" },

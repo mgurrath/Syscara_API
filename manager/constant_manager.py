@@ -1,3 +1,10 @@
+"""
+Constant Manager module for handling configuration constants.
+
+This module loads and manages constants from configuration files,
+substituting tenant-specific values and providing them to other
+modules that need to access configuration values.
+"""
 import json
 import os.path
 import sys
@@ -12,12 +19,33 @@ if getattr(sys, 'frozen', False) and hasattr(sys, '_MEIPASS'):
 else:
     exec_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
+
 class ConstantManager:
+    """
+    Manages configuration constants with tenant-specific substitution.
+
+    This class loads constants from JSON5 configuration files and
+    substitutes tenant-specific values from the main config file.
+    """
+
     def __init__(self):
-            self.constants = self.setup_constant_vars()
+        """Initialize the Constant Manager and load all constants."""
+        self.constants = self.setup_constant_vars()
 
     def setup_constant_vars(self):
+        """
+        Load and setup constants by substituting tenant-specific values.
 
+        Reads both the main config file and constants file, then substitutes
+        tenant-specific values (like BP_Mandant, store IDs, etc.) into the
+        constants configuration.
+
+        Returns:
+            dict: Constants dictionary with tenant values substituted
+
+        Exits:
+            If mandant attribute is missing from config
+        """
         with open(CONFIG_PATH, 'r') as config_file:
             config = json5.load(config_file)
 
@@ -48,7 +76,7 @@ class ConstantManager:
                         for const_attr_dict_key, const_attr_dict_value in const_attr_value.items():
                             # Sofern Konst_Config_Attr eine Liste, dann Tiefensuche machen
                             if isinstance(const_attr_dict_value, list):
-                                # Über Listen-Items iterieren
+                                # ï¿½ber Listen-Items iterieren
                                 for index, item in enumerate(const_attr_dict_value):
                                     # Sofern Listen-Item Mandant-key enthaelt, diesen ersetzen
                                     if mand_conf_key in item:
@@ -66,26 +94,36 @@ class ConstantManager:
                             const_value[const_attr_key] = (str(const_value[const_attr_key])
                                                        .replace(mand_conf_key, mand_conf_value))
 
-
         return constants
 
+    def insert_attributes_constants(self, file_path):
+        """
+        Substitute constants into an attributes configuration file.
 
-    def insert_attributes_constants(self,file_path):
+        This method loads an attributes configuration file and substitutes
+        any constant placeholders (like "const0", "const1", etc.) with actual
+        values from the constants configuration.
 
+        Args:
+            file_path: Path to the attributes JSON5 configuration file
+
+        Returns:
+            dict: Attributes configuration with constants substituted
+        """
         with open(file_path, 'r') as file:
             attributes = json5.load(file)
 
-        #Dynamisch Path extrahieren um Konstanten auszuwählen
+        # Dynamisch Path extrahieren um Konstanten auszuwï¿½hlen
         _,_,target_attribute = file_path.rpartition('\\')
         target_attribute = target_attribute.split('.')[0]
 
-        #Konstanten einlesen und anwenden
+        # Konstanten einlesen und anwenden
         for const_key, const_value in self.constants.items():
 
-            # Dyn. Konstanten für Config auswählen
+            # Dyn. Konstanten fï¿½r Config auswï¿½hlen
             if const_key == target_attribute:
 
-                # Über diese Konstanten-Config iterieren
+                # ï¿½ber diese Konstanten-Config iterieren
                 for const_attr_key, const_attr_value in const_value.items():
 
                     # mit Attributes_config abgleichen und attribute manipulieren
@@ -112,15 +150,26 @@ class ConstantManager:
                                     config_attr_value['concat'] = (config_attr_value['concat']
                                                                    .replace('const0', const_attr_value))
 
-
         return attributes
 
     def insert_extended_data_constants(self, file_path):
+        """
+        Substitute constants into an extended data configuration file.
 
+        Similar to insert_attributes_constants, this method loads an extended
+        data configuration file and substitutes constant placeholders with
+        actual values from the constants configuration.
+
+        Args:
+            file_path: Path to the extended data JSON5 configuration file
+
+        Returns:
+            dict: Extended data configuration with constants substituted
+        """
         with open(file_path, 'r') as file:
             ext_conf_data = json5.load(file)
 
-        # Dynamisch Path extrahieren um Konstanten auszuwählen
+        # Dynamisch Path extrahieren um Konstanten auszuwï¿½hlen
         _, _, target_attribute = file_path.rpartition('\\')
         target_attribute = target_attribute.split('.')[0]
 
@@ -131,7 +180,7 @@ class ConstantManager:
                 # constant-attribute iterieren
                 for const_attr_key, const_attr_value in const_value.items():
 
-                    # Dicts in config-attributen einlesen um Tiefensuche in extended_vehicles machen zu können
+                    # Dicts in config-attributen einlesen um Tiefensuche in extended_vehicles machen zu kï¿½nnen
                     for const_attr_dict_key, const_attr_dict_value in const_attr_value.items():
 
                         # mit extended_config abgleichen und config manipulieren
@@ -160,7 +209,7 @@ class ConstantManager:
                                                 ext_conf_value[conf_attr_key][int(idx_str)] = new_val
                                         else:
 
-                                            # ansonsten einfach übertragen
+                                            # ansonsten einfach ï¿½bertragen
                                             ext_conf_value[conf_attr_key] = const_attr_dict_value
 
 

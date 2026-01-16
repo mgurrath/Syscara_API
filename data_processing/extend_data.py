@@ -1,3 +1,15 @@
+"""
+Data extension and transformation module.
+
+This module provides extensive data manipulation capabilities including:
+- Adding/removing columns
+- String operations (replace, concat, cut, copy)
+- Date conversion and timestamp filtering
+- Database lookups via ERP-Admin
+- Duplicate removal
+- Conditional data modifications
+- Calculations and comparisons
+"""
 import datetime
 import os.path
 import subprocess
@@ -15,7 +27,41 @@ from utils.paths import BASE_DIR, EXEC_DIR
 
 
 class ExtendData:
+    """
+    Transforms and extends data based on configuration rules.
+
+    This class applies a series of data manipulation operations defined in
+    configuration files to transform API data before importing to the ERP system.
+
+    Supported operations include:
+    - Column operations (add, delete, rename)
+    - String manipulation (replace, concat, substring)
+    - Date formatting and timestamp filtering
+    - Database lookups via ERP-Admin
+    - Conditional value assignment
+    - Duplicate detection and removal
+    - Mathematical calculations
+
+    Attributes:
+        processed_data: The data being transformed
+        file_path: Path to the extend configuration file
+        MANDANT: ERP tenant number
+        prev_timestamp: Last sync timestamp for filtering
+        SYNC_OFFSET: Time offset in minutes for sync timestamp
+        buero_plus_data: Cached data from ERP-Admin lookups
+    """
+
     def __init__(self, data, file_path, mandant, prev_timestamp=None, sync_offset=None):
+        """
+        Initialize the ExtendData processor.
+
+        Args:
+            data: List of data dictionaries to transform
+            file_path: Path to the extend configuration JSON5 file
+            mandant: ERP tenant number for database operations
+            prev_timestamp: Last sync timestamp (for timestamp filtering)
+            sync_offset: Optional offset in minutes for sync timestamp
+        """
         self.processed_data = data
         self.file_path = file_path
         self.MANDANT = mandant
@@ -28,7 +74,15 @@ class ExtendData:
 
     @staticmethod
     def load_attributes_from_json(file_path):
+        """
+        Load and parse the extend data configuration file.
 
+        Args:
+            file_path: Path to the extend configuration JSON5 file
+
+        Returns:
+            dict: Parsed configuration with constants substituted
+        """
         Constant_manager = ConstantManager()
 
         attributes =  Constant_manager.insert_extended_data_constants(file_path)
@@ -54,7 +108,7 @@ class ExtendData:
                 # Iterieren ueber den aktuellen Datensatz reversed
                 for entry_index in reversed(range(len(self.processed_data))):
                     inner_loop_active = True
-                    del_row = False # Bool zum möglichen Löschen von Reihen
+                    del_row = False # Bool zum mï¿½glichen Lï¿½schen von Reihen
                     processed_entry = self.processed_data[entry_index] # Reference auf originale Datenreihe zum bearbeiten
 
                     if value['label'] == 'all':
@@ -73,11 +127,11 @@ class ExtendData:
                             # Zeichen in Zellenfeld austauschen
                             self.processed_data[entry_index] = self.replace_proc(processed_entry, value)
                         elif 'rename_to' in value:
-                            # Spaltenname ändern
+                            # Spaltenname ï¿½ndern
                             op_is_present = True
                             self.processed_data[entry_index] = self.rename_proc(processed_entry, value)
                         elif 'delete' in value:
-                            # Spalte löschen
+                            # Spalte lï¿½schen
                             op_is_present = True
                             self.processed_data[entry_index] = self.del_proc(processed_entry, value)
                         elif 'setValue' in value:
@@ -112,7 +166,7 @@ class ExtendData:
 
                         elif 'concat' in value:
                             op_is_present = True
-                            # Alten wert aus Ziel-Spalte löschen
+                            # Alten wert aus Ziel-Spalte lï¿½schen
                             self.processed_data[entry_index] = self.concat_proc(processed_entry, value)
                         elif 'addString' in value:
                             # Substring in Spaltenwert an optionaler Position einfuegen
@@ -151,7 +205,7 @@ class ExtendData:
                                 self.processed_data[entry_index], del_row = self.timestamp_filter_proc(processed_entry, value,
                                                                                                        del_row)
 
-                    # Datenreihe löschen sofern Bool gesetzt
+                    # Datenreihe lï¿½schen sofern Bool gesetzt
                     if del_row:
                         del self.processed_data[entry_index]
 
@@ -172,8 +226,21 @@ class ExtendData:
             print(f"Error: {e}")
             traceback.print_exc()
 
-
     def timestamp_filter_proc(self, processed_entry, value, del_row):
+        """
+        Filter rows based on timestamp comparison.
+
+        Removes rows where the data timestamp is older than the sync timestamp
+        (adjusted by the optional offset).
+
+        Args:
+            processed_entry: The data row to check
+            value: Configuration dict containing 'label' for timestamp column
+            del_row: Current deletion flag
+
+        Returns:
+            tuple: (processed_entry, del_row) - Modified entry and deletion flag
+        """
         # Timestamps einlesen, comparable machen
         BERLIN = ZoneInfo("Europe/Berlin")
 
@@ -282,8 +349,17 @@ class ExtendData:
                                                    replace(value['replace_from'], value['replace_to']))
 
         return processed_entry
-
     def addColumn_proc(self, processed_entry, value):
+        """
+        Add a new column to the data entry.
+
+        Args:
+            processed_entry: The data row to modify
+            value: Configuration dict with 'label', 'value', and optional 'column_index'
+
+        Returns:
+            dict: Modified data entry with new column added
+        """
         # Bei genauer Postition (Spalte) hinzufuegen?
         if 'column_index' in value:
             processed_entry_list = list(processed_entry.items())
@@ -295,7 +371,17 @@ class ExtendData:
 
         return processed_entry
 
-    def replace_proc(self,processed_entry, value):
+    def replace_proc(self, processed_entry, value):
+        """
+        Replace substring in a specific column.
+
+        Args:
+            processed_entry: The data row to modify
+            value: Configuration dict with 'label', 'replace_from', 'replace_to'
+
+        Returns:
+            dict: Modified data entry with replacement applied
+        """
         if value['label'] in processed_entry:
             if value['replace_from'] in str(processed_entry[value['label']]):
                 processed_entry[value['label']] = str(processed_entry[value['label']]).replace(value['replace_from'],
@@ -305,6 +391,19 @@ class ExtendData:
 
 
     def rename_proc(self, processed_entry, value):
+        """
+        Rename a column key in the data entry.
+
+        Args:
+            processed_entry: The data row to modify
+            value: Configuration dict with 'label' (old name) and 'rename_to' (new name)
+
+        Returns:
+            dict: Modified data entry with column renamed
+
+        Raises:
+            KeyError: If the column to rename doesn't exist
+        """
         if value['label'] == value['rename_to']:
             return processed_entry
 
@@ -374,13 +473,30 @@ class ExtendData:
             processed_entry[value['label']] = processed_entry[value['label']][::-1]
 
             processed_entry = self.cutRight_proc(processed_entry, value)
-            # Zurück transformieren um richtigen Wert zu bekommen
+            # Zurï¿½ck transformieren um richtigen Wert zu bekommen
             processed_entry[value['label']] = processed_entry[value['label']][::-1]
         else:
             raise KeyError(f'{value['label']}')
         return processed_entry
 
     def dbLookup_proc(self, processed_entry, value):
+        """
+        Perform database lookup via ERP-Admin to enrich data.
+
+        This method executes a database lookup using ERP-Admin's dbLookup.bat
+        to fetch additional data from the BueroPlus database and merge it with
+        the current data entry.
+
+        Args:
+            processed_entry: The data row to enrich
+            value: Configuration dict with 'label', 'identifier', 'table_name', etc.
+
+        Returns:
+            dict: Modified data entry with looked-up values
+
+        Raises:
+            ValueError: If required columns are missing during lookup
+        """
         # Nachschauen ob DB-Lookup fuer diese Spalte bereits getan wurde, wenn nein ausfuehren
         if not self.buero_plus_data.get(value['label']):
             try:
@@ -710,22 +826,22 @@ class ExtendData:
 
 
     def modify_value(self, processed_entry, label, value, del_row):
-        # Wert ändern sofern nicht alter wert beibehalten wird
+        # Wert ï¿½ndern sofern nicht alter wert beibehalten wird
         if value != 'None' and value != 'DELETE':
             processed_entry[label] = value
 
-        # Reihe löschen sofern "DELETE" als Wert uebergeben wurde
+        # Reihe lï¿½schen sofern "DELETE" als Wert uebergeben wurde
         if value == 'DELETE':
             del_row = True
         return processed_entry, del_row
 
 
     def modify_value_with_addValue(self, processed_entry, label, value, del_row):
-        # Wert ändern sofern nicht alter wert beibehalten wird
+        # Wert ï¿½ndern sofern nicht alter wert beibehalten wird
         if value != 'None' and value != 'DELETE':
             processed_entry[label] = processed_entry[label] + " " + value
 
-        # Reihe löschen sofern "DELETE" als Wert uebergeben wurde
+        # Reihe lï¿½schen sofern "DELETE" als Wert uebergeben wurde
         if value == 'DELETE':
             del_row = True
         return processed_entry, del_row

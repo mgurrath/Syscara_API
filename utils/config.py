@@ -1,3 +1,10 @@
+"""
+Configuration loading module.
+
+This module handles loading configuration from the main config.json5 file,
+providing functions to parse and validate configuration settings for the
+SysCara API integration.
+"""
 import json
 import os
 import sys
@@ -6,24 +13,61 @@ import json5
 
 from utils.paths import CONFIG_PATH
 
+
 def req_paths_are_present(path_list):
+    """
+    Verify that all required file paths exist.
+
+    Args:
+        path_list: List of file paths to verify
+
+    Exits:
+        If any path in the list doesn't exist
+    """
     for path in path_list:
         verify_path_exists(path)
 
 
 def verify_path_exists(file_path):
+    """
+    Verify that a file or directory path exists.
+
+    Args:
+        file_path: Path to verify
+
+    Exits:
+        If the path doesn't exist
+    """
     if not os.path.exists(file_path):
         print(f"Error: Necessary File or Directory: {file_path} doesnt exist or cant be found, please ensure its present")
         sys.exit(1)
 
 
 def _read_raw():
+    """
+    Read the mandant section from the main config file.
+
+    Returns:
+        dict: The mandant configuration dictionary
+    """
     with open(CONFIG_PATH, 'r') as f:
         return json5.load(f).get("mandant", {})
 
 
 def load_all():
+    """
+    Load all configuration values from the config file.
 
+    Parses the mandant configuration and splits multi-tenant values
+    (separated by |) into lists. Validates that tenant and store_id
+    have a 1:1 relationship.
+
+    Returns:
+        tuple: (dict of configuration lists, int count of tenants)
+
+    Exits:
+        If tenant and store_id counts don't match
+    """
     data = _read_raw()
 
     # Config-Attr. mit Sep. einlesen sofern mehrere Mandanten gegeben
@@ -52,7 +96,16 @@ def load_all():
     return lists, count
 
 def pick(lists, idx):
+    """
+    Extract configuration for a specific tenant index.
 
+    Args:
+        lists: Dictionary of configuration lists from load_all()
+        idx: Index of the tenant to extract configuration for
+
+    Returns:
+        dict: Configuration dictionary with values for the specific tenant
+    """
     mandant =               lists["mandant"][idx]
     store_id =              lists["store_id"][idx]
     loop =                  lists["loop"].upper() not in ('FALSE', 'FALSCH', '')

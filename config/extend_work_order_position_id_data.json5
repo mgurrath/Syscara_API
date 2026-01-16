@@ -1,3 +1,13 @@
+// Work Order Position ID (Warranty Head) Data Extension Configuration
+// This file transforms warranty order header data for warranty processing.
+//
+// Key operations:
+// 1-4. Remove duplicates, add article type, prefix cancellations
+// 6-9. Customer address validation for internal orders
+// 10-16. Date formatting and billing flag validation
+// 17-25. Article number lookup and status translation to "GARANTIE"
+// 20-25. Translate categories to warranty descriptions
+// 29-31. Cleanup temporary columns
 {
   "1": { "label": "all", "replace_from": "\t", "replace_to": ";" },
   "2": { "label": "all", "replace_from": "\"", "replace_to": "''" },

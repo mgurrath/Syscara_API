@@ -1,3 +1,13 @@
+// Work Order Attributes Configuration
+// This file defines how work order data is mapped from SysCara API responses
+// to the BueroPlus ERP system.
+//
+// Field Groups:
+// - dummy_*: Temporary/auxiliary fields used during processing
+// - vog_*: Order document fields (dates, customer info, descriptions)
+// - license_plate, vog_sel*: Vehicle-related fields
+// - user_id: Sales person ID for fetching seller data
+// - update_date: For timestamp filtering
 {
   "dummy_vog_belegNr": {
     "name": {

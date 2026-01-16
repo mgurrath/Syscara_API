@@ -1,3 +1,11 @@
+// Sale Order Equipment Data Extension Configuration
+// This file transforms sale order position/equipment data.
+//
+// Key operations:
+// 1-5. Character cleanup (tabs, quotes, None values, decimal format)
+// 6-10. Article number validation - set to "Sonstige" (miscellaneous) if invalid
+// 11. Remove newlines from descriptions
+// 7. Remove duplicate positions
 {
   "1": { "label": "all", "replace_from": "\t", "replace_to": ";"},
   "2": { "label": "all", "replace_from": "\"", "replace_to": "''"},

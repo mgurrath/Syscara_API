@@ -1,3 +1,11 @@
+// Vehicle Document Attributes Configuration
+// This file defines how vehicle document metadata is mapped from SysCara API
+// to the ERP system. Documents are then fetched separately by ID.
+//
+// Fields:
+// - id, name, type: Document identification fields
+// - date: Last modification date (used for timestamp filtering)
+// - vehicle_id: Links document to vehicle (with constant prefix)
 {
   "id": {
     "name": "id",

@@ -1,3 +1,15 @@
+// Work Order Position (Warranty) Data Extension Configuration
+// This file transforms warranty position data for warranty claims processing.
+//
+// Key operations:
+// 1-8. Character cleanup, filter for WARRANTY regulator, address validation
+// 9-17. Customer address lookup via ERP database
+// 18-32. Document number formatting with warranty prefix
+// 25-43. Billing flag lookup and validation
+// 30-39. Decimal conversion, article validation, unit addition
+// 44-56. Cleanup and regulator translation (CUSTOMER->KUNDE, WARRANTY->GARANTIE)
+// 47-52. Discount calculation for internal/warranty positions
+// 54-56. Generate import file and cleanup
 {
   "1": { "label": "all", "replace_from": "\t", "replace_to": ";" },
   "2": { "label": "all", "replace_from": "\"", "replace_to": "''" },

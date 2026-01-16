@@ -1,3 +1,16 @@
+// Work Order Equipment Attributes Configuration
+// This file defines how work order equipment/position data is mapped.
+// The "parent": "equipment" setting tells the extractor to iterate over
+// the equipment array within each work order.
+//
+// Field Groups:
+// - beleg_nr, status, adr_nr: Order reference fields
+// - vpo_*: Position details (article number, description, price, quantity, weight)
+// - department: Equipment category (Werk, Teile, etc.)
+// - planed_time, struckoff_time: Labor time tracking
+// - regulator: Billing type (CUSTOMER, WARRANTY, INTERNAL)
+// - remarks, quality, text_sales, text_work: Text descriptions
+// - storage, storage_pos: Warehouse location
 {
   "parent": "equipment",
   "beleg_nr": {

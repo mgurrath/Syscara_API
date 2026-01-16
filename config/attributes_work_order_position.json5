@@ -1,3 +1,9 @@
+// Work Order Position Attributes Configuration
+// Similar to equipment attributes, but maps text fields differently.
+// Used for work order position imports.
+//
+// The "parent": "equipment" setting iterates over the equipment array.
+// Note: text_* fields are mapped to different placeholders than equip config.
 {
   "parent": "equipment",
   "beleg_nr": {

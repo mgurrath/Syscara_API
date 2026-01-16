@@ -1,3 +1,9 @@
+"""
+Vehicle synchronization task module.
+
+This module handles the synchronization of vehicle and vehicle document data
+from the SysCara API to the BueroPlus ERP system.
+"""
 import glob
 from datetime import datetime
 import os
@@ -23,7 +29,31 @@ from utils.paths import BASE_DIR, EXT, ATTR, TS, EXEC_DIR, ERP
 
 
 class VehicleSync:
+    """
+    Orchestrates the vehicle data synchronization process.
+
+    This class fetches vehicle and vehicle document data from SysCara API,
+    processes it through the data pipeline, and imports it into the
+    BueroPlus ERP system.
+
+    Attributes:
+        syscara_manager: Manager for SysCara API calls
+        MANDANT: ERP tenant number
+        STORE_ID: Store ID to filter vehicles by
+        SYNC_DATE: Specific date to sync from (overrides timestamps)
+        SYNC_OFFSET: Time offset in minutes for sync timestamp
+        IMPORT_ACTIVE: Whether to actually import to ERP
+        FULL_VEHICLE_SYNC: Whether to sync all vehicles regardless of store
+    """
+
     def __init__(self, syscara_manager, config):
+        """
+        Initialize the VehicleSync processor.
+
+        Args:
+            syscara_manager: Manager for SysCara API calls
+            config: Configuration dictionary with sync settings
+        """
         self.syscara_manager = syscara_manager
         self.MANDANT = config['mandant']
         self.STORE_ID = config['store_id']
@@ -33,7 +63,13 @@ class VehicleSync:
         self.FULL_VEHICLE_SYNC = config['full_vehicle_sync']
 
     def call(self):
+        """
+        Execute the vehicle synchronization process.
 
+        This is the main entry point that coordinates:
+        1. Vehicle data
+        2. Vehicle documents
+        """
         # Abrufen, Aufbereiten und Importieren der Fahrzeug Daten
         self.get_vehicles()
 
@@ -42,6 +78,12 @@ class VehicleSync:
 
 
     def get_vehicles(self):
+        """
+        Fetch, process, and import vehicle data.
+
+        Reads vehicle data from SysCara API, processes it through the pipeline,
+        and imports it to the BueroPlus ERP system.
+        """
         # Zeitstempel einlesen, (SYNC_DATE) wird priorisiert.
         vehicle_ts = self.SYNC_DATE or self._read_ts(TS['veh']) or ""
 
@@ -105,6 +147,17 @@ class VehicleSync:
 
 
     def get_vehicle_doc(self):
+        """
+        Fetch and import vehicle document data.
+
+        This method:
+        1. Fetches vehicle document metadata from SysCara API
+        2. Filters documents based on timestamp
+        3. Downloads document files as base64
+        4. Converts to image files
+        5. Imports to ERP via insertDoc batch script
+        6. Cleans up temporary files
+        """
         # Zeitstempel einlesen
 
         veh_doc_ts = self.SYNC_DATE or self._read_ts(TS['veh_doc']) or ""
@@ -184,7 +237,20 @@ class VehicleSync:
             print('Fahrzeug-Dokument Daten wurden nicht geliefert.')
 
     def _run_erp_export(self, job_type: str, job_name: str, **payload) -> tuple[int | Any, str, str]:
+        """
+        Execute an ERP-Admin batch script for importing data.
 
+        Args:
+            job_type: Type of ERP job (e.g., 'import', 'insertDoc')
+            job_name: Display name for the job
+            **payload: Additional parameters for the ERP job
+
+        Returns:
+            tuple: (returncode, stdout, stderr)
+
+        Raises:
+            ERPJobExecutionError: If the ERP job fails to start or execute
+        """
         payload.setdefault("job_name", job_name)
 
         cmd = ERPJobSpec(job_type=job_type, mandant=self.MANDANT, payload=payload).build_cmd_args()
@@ -220,6 +286,16 @@ class VehicleSync:
 
     @staticmethod
     def _conv_to_csv_file(data: list[dict[str, Any]], header: bool, debug: bool, dest_dir: str, file_name: str) -> None:
+        """
+        Convert data to CSV file format.
+
+        Args:
+            data: List of dictionaries to convert
+            header: Whether to include header row in CSV
+            debug: Whether to create debug files (XLSX view)
+            dest_dir: Destination directory name
+            file_name: Output filename without extension
+        """
         # Abspeichern der Daten in CSV
         if not header:
             conv_data_to_csv_0_header(data, dest_dir, file_name)
@@ -234,11 +310,37 @@ class VehicleSync:
 
 
     def _fetch_data(self, method_name: str, args: list[str | Any]):
-            return getattr(self.syscara_manager, method_name)(*args)
+        """
+        Fetch data from SysCara API using the specified manager method.
+
+        Args:
+            method_name: Name of the method to call on syscara_manager
+            args: Arguments to pass to the method
+
+        Returns:
+            The result of the API call
+        """
+        return getattr(self.syscara_manager, method_name)(*args)
 
 
     def _process_pipeline(self, data, extract_data=None, build_data=None, extend_data=None,
                           attributes_file_path=None, operator_file_path=None, prev_timestamp=None, sync_offset=None):
+        """
+        Process data through the extraction, building, and extension pipeline.
+
+        Args:
+            data: Raw data to process
+            extract_data: Whether to extract attributes
+            build_data: Whether to build core data structure
+            extend_data: Whether to apply data transformations
+            attributes_file_path: Path to attributes configuration
+            operator_file_path: Path to extend data configuration
+            prev_timestamp: Previous sync timestamp for filtering
+            sync_offset: Time offset in minutes for sync
+
+        Returns:
+            list: Processed data ready for import
+        """
         # Relevante Attribute extrahieren
         if extract_data:
             data = ExtractAttributes(attributes_file_path).extract_attributes(data)
@@ -254,6 +356,18 @@ class VehicleSync:
 
     @staticmethod
     def _read_ts(ts_path: str) -> str | None:
+        """
+        Read timestamp from file.
+
+        Args:
+            ts_path: Path to the timestamp file
+
+        Returns:
+            str or None: Timestamp string, or None if file doesn't exist
+
+        Exits:
+            If an error occurs reading the file
+        """
         try:
             if is_ts_present(ts_path):
                 with open(ts_path, 'r') as timestamp_file:
@@ -265,6 +379,14 @@ class VehicleSync:
             sys.exit(1)
 
     def _update_ts(self, ts_path: str) -> None:
+        """
+        Update timestamp file with current datetime.
+
+        Only updates if SYNC_DATE is not set (manual sync mode).
+
+        Args:
+            ts_path: Path to the timestamp file to update
+        """
         if not self.SYNC_DATE:
             now = datetime.now()
             with open(ts_path, "w") as timestamp_file:

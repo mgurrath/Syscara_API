@@ -1,3 +1,6 @@
+// SysCara Constants Configuration
+// This file maps attribute names and configuration values to constants defined in config.json5
+// The ConstantManager module uses this to substitute placeholders like "const0" with actual values
 {
   "extend_customer_data": {
     "1": {"value": "BP_CUSTOMER_Status"}

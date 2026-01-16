@@ -1,3 +1,14 @@
+// Work Order Equipment Data Extension Configuration
+// This file transforms work order equipment/position data.
+//
+// Key operations:
+// 1-8. Character cleanup, status filtering, department validation
+// 9-17. Customer address lookup and validation
+// 18-32. Document number formatting with category-based prefix
+// 31-43. Billing flag lookup and validation
+// 36-39. Decimal format conversion and article number validation
+// 40-50. Regulator (billing type) translation and discount calculation
+// 51-64. Storage location merging and column cleanup
 {
   "1": { "label": "all", "replace_from": "\t", "replace_to": ";" },
   "2": { "label": "all", "replace_from": "\"", "replace_to": "''" },

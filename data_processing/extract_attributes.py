@@ -1,3 +1,10 @@
+"""
+Attribute extraction module for processing raw API data.
+
+This module extracts specific attributes from nested API response structures
+based on configuration files, supporting parent-child relationships and
+nested data extraction.
+"""
 import json
 import sys
 import traceback
@@ -6,11 +13,35 @@ from manager.constant_manager import ConstantManager
 
 
 class ExtractAttributes:
+    """
+    Extracts attributes from raw API response data.
+
+    This class handles:
+    - Loading attribute configurations with constant substitution
+    - Extracting attributes from nested data structures
+    - Handling parent-child relationships in data
+    - Supporting list-based attribute extraction
+    """
+
     def __init__(self, file_path):
+        """
+        Initialize the ExtractAttributes processor.
+
+        Args:
+            file_path: Path to the attributes configuration file
+        """
         self.file_path = file_path
 
-
     def load_attributes_from_json(self, file_path):
+        """
+        Load attribute configuration from a JSON file.
+
+        Args:
+            file_path: Path to the attributes JSON5 configuration file
+
+        Returns:
+            dict: Processed attributes configuration with constants substituted
+        """
         # Statische Methode zum Laden der Attributskonfiguration aus einer JSON-Datei
         Constant_manager = ConstantManager()
 
@@ -18,27 +49,43 @@ class ExtractAttributes:
 
         return attributes
 
-
     def extract_attributes(self, processing_data_list):
+        """
+        Extract attributes from a list of data structures based on configuration.
+
+        This method processes raw API data and extracts specific attributes
+        defined in the configuration file, handling nested structures and
+        parent-child relationships.
+
+        Args:
+            processing_data_list: List of raw data dictionaries from API
+
+        Returns:
+            list: List of extracted attribute dictionaries
+
+        Raises:
+            KeyError: If required column is missing in data
+            Exception: For other processing errors
+        """
         try:
             # Extrahiert Attribute aus den verarbeiteten Daten
             attributes_info = self.load_attributes_from_json(self.file_path)
 
             extracted_data = []  # Liste zur Speicherung der extrahierten Daten
 
-            # Iteriere über die Raw Daten
+            # Iteriere ï¿½ber die Raw Daten
             for processing_data in processing_data_list:
 
-                # Auf ID->Dict Struktur überprüfen
+                # Auf ID->Dict Struktur ueberpruefen
                 key_amount = len(processing_data.keys())
 
                 # Einbettungen entfernen
                 first_child = next(iter(processing_data.values()))
 
-                # Auf eine weitere Einbettung überprüfen
+                # Auf eine weitere Einbettung ueberpruefen
                 if isinstance(first_child, dict) and key_amount == 1:
                     for data_key, data in processing_data.items():
-                        # Auf Parent-Child Hierachie überprüfen
+                        # Auf Parent-Child Hierachie ueberpruefen
                         if 'parent' in attributes_info:
                             parent_attr = attributes_info['parent']
                             self.extract_attr_parent_proc(data, extracted_data, attributes_info, parent_attr)
@@ -61,8 +108,19 @@ class ExtractAttributes:
             print(f"Error: {e}")
             traceback.print_exc()
 
-
     def extract_attr_parent_proc(self, data, extracted_data, attributes_info, parent_attr):
+        """
+        Process data structures with parent-child relationships.
+
+        When the configuration specifies a parent attribute, this method
+        finds all child objects and processes each one separately.
+
+        Args:
+            data: Raw data dictionary containing parent-child structure
+            extracted_data: List to append extracted attributes to
+            attributes_info: Configuration dict for attribute extraction
+            parent_attr: Path to the child objects in the data structure
+        """
         extracted_attributes = {}
 
         # Parent-Attribute in Datenstruktur finden und Kind-Objekte Anzahl ausfindig machen
@@ -75,9 +133,21 @@ class ExtractAttributes:
 
             self.extract_attr_proc(processed_data,extracted_data,attributes_info)
 
-
-
     def replace_parent_with_child(self, data, parent_attr, child):
+        """
+        Replace a parent object with a specific child object in the data structure.
+
+        This method performs a deep search through nested dictionaries to
+        locate and replace the parent attribute with a specific child object.
+
+        Args:
+            data: The data structure to modify
+            parent_attr: Path to the parent attribute (can be nested dict)
+            child: The child object to replace the parent with
+
+        Returns:
+            dict: Modified data structure with child replacing parent
+        """
         isFirst = True
         target_dict = None
         parent_dict = None
@@ -110,8 +180,17 @@ class ExtractAttributes:
 
         return data
 
-
     def find_parent_attr_amount(self, data, parent_attr):
+        """
+        Find the number of child objects under a parent attribute.
+
+        Args:
+            data: The data structure to search
+            parent_attr: Path to the parent attribute (can be nested dict)
+
+        Returns:
+            tuple: (list of child objects, count of children)
+        """
         # sofern dict (also neseted Parent-Attribut), rekursiv iterieren bis negiert ist
         child_count = 0
         isFirst = True
@@ -142,9 +221,19 @@ class ExtractAttributes:
 
         return childs, child_count
 
-
     def extract_attr_proc(self, data, extracted_data, attributes_info):
-        # Extrahiere Attribute aus den Daten gemäß der Konfiguration
+        """
+        Extract attributes from data based on configuration.
+
+        This is the core extraction method that iterates through the
+        configuration and extracts corresponding values from the data.
+
+        Args:
+            data: Raw data dictionary to extract from
+            extracted_data: List to append extracted attributes to
+            attributes_info: Configuration dict defining what to extract
+        """
+        # Extrahiere Attribute aus den Daten gemï¿½ï¿½ der Konfiguration
         extracted_attributes = {}
 
         for attr_name, attr_info in attributes_info.items():
@@ -153,7 +242,7 @@ class ExtractAttributes:
             if isinstance(attr_info, str):
                 continue
 
-            # Attribute auf Listen überprüfen und ggf. als diese behandeln
+            # Attribute auf Listen ï¿½berprï¿½fen und ggf. als diese behandeln
             if isinstance(attr_info["name"], list):
                 attr_value = []
 
@@ -176,15 +265,27 @@ class ExtractAttributes:
                     attr_value = self.get_attr_data_rek(data, target_attr)
 
 
-            # Füge das Attribut zum extrahierten Daten-Wörterbuch hinzu
+            # Fï¿½ge das Attribut zum extrahierten Daten-Wï¿½rterbuch hinzu
             extracted_attributes[attr_info["label"]] = attr_value
 
 
-        # Wenn alle Attribute erfolgreich extrahiert wurden, füge das extrahierte Daten-Woerterbuch hinzu
+        # Wenn alle Attribute erfolgreich extrahiert wurden, fï¿½ge das extrahierte Daten-Woerterbuch hinzu
         extracted_data.append(extracted_attributes)
 
-
     def get_attr_data_rek(self, data, target_property):
+        """
+        Recursively retrieve attribute data from nested dictionaries.
+
+        This method performs a deep search through nested dictionaries
+        to locate and return the value at the specified path.
+
+        Args:
+            data: The data dictionary to search
+            target_property: Path to the target property (can be nested dict)
+
+        Returns:
+            str: The found value, stripped of whitespace, or empty string if not found
+        """
         temp_data = None
         isFirst = True
 

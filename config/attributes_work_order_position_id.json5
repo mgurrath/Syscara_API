@@ -1,3 +1,11 @@
+// Work Order Position ID Attributes Configuration
+// This file defines attribute mapping for warranty position records.
+// Used for warranty/claim processing with embedded vehicle information.
+//
+// Key differences from standard work order config:
+// - Uses DUMMY_ prefix for auxiliary fields
+// - Extracts status, category, and vehicle details for warranty claims
+// - Includes progress.check for completion tracking
 {
   "dummy_vog_beleg_nr": {
     "name": {

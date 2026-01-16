@@ -1,3 +1,11 @@
+// Sale Order Selector Data Extension Configuration
+// This file transforms sale order selector data used for categorization.
+//
+// Key operations:
+// 1-3. Tab conversion, status validation, reference checking
+// 4-9. Add and lookup VAT rate and article number from ERP
+// 10-15. Cleanup temporary columns and invert VAT boolean logic
+//    (Nein -> WAHR for taxable, Ja -> FALSCH for exempt)
 {
   "1": { "label": "all", "replace_from": "\t", "replace_to": ";" },
   "2": { "label": "Status", "compare_from": "Status", "expect": "ORDER", "notFound": "DELETE", "found": "None" },

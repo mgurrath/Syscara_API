@@ -1,3 +1,12 @@
+// Sale Order Attributes Configuration
+// This file defines how sale order data is mapped from SysCara API to the ERP.
+// Extracts both core order fields and related vehicle information.
+//
+// Field Groups:
+// - vog_*: Order document fields (BelegNr, dates, customer info, vehicle reference)
+// - sale_orders_*: Vehicle details embedded in the sale order
+// - user_id: Sales person ID for fetching seller data
+// - update_date: For timestamp filtering
 {
   "vog_belegNr": {
     "name": {
@@ -90,6 +99,7 @@
     "key": false,
     "concat": "part0 part1 part2, VIN: part3 (SYSCARA)"
   },
+  // Vehicle details (with constants substituted from constants_config.json5)
   "sale_orders_numberPlate": {
     "name": "None",
     "label": "%SALE_ORDERS_NumberPlate%",

@@ -1,3 +1,11 @@
+// Sale Order Discount Attributes Configuration
+// This file defines fields for extracting discount information from sale orders.
+//
+// Extracts:
+// - vog_beleg_nr: Document number (with constant prefix)
+// - status: Order status
+// - prices_*: All price types (list, offer, export) for discount calculation
+// - customer_country: Customer country (may affect tax rates)
 {
   "vog_beleg_nr": {
     "name": {
