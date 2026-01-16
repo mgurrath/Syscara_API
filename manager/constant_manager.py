@@ -166,6 +166,7 @@ class ConstantManager:
         Returns:
             dict: Extended data configuration with constants substituted
         """
+
         with open(file_path, 'r') as file:
             ext_conf_data = json5.load(file)
 
