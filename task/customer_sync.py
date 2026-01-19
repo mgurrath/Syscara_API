@@ -216,11 +216,13 @@ class CustomerSync:
 
         return proc_cust_data
 
+
     def _fetch_customer_data(self, customer_ts: str) -> list[dict[str, Any]]:
         if self.FULL_ADDRESS_SYNC:
             return self.syscara_manager.get_customer_data_from_orders(customer_ts, '', self.SYNC_OFFSET)
         else:
             return self.syscara_manager.get_customer_data_from_orders(customer_ts, self.STORE_ID, self.SYNC_OFFSET)
+
 
     @staticmethod
     def _read_ts(ts_path: str) -> str | None:
@@ -246,7 +248,9 @@ class CustomerSync:
             print(f'Error at handling timestamp files: {e}')
             sys.exit(1)
 
-    def _update_ts(self, ts_path: str) -> None:
+
+    @staticmethod
+    def _update_ts(ts_path: str) -> None:
         """
         Update timestamp file with current datetime.
 
@@ -255,7 +259,6 @@ class CustomerSync:
         Args:
             ts_path: Path to the timestamp file to update
         """
-        if not self.SYNC_DATE:
-            now = datetime.now()
-            with open(ts_path, "w") as timestamp_file:
-                timestamp_file.write(str(now))
+        now = datetime.now()
+        with open(ts_path, "w") as timestamp_file:
+            timestamp_file.write(str(now))

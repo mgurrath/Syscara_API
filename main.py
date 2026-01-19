@@ -9,7 +9,7 @@ from auth.authenticator import Authenticator
 from task.customer_sync import CustomerSync
 from task.sale_sync import SaleSync
 from task.vehicle_sync import VehicleSync
-from task.work import Work
+from task.work_sync import WorkSync
 from utils.helper import load_ts_structure
 from utils.paths import PATH_LIST, BASE_DIR, EXEC_DIR
 
@@ -56,7 +56,7 @@ if __name__ == "__main__":
                 'customer': CustomerSync,
                 'vehicle': VehicleSync,
                 'sale': SaleSync,
-                'work': Work
+                'work': WorkSync
             }
 
             # Module_access am Underscore trennen

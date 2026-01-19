@@ -378,7 +378,8 @@ class VehicleSync:
             print(f'Error at handling timestamp files: {e}')
             sys.exit(1)
 
-    def _update_ts(self, ts_path: str) -> None:
+    @staticmethod
+    def _update_ts(ts_path: str) -> None:
         """
         Update timestamp file with current datetime.
 
@@ -387,7 +388,6 @@ class VehicleSync:
         Args:
             ts_path: Path to the timestamp file to update
         """
-        if not self.SYNC_DATE:
-            now = datetime.now()
-            with open(ts_path, "w") as timestamp_file:
-                timestamp_file.write(str(now))
+        now = datetime.now()
+        with open(ts_path, "w") as timestamp_file:
+            timestamp_file.write(str(now))

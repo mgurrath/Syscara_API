@@ -101,7 +101,7 @@ class SaleSync:
         print('Starte Abruf von Sale-Order-Daten...')
 
         # API-Abruf von Sale Vorgaengen
-        short_sale_order_ts = sale_order_ts.split(' ')[0] # Da API-Abruf nur mit Datum=YYYY-MM-DD erfolt
+        short_sale_order_ts = sale_order_ts.split(' ')[0] # Da API-Abruf nur mit Datum=YYYY-MM-DD erfolgt
         sale_order_data_list = self._fetch_data('get_sale_order_data_by_date', [short_sale_order_ts,
                                                                                 self.STORE_ID])
 
@@ -615,7 +615,8 @@ class SaleSync:
             sys.exit(1)
 
 
-    def _update_ts(self, ts_path: str) -> None:
+    @staticmethod
+    def _update_ts(ts_path: str) -> None:
         """
         Update timestamp file with current datetime.
 
@@ -624,7 +625,6 @@ class SaleSync:
         Args:
             ts_path: Path to the timestamp file to update
         """
-        if not self.SYNC_DATE:
-            now = datetime.now()
-            with open(ts_path, "w") as timestamp_file:
-                timestamp_file.write(str(now))
+        now = datetime.now()
+        with open(ts_path, "w") as timestamp_file:
+            timestamp_file.write(str(now))

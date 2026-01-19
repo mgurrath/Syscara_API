@@ -24,7 +24,7 @@ from utils.helper import is_ts_present
 from utils.paths import TS, ATTR, EXT, BASE_DIR, EXEC_DIR, ERP
 
 
-class Work:
+class WorkSync:
     """
     Orchestrates the work order data synchronization process.
 
@@ -570,7 +570,8 @@ class Work:
             sys.exit(1)
 
 
-    def _update_ts(self, ts_path: str) -> None:
+    @staticmethod
+    def _update_ts(ts_path: str) -> None:
         """
         Update timestamp file with current datetime.
 
@@ -579,7 +580,6 @@ class Work:
         Args:
             ts_path: Path to the timestamp file to update
         """
-        if not self.SYNC_DATE:
-            now = datetime.now()
-            with open(ts_path, "w") as timestamp_file:
-                timestamp_file.write(str(now))
+        now = datetime.now()
+        with open(ts_path, "w") as timestamp_file:
+            timestamp_file.write(str(now))
