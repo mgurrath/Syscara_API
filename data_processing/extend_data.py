@@ -733,22 +733,22 @@ class ExtendData:
         else:
             # Zahlen abfragen
             if 'numberGreaterThan' in value and 'numberSmallerThan' in value:
-                if value['numberSmallerThan'] < float(cmp_col) < value[
-                    'numberGreaterThan']:
+                if float(value['numberSmallerThan']) < float(cmp_col) < float(value[
+                    'numberGreaterThan']):
                     processed_entry, del_row = self.modify_value(processed_entry, value['label'],
                                                                     value['found'], del_row)
                 else:
                     processed_entry, del_row = self.modify_value(processed_entry, value['label'],
                                                                     value['notFound'], del_row)
             elif 'numberGreaterThan' in value:
-                if value['numberGreaterThan'] < float(cmp_col):
+                if float(value['numberGreaterThan']) < float(cmp_col):
                     processed_entry, del_row = self.modify_value(processed_entry, value['label'],
                                                                     value['found'], del_row)
                 else:
                     processed_entry, del_row = self.modify_value(processed_entry, value['label'],
                                                                     value['notFound'], del_row)
             elif 'numberSmallerThan' in value:
-                if value['numberSmallerThan'] > float(cmp_col):
+                if float(value['numberSmallerThan']) > float(cmp_col):
                     processed_entry, del_row = self.modify_value(processed_entry, value['label'],
                                                                     value['found'], del_row)
                 else:
