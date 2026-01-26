@@ -39,7 +39,7 @@
   "14": { "label": "Vog.AdrNr", "compare_from": "Vog.AdrNr", "expect": "", "found": "DELETE", "notFound": "None", "accurate": true },
   "15": { "label": "DUMMY_AdrNr", "delete": true },
   "16": { "label": "Vog.Dat", "cutRight": true, "position": 10 },
-  "17": { "label": "Vog.Dat", "replace_from": "-", "replace_to": "" },
+  "17": { "label": "Vog.Dat", "date": true },
   "18": { "label": "Vog.BelegNr", "add_column": true, "value": "", "column_index": 1 },
   "19": { "label": "Vog.BelegNr", "copyMid": true, "input_col": "DUMMY_Vog.BelegNr", "position": 1, "amount": 2, "extraction": "extract" },
   "20": { "label": "DUMMY_Vog.BelegNr", "copyMid": true, "input_col": "DUMMY_Vog.BelegNr", "position": 1, "amount": 2, "extraction": "except" },
