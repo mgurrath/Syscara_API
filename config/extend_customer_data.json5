@@ -60,13 +60,15 @@
   "34": { "label": "«Adr.AdrNr»", "compare_from": "«Adr.AdrNr»", "expect": "", "found": "DELETE", "notFound": "None", "accurate": true},
   // Remove duplicate customer records
   "35": { "label": "none", "duplicate": true},
-  // Remove special characters from search term
-  "36": { "label": "«Adr.SuchBeg»", "replace_from": "?", "replace_to": " "},
-  "37": { "label": "«Adr.SuchBeg»", "replace_from": "|", "replace_to": " "},
-  "38": { "label": "«Adr.SuchBeg»", "replace_from": "#", "replace_to": " "},
-  "39": { "label": "«Adr.SuchBeg»", "replace_from": "!", "replace_to": " "},
   // Copy company name if salutation is "Firma"
-  "40": { "label": "«Adr.SuchBeg»", "copy": true ,"input_col": "«Adr.Re.Na2»", "comp_col": "«Adr.Re.Asp.Anr[;;;salutation]»", "comp_val": "Firma", "accurate": true},
+  "36": { "label": "«Adr.SuchBeg»", "copy": true ,"input_col": "«Adr.Re.Na2»", "comp_col": "«Adr.Re.Asp.Anr[;;;salutation]»", "comp_val": "Firma", "accurate": true},
+  // Remove special characters from search term
+  "37": { "label": "«Adr.SuchBeg»", "replace_from": "?", "replace_to": " "},
+  "38": { "label": "«Adr.SuchBeg»", "replace_from": "|", "replace_to": " "},
+  "39": { "label": "«Adr.SuchBeg»", "replace_from": "#", "replace_to": " "},
+  "40": { "label": "«Adr.SuchBeg»", "replace_from": "!", "replace_to": " "},
+  "41": { "label": "«Adr.SuchBeg»", "replace_from": "[", "replace_to": " "},
+  "42": { "label": "«Adr.SuchBeg»", "replace_from": "]", "replace_to": " "},
   // Replace "None" strings with empty values
-  "41": {"label": "all","replace_from": "None", "replace_to": ""}
+  "43": {"label": "all","replace_from": "None", "replace_to": ""}
 }

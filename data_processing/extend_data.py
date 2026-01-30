@@ -72,6 +72,7 @@ class ExtendData:
         self.attributes = self.load_attributes_from_json(self.file_path)
         self.extend_data()
 
+
     @staticmethod
     def load_attributes_from_json(file_path):
         """
@@ -88,6 +89,7 @@ class ExtendData:
         attributes =  Constant_manager.insert_extended_data_constants(file_path)
 
         return attributes
+
 
     def extend_data(self):
         try:
@@ -226,6 +228,7 @@ class ExtendData:
             print(f"Error: {e}")
             traceback.print_exc()
 
+
     def timestamp_filter_proc(self, processed_entry, value, del_row):
         """
         Filter rows based on timestamp comparison.
@@ -287,6 +290,7 @@ class ExtendData:
 
         return processed_entry
 
+
     def conv_date_proc(self, processed_entry, value):
 
         old_date = processed_entry[value['label']]
@@ -304,6 +308,7 @@ class ExtendData:
             processed_entry[value['label']] = formatted_date
 
         return processed_entry
+
 
     def skip_config_proc(self, skip_configs, value):
         # Config-Anzahl zum Skippen einlesen sofern Konstante TRUE/FALSE ist
@@ -341,6 +346,7 @@ class ExtendData:
 
         return filtered_data, del_row
 
+
     def replace_all_proc(self, processed_entry, value):
         processed_entry_copy = processed_entry.copy()
         for entry_attr_key, entry_attr_value in processed_entry_copy.items():
@@ -349,6 +355,8 @@ class ExtendData:
                                                    replace(value['replace_from'], value['replace_to']))
 
         return processed_entry
+
+
     def addColumn_proc(self, processed_entry, value):
         """
         Add a new column to the data entry.
@@ -370,6 +378,7 @@ class ExtendData:
             processed_entry[value['label']] = value['value']
 
         return processed_entry
+
 
     def replace_proc(self, processed_entry, value):
         """
@@ -479,6 +488,7 @@ class ExtendData:
             raise KeyError(f'{value['label']}')
         return processed_entry
 
+
     def dbLookup_proc(self, processed_entry, value):
         """
         Perform database lookup via ERP-Admin to enrich data.
@@ -566,6 +576,7 @@ class ExtendData:
 
         return processed_entry
 
+
     def copy_proc(self, processed_entry, value):
         # Genaue Abfrage?
         if 'accurate' in value:
@@ -595,6 +606,7 @@ class ExtendData:
                 processed_entry[value['label']] = processed_entry[value['input_col']]
 
         return processed_entry
+
 
     def concat_proc(self, processed_entry, value):
 
@@ -845,6 +857,7 @@ class ExtendData:
         if value == 'DELETE':
             del_row = True
         return processed_entry, del_row
+
 
     def __str__(self):
         return str(self.processed_data)

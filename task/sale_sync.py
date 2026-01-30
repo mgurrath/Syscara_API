@@ -491,7 +491,7 @@ class SaleSync:
         try:
             p = subprocess.Popen(
                 cmd,
-                shell=True,
+                shell=False,
                 stdout=subprocess.PIPE,
                 stderr=subprocess.PIPE,
                 text=True,
