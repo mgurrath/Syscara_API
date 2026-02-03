@@ -4,6 +4,7 @@ import os.path
 import sys
 import time
 import shutil
+from datetime import datetime
 
 from auth.authenticator import Authenticator
 from task.customer_sync import CustomerSync
@@ -36,6 +37,13 @@ idx = int(os.getenv("CONFIG_INDEX", 0)) % cfg_size
 if __name__ == "__main__":
     try:
         while True:
+            log_dir = os.path.join(EXEC_DIR, "logs", "temp")
+            os.makedirs(log_dir, exist_ok=True)  # creates dirs if missing
+
+            with open(os.path.join(EXEC_DIR, 'logs', 'temp', f'log-{str(datetime.now()).split(' ')[0]}.txt'), 'a') as f:
+                f.write(f"\n Datum: {str(datetime.now())}")
+                f.write("\n Main started successfully")
+
             # Einlesen der Config:
             config = pick(cfg_list,idx)
             BP_LOOP = config["loop"]
@@ -51,21 +59,26 @@ if __name__ == "__main__":
             # Initialisierung des SysCaraManager-Objekts zum Abrufen der Daten von der Syscara-API
             syscara_manager = SysCaraManager()
 
-            # Module-String in einzelne Module aufteilen und Tasks ausfuehren
-            module_tasks = {
-                'customer': CustomerSync,
-                'vehicle': VehicleSync,
-                'sale': SaleSync,
-                'work': WorkSync
-            }
+            # Fahrzeug-Sync ausfuehren
+            if "vehicle" in module_access:
+                vehicle_sync = VehicleSync(syscara_manager, config)
+                vehicle_sync.call()
 
-            # Module_access am Underscore trennen
-            available_modules = module_access.split('_')
+            # Addressen-Sync ausfuehren
+            if "customer" in module_access:
+                customer_sync = CustomerSync(syscara_manager, config)
+                customer_sync.call()
+                customer_count = customer_sync.count
 
-            for _, module in enumerate(available_modules):
-                if module in module_tasks:
-                    task = module_tasks[module](syscara_manager, config)
-                    task.call()
+                # Sofern Adressen importiert wurden, WORK- und SALE-Sync ausfuehren
+                if "work" in module_access and customer_count > 0:
+                    work_sync = WorkSync(syscara_manager, config)
+                    work_sync.call()
+
+                if "sale" in module_access and customer_count > 0:
+                    sale_sync = SaleSync(syscara_manager, config)
+                    sale_sync.call()
+
 
             # _work Verzeichnis bereinigen
             work_dir = os.path.join(BASE_DIR, '_work')
@@ -110,6 +123,9 @@ if __name__ == "__main__":
                     sys.exit(1)
 
                 time.sleep(intervall_val)
+
+            with open(os.path.join(EXEC_DIR, 'logs', 'temp', f'log-{str(datetime.now()).split(' ')[0]}.txt'), 'a') as f:
+                f.write("\n Main ended successfully\n")
 
             # sofern alle Mandanten durchlaufen und keine Loop, Programm beenden
             if not BP_LOOP and idx == 0:

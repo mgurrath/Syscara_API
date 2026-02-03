@@ -5,6 +5,7 @@ This module handles the synchronization of customer data from the SysCara API
 to the BueroPlus ERP system. It fetches customer data, processes it through
 the data pipeline, and imports it via ERP-Admin batch scripts.
 """
+import os
 from datetime import datetime
 import sys
 import subprocess
@@ -13,11 +14,12 @@ from typing import Any
 from data_processing.build_core_data import BuildCoreData
 from data_processing.extend_data import ExtendData
 from data_processing.extract_attributes import ExtractAttributes
+from task.sync_helper import conv_to_csv_file, update_ts, run_erp_export, read_ts, fetch_data, process_pipeline
 from utils.erp_job_error import ERPJobExecutionError, ERPJobError
 from utils.convert_2_file import conv_data_to_csv_0_header, conv_csv_to_xlsx, conv_data_to_csv
 from utils.erp_job_spec import ERPJobSpec
 from utils.helper import is_ts_present
-from utils.paths import TS, ATTR, EXT
+from utils.paths import TS, ATTR, EXT, EXEC_DIR
 
 
 class CustomerSync:
@@ -46,6 +48,7 @@ class CustomerSync:
         self.STORE_ID = config['store_id']
         self.IMPORT_ACTIVE = config['import_active']
         self.FULL_ADDRESS_SYNC = config['full_address_sync']
+        self.count = 0
 
     def call(self):
         """
@@ -68,29 +71,45 @@ class CustomerSync:
         5. Updates timestamp
         6. Imports to ERP if IMPORT_ACTIVE is true
         """
+        with open(os.path.join(EXEC_DIR, 'logs', 'temp', f'log-{str(datetime.now()).split(' ')[0]}.txt'), 'a') as f:
+            f.write("\n Customer started successfully")
+
         # Zeitstempel einlesen, (SYNC_DATE) wird priorisiert
-        customer_ts = self.SYNC_DATE or self._read_ts(TS['cust']) or ""
+        customer_ts = self.SYNC_DATE or read_ts(TS['cust']) or ""
 
         print('Starte Abruf von Kunden Daten...')
 
-        # API fuer Adress-Daten
-        cust_data_list = self._fetch_customer_data(customer_ts)
+        # Adress-Daten von API abrufen
+        if self.FULL_ADDRESS_SYNC:
+            cust_data_list = fetch_data(self.syscara_manager, 'get_customer_data_from_orders',
+                                        [customer_ts, '', self.SYNC_OFFSET])
+        else:
+            cust_data_list = fetch_data(self.syscara_manager, 'get_customer_data_from_orders',
+                                        [customer_ts, self.STORE_ID, self.SYNC_OFFSET])
 
         if cust_data_list:
             print('Kunden Daten wurden gefunden, starte Aufbereitung und Import...')
 
             # Adress-Daten verarbeiten
-            final_cust_data = self._proccess_data(cust_data_list, ATTR['cust'], EXT['cust'])
+            final_cust_data = process_pipeline(mandant=self.MANDANT, data=cust_data_list, extract_data=True,
+                                               build_data=True, extend_data=True, attributes_file_path=ATTR['cust'],
+                                               operator_file_path=EXT['cust'])
 
             if final_cust_data:
                 # In Datei abspeichen
-                self._conv_to_csv_file(final_cust_data, False, True, 'import',
+                conv_to_csv_file(final_cust_data, False, True, 'import',
                                        'syscara_customers_data_import')
 
                 print(f'Es werden {len(final_cust_data)} Kundendaten importiert.')
 
+                # Anzahl an Kunden speichern
+                self.count = len(final_cust_data)
+
+                with open(os.path.join(EXEC_DIR, 'logs', 'temp', f'log-{str(datetime.now()).split(' ')[0]}.txt'), 'a') as f:
+                    f.write(f"\n Customer import: {len(final_cust_data)}")
+
                 # Zeitstempel updaten
-                self._update_ts(TS['cust'])
+                update_ts(TS['cust'])
 
                 # Flag ueberpruefen, ob Import durchgefuehrt werden soll
                 if not self.IMPORT_ACTIVE:
@@ -104,7 +123,7 @@ class CustomerSync:
                 # Adressen mittels ERPAdmin nach B+ importieren
                 for bpl_name, job_name in jobs:
                     try:
-                        self._run_erp_export(job_type='import', job_name=job_name,
+                        run_erp_export(mandant=self.MANDANT,job_type='import', job_name=job_name,
                                              import_file='syscara_customers_data_import', bpl=bpl_name,
                                              flags=['/NoFileNotExistError', '/NoLockError'])
                     except ERPJobError as e:
@@ -122,143 +141,4 @@ class CustomerSync:
         else:
             print('Kunden Daten wurden nicht geliefert.')
 
-    def _run_erp_export(self, job_type: str, job_name: str, **payload) -> tuple[int | Any, str, str]:
-        """
-        Execute an ERP-Admin batch script for importing data.
 
-        Args:
-            job_type: Type of ERP job (e.g., 'import')
-            job_name: Display name for the job
-            **payload: Additional parameters for the ERP job
-
-        Returns:
-            tuple: (returncode, stdout, stderr)
-
-        Raises:
-            ERPJobExecutionError: If the ERP job fails to start or execute
-        """
-
-        payload.setdefault("job_name", job_name)
-
-        cmd = ERPJobSpec(job_type=job_type, mandant=self.MANDANT, payload=payload).build_cmd_args()
-
-        try:
-            p = subprocess.Popen(
-                cmd,
-                shell=False,
-                stdout=subprocess.PIPE,
-                stderr=subprocess.PIPE,
-                text=True,
-                encoding="latin1",
-            )
-            out, err = p.communicate()
-        except Exception as e:
-            raise ERPJobExecutionError(
-                message="Failed to start ERP import job",
-                job_name=job_name,
-                cmd=cmd,
-            ) from e
-
-        if p.returncode != 0:
-            raise ERPJobExecutionError(
-                message="ERP import job failed",
-                job_name=job_name,
-                cmd=cmd,
-                returncode=p.returncode,
-                stdout=out,
-                stderr=err,
-            )
-
-        return p.returncode, out, err
-
-    @staticmethod
-    def _conv_to_csv_file(data: list[dict[str, Any]], header: bool, debug: bool, dest_dir: str, file_name: str) -> None:
-        """
-        Convert data to CSV file format.
-
-        Args:
-            data: List of dictionaries to convert
-            header: Whether to include header row in CSV
-            debug: Whether to create debug files (XLSX view)
-            dest_dir: Destination directory name
-            file_name: Output filename without extension
-        """
-        # Abspeichern der Daten in CSV
-        if not header:
-            conv_data_to_csv_0_header(data, dest_dir, file_name)
-        else:
-            conv_data_to_csv(data, dest_dir, file_name)
-
-        if debug:
-            # Auslagern der Daten fuer Debug
-            conv_data_to_csv(data, dest_dir, file_name + '_view')
-            # Abspeichern der Daten in XLSX
-            conv_csv_to_xlsx(dest_dir, file_name + '_view', file_name)
-
-    def _proccess_data(self, data, attributes_file_path, operator_file_path) -> list[dict[str, Any]]:
-        """
-        Process data through the extraction, building, and extension pipeline.
-
-        Args:
-            data: Raw data from SysCara API
-            attributes_file_path: Path to attributes configuration
-            operator_file_path: Path to extend data configuration
-
-        Returns:
-            list: Processed data ready for import
-        """
-        # Relevante Attribute extrahieren
-        extr_cust_data = ExtractAttributes(attributes_file_path).extract_attributes(data)
-        # Datenstruktur bilden
-        proc_cust_data = BuildCoreData(extr_cust_data, attributes_file_path).processed_data
-        # Daten manipulieren
-        proc_cust_data =  ExtendData(proc_cust_data, operator_file_path, self.MANDANT).processed_data
-
-        return proc_cust_data
-
-
-    def _fetch_customer_data(self, customer_ts: str) -> list[dict[str, Any]]:
-        if self.FULL_ADDRESS_SYNC:
-            return self.syscara_manager.get_customer_data_from_orders(customer_ts, '', self.SYNC_OFFSET)
-        else:
-            return self.syscara_manager.get_customer_data_from_orders(customer_ts, self.STORE_ID, self.SYNC_OFFSET)
-
-
-    @staticmethod
-    def _read_ts(ts_path: str) -> str | None:
-        """
-        Read timestamp from file.
-
-        Args:
-            ts_path: Path to the timestamp file
-
-        Returns:
-            str or None: Timestamp string, or None if file doesn't exist
-
-        Exits:
-            If an error occurs reading the file
-        """
-        try:
-            if is_ts_present(ts_path):
-                with open(ts_path, 'r') as timestamp_file:
-                    return timestamp_file.read().strip()
-            else:
-                return None
-        except Exception as e:
-            print(f'Error at handling timestamp files: {e}')
-            sys.exit(1)
-
-
-    @staticmethod
-    def _update_ts(ts_path: str) -> None:
-        """
-        Update timestamp file with current datetime.
-
-        Only updates if SYNC_DATE is not set (manual sync mode).
-
-        Args:
-            ts_path: Path to the timestamp file to update
-        """
-        now = datetime.now()
-        with open(ts_path, "w") as timestamp_file:
-            timestamp_file.write(str(now))

@@ -51,6 +51,7 @@ logs/
 erpadmin/*.txt
 erpadmin/*.log
 erpadmin/---END-DV---
+erpadmin/__RUNNING_DV__
 
 **/_History/
 **/_Logfiles/
