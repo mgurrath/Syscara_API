@@ -6,22 +6,14 @@ to the BueroPlus ERP system. It includes support for sale orders, equipment,
 sellers, selectors, and discounts.
 """
 import os
-import re
-import subprocess
-import sys
 from datetime import datetime
-from typing import Any
 
 import pandas as pd
 
-from data_processing.build_core_data import BuildCoreData
-from data_processing.extend_data import ExtendData
-from data_processing.extract_attributes import ExtractAttributes
-from utils.convert_2_file import conv_data_to_csv, conv_data_to_csv_0_header, conv_csv_to_xlsx
-from utils.erp_job_error import ERPJobExecutionError, ERPJobError
-from utils.erp_job_spec import ERPJobSpec
-from utils.helper import is_ts_present
-from utils.paths import TS, ATTR, EXT, BASE_DIR, EXEC_DIR, ERP
+from task.sync_helper import run_erp_export, read_ts, fetch_data, process_pipeline, conv_to_csv_file, update_ts
+from utils.convert_2_file import conv_data_to_csv
+from utils.erp_job_error import ERPJobError
+from utils.paths import TS, ATTR, EXT, BASE_DIR, EXEC_DIR
 
 
 class SaleSync:
@@ -99,23 +91,23 @@ class SaleSync:
             f.write("\n Sale-Order started successfully")
 
         # Zeitstempel einlesen, (SYNC_DATE) wird priorisiert
-        sale_order_ts = self.SYNC_DATE or self._read_ts(TS['sale']) or ""
+        sale_order_ts = self.SYNC_DATE or read_ts(TS['sale']) or ""
 
         print('Starte Abruf von Sale-Order-Daten...')
 
         # API-Abruf von Sale Vorgaengen
         short_sale_order_ts = sale_order_ts.split(' ')[0] # Da API-Abruf nur mit Datum=YYYY-MM-DD erfolgt
-        sale_order_data_list = self._fetch_data('get_sale_order_data_by_date', [short_sale_order_ts,
-                                                                                self.STORE_ID])
+        sale_order_data_list = fetch_data(self.syscara_manager,'get_sale_order_data_by_date',
+                                          [short_sale_order_ts, self.STORE_ID])
 
         if sale_order_data_list:
             print('Sale-Order-Daten wurden gefunden, starte Aufbereitung und Import...')
 
             # Sale Vorgaenge verarbeiten
-            final_sale_data = self._process_pipeline(sale_order_data_list, extract_data=True, build_data=True,
-                                                     extend_data=True, attributes_file_path=ATTR['sale'],
-                                                     operator_file_path=EXT['sale'], prev_timestamp=sale_order_ts,
-                                                     sync_offset=self.SYNC_OFFSET)
+            final_sale_data = process_pipeline(mandant=self.MANDANT,data=sale_order_data_list, extract_data=True,
+                                               build_data=True,extend_data=True, attributes_file_path=ATTR['sale'],
+                                               operator_file_path=EXT['sale'], prev_timestamp=sale_order_ts,
+                                               sync_offset=self.SYNC_OFFSET)
 
             print(f'Es werden {len(final_sale_data)} SALE Vorgaenge importiert.')
 
@@ -124,11 +116,11 @@ class SaleSync:
 
             if final_sale_data:
                 # In Datei abspeichern
-                self._conv_to_csv_file(final_sale_data, False, True, 'import',
+                conv_to_csv_file(final_sale_data, False, True, 'import',
                                        'Vorgang_Import_sale')
 
                 # Zeitstempel updaten
-                self._update_ts(TS['sale'])
+                update_ts(TS['sale'])
 
                 # Abbrechen sofer Import deaktiviert.
                 if not self.IMPORT_ACTIVE:
@@ -136,16 +128,16 @@ class SaleSync:
 
                 try:
                     # Sale Vorgaenge mittels ERP nach B+ importieren
-                    self._run_erp_export(job_type='import', job_name='Import von Sale Vorgaengn',
-                                         import_file='Vorgang_Import_sale', bpl='_syscara_API_Vorgang_2_0.BPL',
-                                         flags=['/NoOKEMail'])
+                    run_erp_export(mandant=self.MANDANT, job_type='import', job_name='Import von Sale Vorgaengn',
+                                   import_file='Vorgang_Import_sale', bpl='_syscara_API_Vorgang_2_0.BPL',
+                                   flags=['/NoOKEMail'])
 
                     # Sale Vorgang Positionen importieren mittels PosAddFile
                     self._build_pos_add_file_from_sale_import('Vorgang_Import_sale_view',
                                                        'Vorgang_Import_sale')
 
                     # Sale Positionen mittels ERP nach B+ importieren
-                    self._run_erp_export(job_type='posAddFile',
+                    run_erp_export(mandant=self.MANDANT, job_type='posAddFile',
                                          job_name='Import Syscara Fahrzeug Auftragsbestaetigungen (1)',
                                          import_file='Vorgang_Import_sale',
                                          flags=['/DeletePos', '/NoSort','/NoLockError',])
@@ -185,14 +177,14 @@ class SaleSync:
             sale_position_data = self._build_sale_position_data(sale_order_data)
 
             # Sale Positionenen verarbeiten
-            final_sale_position_data = self._process_pipeline(sale_position_data, extend_data=True,
+            final_sale_position_data = process_pipeline(mandant=self.MANDANT, data=sale_position_data, extend_data=True,
                                                               operator_file_path=EXT['sale_equip'])
 
             print(f'Es werden {len(final_sale_position_data)} SALE Positionen importiert')
 
             if final_sale_position_data:
                 # In Datei abspeichern
-                self._conv_to_csv_file(final_sale_position_data, True, True, 'import',
+                conv_to_csv_file(final_sale_position_data, True, True, 'import',
                                        'Vorgang_Position_Import_sale')
 
                 # Abbrechen sofern Import deaktiviert
@@ -201,7 +193,7 @@ class SaleSync:
 
                 try:
                     # Sale Positionen mittels ERP nach B+ importieren
-                    self._run_erp_export(job_type='posAddFile',
+                    run_erp_export(mandant=self.MANDANT, job_type='posAddFile',
                                          job_name='Import Syscura Fahrzeug Auftragsbestaetigungen (2)',
                                          import_file="Vorgang_Position_Import_sale",
                                          flags=['/NoSort','/NoLockError'])
@@ -241,7 +233,7 @@ class SaleSync:
             filtered_order_sel_data = self._extract_sale_seller_data(sale_order_sel_data)
 
             # Sale Verkaeufer Daten verarbeiten
-            final_sale_sel_data = self._process_pipeline(filtered_order_sel_data, extend_data=True,
+            final_sale_sel_data = process_pipeline(mandant=self.MANDANT, data=filtered_order_sel_data, extend_data=True,
                                                          operator_file_path=EXT['seller'])
 
             with open(os.path.join(EXEC_DIR, 'logs', 'temp', f'log-{str(datetime.now()).split(' ')[0]}.txt'), 'a') as f:
@@ -251,7 +243,7 @@ class SaleSync:
 
             if final_sale_sel_data:
                 # In Datei abspeichern
-                self._conv_to_csv_file(final_sale_sel_data, True, True,
+                conv_to_csv_file(final_sale_sel_data, True, True,
                                        'import', 'syscara_order_sellers_sale')
 
                 # Abbrechen sofern Import deaktiviert
@@ -260,9 +252,9 @@ class SaleSync:
 
                 try:
                     # Sale Verkaeufer mittels ERP nach B+ importieren
-                    self._run_erp_export(job_type='writeData', job_name='Import Syscara Vorgaenge Selektionen',
-                                         table_name='Vorgang', search_index='BelegNr',
-                                         file_name='syscara_order_sellers_sale.csv')
+                    run_erp_export(mandant=self.MANDANT, job_type='writeData',
+                                   job_name='Import Syscara Vorgaenge Selektionen',table_name='Vorgang',
+                                   search_index='BelegNr',file_name='syscara_order_sellers_sale.csv')
                 except ERPJobError as e:
                     print(str(e))
                     # Optional: show extra details for debugging
@@ -290,22 +282,22 @@ class SaleSync:
             f.write("\n Sale Selections started successfully")
 
         # Zeitstempel einlesen
-        sale_sel_ts = self.SYNC_DATE or self._read_ts(TS['sel']) or ""
+        sale_sel_ts = self.SYNC_DATE or read_ts(TS['sel']) or ""
 
         print('Starte Abruf von Sale Selektoren Daten...')
 
         # Sale Vorgaenge von API abrufen
         short_sale_sel_ts = sale_sel_ts.split(' ')[0] # Da API-Abruf nur mit Date: YYYY-MM-DD erfolgt
-        sale_data_list = self._fetch_data('get_sale_order_data_by_date',
+        sale_data_list = fetch_data(self.syscara_manager,'get_sale_order_data_by_date',
                                           [short_sale_sel_ts, self.STORE_ID])
 
         if sale_data_list:
             print('Sale Selektoren Daten wurden gefunden, starte Aufbereitung und Import...')
 
             # Vorgaenge in Selektionen verarbeiten
-            final_sale_sel_data = self._process_pipeline(sale_data_list, extract_data=True, build_data=True,
-                                                         extend_data=True, attributes_file_path=ATTR['sel'],
-                                                         operator_file_path=EXT['sel'])
+            final_sale_sel_data = process_pipeline(mandant=self.MANDANT, data=sale_data_list, extract_data=True,
+                                                   build_data=True,extend_data=True, attributes_file_path=ATTR['sel'],
+                                                   operator_file_path=EXT['sel'])
 
             with open(os.path.join(EXEC_DIR, 'logs', 'temp', f'log-{str(datetime.now()).split(' ')[0]}.txt'), 'a') as f:
                 f.write(f"\n Sale-Selections import: {len(final_sale_sel_data)}")
@@ -314,20 +306,20 @@ class SaleSync:
 
             if final_sale_sel_data:
                 # In Datei abspeichern
-                self._conv_to_csv_file(final_sale_sel_data, True, True, 'import',
+                conv_to_csv_file(final_sale_sel_data, True, True, 'import',
                                        'syscara_orders_sel')
 
                 # Zeitstempel aktualisieren
-                self._update_ts(TS['sel'])
+                update_ts(TS['sel'])
 
                 # Abbrechen sofern Import deaktiviert
                 if not self.IMPORT_ACTIVE:
                     return
 
                 try:
-                    self._run_erp_export(job_type='writeData', job_name='Import Syscara Vorgang Selektionen',
-                                         table_name='Vorgang', search_index='BelegNr',
-                                         file_name='syscara_orders_sel.csv')
+                    run_erp_export(mandant=self.MANDANT, job_type='writeData',
+                                   job_name='Import Syscara Vorgang Selektionen',table_name='Vorgang',
+                                   search_index='BelegNr',file_name='syscara_orders_sel.csv')
                 except ERPJobError as e:
                     print(str(e))
                     # Optional: show extra details for debugging
@@ -355,23 +347,22 @@ class SaleSync:
             f.write("\n Sale-Discount started successfully")
 
         # Zeitstempel einlesen
-        sale_disc_ts = self.SYNC_DATE or self._read_ts(TS['disc']) or ""
+        sale_disc_ts = self.SYNC_DATE or read_ts(TS['disc']) or ""
 
         print('Starte Abruf von Sale Rabatt-Daten...')
 
         # Sale Vorgaenge von API abrufen
         short_sale_disc_ts = sale_disc_ts.split(' ')[0] # Da API-Abruf nur mit Date: YYYY-MM-DD erfolgt
-        sale_disc_data_list = self._fetch_data('get_sale_order_data_by_date',
+        sale_disc_data_list = fetch_data(self.syscara_manager, 'get_sale_order_data_by_date',
                                                [short_sale_disc_ts, self.STORE_ID])
 
         if sale_disc_data_list:
             print('Sale Rabatt Daten wurden gefunden, starte Aufbereitung und Import...')
 
             # Sale Vorgaenge in Rabatt Daten verarbeiten
-            final_sale_disc_data = self._process_pipeline(sale_disc_data_list, extract_data=True,
-                                                          build_data=True, extend_data=True,
-                                                          attributes_file_path=ATTR['disc'],
-                                                          operator_file_path=EXT['disc'])
+            final_sale_disc_data = process_pipeline(mandant=self.MANDANT,data=sale_disc_data_list, extract_data=True,
+                                                    build_data=True, extend_data=True,attributes_file_path=ATTR['disc'],
+                                                    operator_file_path=EXT['disc'])
 
             with open(os.path.join(EXEC_DIR, 'logs', 'temp', f'log-{str(datetime.now()).split(' ')[0]}.txt'), 'a') as f:
                 f.write(f"\n Sale-Discount import: {len(final_sale_disc_data)}")
@@ -380,11 +371,11 @@ class SaleSync:
 
             if final_sale_disc_data:
                 # In Datei abspeichern
-                self._conv_to_csv_file(final_sale_disc_data, True, True, 'import',
+                conv_to_csv_file(final_sale_disc_data, True, True, 'import',
                                        'Discount_Import')
 
                 # Zeitstempel updaten
-                self._update_ts(TS['disc'])
+                update_ts(TS['disc'])
 
                 # Abbrechen sofern Import deaktiviert ist
                 if not self.IMPORT_ACTIVE:
@@ -392,8 +383,9 @@ class SaleSync:
 
                 try:
                     # Sale Rabatt Daten mittels ERP nach B+ importieren
-                    self._run_erp_export(job_type='posAddFile', job_name='Import Syscara Verkauf Rabatt Daten',
-                                         import_file='Discount_Import', flags=['/NoSort'])
+                    run_erp_export(mandant=self.MANDANT,job_type='posAddFile',
+                                   job_name='Import Syscara Verkauf Rabatt Daten',import_file='Discount_Import',
+                                   flags=['/NoSort'])
                 except ERPJobError as e:
                     print(str(e))
                     # Optional: show extra details for debugging
@@ -447,7 +439,8 @@ class SaleSync:
         for entry in data:
             if not any(d['Vog.BelegNr'] == entry['Vog.BelegNr'] for d in sale_position_data):
                 # Sale-Order-Daten per UID abrufen
-                order_data = self._fetch_data('get_sale_order_data_by_uid', [entry['uid']])
+                order_data = fetch_data(self.syscara_manager, 'get_sale_order_data_by_uid',
+                                        [entry['uid']])
 
                 if not order_data:
                     continue
@@ -493,162 +486,4 @@ class SaleSync:
         conv_data_to_csv(data, 'import', output_file)
 
 
-    def _run_erp_export(self, job_type: str, job_name: str, **payload) -> tuple[int | Any, str, str]:
-        """
-        Execute an ERP-Admin batch script for importing data.
 
-        Args:
-            job_type: Type of ERP job (e.g., 'import', 'posAddFile')
-            job_name: Display name for the job
-            **payload: Additional parameters for the ERP job
-
-        Returns:
-            tuple: (returncode, stdout, stderr)
-
-        Raises:
-            ERPJobExecutionError: If the ERP job fails to start or execute
-        """
-        payload.setdefault("job_name", job_name)
-
-        cmd = ERPJobSpec(job_type=job_type, mandant=self.MANDANT, payload=payload).build_cmd_args()
-
-        try:
-            p = subprocess.Popen(
-                cmd,
-                shell=False,
-                stdout=subprocess.PIPE,
-                stderr=subprocess.PIPE,
-                text=True,
-                encoding="latin1",
-            )
-            out, err = p.communicate()
-        except Exception as e:
-            raise ERPJobExecutionError(
-                message="Failed to start ERP import job",
-                job_name=job_name,
-                cmd=cmd,
-            ) from e
-
-        if p.returncode != 0:
-            raise ERPJobExecutionError(
-                message="ERP import job failed",
-                job_name=job_name,
-                cmd=cmd,
-                returncode=p.returncode,
-                stdout=out,
-                stderr=err,
-            )
-
-        return p.returncode, out, err
-
-
-
-    @staticmethod
-    def _conv_to_csv_file(data: list[dict[str, Any]], header: bool, debug: bool, dest_dir: str,file_name: str) -> None:
-        """
-        Convert data to CSV file format.
-
-        Args:
-            data: List of dictionaries to convert
-            header: Whether to include header row in CSV
-            debug: Whether to create debug files (XLSX view)
-            dest_dir: Destination directory name
-            file_name: Output filename without extension
-        """
-        # Abspeichern der Daten in CSV
-        if not header:
-            conv_data_to_csv_0_header(data, dest_dir, file_name)
-        else:
-            conv_data_to_csv(data, dest_dir, file_name)
-
-        if debug:
-            # Auslagern der Daten fuer Debug
-            conv_data_to_csv(data, dest_dir, file_name + '_view')
-            # Abspeichern der Daten in XLSX
-            conv_csv_to_xlsx(src_dir=dest_dir, input_filename=file_name + '_view', output_filename=file_name)
-
-
-    def _fetch_data(self, method_name: str, args: list[str | Any]):
-        """
-        Fetch data from SysCara API using the specified manager method.
-
-        Args:
-            method_name: Name of the method to call on syscara_manager
-            args: Arguments to pass to the method
-
-        Returns:
-            The result of the API call
-        """
-        return getattr(self.syscara_manager, method_name)(*args)
-
-
-    def _process_pipeline(self, data, extract_data=None, build_data=None, extend_data=None,
-                          attributes_file_path=None, operator_file_path=None, prev_timestamp=None, sync_offset=None):
-        """
-        Process data through the extraction, building, and extension pipeline.
-
-        Args:
-            data: Raw data to process
-            extract_data: Whether to extract attributes
-            build_data: Whether to build core data structure
-            extend_data: Whether to apply data transformations
-            attributes_file_path: Path to attributes configuration
-            operator_file_path: Path to extend data configuration
-            prev_timestamp: Previous sync timestamp for filtering
-            sync_offset: Time offset in minutes for sync
-
-        Returns:
-            list: Processed data ready for import
-        """
-        # Relevante Attribute extrahieren
-        if extract_data:
-            data = ExtractAttributes(attributes_file_path).extract_attributes(data)
-        # Datenstruktur bilden
-        if build_data:
-            data = BuildCoreData(data, attributes_file_path).processed_data
-        # Daten manipulieren
-        if extend_data:
-                data = ExtendData(data, operator_file_path, self.MANDANT, prev_timestamp=prev_timestamp,
-                              sync_offset=sync_offset).processed_data
-
-        return data
-
-
-    @staticmethod
-    def _read_ts(ts_path: str) -> str | None:
-        """
-        Read timestamp from file.
-
-        Args:
-            ts_path: Path to the timestamp file
-
-        Returns:
-            str or None: Timestamp string, or None if file doesn't exist
-
-        Exits:
-            If an error occurs reading the file
-        """
-        try:
-            if is_ts_present(ts_path):
-                with open(ts_path, 'r') as timestamp_file:
-                    return timestamp_file.read().strip()
-            else:
-                return None
-        except Exception as e:
-            print(f'Error at handling timestamp files: {e}')
-            sys.exit(1)
-
-
-    @staticmethod
-    def _update_ts(ts_path: str) -> None:
-        """
-        Update timestamp file with current datetime.
-
-        Only updates if SYNC_DATE is not set (manual sync mode).
-
-        Args:
-            ts_path: Path to the timestamp file to update
-        """
-        now = datetime.now()
-        with open(ts_path, "w") as timestamp_file:
-            timestamp_file.write(str(now))

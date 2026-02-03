@@ -59,21 +59,26 @@ if __name__ == "__main__":
             # Initialisierung des SysCaraManager-Objekts zum Abrufen der Daten von der Syscara-API
             syscara_manager = SysCaraManager()
 
-            # Module-String in einzelne Module aufteilen und Tasks ausfuehren
-            module_tasks = {
-                'customer': CustomerSync,
-                'vehicle': VehicleSync,
-                'sale': SaleSync,
-                'work': WorkSync
-            }
+            # Fahrzeug-Import ausfuehren
+            if "vehicle" in module_access:
+                vehicle_sync = VehicleSync(syscara_manager, config)
+                vehicle_sync.call()
 
-            # Module_access am Underscore trennen
-            available_modules = module_access.split('_')
+            # Addressen-Import ausfuehren
+            if "customer" in module_access:
+                customer_sync = CustomerSync(syscara_manager, config)
+                customer_sync.call()
+                customer_count = customer_sync.count
 
-            for _, module in enumerate(available_modules):
-                if module in module_tasks:
-                    task = module_tasks[module](syscara_manager, config)
-                    task.call()
+                # Sofern Adressen importiert wurden, WORK und SALE ausfuehren
+                if "work" in module_access and customer_count > 0:
+                    work_sync = WorkSync(syscara_manager, config)
+                    work_sync.call()
+
+                if "sale" in module_access and customer_count > 0:
+                    sale_sync = SaleSync(syscara_manager, config)
+                    sale_sync.call()
+
 
             # _work Verzeichnis bereinigen
             work_dir = os.path.join(BASE_DIR, '_work')
