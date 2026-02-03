@@ -95,6 +95,9 @@ class SaleSync:
         Returns:
             int: Number of sale orders processed, or 0 if none found
         """
+        with open(os.path.join(EXEC_DIR, 'logs', 'temp', f'log-{str(datetime.now()).split(' ')[0]}.txt'), 'a') as f:
+            f.write("\n Sale-Order started successfully")
+
         # Zeitstempel einlesen, (SYNC_DATE) wird priorisiert
         sale_order_ts = self.SYNC_DATE or self._read_ts(TS['sale']) or ""
 
@@ -115,6 +118,9 @@ class SaleSync:
                                                      sync_offset=self.SYNC_OFFSET)
 
             print(f'Es werden {len(final_sale_data)} SALE Vorgaenge importiert.')
+
+            with open(os.path.join(EXEC_DIR, 'logs', 'temp', f'log-{str(datetime.now()).split(' ')[0]}.txt'), 'a') as f:
+                f.write(f"\n Sale-Order import: {len(final_sale_data)}")
 
             if final_sale_data:
                 # In Datei abspeichern
@@ -219,6 +225,9 @@ class SaleSync:
 
         Reads intermediate seller data file, processes it, and updates ERP.
         """
+        with open(os.path.join(EXEC_DIR, 'logs', 'temp', f'log-{str(datetime.now()).split(' ')[0]}.txt'), 'a') as f:
+            f.write("\n Sale seller started successfully")
+
         print('Einlesen von Sale Verkaeufer Daten...')
 
         sale_seller_id_file = os.path.join(BASE_DIR, '_work', 'syscara_orders_sellers_ID.csv')
@@ -234,6 +243,9 @@ class SaleSync:
             # Sale Verkaeufer Daten verarbeiten
             final_sale_sel_data = self._process_pipeline(filtered_order_sel_data, extend_data=True,
                                                          operator_file_path=EXT['seller'])
+
+            with open(os.path.join(EXEC_DIR, 'logs', 'temp', f'log-{str(datetime.now()).split(' ')[0]}.txt'), 'a') as f:
+                f.write(f"\n Sale-Seller import: {len(final_sale_sel_data)}")
 
             print(f'Es werden {len(final_sale_sel_data)} SALE Verkaeufer Daten importiert.')
 
@@ -274,6 +286,9 @@ class SaleSync:
 
         Selectors are used to categorize/filter sale orders in the ERP system.
         """
+        with open(os.path.join(EXEC_DIR, 'logs', 'temp', f'log-{str(datetime.now()).split(' ')[0]}.txt'), 'a') as f:
+            f.write("\n Sale Selections started successfully")
+
         # Zeitstempel einlesen
         sale_sel_ts = self.SYNC_DATE or self._read_ts(TS['sel']) or ""
 
@@ -291,6 +306,9 @@ class SaleSync:
             final_sale_sel_data = self._process_pipeline(sale_data_list, extract_data=True, build_data=True,
                                                          extend_data=True, attributes_file_path=ATTR['sel'],
                                                          operator_file_path=EXT['sel'])
+
+            with open(os.path.join(EXEC_DIR, 'logs', 'temp', f'log-{str(datetime.now()).split(' ')[0]}.txt'), 'a') as f:
+                f.write(f"\n Sale-Selections import: {len(final_sale_sel_data)}")
 
             print(f'Es werden {len(final_sale_sel_data)} SALE Selektionen importiert.')
 
@@ -333,6 +351,9 @@ class SaleSync:
 
         Processes discount information associated with sale orders.
         """
+        with open(os.path.join(EXEC_DIR, 'logs', 'temp', f'log-{str(datetime.now()).split(' ')[0]}.txt'), 'a') as f:
+            f.write("\n Sale-Discount started successfully")
+
         # Zeitstempel einlesen
         sale_disc_ts = self.SYNC_DATE or self._read_ts(TS['disc']) or ""
 
@@ -351,6 +372,9 @@ class SaleSync:
                                                           build_data=True, extend_data=True,
                                                           attributes_file_path=ATTR['disc'],
                                                           operator_file_path=EXT['disc'])
+
+            with open(os.path.join(EXEC_DIR, 'logs', 'temp', f'log-{str(datetime.now()).split(' ')[0]}.txt'), 'a') as f:
+                f.write(f"\n Sale-Discount import: {len(final_sale_disc_data)}")
 
             print(f'Es werden {len(final_sale_disc_data)} SALE Rabatte importiert.')
 

@@ -88,6 +88,9 @@ class WorkSync:
         Returns:
             int: Number of work orders processed, or 0 if none found
         """
+        with open(os.path.join(EXEC_DIR, 'logs', 'temp', f'log-{str(datetime.now()).split(' ')[0]}.txt'), 'a') as f:
+            f.write("\n Work-Order started successfully")
+
         # Zeitstempel einlesen
         work_order_ts = self.SYNC_DATE or self._read_ts(TS['work']) or ""
 
@@ -113,7 +116,11 @@ class WorkSync:
 
             # Anzahl an Work Vorgaengen holen
             work_order_count = self._get_work_order_len('Vorgang_Import_work')
+
             print(f'Es werden {work_order_count} WORK Vorgaenge importiert.')
+
+            with open(os.path.join(EXEC_DIR, 'logs', 'temp', f'log-{str(datetime.now()).split(' ')[0]}.txt'), 'a') as f:
+                f.write(f"\n Work-Order import: {work_order_count}")
 
             # Zeitstempel updaten
             self._update_ts(TS['work'])
@@ -152,6 +159,9 @@ class WorkSync:
 
         Reads intermediate seller data file, processes it, and updates ERP.
         """
+        with open(os.path.join(EXEC_DIR, 'logs', 'temp', f'log-{str(datetime.now()).split(' ')[0]}.txt'), 'a') as f:
+            f.write("\n Work-Seller started successfully")
+
         print('Einlesen der Work-Verkaeufer Daten..')
 
         work_order_seller_file = os.path.join(BASE_DIR, '_work', 'syscara_work_orders_sellers_ID.csv')
@@ -168,6 +178,9 @@ class WorkSync:
             # Verkaufer Daten aufbereiten fuer Import
             final_work_seller_data = self._process_pipeline(filtered_order_sel_data, extend_data=True,
                                                             operator_file_path=EXT['seller'])
+
+            with open(os.path.join(EXEC_DIR, 'logs', 'temp', f'log-{str(datetime.now()).split(' ')[0]}.txt'), 'a') as f:
+                f.write(f"\n Work-Seller import: {len(final_work_seller_data)}")
 
             print(f'Es werden {len(final_work_seller_data)} WORK Verkaeufer Daten importiert.')
 
@@ -209,6 +222,9 @@ class WorkSync:
         Processes equipment and position data from work orders, including
         support for blocking work orders.
         """
+        with open(os.path.join(EXEC_DIR, 'logs', 'temp', f'log-{str(datetime.now()).split(' ')[0]}.txt'), 'a') as f:
+            f.write("\n Work-Equip started successfully")
+
         # Zeitstempel einlesen
         work_pos_ts = self.SYNC_DATE or self._read_ts(TS['work_equip']) or ""
 
@@ -227,6 +243,9 @@ class WorkSync:
                                                          build_data=True, extend_data=True,
                                                          attributes_file_path=ATTR['work_equip'],
                                                          operator_file_path=EXT['work_equip'])
+
+            with open(os.path.join(EXEC_DIR, 'logs', 'temp', f'log-{str(datetime.now()).split(' ')[0]}.txt'), 'a') as f:
+                f.write(f"\n Work-Equip import: {len(final_work_pos_data)}")
 
             print(f'Es werden {len(final_work_pos_data)} WORK Ausruestungs-Daten importiert.')
 
@@ -284,6 +303,9 @@ class WorkSync:
         3. Processes and imports warranty data
         4. Imports warranty positions separately
         """
+        with open(os.path.join(EXEC_DIR, 'logs', 'temp', f'log-{str(datetime.now()).split(' ')[0]}.txt'), 'a') as f:
+            f.write("\n Work-Warr started successfully")
+
         # Zeitstempel einlesen
         work_warr_ts = self.SYNC_DATE or self._read_ts(TS['warr']) or ""
 
@@ -322,6 +344,9 @@ class WorkSync:
                                                                  build_data=True, extend_data=True,
                                                                  attributes_file_path=ATTR['pos_id'],
                                                                  operator_file_path=EXT['pos_id'])
+
+                with open(os.path.join(EXEC_DIR, 'logs', 'temp', f'log-{str(datetime.now()).split(' ')[0]}.txt'), 'a') as f:
+                    f.write(f"\n Work-Warr import: {len(final_work_warr_pos_data)}")
 
                 print(f'Es werden {len(final_work_warr_pos_data)} WORK Garantie Daten importiert.')
 

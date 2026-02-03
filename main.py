@@ -4,6 +4,7 @@ import os.path
 import sys
 import time
 import shutil
+from datetime import datetime
 
 from auth.authenticator import Authenticator
 from task.customer_sync import CustomerSync
@@ -36,6 +37,13 @@ idx = int(os.getenv("CONFIG_INDEX", 0)) % cfg_size
 if __name__ == "__main__":
     try:
         while True:
+            log_dir = os.path.join(EXEC_DIR, "logs", "temp")
+            os.makedirs(log_dir, exist_ok=True)  # creates dirs if missing
+
+            with open(os.path.join(EXEC_DIR, 'logs', 'temp', f'log-{str(datetime.now()).split(' ')[0]}.txt'), 'a') as f:
+                f.write(f"\n Datum: {str(datetime.now())}")
+                f.write("\n Main started successfully")
+
             # Einlesen der Config:
             config = pick(cfg_list,idx)
             BP_LOOP = config["loop"]
@@ -110,6 +118,9 @@ if __name__ == "__main__":
                     sys.exit(1)
 
                 time.sleep(intervall_val)
+
+            with open(os.path.join(EXEC_DIR, 'logs', 'temp', f'log-{str(datetime.now()).split(' ')[0]}.txt'), 'a') as f:
+                f.write("\n Main ended successfully\n")
 
             # sofern alle Mandanten durchlaufen und keine Loop, Programm beenden
             if not BP_LOOP and idx == 0:

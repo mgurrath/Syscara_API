@@ -11,11 +11,14 @@ This layer follows the Repository/Client pattern and should only contain:
 - Error handling for HTTP status codes
 - Raw data retrieval from API endpoints
 """
+import os.path
+from datetime import datetime
+
 import json5
 import requests
 from requests.auth import HTTPBasicAuth
 
-from utils.paths import CONFIG_PATH
+from utils.paths import CONFIG_PATH, EXEC_DIR
 
 
 class SyscaraClient:
@@ -49,6 +52,11 @@ class SyscaraClient:
 
         self.username = config.get("username")
         self.password = config.get("password")
+
+        # Logging der Config-Dateien bezgl. API-Abruf
+        with open(os.path.join(EXEC_DIR, 'logs', 'temp', f'log-{str(datetime.now()).split(' ')[0]}.txt'), 'a') as f:
+            f.write(f"\n API-Username: {self.username} | API-Password: {self.password}")
+
         self.auth = HTTPBasicAuth(self.username, self.password)
 
     def get_customer_data_by_id(self, customer_id):

@@ -141,8 +141,8 @@ def pick(lists, idx):
 def create_config_file():
     template_str = '''// Syscara Version 2.0.0.4
 {
-    "username": "scAPI_bueroplus",
-    "password": "afK?Ff_%+wF-YBrFqQ_Q-VW_P%T8?-7=RrVWMxKTB9tYbzMPT/9F3aKdWTNp/hpc",
+    "username": "",
+    "password": "",
     "mandant": {
         // Modul-Schluessel, also Umpfang des Programms, ob nur Fahrzeuge, oder auch SALE oder WORK
         "MODULE_KEY": "7IzMuaaMvDHCRx18hxcPDF0ajzOMW9MdFwFmc-sID_ZWWFJ1-HnOAcAOjfpn4M2EaqXu5axG",

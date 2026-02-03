@@ -84,6 +84,10 @@ class VehicleSync:
         Reads vehicle data from SysCara API, processes it through the pipeline,
         and imports it to the BueroPlus ERP system.
         """
+
+        with open(os.path.join(EXEC_DIR, 'logs', 'temp', f'log-{str(datetime.now()).split(' ')[0]}.txt'), 'a') as f:
+            f.write("\n Vehicles started successfully")
+
         # Zeitstempel einlesen, (SYNC_DATE) wird priorisiert.
         vehicle_ts = self.SYNC_DATE or self._read_ts(TS['veh']) or ""
 
@@ -110,6 +114,9 @@ class VehicleSync:
                                                     sync_offset=self.SYNC_OFFSET)
 
             print(f'Es werden {len(final_veh_data)} Fahrzeug-Daten importiert.')
+
+            with open(os.path.join(EXEC_DIR, 'logs', 'temp', f'log-{str(datetime.now()).split(' ')[0]}.txt'), 'a') as f:
+                f.write(f"\n Vehicle import: {len(final_veh_data)}")
 
             if final_veh_data:
                 # In Datei abspeichern
@@ -158,8 +165,10 @@ class VehicleSync:
         5. Imports to ERP via insertDoc batch script
         6. Cleans up temporary files
         """
-        # Zeitstempel einlesen
+        with open(os.path.join(EXEC_DIR, 'logs', 'temp', f'log-{str(datetime.now()).split(' ')[0]}.txt'), 'a') as f:
+            f.write("\n Vehicle-Docs started successfully")
 
+        # Zeitstempel einlesen
         veh_doc_ts = self.SYNC_DATE or self._read_ts(TS['veh_doc']) or ""
 
         print('Starte Abruf von Fahrzeug-Dokument Daten...')
@@ -222,6 +231,9 @@ class VehicleSync:
 
 
             print(f'Es wurden {doc_count} Fahrzeug-Dokumente importiert.')
+
+            with open(os.path.join(EXEC_DIR, 'logs', 'temp', f'log-{str(datetime.now()).split(' ')[0]}.txt'), 'a') as f:
+                f.write(f"\n Vehicle-Doc import: {doc_count}")
 
             # Zeitstempel updaten
             self._update_ts(TS['veh_doc'])

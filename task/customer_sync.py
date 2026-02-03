@@ -5,6 +5,7 @@ This module handles the synchronization of customer data from the SysCara API
 to the BueroPlus ERP system. It fetches customer data, processes it through
 the data pipeline, and imports it via ERP-Admin batch scripts.
 """
+import os
 from datetime import datetime
 import sys
 import subprocess
@@ -17,7 +18,7 @@ from utils.erp_job_error import ERPJobExecutionError, ERPJobError
 from utils.convert_2_file import conv_data_to_csv_0_header, conv_csv_to_xlsx, conv_data_to_csv
 from utils.erp_job_spec import ERPJobSpec
 from utils.helper import is_ts_present
-from utils.paths import TS, ATTR, EXT
+from utils.paths import TS, ATTR, EXT, EXEC_DIR
 
 
 class CustomerSync:
@@ -68,6 +69,9 @@ class CustomerSync:
         5. Updates timestamp
         6. Imports to ERP if IMPORT_ACTIVE is true
         """
+        with open(os.path.join(EXEC_DIR, 'logs', 'temp', f'log-{str(datetime.now()).split(' ')[0]}.txt'), 'a') as f:
+            f.write("\n Customer started successfully")
+
         # Zeitstempel einlesen, (SYNC_DATE) wird priorisiert
         customer_ts = self.SYNC_DATE or self._read_ts(TS['cust']) or ""
 
@@ -88,6 +92,9 @@ class CustomerSync:
                                        'syscara_customers_data_import')
 
                 print(f'Es werden {len(final_cust_data)} Kundendaten importiert.')
+
+                with open(os.path.join(EXEC_DIR, 'logs', 'temp', f'log-{str(datetime.now()).split(' ')[0]}.txt'), 'a') as f:
+                    f.write(f"\n Customer import: {len(final_cust_data)}")
 
                 # Zeitstempel updaten
                 self._update_ts(TS['cust'])
