@@ -59,18 +59,18 @@ if __name__ == "__main__":
             # Initialisierung des SysCaraManager-Objekts zum Abrufen der Daten von der Syscara-API
             syscara_manager = SysCaraManager()
 
-            # Fahrzeug-Import ausfuehren
+            # Fahrzeug-Sync ausfuehren
             if "vehicle" in module_access:
                 vehicle_sync = VehicleSync(syscara_manager, config)
                 vehicle_sync.call()
 
-            # Addressen-Import ausfuehren
+            # Addressen-Sync ausfuehren
             if "customer" in module_access:
                 customer_sync = CustomerSync(syscara_manager, config)
                 customer_sync.call()
                 customer_count = customer_sync.count
 
-                # Sofern Adressen importiert wurden, WORK und SALE ausfuehren
+                # Sofern Adressen importiert wurden, WORK- und SALE-Sync ausfuehren
                 if "work" in module_access and customer_count > 0:
                     work_sync = WorkSync(syscara_manager, config)
                     work_sync.call()
