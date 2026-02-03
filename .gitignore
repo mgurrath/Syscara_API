@@ -50,6 +50,7 @@ files/
 logs/
 erpadmin/*.txt
 erpadmin/*.log
+erpadmin/---END-DV---
 
 **/_History/
 **/_Logfiles/
