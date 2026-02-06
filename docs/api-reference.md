@@ -33,6 +33,10 @@ The SysCara API integration system uses a three-layer architecture for API commu
   - Handles cross-cutting concerns
 - **Uses**: Service layer for business logic
 
+### Task Helpers (`task/`)
+- **File**: `task/sync_helper.py`
+- **Purpose**: Shared task utilities for ERP export, timestamps, pipeline processing, and CSV output
+
 ## SysCara REST API
 
 The SysCara API integration system communicates with the SysCara cloud-based CRM system via a REST API.

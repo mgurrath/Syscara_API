@@ -92,7 +92,7 @@ SysCara_API/
 ├── auth/            # Authentication modules
 ├── service/         # API service layer
 ├── manager/         # Manager layer
-├── task/            # Sync task modules
+├── task/            # Sync task modules (shared helpers in sync_helper.py)
 ├── data_processing/ # Data pipeline
 └── utils/           # Utility functions
 ```

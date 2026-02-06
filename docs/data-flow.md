@@ -120,33 +120,39 @@ not business logic implementation.
 
 **Location**: `task/customer_sync.py`, `task/vehicle_sync.py`, etc.
 
+Shared task helpers live in `task/sync_helper.py` and are reused across all sync modules.
+
 Each task module implements a consistent pattern:
 
 ```python
 class CustomerSync:
     def call(self):
         # 1. Read timestamp (last sync point)
-        customer_ts = self._read_ts(TS['cust'])
+        customer_ts = read_ts(TS['cust'])
 
         # 2. Fetch data from manager
-        cust_data_list = self.syscara_manager.get_customer_data_from_orders(...)
+        cust_data_list = fetch_data(self.syscara_manager, 'get_customer_data_from_orders', [...])
 
         # 3. Process through pipeline
-        final_cust_data = self._proccess_data(
-            cust_data_list,
-            ATTR['cust'],    # attributes config
-            EXT['cust']      # extend config
+        final_cust_data = process_pipeline(
+            mandant=self.MANDANT,
+            data=cust_data_list,
+            extract_data=True,
+            build_data=True,
+            extend_data=True,
+            attributes_file_path=ATTR['cust'],
+            operator_file_path=EXT['cust']
         )
 
         # 4. Convert to CSV
-        self._conv_to_csv_file(final_cust_data, ...)
+        conv_to_csv_file(final_cust_data, ...)
 
         # 5. Update timestamp
-        self._update_ts(TS['cust'])
+        update_ts(TS['cust'])
 
         # 6. Execute ERP import (if enabled)
         if self.IMPORT_ACTIVE:
-            self._run_erp_export(...)
+            run_erp_export(...)
 ```
 
 ### 4. Data Processing Pipeline

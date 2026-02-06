@@ -6,15 +6,15 @@ This documentation covers the SysCara API integration system that synchronizes d
 
 ## Quick Start
 
-1. **Installation**: See [Deployment Guide](deployment.md#installation)
-2. **Configuration**: See [Configuration](configuration.md#main-configuration-configjson5)
+1. **Installation**: See [Deployment Guide](docs/deployment.md#installation)
+2. **Configuration**: See [Configuration](docs/configuration.md#main-configuration-configjson5)
 3. **Running**: `python main.py`
 
 ## Documentation Index
 
 ### Overview
 
-**[Architecture Overview](architecture-overview.md)**
+**[Architecture Overview](docs/architecture-overview.md)**
 - High-level system architecture
 - Component descriptions
 - Data flow diagram
@@ -22,7 +22,7 @@ This documentation covers the SysCara API integration system that synchronizes d
 
 ### Data Flow
 
-**[Data Flow Documentation](data-flow.md)**
+**[Data Flow Documentation](docs/data-flow.md)**
 - End-to-end data flow
 - Component-level flow details
 - Timestamp management
@@ -31,7 +31,7 @@ This documentation covers the SysCara API integration system that synchronizes d
 
 ### Configuration
 
-**[Configuration Documentation](configuration.md)**
+**[Configuration Documentation](docs/configuration.md)**
 - Configuration file structure
 - Main configuration parameters
 - Attributes configuration
@@ -42,7 +42,7 @@ This documentation covers the SysCara API integration system that synchronizes d
 
 ### Modules
 
-**[Module Documentation](modules.md)**
+**[Module Documentation](docs/modules.md)**
 - Customer sync module
 - Vehicle sync module
 - Sale sync module
@@ -52,7 +52,7 @@ This documentation covers the SysCara API integration system that synchronizes d
 
 ### API Reference
 
-**[API Reference](api-reference.md)**
+**[API Reference](docs/api-reference.md)**
 - SysCara REST API endpoints
 - Authentication
 - Data structures
@@ -61,7 +61,7 @@ This documentation covers the SysCara API integration system that synchronizes d
 
 ### Operations
 
-**[Deployment and Operations](deployment.md)**
+**[Deployment and Operations](docs/deployment.md)**
 - System requirements
 - Installation guide
 - Running the application
@@ -153,6 +153,7 @@ SysCara_API/
 | `service/syscara_service.py` | Business logic layer |
 | `manager/syscara_manager.py` | Orchestration layer |
 | `task/*_sync.py` | Sync task implementations |
+| `task/sync_helper.py` | Shared sync task helpers (timestamps, pipeline, ERP export, CSV output) |
 | `utils/convert_2_file.py` | CSV/XLSX conversion |
 
 ### Configuration Parameters

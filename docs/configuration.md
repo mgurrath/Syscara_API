@@ -73,6 +73,8 @@ The main configuration file contains connection settings and operational paramet
 | `import_active` | boolean | Execute actual ERP import (false = dry run only) |
 | `full_address_sync` | boolean | Sync all customer addresses regardless of store |
 
+**Note**: Sync tasks reuse shared helpers in `task/sync_helper.py` for timestamps, pipeline processing, CSV output, and ERP export.
+
 ## Attributes Configuration Files
 
 Attributes configuration files define which fields to extract from API responses and how to structure them.

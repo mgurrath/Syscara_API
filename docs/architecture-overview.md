@@ -145,6 +145,9 @@ Three-stage pipeline:
 - **helper.py**: General helper functions (timestamp comparison, etc.)
 - **erp_job_spec.py**: ERP-Admin batch job specification
 
+### 8a. Task Helpers (`task/`)
+- **sync_helper.py**: Shared task utilities (ERP export, timestamp read/update, data fetch, pipeline processing, CSV output)
+
 ### 9. Configuration (`config/`)
 - **attributes_*.json5**: Field mapping and extraction rules
 - **extend_*.json5**: Data extension and transformation rules

@@ -340,6 +340,10 @@ All modules share these common features:
 - Optional XLSX debug files can be generated
 - Files are named: `syscara_{module}_data_import.csv`
 
+### Shared Helpers
+- Common sync logic lives in `task/sync_helper.py`
+- Helpers cover timestamp read/update, pipeline processing, CSV conversion, ERP export, and API fetch delegation
+
 ### ERP Integration
 - All modules execute ERP-Admin batch jobs
 - Jobs are defined as `.BPL` files in the ERP-Admin directory
@@ -357,6 +361,7 @@ To add a new sync module:
        def call(self):
            # Execute sync
    ```
+   - Reuse shared helpers from `task/sync_helper.py` for timestamps, pipeline, CSV, and ERP export
 
 2. **Create Configuration Files**:
    - `config/attributes_new_type.json5`
